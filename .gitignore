@@ -1,0 +1,33 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Local-only raw chat transcripts (keep out of GitHub)
+docs/chat-raw/
+
+# Java / Spring Boot / Gradle / Maven
+.gradle/
+build/
+target/
+!gradle/wrapper/gradle-wrapper.jar
+*.class
+*.jar
+*.war
+
+# Frontend (Node / React / Vite)
+node_modules/
+dist/
+*.local
+
+# IDE & OS & Python helpers
+__pycache__/
+*.py[cod]
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.log

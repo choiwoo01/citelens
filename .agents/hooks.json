@@ -1,0 +1,12 @@
+{
+  "auto-log-session": {
+    "enabled": true,
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./skills/log-session/scripts/stop_hook.py",
+        "timeout": 15
+      }
+    ]
+  }
+}
