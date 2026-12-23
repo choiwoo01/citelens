@@ -1,0 +1,149 @@
+# CiteLens Docker Compose (profiles 분리 + 리소스 상한 고정)
+# 목적: 부하 생성기(k6)·모니터링·GROBID가 앱/DB 메모리를 잠식해 벤치마크를 왜곡하지 않도록 격리한다.
+# 실행 예:
+#   docker compose --profile app up -d
+#   docker compose --profile grobid up -d
+#   docker compose --profile observability up -d
+#   docker compose --profile loadtest run --rm k6 run /scripts/exp01_search.js
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: citelens-postgres
+    profiles: ["app"]
+    restart: unless-stopped
+    cpus: 2.0
+    mem_limit: 1536m
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-citelens}
+      POSTGRES_USER: ${POSTGRES_USER:-citelens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local}
+    command:
+      - postgres
+      - -c
+      - shared_buffers=384MB
+      - -c
+      - effective_cache_size=1GB
+      - -c
+      - work_mem=16MB
+      - -c
+      - maintenance_work_mem=128MB
+      - -c
+      - random_page_cost=1.1
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-citelens} -d ${POSTGRES_DB:-citelens}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: citelens-redis
+    profiles: ["app"]
+    restart: unless-stopped
+    cpus: 0.5
+    mem_limit: 256m
+    command:
+      - redis-server
+      - --maxmemory
+      - 192mb
+      - --maxmemory-policy
+      - allkeys-lru
+      - --appendonly
+      - "no"
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # v1.0 백엔드 Dockerfile 작성 후 주석 해제하여 app 프로필로 통합 실행
+  # api:
+  #   build:
+  #     context: ./backend
+  #     dockerfile: Dockerfile
+  #   container_name: citelens-api
+  #   profiles: ["app"]
+  #   restart: unless-stopped
+  #   cpus: 2.0
+  #   mem_limit: 1024m
+  #   env_file:
+  #     - .env
+  #   environment:
+  #     JAVA_TOOL_OPTIONS: ${JAVA_TOOL_OPTIONS:--Xms256m -Xmx640m}
+  #     SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-citelens}
+  #     REDIS_HOST: redis
+  #   ports:
+  #     - "${SERVER_PORT:-8080}:8080"
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  #     redis:
+  #       condition: service_healthy
+
+  grobid:
+    image: lfoppiano/grobid:0.8.1
+    container_name: citelens-grobid
+    profiles: ["grobid"]
+    restart: unless-stopped
+    cpus: 2.0
+    mem_limit: 2048m
+    ports:
+      - "8070:8070"
+
+  k6:
+    image: grafana/k6:0.54.0
+    container_name: citelens-k6
+    profiles: ["loadtest"]
+    cpus: 1.0
+    mem_limit: 512m
+    volumes:
+      - ./benchmarks/k6:/scripts:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: citelens-prometheus
+    profiles: ["observability"]
+    restart: unless-stopped
+    cpus: 0.5
+    mem_limit: 384m
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=7d
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./infra/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prom_data:/prometheus
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    container_name: citelens-grafana
+    profiles: ["observability"]
+    restart: unless-stopped
+    cpus: 0.5
+    mem_limit: 384m
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change_me_local}
+    ports:
+      - "${GRAFANA_PORT:-3001}:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+
+volumes:
+  pg_data:
+  prom_data:
+  grafana_data:

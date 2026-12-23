@@ -1,0 +1,58 @@
+{
+  "version": "1.0.0",
+  "sourceBasis": "CSRankings & CORE A*/A CS/AI venues (Phase 0 baseline)",
+  "tiers": {
+    "TOP_CONF": [
+      { "canonical": "NeurIPS", "aliases": ["neurips", "nips", "advances in neural information processing systems", "neural information processing systems"] },
+      { "canonical": "ICML", "aliases": ["icml", "international conference on machine learning"] },
+      { "canonical": "ICLR", "aliases": ["iclr", "international conference on learning representations"] },
+      { "canonical": "CVPR", "aliases": ["cvpr", "computer vision and pattern recognition", "ieee/cvf conference on computer vision and pattern recognition"] },
+      { "canonical": "ICCV", "aliases": ["iccv", "international conference on computer vision"] },
+      { "canonical": "ECCV", "aliases": ["eccv", "european conference on computer vision"] },
+      { "canonical": "ACL", "aliases": ["acl", "association for computational linguistics", "annual meeting of the association for computational linguistics"] },
+      { "canonical": "EMNLP", "aliases": ["emnlp", "empirical methods in natural language processing"] },
+      { "canonical": "NAACL", "aliases": ["naacl", "naacl-hlt", "north american chapter of the association for computational linguistics"] },
+      { "canonical": "AAAI", "aliases": ["aaai", "aaai conference on artificial intelligence"] },
+      { "canonical": "IJCAI", "aliases": ["ijcai", "international joint conference on artificial intelligence"] },
+      { "canonical": "KDD", "aliases": ["kdd", "acm sigkdd", "knowledge discovery and data mining"] },
+      { "canonical": "SIGIR", "aliases": ["sigir", "acm sigir", "research and development in information retrieval"] },
+      { "canonical": "WWW", "aliases": ["www", "thewebconf", "the web conference", "world wide web conference"] },
+      { "canonical": "SIGMOD", "aliases": ["sigmod", "acm sigmod", "management of data"] },
+      { "canonical": "VLDB", "aliases": ["vldb", "pvldb", "proceedings of the vldb endowment", "very large data bases"] },
+      { "canonical": "ICDE", "aliases": ["icde", "international conference on data engineering"] },
+      { "canonical": "OSDI", "aliases": ["osdi", "operating systems design and implementation"] },
+      { "canonical": "SOSP", "aliases": ["sosp", "symposium on operating systems principles"] },
+      { "canonical": "NSDI", "aliases": ["nsdi", "networked systems design and implementation"] },
+      { "canonical": "EuroSys", "aliases": ["eurosys", "european conference on computer systems"] },
+      { "canonical": "SIGCOMM", "aliases": ["sigcomm", "acm sigcomm"] },
+      { "canonical": "ICSE", "aliases": ["icse", "international conference on software engineering"] },
+      { "canonical": "FSE", "aliases": ["fse", "esec/fse", "esec-fse", "foundations of software engineering"] },
+      { "canonical": "ASE", "aliases": ["ase", "automated software engineering"] },
+      { "canonical": "PLDI", "aliases": ["pldi", "programming language design and implementation"] },
+      { "canonical": "POPL", "aliases": ["popl", "principles of programming languages"] },
+      { "canonical": "CCS", "aliases": ["ccs", "acm ccs", "computer and communications security"] },
+      { "canonical": "IEEE S&P", "aliases": ["ieee s&p", "oakland", "ieee symposium on security and privacy"] },
+      { "canonical": "USENIX Security", "aliases": ["usenix security", "usenix security symposium"] },
+      { "canonical": "ICRA", "aliases": ["icra", "international conference on robotics and automation"] },
+      { "canonical": "RSS", "aliases": ["rss", "robotics: science and systems"] },
+      { "canonical": "CoRL", "aliases": ["corl", "conference on robot learning"] }
+    ],
+    "TOP_JOURNAL": [
+      { "canonical": "TPAMI", "aliases": ["tpami", "ieee transactions on pattern analysis and machine intelligence"] },
+      { "canonical": "JMLR", "aliases": ["jmlr", "journal of machine learning research"] },
+      { "canonical": "TACL", "aliases": ["tacl", "transactions of the association for computational linguistics"] },
+      { "canonical": "IJCV", "aliases": ["ijcv", "international journal of computer vision"] },
+      { "canonical": "TODS", "aliases": ["tods", "acm transactions on database systems"] },
+      { "canonical": "TOCS", "aliases": ["tocs", "acm transactions on computer systems"] },
+      { "canonical": "TOSEM", "aliases": ["tosem", "acm transactions on software engineering and methodology"] },
+      { "canonical": "TSE", "aliases": ["tse", "ieee transactions on software engineering"] },
+      { "canonical": "TKDE", "aliases": ["tkde", "ieee transactions on knowledge and data engineering"] },
+      { "canonical": "AIJ", "aliases": ["aij", "artificial intelligence journal"] }
+    ]
+  },
+  "fallbackRules": {
+    "preprintKeywords": ["arxiv", "biorxiv", "medrxiv", "ssrn", "preprint", "corr"],
+    "preprintTier": "PREPRINT_ONLY",
+    "defaultPublishedTier": "OTHER_VENUE"
+  }
+}

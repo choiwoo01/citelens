@@ -1,0 +1,11 @@
+/**
+ * @citelens-id: CL-FEAT-API-001
+ * @citelens-feature: dependencytree
+ * @citelens-layer: api
+ * @citelens-pattern: ApiClient
+ * @citelens-role: 선행 의존성 트리 조회 REST 클라이언트
+ * @citelens-reqs: FR-301, FR-302
+ * @citelens-doc: docs/code-map/modules/dependencytree/CL-FEAT-API-001.md
+ * @citelens-depends-on: CL-FEAT-MDL-001
+ * @citelens-endpoints: GET /api/v1/papers/{paperId}/dependency-tree
+ */

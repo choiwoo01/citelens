@@ -1,0 +1,12 @@
+/*
+ * @citelens-id: CL-FEAT-LAYER-001
+ * @citelens-feature: dependencytree
+ * @citelens-layer: domain
+ * @citelens-pattern: ValueObject
+ * @citelens-role: 선행 의존성 간선 가중치(0.0~1.0) 불변 값 객체
+ * @citelens-reqs: FR-301, NFR-02
+ * @citelens-doc: docs/code-map/modules/dependencytree/CL-FEAT-LAYER-001.md
+ * @citelens-depends-on: none
+ * @citelens-db-tables: none
+ * @citelens-endpoints: none
+ */

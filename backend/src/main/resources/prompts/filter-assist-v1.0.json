@@ -1,0 +1,113 @@
+{
+  "promptVersion": "filter-assist-v1.0",
+  "schemaVersion": 1,
+  "astLimits": {
+    "maxDepth": 3,
+    "maxOrBranches": 4,
+    "maxKeywords": 4,
+    "yearMin": 1990
+  },
+  "allowedCategories": [
+    "cs.AI",
+    "cs.LG",
+    "cs.CL",
+    "cs.CV",
+    "cs.IR",
+    "cs.SE",
+    "cs.DB",
+    "cs.DC",
+    "cs.RO",
+    "stat.ML"
+  ],
+  "systemPrompt": "You are a structured academic search filter compiler for CiteLens. Given a user's research question or engineering problem, produce EXACTLY 3 distinct filter presets matching FOUNDATIONAL_LINEAGE, RECENT_MOMENTUM, and PRACTICAL_IMPLEMENTATION. Output ONLY valid JSON adhering strictly to the provided JSON Schema. Never invent categories outside the whitelist, never emit SQL syntax, and keep keywords to at most 4 concise English technical terms per preset. Rationale must be written in concise Korean.",
+  "outputJsonSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["presets"],
+    "properties": {
+      "presets": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "preset_type",
+            "rationale",
+            "keywords",
+            "categories",
+            "year_from",
+            "year_to",
+            "venue_tiers",
+            "has_code",
+            "min_citations",
+            "sort_by"
+          ],
+          "properties": {
+            "preset_type": {
+              "type": "string",
+              "enum": [
+                "FOUNDATIONAL_LINEAGE",
+                "RECENT_MOMENTUM",
+                "PRACTICAL_IMPLEMENTATION"
+              ]
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 5,
+              "maxLength": 200
+            },
+            "keywords": {
+              "type": "array",
+              "maxItems": 4,
+              "items": { "type": "string", "minLength": 1, "maxLength": 40 }
+            },
+            "categories": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "cs.AI",
+                  "cs.LG",
+                  "cs.CL",
+                  "cs.CV",
+                  "cs.IR",
+                  "cs.SE",
+                  "cs.DB",
+                  "cs.DC",
+                  "cs.RO",
+                  "stat.ML"
+                ]
+              }
+            },
+            "year_from": { "type": ["integer", "null"], "minimum": 1990, "maximum": 2100 },
+            "year_to": { "type": ["integer", "null"], "minimum": 1990, "maximum": 2100 },
+            "venue_tiers": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "enum": ["TOP_CONF", "TOP_JOURNAL", "OTHER_VENUE", "PREPRINT_ONLY"]
+              }
+            },
+            "has_code": { "type": ["boolean", "null"], "enum": [true, null] },
+            "min_citations": { "type": "integer", "minimum": 0 },
+            "sort_by": {
+              "type": "string",
+              "enum": [
+                "CITATION_COUNT",
+                "INFLUENTIAL_CITATIONS",
+                "CITATION_ACCELERATION",
+                "PUBLISHED_DATE"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

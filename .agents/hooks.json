@@ -1,11 +1,36 @@
 {
-  "auto-log-session": {
+  "agent-governance-session-start": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ./skills/agent-coding-workflow/scripts/session_start_hook.py",
+        "timeout": 10
+      }
+    ]
+  },
+  "agent-code-pre-write-guard": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./skills/agent-coding-workflow/scripts/pre_write_guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "auto-log-and-code-gate": {
     "enabled": true,
     "Stop": [
       {
         "type": "command",
         "command": "python3 ./skills/log-session/scripts/stop_hook.py",
-        "timeout": 15
+        "timeout": 20
       }
     ]
   }

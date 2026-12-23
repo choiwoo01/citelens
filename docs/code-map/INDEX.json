@@ -1,0 +1,310 @@
+{
+  "by_db_table": {
+    "analysis_jobs": [
+      "CL-JOB-SQL-001"
+    ],
+    "citation_edges": [
+      "CL-TRE-SQL-001"
+    ],
+    "outbox_events": [
+      "CL-JOB-SQL-001"
+    ],
+    "paper_external_ids": [
+      "CL-PPR-SQL-001"
+    ],
+    "paper_lenses": [
+      "CL-LNS-SQL-001"
+    ],
+    "papers": [
+      "CL-PPR-SQL-001"
+    ]
+  },
+  "by_endpoint": {},
+  "by_feature": {
+    "analysisjob": [
+      "CL-JOB-SQL-001"
+    ],
+    "dependencytree": [
+      "CL-TRE-SQL-001"
+    ],
+    "lens": [
+      "CL-LNS-SQL-001"
+    ],
+    "paper": [
+      "CL-PPR-SQL-001"
+    ]
+  },
+  "by_layer": {
+    "migration": [
+      "CL-JOB-SQL-001",
+      "CL-LNS-SQL-001",
+      "CL-PPR-SQL-001",
+      "CL-TRE-SQL-001"
+    ]
+  },
+  "by_requirement": {
+    "FR-101": [
+      "CL-PPR-SQL-001"
+    ],
+    "FR-102": [
+      "CL-PPR-SQL-001"
+    ],
+    "FR-301": [
+      "CL-TRE-SQL-001"
+    ],
+    "FR-302": [
+      "CL-TRE-SQL-001"
+    ],
+    "FR-401": [
+      "CL-LNS-SQL-001"
+    ],
+    "FR-402": [
+      "CL-LNS-SQL-001"
+    ],
+    "FR-502": [
+      "CL-JOB-SQL-001"
+    ],
+    "NFR-01": [
+      "CL-PPR-SQL-001"
+    ],
+    "NFR-02": [
+      "CL-TRE-SQL-001"
+    ],
+    "NFR-03": [
+      "CL-JOB-SQL-001"
+    ],
+    "NFR-04": [
+      "CL-LNS-SQL-001"
+    ],
+    "NFR-05": [
+      "CL-JOB-SQL-001"
+    ],
+    "NFR-07": [
+      "CL-LNS-SQL-001",
+      "CL-PPR-SQL-001"
+    ]
+  },
+  "by_symbol": {
+    "V1__init_extensions_and_papers": [
+      "CL-PPR-SQL-001"
+    ],
+    "V2__init_citation_edges": [
+      "CL-TRE-SQL-001"
+    ],
+    "V3__init_paper_lenses": [
+      "CL-LNS-SQL-001"
+    ],
+    "V4__init_analysis_jobs_and_outbox": [
+      "CL-JOB-SQL-001"
+    ],
+    "analysis_jobs": [
+      "CL-JOB-SQL-001"
+    ],
+    "citation_edges": [
+      "CL-TRE-SQL-001"
+    ],
+    "outbox_events": [
+      "CL-JOB-SQL-001"
+    ],
+    "paper_external_ids": [
+      "CL-PPR-SQL-001"
+    ],
+    "paper_lenses": [
+      "CL-LNS-SQL-001"
+    ],
+    "papers": [
+      "CL-PPR-SQL-001"
+    ]
+  },
+  "edges": [
+    {
+      "from": "CL-JOB-SQL-001",
+      "to": "CL-PPR-SQL-001",
+      "type": "declared"
+    },
+    {
+      "from": "CL-LNS-SQL-001",
+      "to": "CL-PPR-SQL-001",
+      "type": "declared"
+    },
+    {
+      "from": "CL-TRE-SQL-001",
+      "to": "CL-PPR-SQL-001",
+      "type": "declared"
+    }
+  ],
+  "generated_at": "2026-12-23T17:14:09+09:00",
+  "nodes": {
+    "CL-JOB-SQL-001": {
+      "cross_stack_links": [],
+      "db_tables": [
+        "analysis_jobs",
+        "outbox_events"
+      ],
+      "declared_depends_on": [
+        "CL-PPR-SQL-001"
+      ],
+      "depends_on": [
+        "CL-PPR-SQL-001"
+      ],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-SQL-001.md",
+      "endpoints": [],
+      "feature": "analysisjob",
+      "file": "backend/src/main/resources/db/migration/V4__init_analysis_jobs_and_outbox.sql",
+      "id": "CL-JOB-SQL-001",
+      "imported_depends_on": [],
+      "language": "sql",
+      "layer": "migration",
+      "line_count": 55,
+      "normalized_endpoints": [],
+      "pattern": "SQL Migration",
+      "reqs": [
+        "FR-502",
+        "NFR-03",
+        "NFR-05"
+      ],
+      "role": "analysis_jobs Short-Lock/Lease 상태 및 outbox_events 비동기 발행 테이블 생성",
+      "sha256": "a403952fca40b49ccf40bff5c5dc42f10502c8049009e5bbe860d5cafb5193da",
+      "symbols": [
+        "V4__init_analysis_jobs_and_outbox",
+        "analysis_jobs",
+        "outbox_events"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-LNS-SQL-001": {
+      "cross_stack_links": [],
+      "db_tables": [
+        "paper_lenses"
+      ],
+      "declared_depends_on": [
+        "CL-PPR-SQL-001"
+      ],
+      "depends_on": [
+        "CL-PPR-SQL-001"
+      ],
+      "doc": "docs/code-map/modules/lens/CL-LNS-SQL-001.md",
+      "endpoints": [],
+      "feature": "lens",
+      "file": "backend/src/main/resources/db/migration/V3__init_paper_lenses.sql",
+      "id": "CL-LNS-SQL-001",
+      "imported_depends_on": [],
+      "language": "sql",
+      "layer": "migration",
+      "line_count": 35,
+      "normalized_endpoints": [],
+      "pattern": "SQL Migration",
+      "reqs": [
+        "FR-401",
+        "FR-402",
+        "NFR-04",
+        "NFR-07"
+      ],
+      "role": "paper_lenses 5축 저자 관점 JSONB 및 prompt_version 버전 관리 스키마 생성",
+      "sha256": "bb8caa9755b1416e900f11f7a778012cb80d08a87dbf4d1e22fa6d88c22c3ed3",
+      "symbols": [
+        "V3__init_paper_lenses",
+        "paper_lenses"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-PPR-SQL-001": {
+      "cross_stack_links": [],
+      "db_tables": [
+        "paper_external_ids",
+        "papers"
+      ],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/paper/CL-PPR-SQL-001.md",
+      "endpoints": [],
+      "feature": "paper",
+      "file": "backend/src/main/resources/db/migration/V1__init_extensions_and_papers.sql",
+      "id": "CL-PPR-SQL-001",
+      "imported_depends_on": [],
+      "language": "sql",
+      "layer": "migration",
+      "line_count": 79,
+      "normalized_endpoints": [],
+      "pattern": "SQL Migration",
+      "reqs": [
+        "FR-101",
+        "FR-102",
+        "NFR-01",
+        "NFR-07"
+      ],
+      "role": "pg_trgm 확장 및 papers, paper_external_ids 초기 스키마와 검색·필터 인덱스 생성",
+      "sha256": "c98938ca5385239de4e82461414daf7d5fb0082c81c210162176b96db34b71b9",
+      "symbols": [
+        "V1__init_extensions_and_papers",
+        "paper_external_ids",
+        "papers"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-JOB-SQL-001",
+        "CL-LNS-SQL-001",
+        "CL-TRE-SQL-001"
+      ]
+    },
+    "CL-TRE-SQL-001": {
+      "cross_stack_links": [],
+      "db_tables": [
+        "citation_edges"
+      ],
+      "declared_depends_on": [
+        "CL-PPR-SQL-001"
+      ],
+      "depends_on": [
+        "CL-PPR-SQL-001"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-SQL-001.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/resources/db/migration/V2__init_citation_edges.sql",
+      "id": "CL-TRE-SQL-001",
+      "imported_depends_on": [],
+      "language": "sql",
+      "layer": "migration",
+      "line_count": 30,
+      "normalized_endpoints": [],
+      "pattern": "SQL Migration",
+      "reqs": [
+        "FR-301",
+        "FR-302",
+        "NFR-02"
+      ],
+      "role": "citation_edges 테이블 및 양방향 커버링·LATERAL Top-M 인덱스 생성",
+      "sha256": "d0a9c41ca689a9cc660b0acd38ef9f2af3d7ec007dbc7f6b9ec3198b4464797b",
+      "symbols": [
+        "V2__init_citation_edges",
+        "citation_edges"
+      ],
+      "tests": [],
+      "used_by": []
+    }
+  },
+  "schema_version": 1,
+  "summary": {
+    "by_feature": {
+      "analysisjob": 1,
+      "dependencytree": 1,
+      "lens": 1,
+      "paper": 1
+    },
+    "by_language": {
+      "sql": 4
+    },
+    "by_layer": {
+      "migration": 4
+    },
+    "component_count": 4,
+    "db_table_count": 6,
+    "edge_count": 3,
+    "endpoint_count": 0,
+    "feature_count": 4,
+    "test_file_count": 0
+  }
+}

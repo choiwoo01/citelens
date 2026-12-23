@@ -44,6 +44,7 @@ description: 현재 채팅 세션에서 나눈 논의 내용, 사용자 질문�
     --copy-artifacts
   ```
 
-## 6. 민감 정보 점검 및 결과 보고
-1. 저장된 문서(`docs/devlog/`, `docs/adr/`, `docs/benchmarks/`, `docs/artifacts/`)에 API 키, 토큰, 비밀번호, `.env` 실제 값이 포함되지 않았는지 자체 점검한다.
-2. 생성 또는 갱신된 기록 파일 링크를 응답 하단에 간결하게 안내한다.
+## 6. 루트 대시보드 동기화, 민감 정보 점검 및 결과 보고
+1. 프로젝트 루트의 `WORK_DASHBOARD.md`(자동 메트릭 블록 + 요구사항 현황판 + 작업 과정 타임라인)가 이번 턴 작업 내용과 최신 검증 결과로 갱신되었는지 확인한다.
+2. 저장된 문서(`WORK_DASHBOARD.md`, `docs/devlog/`, `docs/adr/`, `docs/benchmarks/`, `docs/artifacts/`)에 API 키, 토큰, 비밀번호, `.env` 실제 값이 포함되지 않았는지 자체 점검한다.
+3. 생성 또는 갱신된 기록 파일 링크를 응답 하단에 간결하게 안내한다.

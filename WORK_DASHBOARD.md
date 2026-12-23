@@ -1,0 +1,161 @@
+# CiteLens 작업 확인 대시보드 (`WORK_DASHBOARD.md`)
+
+> 이 문서는 **사용자가 프로젝트 루트에서 AI 에이전트의 모든 작업 과정·설계 의도·진행 현황·검증 결과를 한눈에 이해하고 검수**할 수 있도록 매 작업 턴마다 자동 갱신되는 중앙 대시보드입니다.
+
+---
+
+## 1. 프로젝트 스냅샷
+
+- **프로젝트:** CiteLens — 논문 의존성 트리 및 저자 관점 분석 플랫폼
+- **현재 마일스톤:** `Phase 0` **완료** (SRS `v0.3` · 에이전트 거버넌스 · 양방향 인덱싱 · `ADR-001~006` · `EXP-01~06` · `README`/`.env.example`/`docker-compose.yml` · Flyway `V1~V4` · `openapi.yaml` · 도메인 기준 데이터 동결)
+- **포트폴리오 포지셔닝:** 기존 졸업작품(`Capstone_AI_MoodSnapper` — WebSocket·파일 전송·Signed URL·스트리밍 ZIP)과 대비해 **대규모 복합 검색 · 인용 그래프 탐색 최적화 · LLM 비용/장애 제어 · 재현 가능한 쿼리/적재 튜닝**을 정량 증명
+- **목표 기술 스택:** `Java 21 + Spring Boot 3.3+`, `PostgreSQL 16` (`pg_trgm`/`tsvector`/`CYCLE`), `Redis 7`, `React 18 + TypeScript + React Flow`, `GROBID`, `Resilience4j`, `OpenTelemetry`, `Testcontainers`, `k6 + WireMock`
+- **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`)
+
+---
+
+## 2. 아키텍처 · 모듈 건강도 (자동 동기화)
+
+<!-- AUTO-DASHBOARD-METRICS:START -->
+> 이 블록은 `index_codebase.py --sync`가 자동 갱신합니다.
+
+| 지표 | 현재 값 | 비고 |
+| --- | --- | --- |
+| 아키텍처 상태 | `활성 컴포넌트 4개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
+| 등록 컴포넌트 / Feature | `4` / `4` | 목표 Bounded Context 7개 |
+| 정방향·크로스스택 엣지 | `3` | DB 테이블 `6` · 엔드포인트 `0` |
+| 자동 매칭 테스트 파일 | `0` | `backend/src/test`, `frontend/src/**/*.test.*` |
+<!-- AUTO-DASHBOARD-METRICS:END -->
+
+---
+
+## 3. 요구사항(`FR` / `NFR`) 진행 현황판
+
+| ID | 요구사항명 | 도입 버전 | 상태 | 구현 컴포넌트 ID | 근거 / 검증 링크 |
+| --- | --- | --- | --- | --- | --- |
+| `FR-101` | 연구자 고급 필터 검색 | `v1.0` | **DDL·API 계약 완료** | [`CL-PPR-SQL-001`](docs/code-map/modules/paper/CL-PPR-SQL-001.md) | [openapi.yaml](docs/api/openapi.yaml) · [프로젝트기획.md](docs/프로젝트기획.md) |
+| `FR-102` | 시드 메타데이터 정규화 적재 및 병합 | `v1.0` | **DDL·사전 완료** | [`CL-PPR-SQL-001`](docs/code-map/modules/paper/CL-PPR-SQL-001.md) | [venue-dictionary.json](backend/src/main/resources/data/venue-dictionary.json) |
+| `FR-201` | 자연어 → 구조화 필터 프리셋 변환 | `v1.1` | **API·프롬프트 스키마 완료** | - | [openapi.yaml](docs/api/openapi.yaml) · [filter-assist-v1.0.json](backend/src/main/resources/prompts/filter-assist-v1.0.json) |
+| `FR-202` | 고속 Dry-Run 미리보기 | `v1.1` | **API·인덱스 완료** | [`CL-PPR-SQL-001`](docs/code-map/modules/paper/CL-PPR-SQL-001.md) | [openapi.yaml](docs/api/openapi.yaml) |
+| `FR-203` | 과소 결과(0건) 방지 조건 자동 완화 | `v1.1` | API 계약 완료 | - | [openapi.yaml](docs/api/openapi.yaml) |
+| `FR-301` | 2단계 엣지 가중치 산정 및 가지치기 | `v1.1` | **DDL·API 계약 완료** | [`CL-TRE-SQL-001`](docs/code-map/modules/dependencytree/CL-TRE-SQL-001.md) | [openapi.yaml](docs/api/openapi.yaml) |
+| `FR-302` | 사이클 제거 및 읽기 순서 트리 투영 | `v1.1` | **DDL·API 계약 완료** | [`CL-TRE-SQL-001`](docs/code-map/modules/dependencytree/CL-TRE-SQL-001.md) | [openapi.yaml](docs/api/openapi.yaml) |
+| `FR-401` | 단일 논문 완결형 5축 저자 관점 추출 | `v1.0/v1.2/v2.0` | **DDL·API·프롬프트 완료** | [`CL-LNS-SQL-001`](docs/code-map/modules/lens/CL-LNS-SQL-001.md) | [lens-v1.0.json](backend/src/main/resources/prompts/lens-v1.0.json) |
+| `FR-402` | 문장 ID 기반 원문 근거 검증 및 신뢰도 배지 | `v1.2` | **DDL·API·프롬프트 완료** | [`CL-LNS-SQL-001`](docs/code-map/modules/lens/CL-LNS-SQL-001.md) | [lens-v1.0.json](backend/src/main/resources/prompts/lens-v1.0.json) |
+| `FR-501` | 외부 소스 중앙 Rate Limit·배치 병합·예산 통제 | `v1.1` | 환경·설계 확정 | - | [.env.example](.env.example) · [ADR-002](docs/adr/002-academic-api-acl-batch-and-idempotent-ingestion.md) |
+| `FR-502` | 중복 분석 방지(Short-Lock+Lease)·비동기 상태 관리 | `v1.1~v1.2` | **DDL·API 계약 완료** | [`CL-JOB-SQL-001`](docs/code-map/modules/analysisjob/CL-JOB-SQL-001.md) | [openapi.yaml](docs/api/openapi.yaml) |
+| `NFR-01` | 응답 지연 (Dry-Run p95 200ms / E2E 2.5s) | `v1.1` | 목표 정의 완료 | - | [프로젝트기획.md](docs/프로젝트기획.md) |
+| `NFR-02` | 응답 지연 (3홉 트리 p95 500ms / 캐시 50ms) | `v1.1` | 목표 정의 완료 | - | [프로젝트기획.md](docs/프로젝트기획.md) |
+| `NFR-03` | 비용·호출 안전성 (429 0건, 일 \$0.95 하드캡) | `v1.1` | 목표 정의 완료 | - | [프로젝트기획.md](docs/프로젝트기획.md) |
+| `NFR-04` | 정합성·환각 방어 (0건율 0%, 검증률 100%) | `v1.1~v1.2` | 목표 정의 완료 | - | [프로젝트기획.md](docs/프로젝트기획.md) |
+| `NFR-05` | 장애 격리·가용성 (20% 장애 시 99%+ 유지) | `v1.2` | 목표 정의 완료 | - | [프로젝트기획.md](docs/프로젝트기획.md) |
+| `NFR-06` | 관측성·진화 추적 (자동 기록 + 거버넌스 + 인덱싱) | `Phase 0~v2.0` | **기반 구축 완료** | 거버넌스 스크립트 5종 | [개발 일지 12-23](docs/devlog/2026-12-23-01-agent-coding-governance-and-indexing.md) |
+| `NFR-07` | 저작권 컴플라이언스 (OA 전용·단문 스니펫) | `v1.0~v1.2` | 목표 정의 완료 | - | [프로젝트기획.md](docs/프로젝트기획.md) |
+
+---
+
+## 4. 포트폴리오 6대 정량 실험 현황판 (`EXP-01` ~ `EXP-06`)
+
+상세 규약 및 재현 패키지 구조: [EXPERIMENTS_MATRIX.md](docs/benchmarks/EXPERIMENTS_MATRIX.md)
+
+| ID | 검증 영역 | Before → After 요약 | 대상 버전 | 상태 |
+| --- | --- | --- | --- | --- |
+| `EXP-01` | 다중 조건 필터 검색 | `ILIKE`·`OFFSET` → `GIN(pg_trgm/tsvector)` + 복합/부분 인덱스 + Keyset | `v1.0`→`v1.1` | 설계 완료 |
+| `EXP-02` | 필터 프리셋 Dry-Run | 매 요청 정밀 `COUNT(*)` → Filter AST + 해시 캐시 + `statement_timeout` + 상한/근사 집계 | `v1.1` | 설계 완료 |
+| `EXP-03` | 인용 의존성 트리 | 앱 재귀 N+1 → `WITH RECURSIVE ... CYCLE` + `LATERAL` + 양방향 커버링 인덱스 + Redis | `v1.1` | 설계 완료 |
+| `EXP-04` | 동시성·콜드스타트 | 기본 설정 → HikariCP · Cloud Run 동시성 튜닝 (`k6` Ramp-up/Spike) | `v2.0` | 설계 완료 |
+| `EXP-05` | AI 추천·저자 관점 | 동기 LLM 직결 → 질문 캐시 + JSON Schema + 폴백 + Outbox 배치 (`prompt_version`) | `v1.0`→`v1.2` | 설계 완료 |
+| `EXP-06` | 대량 데이터 적재 | 단건 `INSERT`/API → Batch API + JDBC Batch/`COPY` + 멱등 Upsert (중복 0건) | `v1.0`→`v1.1` | 설계 완료 |
+
+---
+
+## 5. 아키텍처 의사결정 기록 (`ADR-001` ~ `ADR-006`)
+
+| ADR | 제목 | 상태 | 전환 임계점 요약 |
+| --- | --- | --- | --- |
+| [ADR-001](docs/adr/001-single-postgresql-unified-store.md) | 단일 PostgreSQL 16 통합 저장소 우선 채택 | `Accepted` | 5만 편+ `p95 > 500ms`(Neo4j) / `> 200ms`(OpenSearch) |
+| [ADR-002](docs/adr/002-academic-api-acl-batch-and-idempotent-ingestion.md) | 학술 API ACL·Batch Coalescing·JDBC Batch/`COPY` 멱등 적재 | `Accepted` | 일 50만 행+ 또는 배치 30분+ 시 스테이징 워커 분리 |
+| [ADR-003](docs/adr/003-outbox-async-author-lens-separation.md) | Transactional Outbox 저자 관점 비동기 분리 및 `prompt_version` | `Accepted` | Outbox 폴링 지연 `> 5s` 시 Redis Streams/RabbitMQ 이관 |
+| [ADR-004](docs/adr/004-short-lock-lease-and-budget-guard.md) | Short-Lock + DB Lease · 일 \$0.95 예산 가드 · 스탬피드 방어 | `Accepted` | 다중 리전/샤딩 분리 또는 비용 임계 초과 시 재검토 |
+| [ADR-005](docs/adr/005-sentence-anchor-evidence-verification.md) | 문장 ID 앵커링 + 정규화 매칭($\ge 0.90$) 근거 검증 · OA 준수 | `Accepted` | 다국어/수식 논문 확대 시 Nougat/Marker FastAPI 분리 |
+| [ADR-006](docs/adr/006-filter-ast-and-dryrun-precision-tradeoff.md) | 화이트리스트 Filter AST 및 Dry-Run 정밀도 vs 지연 트레이드오프 | `Accepted` | 50만 편+ 패싯 집계 `p95 > 200ms` 시 MV/OpenSearch 검토 |
+
+---
+
+## 6. 에이전트 작업 과정 타임라인 (최신순)
+
+### [2026-12-23 (4차)] Google Gemini 기본 LLM 전환(Google AI Pro 최대 활용) 및 `API_KEYS_GUIDE.md` 작성
+- **무엇을 왜 했는가:** 사용자가 구독 중인 **Google AI Pro** 요금제 혜택(월 \$10 Google Cloud/Gemini API 크레딧, 12개월 누적 이월)을 최대한 활용하기 위해 기본 LLM 설정을 Google Gemini로 전환하고, 프로젝트에 필요한 전체 API 키 발급·검증 가이드를 문서화함.
+- **주요 변경 파일:** [API_KEYS_GUIDE.md](docs/API_KEYS_GUIDE.md), [.env.example](.env.example), [프로젝트기획.md](docs/프로젝트기획.md), [README.md](README.md)
+- **핵심 전략:** Paid Tier 1 할당량(`flash-lite` `4K RPM / 150K RPD`, `helium` `1K RPM / 10K RPD`) 및 2027-01-01 단가 동일화 기준 **`gemini-3.5-flash-lite` (`thinking_level=minimal`) + `gemini-helium` (`thinking_level=low`)** 역할 분리 라우팅, 월 하드캡(`$9.50`), `responseJsonSchema` 네이티브 Structured Outputs, Batch API(50% 할인), Implicit Caching(`$0.075/1M`). (`S2_API_KEY` 승인 전에는 `OpenAlex`+`arXiv`로 `v1.0` 우선 진행)
+- **검증 결과:** `index_codebase.py --sync`/`--check`, `validate_code_rules.py --strict`, 마크다운 링크·민감 정보 패턴 점검 완료.
+
+### [2026-12-23 (3차)] `Phase 0` 마감 — A 그룹 실행 환경 · Flyway `V1~V4` · OpenAPI `3.1` · 도메인 기준 데이터 동결
+- **무엇을 왜 했는가:** `v1.0` 코드 구현에 들어가기 전에 부족했던 실행 환경(`README.md`, `.env.example`, `docker-compose.yml`), 물리 스키마(Flyway `V1~V4`), API 계약(`openapi.yaml`), 도메인 기준 데이터(`venue-dictionary.json`, 프롬프트 JSON Schema)를 일괄 완성해 첫 실전 양방향 인덱싱(`CL-*-SQL-001` 4건)까지 완료함.
+- **적용한 설계·패턴과 이유:**
+  - Flyway 마이그레이션을 단일 거대 SQL 대신 4개 Bounded Context(`paper`, `dependencytree`, `lens`, `analysisjob`)로 분할해 코드 문서 카드·영향 범위(`used_by`)를 모듈 단위로 추적 가능하게 구성함
+  - `docker-compose.yml`은 `app`/`grobid`/`loadtest`/`observability` 4개 `profiles` 분리 + `cpus`/`mem_limit` 고정으로 메모리 경합·스왑 왜곡을 사전 차단함(`api` 서비스는 `v1.0` Dockerfile 생성 전 주석 템플릿 유지)
+  - 모든 Flyway 파일이 `PreToolUse`(`pre_write_guard.py`) 실시간 검사를 1회 통과하고 `index_codebase.py --sync`로 `CL-PPR-SQL-001` 역참조(`CL-TRE/LNS/JOB-SQL-001`)가 자동 주입됨
+- **주요 추가 파일:** [README.md](README.md), [.env.example](.env.example), [docker-compose.yml](docker-compose.yml), [prometheus.yml](infra/observability/prometheus.yml), [openapi.yaml](docs/api/openapi.yaml), [V1](backend/src/main/resources/db/migration/V1__init_extensions_and_papers.sql)~[V4](backend/src/main/resources/db/migration/V4__init_analysis_jobs_and_outbox.sql) + 코드 문서 카드/`_FEATURE.md` 8개, [venue-dictionary.json](backend/src/main/resources/data/venue-dictionary.json), [filter-assist-v1.0.json](backend/src/main/resources/prompts/filter-assist-v1.0.json), [lens-v1.0.json](backend/src/main/resources/prompts/lens-v1.0.json)
+- **연관 모듈 영향 범위:** 최초 등록 프로덕션 SQL 4개 — `CL-PPR-SQL-001` 수정 시 `CL-TRE-SQL-001`, `CL-LNS-SQL-001`, `CL-JOB-SQL-001` 3개에 전이 영향 발생(`query_index.py --impact` 확인 완료).
+- **검증 결과:**
+  - `index_codebase.py --sync` 8개 파일 자동 갱신 및 `validate_code_rules.py --strict` / `--check` / `.githooks/pre-commit` **exit 0 통과** (등록 컴포넌트 `4`개, 위반 `0`건)
+  - YAML(`docker-compose.yml`, `prometheus.yml`, `openapi.yaml`)·JSON(사전·프롬프트 스키마 3종)·상대 마크다운 링크 무결성 검증 완료
+- **사용자 확인 포인트 / 다음 작업:**
+  - [ ] `v1.0` 착수 (B 그룹): `backend/`(Gradle Java 21 + Spring Boot 3.3+ + `Testcontainers` + `ArchUnit` + `OpenTelemetry` + Dockerfile), `frontend/`(Vite + React 18 + TS strict + React Flow + Dagre), `benchmarks/{seed,k6,sql}/`, 골든 샘플 20편 검수표, `.github/workflows/ci.yml`
+  - *(참고: 현재 호스트에 `docker` 바이너리가 미설치 상태이므로 컨테이너 구동/Testcontainers 테스트 전 Docker Engine 또는 WSL2 Docker 연동 확인 필요)*
+
+### [2026-12-23 (2차)] 인턴십 대용 포트폴리오 정량 증명 거버넌스 · SRS `v0.3` · `ADR-001~006` · `EXP-01~06` 확정
+- **무엇을 왜 했는가:** 기존 졸업작품(`Capstone_AI_MoodSnapper`)과 뚜렷하게 대비되는 4대 백엔드 난제(복합 검색, 그래프 탐색, LLM 비용·장애 제어, 재현 가능한 쿼리/적재 튜닝)를 개발 착수 전부터 상시 규칙과 ADR·실험 매트릭스로 고정함(`NFR-06`).
+- **적용한 설계·보강 내용:**
+  - `portfolio-evidence-and-perf.md` 상시 규칙 신설: Docker Compose `profiles`(`app`/`loadtest`/`observability`) + `cpus`/`memory`/`-Xmx` 고정, **H2 금지 + `Testcontainers` 강제**, `OpenTelemetry` Span 계측, 가설→지표→실패/수정 기반 엔지니어링 로그 강제
+  - SRS `v0.2` → **`v0.3`** 업그레이드: Filter AST, `statement_timeout`, 정규화 해시 캐시(스탬피드 방어), `pg_trgm` GIN, PostgreSQL `CYCLE` 절, 역방향 커버링 인덱스, `prompt_version`, JDBC Batch/`COPY` 반영
+  - 비어 있던 `docs/adr/`에 **초기 ADR 6종(`ADR-001~006`)** 전건 작성 및 `docs/benchmarks/EXPERIMENTS_MATRIX.md` 신설
+  - `benchmark-template.md`, `devlog-template.md`, `oop-patterns-catalog.md` 고도화 (`FilterAstNode`, `DryRunCountStrategy`, `KeysetCursor`, `PromptVersion`, `BulkPaperUpsertPort`)
+- **주요 변경 파일:** [portfolio-evidence-and-perf.md](.agents/rules/portfolio-evidence-and-perf.md), [GEMINI.md](GEMINI.md), [프로젝트기획.md](docs/프로젝트기획.md), [docs/adr/](docs/adr/), [EXPERIMENTS_MATRIX.md](docs/benchmarks/EXPERIMENTS_MATRIX.md), [benchmark-template.md](.agents/skills/log-session/resources/benchmark-template.md), [devlog-template.md](.agents/skills/log-session/resources/devlog-template.md), [oop-patterns-catalog.md](.agents/skills/agent-coding-workflow/references/oop-patterns-catalog.md)
+- **연관 모듈 영향 범위:** `Phase 0` 문서·거버넌스 보강으로 프로덕션 소스 코드 변경 없음.
+- **검증 결과:** 규칙 파일 크기(<24 KB), 마크다운 상대 링크 무결성, `index_codebase.py --sync`/`--check`, `validate_code_rules.py --strict`, `.githooks/pre-commit` 검증 완료.
+- **사용자 확인 포인트 / 다음 작업:**
+  - [ ] `Phase 0` 잔여 필수 산출물 작성: 루트 `README.md`, `.env.example`, `docker-compose.yml`, Flyway 물리 DDL(`V1__init_schema.sql`), `docs/api/openapi.yaml`, `venue-dictionary`, `prompt_version=v1` 스키마
+
+### [2026-12-23] AI-Agent-First 코딩 거버넌스 · 양방향 코드 인덱싱 · 4중 강제 체계 구축
+- **무엇을 왜 했는가:** 코딩을 전부 AI 에이전트가 수행할 계획이므로 인간 편의 대신 **에이전트가 기계적으로 찾고 안전하게 수정할 수 있는 엄격한 OOP·강응집·약결합 규칙**, **코드 문서 간 양방향 인덱싱**, **루트 사용자 확인 대시보드**, 그리고 **규칙 이탈을 물리적으로 차단하는 강제 체계**를 구축함(`NFR-06`).
+- **적용한 설계·패턴과 이유:**
+  - 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처로 폭발 반경(Blast Radius)을 Feature/Layer 단위로 격리
+  - `domain/` 순수 Java 21, **1 UseCase = 1 Handler**, 불변 `record`, `sealed interface`, 합성/Strategy, 생성자 주입 강제 + Java 250줄 / TS 220줄 상한
+  - `@citelens-*` 헤더 + 컴포넌트 코드 문서 카드(`docs/code-map/modules/`) + `index_codebase.py` 자동 양방향 `AUTO-INDEX` 링크 주입(공유 REST 엔드포인트 및 DB 테이블 크로스스택 자동 연결 포함)
+  - 4중 물리 강제: Always-On 규칙(`GEMINI.md`, `.agents/rules/*.md`) → 워크플로우 스킬(`agent-coding-workflow`) → 라이프사이클 훅(`SessionStart`, `PreToolUse` 실시간 차단, `Stop` 통합 게이트) → Git `pre-commit` 훅(`.githooks/pre-commit`)
+- **주요 변경 파일 및 문서 링크:**
+  - 규칙: [GEMINI.md](GEMINI.md), [agent-oop-architecture.md](.agents/rules/agent-oop-architecture.md), [code-doc-and-indexing.md](.agents/rules/code-doc-and-indexing.md)
+  - 스킬/카탈로그: [agent-coding-workflow SKILL.md](.agents/skills/agent-coding-workflow/SKILL.md), [oop-patterns-catalog.md](.agents/skills/agent-coding-workflow/references/oop-patterns-catalog.md)
+  - 자동화 스크립트: `validate_code_rules.py`, `index_codebase.py`, `query_index.py`, `pre_write_guard.py`, `session_start_hook.py`
+  - 훅: [hooks.json](.agents/hooks.json), [stop_hook.py](.agents/skills/log-session/scripts/stop_hook.py), [.githooks/pre-commit](.githooks/pre-commit)
+  - 코드 맵: [docs/code-map/README.md](docs/code-map/README.md), [INDEX.md](docs/code-map/INDEX.md), [DEPENDENCY_GRAPH.md](docs/code-map/DEPENDENCY_GRAPH.md)
+  - 상세 개발 일지: [2026-12-23-01-agent-coding-governance-and-indexing.md](docs/devlog/2026-12-23-01-agent-coding-governance-and-indexing.md)
+- **연관 모듈 영향 범위:** `Phase 0` 기반 작업으로 프로덕션 소스 코드 변경 없음; 기존 `log-session`의 `Stop` 훅(`stop_hook.py`)을 코드/문서/대시보드 통합 게이트로 고도화함(`docs/chat-raw/` 자동 백업 기능은 그대로 유지).
+- **검증 결과:**
+  - 격리 Fixture(Java + TS + SQL + Test) 자동 어설션 스위트 **31/31 통과** (`PreToolUse` 17/17, 양방향 인덱싱·크로스스택·`query_index.py`·드리프트 8/8, `SessionStart`/`Stop` 훅 6/6)
+  - 라이브 워크스페이스 `validate_code_rules.py --strict`, `index_codebase.py --check`, `.githooks/pre-commit` **전 항목 exit 0 통과** (`git config core.hooksPath` = `.githooks`)
+- **사용자 확인 포인트 / 다음 작업:**
+  - [ ] 규칙 임계치(Java 250줄 / TS 220줄, `1-UseCase-1-Handler` 등)가 의도에 맞는지 검토
+  - [ ] `Phase 0` 다음 산출물: 초기 `ADR-001`~`ADR-005` 문서화(`docs/adr/`), PostgreSQL 16 Flyway DDL 기준선(`CL-*-SQL-001` + 코드 문서 카드 포함), OpenAPI 명세 동결
+
+### [2026-12-21] 작업·테스트·채팅 통합 자동 기록 체계 구축
+- **요약:** `/log-session` 수동 입력 없이도 매 턴 `docs/chat-raw/` 마스킹 원문 자동 백업 및 `docs/devlog/` 자동 누적 갱신(Upsert)을 보장하는 `GEMINI.md` + `Stop` 훅 + `export_session.py` 체계를 구축함 (`stop_hook.py` 5/5 어설션 통과).
+- **상세 개발 일지:** [2026-12-21-01-logging-and-skill-setup.md](docs/devlog/2026-12-21-01-logging-and-skill-setup.md)
+
+---
+
+## 7. 핵심 문서 빠른 이동 허브
+
+| 분류 | 경로 | 용도 |
+| --- | --- | --- |
+| 프로젝트 소개 | [README.md](README.md) | 포트폴리오 포지셔닝, 아키텍처, 빠른 시작 |
+| 기획 / SRS | [docs/프로젝트기획.md](docs/프로젝트기획.md) | 요구사항(`FR`/`NFR`), 알고리즘, ERD, API 계약, 로드맵 (`v0.3`) |
+| API / 실행 환경 | [openapi.yaml](docs/api/openapi.yaml) · [API_KEYS_GUIDE.md](docs/API_KEYS_GUIDE.md) · [docker-compose.yml](docker-compose.yml) · [.env.example](.env.example) | REST 계약(`3.1.0`), API 키·Google AI Pro 가이드, `profiles`/리소스 상한 |
+| 상시 규칙 | [GEMINI.md](GEMINI.md) · [OOP 규칙](.agents/rules/agent-oop-architecture.md) · [문서·인덱싱 규칙](.agents/rules/code-doc-and-indexing.md) · [포트폴리오·성능 규칙](.agents/rules/portfolio-evidence-and-perf.md) | 에이전트가 매 턴 무조건 따르는 규칙 |
+| 코드 지도 | [INDEX.md](docs/code-map/INDEX.md) · [DEPENDENCY_GRAPH.md](docs/code-map/DEPENDENCY_GRAPH.md) · [INDEX.json](docs/code-map/INDEX.json) | 전체 모듈 탐색, 의존성 그래프, `FR/NFR` 추적 |
+| 개발 일지 | [docs/devlog/](docs/devlog/) | 세션별 가설·지표·실패/수정 기록 (포트폴리오 근거) |
+| 아키텍처 결정 | [docs/adr/](docs/adr/) | 주요 설계 결정 및 전환 임계점 기록 (`ADR-001~006` 확정) |
+| 성능·테스트 원문 | [EXPERIMENTS_MATRIX.md](docs/benchmarks/EXPERIMENTS_MATRIX.md) · [docs/benchmarks/](docs/benchmarks/) | `EXP-01~06`, `EXPLAIN ANALYZE`, `k6`, `WireMock` 측정 원문 |
+| 에이전트 스킬 | [agent-coding-workflow](.agents/skills/agent-coding-workflow/SKILL.md) · [log-session](.agents/skills/log-session/SKILL.md) | 표준 코딩·검증·기록 워크플로우 |

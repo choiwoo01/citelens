@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+echo "[CiteLens pre-commit] 정적 OOP·계층·문서·인덱스 검증 실행..."
+python3 .agents/skills/agent-coding-workflow/scripts/validate_code_rules.py --strict
+python3 .agents/skills/agent-coding-workflow/scripts/index_codebase.py --check
+echo "[CiteLens pre-commit] 통과!"

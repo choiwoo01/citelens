@@ -2,9 +2,14 @@
 """Antigravity Stop Lifecycle Hook for CiteLens.
 
 Runs automatically at the end of every agent turn (.agents/hooks.json -> Stop):
-1. Always syncs the latest masked raw chat transcript to docs/chat-raw/ (zero LLM tokens, zero data loss even if IDE closes).
-2. Checks if the current turn modified project files or ran test/benchmark commands WITHOUT updating docs/devlog/.
-   If forgotten, emits {"decision": "continue", "reason": "..."} once per user turn so the agent logs the work automatically.
+1. Always syncs the latest masked raw chat transcript to docs/chat-raw/ (zero LLM tokens).
+2. Checks if the current turn performed project work or tests/benchmarks:
+   - Verifies production code rules, code docs, bidirectional dependencies & index sync
+     (via validate_code_rules.validate_workspace) when prod code touched or INDEX.json exists.
+   - Verifies root WORK_DASHBOARD.md was updated.
+   - Verifies docs/devlog/ was updated.
+   If anything is missing or invalid, emits {"decision": "continue", "reason": "..."}
+   (bounded to max 2 reminders per user turn to guarantee zero infinite loops).
 """
 
 from __future__ import annotations
@@ -14,6 +19,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from typing import Any
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
@@ -28,6 +34,23 @@ TEST_OR_BENCH_RE = re.compile(
     r"k6\s+run|EXPLAIN\s*\(?\s*ANALYZE|flyway"
     r")\b"
 )
+
+PROD_CMD_RE = re.compile(r"(backend/src/main|frontend/src)")
+MAX_REMINDERS_PER_TURN = 2
+
+
+def load_code_validator(repo_root: Path) -> Any | None:
+    gov_scripts = repo_root / ".agents" / "skills" / "agent-coding-workflow" / "scripts"
+    if not gov_scripts.is_dir():
+        return None
+    if str(gov_scripts) not in sys.path:
+        sys.path.insert(0, str(gov_scripts))
+    try:
+        import validate_code_rules  # noqa: E402
+
+        return validate_code_rules
+    except Exception:
+        return None
 
 
 def resolve_transcript_file(payload: dict) -> tuple[str, Path | None]:
@@ -77,12 +100,11 @@ def sync_raw_transcript(repo_root: Path, conv_id: str, entries: list[dict]) -> N
     devlog_dir = repo_root / "docs" / "devlog"
 
     matched_slug = find_session_devlog_slug(devlog_dir, conv_id)
-    short_id = (conv_id[:8] if conv_id else "local")
+    short_id = conv_id[:8] if conv_id else "local"
     today = dt.date.today().isoformat()
 
     if matched_slug:
         slug = matched_slug
-        # Clean up temporary unnamed session dump if promoted to a named devlog slug
         for temp_file in raw_dir.glob(f"*-session-{short_id}-raw.md"):
             try:
                 temp_file.unlink()
@@ -108,10 +130,7 @@ def is_within(path: Path, parent: Path) -> bool:
         return False
 
 
-def current_turn_needs_devlog(
-    repo_root: Path,
-    entries: list[dict],
-) -> tuple[bool, int]:
+def current_turn_analysis(repo_root: Path, entries: list[dict], vcr: Any | None) -> dict[str, Any]:
     last_user_idx = -1
     last_user_step = -1
     for idx, entry in enumerate(entries):
@@ -122,9 +141,12 @@ def current_turn_needs_devlog(
     turn_entries = entries[last_user_idx + 1 :] if last_user_idx >= 0 else entries
     devlog_dir = repo_root / "docs" / "devlog"
     chat_raw_dir = repo_root / "docs" / "chat-raw"
+    dashboard_path = (repo_root / "WORK_DASHBOARD.md").resolve()
 
     work_performed = False
+    prod_code_touched = False
     devlog_updated = False
+    dashboard_updated = False
 
     for entry in turn_entries:
         for tc in entry.get("tool_calls") or []:
@@ -132,8 +154,14 @@ def current_turn_needs_devlog(
             args = tc.get("args") or {}
 
             if name == "ask_question":
-                # Agent paused to clarify requirements; don't force devlog mid-question
-                return False, last_user_step
+                return {
+                    "paused_for_question": True,
+                    "work_performed": False,
+                    "prod_code_touched": False,
+                    "devlog_updated": False,
+                    "dashboard_updated": False,
+                    "user_step": last_user_step,
+                }
 
             if name in ("write_file", "edit_file"):
                 raw_path = str(args.get("Path") or "").strip()
@@ -142,49 +170,69 @@ def current_turn_needs_devlog(
                 target = Path(raw_path)
                 if not target.is_absolute():
                     target = (repo_root / target).resolve()
+                else:
+                    target = target.resolve()
 
                 if is_within(target, devlog_dir):
                     devlog_updated = True
+                elif target == dashboard_path:
+                    dashboard_updated = True
                 elif is_within(target, repo_root) and not is_within(target, chat_raw_dir):
                     work_performed = True
+                    try:
+                        rel_posix = target.relative_to(repo_root.resolve()).as_posix()
+                    except ValueError:
+                        rel_posix = ""
+                    if vcr is not None and rel_posix and vcr.classify_production_file(rel_posix) is not None:
+                        prod_code_touched = True
 
             elif name == "run_command":
                 cmd = str(args.get("CommandLine") or "")
                 if TEST_OR_BENCH_RE.search(cmd):
                     work_performed = True
+                if PROD_CMD_RE.search(cmd):
+                    prod_code_touched = True
 
-    return (work_performed and not devlog_updated), last_user_step
+    return {
+        "paused_for_question": False,
+        "work_performed": work_performed,
+        "prod_code_touched": prod_code_touched,
+        "devlog_updated": devlog_updated,
+        "dashboard_updated": dashboard_updated,
+        "user_step": last_user_step,
+    }
 
 
-def already_reminded_for_step(payload: dict, conv_id: str, user_step: int) -> bool:
+def _reminder_state_file(payload: dict, conv_id: str) -> Path:
     artifact_dir = str(payload.get("artifactDirectoryPath") or "").strip()
-    if artifact_dir:
-        state_dir = Path(artifact_dir).expanduser() / "scratch"
-    else:
-        state_dir = Path("/tmp")
+    state_dir = (Path(artifact_dir).expanduser() / "scratch") if artifact_dir else Path("/tmp")
     state_dir.mkdir(parents=True, exist_ok=True)
     safe_id = re.sub(r"[^A-Za-z0-9_.-]", "_", conv_id or "default")
-    state_file = state_dir / f".citelens_autolog_{safe_id}.json"
+    return state_dir / f".citelens_autolog_{safe_id}.json"
 
-    last_step = None
-    if state_file.is_file():
-        try:
-            data = json.loads(state_file.read_text(encoding="utf-8"))
-            last_step = data.get("lastRemindedUserStep")
-        except Exception:
-            last_step = None
 
-    if last_step == user_step:
-        return True
+def get_reminder_count(payload: dict, conv_id: str, user_step: int) -> int:
+    state_file = _reminder_state_file(payload, conv_id)
+    if not state_file.is_file():
+        return 0
+    try:
+        data = json.loads(state_file.read_text(encoding="utf-8"))
+        if data.get("lastUserStep") == user_step:
+            return int(data.get("count", 0) or 0)
+    except Exception:
+        pass
+    return 0
 
+
+def increment_reminder_count(payload: dict, conv_id: str, user_step: int, current_count: int) -> None:
+    state_file = _reminder_state_file(payload, conv_id)
     try:
         state_file.write_text(
-            json.dumps({"lastRemindedUserStep": user_step}),
+            json.dumps({"lastUserStep": user_step, "count": current_count + 1}),
             encoding="utf-8",
         )
     except Exception:
         pass
-    return False
 
 
 def handle_stop(payload: dict, repo_root: Path) -> dict:
@@ -197,32 +245,89 @@ def handle_stop(payload: dict, repo_root: Path) -> dict:
     except Exception:
         pass
 
-    # 2. Check fast exit guards so we never loop or interrupt canceled/errored/busy runs
-    if payload.get("continuationActive") or int(payload.get("executionNum", 0) or 0) > 0:
-        return {"decision": "stop"}
+    # 2. Fast exit guards so canceled/errored/busy/over-limit turns stop cleanly
     if payload.get("terminationReason", "NO_TOOL_CALL") != "NO_TOOL_CALL":
         return {"decision": "stop"}
     if not payload.get("fullyIdle", True):
         return {"decision": "stop"}
+    if int(payload.get("executionNum", 0) or 0) >= MAX_REMINDERS_PER_TURN:
+        return {"decision": "stop"}
     if not entries:
         return {"decision": "stop"}
 
-    # 3. Check if project edits or test/benchmark runs occurred without updating docs/devlog/
-    needs_log, user_step = current_turn_needs_devlog(repo_root=repo_root, entries=entries)
-    if not needs_log:
+    vcr = load_code_validator(repo_root)
+    analysis = current_turn_analysis(repo_root=repo_root, entries=entries, vcr=vcr)
+    if analysis["paused_for_question"] or not analysis["work_performed"]:
         return {"decision": "stop"}
 
-    if already_reminded_for_step(payload=payload, conv_id=conv_id, user_step=user_step):
+    issues: list[str] = []
+
+    # 3. Validate production code rules, doc cards, dependencies & index sync
+    index_exists = (repo_root / "docs" / "code-map" / "INDEX.json").is_file()
+    should_validate_code = vcr is not None and (
+        analysis["prod_code_touched"]
+        or index_exists
+        or bool(vcr.iter_production_files(repo_root))
+    )
+    if should_validate_code:
+        try:
+            result = vcr.validate_workspace(repo_root=repo_root, check_index=True)
+            if not result["ok"]:
+                preview = result["violations"][:8]
+                bullet_lines = [
+                    f"  - [{v['code']}] {v['file']}:{v['line']} — {v['message']}"
+                    for v in preview
+                ]
+                extra = ""
+                if len(result["violations"]) > len(preview):
+                    extra = f"\n  - ... 외 {len(result['violations']) - len(preview)}건"
+                issues.append(
+                    f"코드 규칙·문서·인덱스 검증 실패 ({result['violationCount']}건):\n"
+                    + "\n".join(bullet_lines)
+                    + extra
+                )
+        except Exception as exc:
+            issues.append(f"코드 규칙 검증 실행 오류: {exc}")
+
+    # 4. Require root WORK_DASHBOARD.md update
+    if not analysis["dashboard_updated"]:
+        issues.append(
+            "루트 사용자 확인 문서(`WORK_DASHBOARD.md`)가 아직 갱신되지 않았습니다. "
+            "요구사항 현황 및 작업 과정 타임라인을 최신화하세요."
+        )
+
+    # 5. Require docs/devlog/ update
+    if not analysis["devlog_updated"]:
+        issues.append(
+            f"개발 일지(`docs/devlog/`)가 아직 갱신되지 않았습니다. "
+            f"`.agents/skills/log-session/SKILL.md` 규칙에 따라 세션 ID(`{conv_id or 'current'}`)로 누적 갱신하세요."
+        )
+
+    if not issues:
         return {"decision": "stop"}
+
+    user_step = analysis["user_step"]
+    reminder_count = get_reminder_count(payload=payload, conv_id=conv_id, user_step=user_step)
+    if reminder_count >= MAX_REMINDERS_PER_TURN:
+        return {"decision": "stop"}
+
+    increment_reminder_count(
+        payload=payload,
+        conv_id=conv_id,
+        user_step=user_step,
+        current_count=reminder_count,
+    )
+
+    reason_lines = [
+        f"[CiteLens Auto-Gate Hook ({reminder_count + 1}/{MAX_REMINDERS_PER_TURN})] "
+        "작업을 종료하기 전 아래 누락·위반 항목을 모두 보완하세요:",
+    ]
+    for idx, issue in enumerate(issues, start=1):
+        reason_lines.append(f"{idx}. {issue}")
 
     return {
         "decision": "continue",
-        "reason": (
-            "[CiteLens Auto-Log Hook] 이번 턴에 프로젝트 파일 변경 또는 테스트/벤치마크 실행이 있었으나 "
-            "docs/devlog/ 기록이 아직 갱신되지 않았습니다. .agents/skills/log-session/SKILL.md 규칙에 따라 "
-            f"현재 세션(Conversation ID: {conv_id or 'current'})의 개발 일지(docs/devlog/)와 해당 시 "
-            "docs/benchmarks/, docs/adr/를 생성·누적 갱신한 뒤 사용자에게 최종 응답하세요."
-        ),
+        "reason": "\n".join(reason_lines),
     }
 
 
