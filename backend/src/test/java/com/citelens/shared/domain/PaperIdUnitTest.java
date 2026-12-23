@@ -66,7 +66,8 @@ class PaperIdUnitTest {
                         new CiteLensRuntimeProperties.EuropePmc(false, "https://www.ebi.ac.uk/europepmc/webservices/rest", 200L)
                 ),
                 new CiteLensRuntimeProperties.Grobid(false, "http://localhost:8070", 15000),
-                new CiteLensRuntimeProperties.Jobs(false, 2000L, 90, 3)
+                new CiteLensRuntimeProperties.Jobs(false, 2000L, 90, 3),
+                new CiteLensRuntimeProperties.Ingestion(true)
         );
 
         SystemMetaResponse response = new SystemMetaController(props, fixed).getMeta();

@@ -20,7 +20,8 @@ public record CiteLensRuntimeProperties(
         DryRun dryRun,
         Academic academic,
         Grobid grobid,
-        Jobs jobs
+        Jobs jobs,
+        Ingestion ingestion
 ) {
     public record Llm(String provider, Gemini gemini) {}
 
@@ -83,4 +84,6 @@ public record CiteLensRuntimeProperties(
     public record Grobid(boolean enabled, String baseUrl, int timeoutMs) {}
 
     public record Jobs(boolean pollerEnabled, long pollIntervalMs, int leaseSeconds, int maxRetries) {}
+
+    public record Ingestion(boolean manualTriggerEnabled) {}
 }

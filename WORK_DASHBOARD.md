@@ -7,7 +7,7 @@
 ## 1. 프로젝트 스냅샷
 
 - **프로젝트:** CiteLens — 논문 의존성 트리 및 저자 관점 분석 플랫폼
-- **현재 마일스톤:** **`Stage D` (`v2.0`) 완료 — 전체 7/7 실험(`EXP-01`~`EXP-07`, `EXP-01B` 포함) 실측 완료 · `pgvector` Partial HNSW + RRF · `k6` 동시성/콜드스타트 · Cloud Run 패키징 · 최종 Zero-Trust 감사 통과** (`166개` 컴포넌트, Backend **75/75** + `Vitest` **6 files / 12 tests**)
+- **현재 마일스톤:** **`Stage D` (`v2.0`) 완료 + 실제 AI 논문 60편 수동 적재 엔드포인트/CLI/스크립트 추가** (`170개` 컴포넌트, Backend **80/80** + `Vitest` **6 files / 12 tests**, `EXP-01`~`EXP-07` 전체 실측 완료)
 - **포트폴리오 포지셔닝:** 기존 졸업작품(`Capstone_AI_MoodSnapper` — WebSocket·파일 전송·Signed URL·스트리밍 ZIP)과 대비해 **대규모 복합 검색 · 인용 그래프 탐색 최적화 · LLM 비용/장애 제어 · 재현 가능한 쿼리/적재 튜닝**을 정량 증명
 - **목표 기술 스택:** `Java 21 + Spring Boot 3.3+`, `PostgreSQL 16` (`pg_trgm`/`tsvector`/`CYCLE`), `Redis 7`, `React 18 + TypeScript + React Flow`, `GROBID`, `Resilience4j`, `OpenTelemetry`, `Testcontainers`, `k6 + WireMock`
 - **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`)
@@ -21,10 +21,10 @@
 
 | 지표 | 현재 값 | 비고 |
 | --- | --- | --- |
-| 아키텍처 상태 | `활성 컴포넌트 166개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
-| 등록 컴포넌트 / Feature | `166` / `7` | 목표 Bounded Context 7개 |
-| 정방향·크로스스택 엣지 | `547` | DB 테이블 `6` · 엔드포인트 `7` |
-| 자동 매칭 테스트 파일 | `29` | `backend/src/test`, `frontend/src/**/*.test.*` |
+| 아키텍처 상태 | `활성 컴포넌트 170개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
+| 등록 컴포넌트 / Feature | `170` / `7` | 목표 Bounded Context 7개 |
+| 정방향·크로스스택 엣지 | `559` | DB 테이블 `6` · 엔드포인트 `8` |
+| 자동 매칭 테스트 파일 | `30` | `backend/src/test`, `frontend/src/**/*.test.*` |
 <!-- AUTO-DASHBOARD-METRICS:END -->
 
 ---
@@ -88,6 +88,12 @@
 ---
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
+
+### [2026-12-24 (15차)] 실제 AI 논문 60편 수동 적재 엔드포인트(`POST /api/v1/admin/ingest/seed`) · 단발 CLI · 스크립트 추가
+- **무엇을 왜 했는가:** 합성 벤치마크 시드(`load_benchmark_seed.sql`) 외에 [`seed-60-papers.json`](benchmarks/seed/seed-60-papers.json)의 유명 AI 논문 60편을 실제 OpenAlex/DBLP/S2/Europe PMC 파이프라인으로 바로 적재해 로컬 UI에서 테스트할 수 있도록 진입점을 추가함.
+- **적용한 OOP 패턴·설계 선택:** 순수 Java `SeedCatalog`(`CL-ING-DOM-003`)를 REST(`CL-ING-AIN-002`)와 단발 CLI(`CL-ING-AIN-003`, `@ConditionalOnProperty`)가 공유하고, 운영 Cloud Run은 `MANUAL_INGESTION_ENABLED="false"`(`403 FORBIDDEN`)로 기본 잠금.
+- **변경 파일 및 문서:** `CL-ING-DOM-003`, `CL-ING-AIN-001~003`, `CL-ING-CFG-001`, `CL-SHR-DOM-002`, `CL-SHR-CFG-003`, [`scripts/ingest-seed.sh`](scripts/ingest-seed.sh), [`openapi.yaml`](docs/api/openapi.yaml), [`README.md`](README.md), [개발 일지 03](docs/devlog/2026-12-24-03-manual-seed-ingestion-endpoint-cli.md)
+- **검증 결과:** `validate_code_rules.py --strict` · `--check` (**`170/170`**, 드리프트 `0건`), `.env.example` 누락 `0건`, Backend 클린 빌드 **`80/80` 통과** (`37s`, `ArchUnit` `10/10`, 경고 `0건`).
 
 ### [2026-12-24 (14차)] `Stage D` (`v2.0`) 완료 — `pgvector` RRF(`EXP-07`) · `k6` 동시성/콜드스타트(`EXP-04`) · Cloud Run · 최종 감사
 - **무엇을 왜 했는가:** `CiteLens v2.0` 완성을 위해 Checkpoint 1(`827b651`: `V6` Partial HNSW, `EmbeddingVector`, `ReciprocalRankFusion`, `GeminiEmbeddingAdapter`, `PaperFilterSqlBuilder`, `EXP-07`, UI 토글)과 Checkpoint 2(Docker Compose `api`, Cloud Run `infra/cloudrun/`, `ADR-009`, `k6` 재현 패키지, `EXP-04` 실측, `README.md` 쇼케이스, 최종 Zero-Trust 감사)를 완료해 **전체 7/7 실험(8행 모두) 실측 완료**를 달성함.

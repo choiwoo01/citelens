@@ -42,11 +42,13 @@ pattern: InboundPort
 - [`CL-ING-DOM-001`](CL-ING-DOM-001.md) — 시드 적재 배치 실행 결과 요약 불변 record (`ingestion/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
+- [`CL-ING-AIN-002`](CL-ING-AIN-002.md) — seed-60-papers.json 또는 사용자 지정 arXiv ID 수동 적재 트리거 REST 컨트롤러 (`ingestion/adapter-in`)
+- [`CL-ING-AIN-003`](CL-ING-AIN-003.md) — --citelens.cli.ingest-seed=true 단발 CLI 시드 적재 ApplicationRunner (`ingestion/adapter-in`)
 - [`CL-ING-APP-001`](CL-ING-APP-001.md) — Snowball 역방향 확장(Batch Coalescing) 및 Hub-and-Spoke 보강 적재 핸들러 (`ingestion/application`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음
 
 ### 연관 테스트 파일
-- 자동 매칭된 테스트 파일 없음
+- [`backend/src/test/java/com/citelens/ingestion/SeedIngestionEndpointIntegrationTest.java`](../../../../backend/src/test/java/com/citelens/ingestion/SeedIngestionEndpointIntegrationTest.java)
 <!-- AUTO-INDEX:END -->

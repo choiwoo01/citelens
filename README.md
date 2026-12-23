@@ -65,7 +65,15 @@ cp .env.example .env
 # 2) 핵심 스택 기동 (pgvector/pgvector:pg16 + redis:7 + citelens-api -Xmx640m)
 docker compose --profile app up -d --build
 
-# 3) 벤치마크 시드 적재 (10,000편 + 허브 그래프 + 768d 벡터) 및 k6 부하 재현
+# 3-A) 실제 유명 AI 논문 60편 적재 (OpenAlex + DBLP/S2/Europe PMC)
+./scripts/ingest-seed.sh --domains llm_rag_agent --limit 10 --hops 0   # 빠른 테스트 (10편)
+./scripts/ingest-seed.sh --limit 60 --hops 1 --max-refs 10            # 전체 60편 + 1홉 확장
+# 또는 단발 CLI 실행 (포트 충돌 없이 적재 후 자동 종료):
+# java -jar backend/build/libs/app.jar --spring.main.web-application-type=none \
+#   --citelens.cli.ingest-seed=true --citelens.cli.seed-domains=llm_rag_agent \
+#   --citelens.cli.seed-limit=10 --citelens.cli.seed-hops=0
+
+# 3-B) 또는 벤치마크용 합성 시드 적재 (10,000편 + 허브 그래프 + 768d 벡터)
 docker exec -i citelens-postgres psql -U citelens -d citelens < benchmarks/seed/load_benchmark_seed.sql
 docker compose --profile loadtest run --rm -e BASE_URL=http://api:8080 k6 run /scripts/exp04_concurrency_rampup.js
 

@@ -24,6 +24,8 @@ tags:
     description: 5축 저자 관점 · 문장 ID 원문 근거 검증 (FR-401~402)
   - name: Jobs
     description: 비동기 분석 작업 등록 및 상태 조회 (FR-502)
+  - name: Ingestion
+    description: 로컬 수동 시드 적재 트리거 (FR-102, MANUAL_INGESTION_ENABLED)
 
 paths:
   /api/v1/system/meta:
@@ -234,6 +236,27 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
 
+  /api/v1/admin/ingest/seed:
+    post:
+      tags: [Ingestion]
+      operationId: ingestSeedCorpus
+      summary: seed-60-papers.json 또는 지정 arXiv ID 목록을 OpenAlex 파이프라인으로 수동 적재
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SeedIngestionRequest" }
+      responses:
+        "200":
+          description: 수동 시드 적재 결과 요약
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SeedIngestionResponse" }
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
 components:
   parameters:
     PaperId:
@@ -250,6 +273,11 @@ components:
           schema: { $ref: "#/components/schemas/ProblemDetail" }
     NotFound:
       description: 요청한 리소스를 찾을 수 없음
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/ProblemDetail" }
+    Forbidden:
+      description: 수동 적재 기능이 비활성화됨 (MANUAL_INGESTION_ENABLED=false)
       content:
         application/problem+json:
           schema: { $ref: "#/components/schemas/ProblemDetail" }
@@ -542,3 +570,30 @@ components:
         lastErrorCode: { type: ["string", "null"] }
         createdAt: { type: string, format: date-time }
         updatedAt: { type: string, format: date-time }
+
+    SeedIngestionRequest:
+      type: object
+      properties:
+        domains:
+          type: array
+          items: { type: string }
+        arxivIds:
+          type: array
+          maxItems: 60
+          items: { type: string }
+        limit: { type: integer, minimum: 1, maximum: 60, default: 60 }
+        maxHops: { type: integer, minimum: 0, maximum: 2, default: 1 }
+        maxRefsPerPaper: { type: integer, minimum: 1, maximum: 100, default: 10 }
+
+    SeedIngestionResponse:
+      type: object
+      required: [seedCount, papersProcessed, papersUpserted, edgesUpserted, elapsedMillis, domainsUsed]
+      properties:
+        seedCount: { type: integer }
+        papersProcessed: { type: integer }
+        papersUpserted: { type: integer }
+        edgesUpserted: { type: integer }
+        elapsedMillis: { type: integer, format: int64 }
+        domainsUsed:
+          type: array
+          items: { type: string }

@@ -59,6 +59,9 @@
       "CL-SHR-AIN-002",
       "CL-SHR-API-001"
     ],
+    "POST /api/v1/admin/ingest/seed": [
+      "CL-ING-AIN-002"
+    ],
     "POST /api/v1/filter-assist/preview": [
       "CL-FLT-AIN-002",
       "CL-FLT-API-001"
@@ -137,6 +140,9 @@
       "CL-FLT-POU-003"
     ],
     "ingestion": [
+      "CL-ING-AIN-001",
+      "CL-ING-AIN-002",
+      "CL-ING-AIN-003",
       "CL-ING-AOU-001",
       "CL-ING-AOU-002",
       "CL-ING-AOU-003",
@@ -152,6 +158,7 @@
       "CL-ING-CFG-001",
       "CL-ING-DOM-001",
       "CL-ING-DOM-002",
+      "CL-ING-DOM-003",
       "CL-ING-PIN-001",
       "CL-ING-POU-001",
       "CL-ING-POU-002",
@@ -254,6 +261,9 @@
     "adapter-in": [
       "CL-FLT-AIN-001",
       "CL-FLT-AIN-002",
+      "CL-ING-AIN-001",
+      "CL-ING-AIN-002",
+      "CL-ING-AIN-003",
       "CL-JOB-AIN-001",
       "CL-JOB-AIN-002",
       "CL-JOB-AIN-003",
@@ -345,6 +355,7 @@
       "CL-FLT-DOM-008",
       "CL-ING-DOM-001",
       "CL-ING-DOM-002",
+      "CL-ING-DOM-003",
       "CL-JOB-DOM-001",
       "CL-JOB-DOM-002",
       "CL-JOB-DOM-003",
@@ -480,6 +491,9 @@
       "CL-SHR-CMP-001"
     ],
     "FR-102": [
+      "CL-ING-AIN-001",
+      "CL-ING-AIN-002",
+      "CL-ING-AIN-003",
       "CL-ING-AOU-001",
       "CL-ING-AOU-002",
       "CL-ING-AOU-003",
@@ -491,7 +505,9 @@
       "CL-ING-AOU-010",
       "CL-ING-AOU-011",
       "CL-ING-APP-001",
+      "CL-ING-CFG-001",
       "CL-ING-DOM-001",
+      "CL-ING-DOM-003",
       "CL-ING-PIN-001",
       "CL-ING-POU-001",
       "CL-ING-POU-002",
@@ -667,6 +683,9 @@
       "CL-LNS-SQL-001"
     ],
     "FR-501": [
+      "CL-ING-AIN-001",
+      "CL-ING-AIN-002",
+      "CL-ING-AIN-003",
       "CL-ING-AOU-002",
       "CL-ING-AOU-003",
       "CL-ING-AOU-008",
@@ -677,6 +696,7 @@
       "CL-ING-CFG-001",
       "CL-ING-DOM-001",
       "CL-ING-DOM-002",
+      "CL-ING-DOM-003",
       "CL-ING-PIN-001",
       "CL-ING-POU-001",
       "CL-ING-POU-003",
@@ -1351,6 +1371,18 @@
     "SearchPapersUseCase": [
       "CL-PPR-PIN-001"
     ],
+    "SeedCatalog": [
+      "CL-ING-DOM-003"
+    ],
+    "SeedIngestionCliRunner": [
+      "CL-ING-AIN-003"
+    ],
+    "SeedIngestionController": [
+      "CL-ING-AIN-002"
+    ],
+    "SeedIngestionResponseDto": [
+      "CL-ING-AIN-001"
+    ],
     "SemanticScholarEnrichmentAdapter": [
       "CL-ING-AOU-011"
     ],
@@ -1584,6 +1616,15 @@
     "com.citelens.filterassist.domain.RuleBasedPresetFallback": [
       "CL-FLT-DOM-007"
     ],
+    "com.citelens.ingestion.adapter.in.cli.SeedIngestionCliRunner": [
+      "CL-ING-AIN-003"
+    ],
+    "com.citelens.ingestion.adapter.in.web.SeedIngestionController": [
+      "CL-ING-AIN-002"
+    ],
+    "com.citelens.ingestion.adapter.in.web.SeedIngestionResponseDto": [
+      "CL-ING-AIN-001"
+    ],
     "com.citelens.ingestion.adapter.out.cache.RedisLuaRateLimiterAdapter": [
       "CL-ING-AOU-008"
     ],
@@ -1643,6 +1684,9 @@
     ],
     "com.citelens.ingestion.domain.IngestionSummary": [
       "CL-ING-DOM-001"
+    ],
+    "com.citelens.ingestion.domain.SeedCatalog": [
+      "CL-ING-DOM-003"
     ],
     "com.citelens.lens.adapter.in.web.AnalysisJobResponseDto": [
       "CL-LNS-AIN-002"
@@ -2403,6 +2447,61 @@
       "type": "code_import"
     },
     {
+      "from": "CL-ING-AIN-001",
+      "to": "CL-ING-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AIN-002",
+      "to": "CL-ING-AIN-001",
+      "type": "declared"
+    },
+    {
+      "from": "CL-ING-AIN-002",
+      "to": "CL-ING-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AIN-002",
+      "to": "CL-ING-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AIN-002",
+      "to": "CL-ING-PIN-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AIN-002",
+      "to": "CL-SHR-CFG-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AIN-002",
+      "to": "CL-SHR-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AIN-002",
+      "to": "CL-SHR-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AIN-003",
+      "to": "CL-ING-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AIN-003",
+      "to": "CL-ING-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AIN-003",
+      "to": "CL-ING-PIN-001",
+      "type": "code_import"
+    },
+    {
       "from": "CL-ING-AOU-001",
       "to": "CL-ING-AOU-005",
       "type": "declared"
@@ -2835,6 +2934,11 @@
     {
       "from": "CL-ING-CFG-001",
       "to": "CL-ING-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-CFG-001",
+      "to": "CL-ING-DOM-003",
       "type": "code_import"
     },
     {
@@ -4673,7 +4777,7 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-24T00:13:43+09:00",
+  "generated_at": "2026-12-24T00:44:43+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -5821,6 +5925,144 @@
         "CL-FLT-APP-001"
       ]
     },
+    "CL-ING-AIN-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-ING-DOM-001"
+      ],
+      "depends_on": [
+        "CL-ING-DOM-001"
+      ],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-AIN-001.md",
+      "endpoints": [],
+      "feature": "ingestion",
+      "file": "backend/src/main/java/com/citelens/ingestion/adapter/in/web/SeedIngestionResponseDto.java",
+      "id": "CL-ING-AIN-001",
+      "imported_depends_on": [
+        "CL-ING-DOM-001"
+      ],
+      "language": "java",
+      "layer": "adapter-in",
+      "line_count": 36,
+      "normalized_endpoints": [],
+      "pattern": "ResponseDtoRecord",
+      "reqs": [
+        "FR-102",
+        "FR-501"
+      ],
+      "role": "수동 시드 적재 REST 응답 불변 record DTO 및 명시적 Mapper",
+      "sha256": "d528a768f58891f67a4dd6c11e1dddacb3b70252ad6f229b79a8381256b36035",
+      "symbols": [
+        "SeedIngestionResponseDto",
+        "com.citelens.ingestion.adapter.in.web.SeedIngestionResponseDto"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-ING-AIN-002"
+      ]
+    },
+    "CL-ING-AIN-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-ING-AIN-001",
+        "CL-ING-DOM-001",
+        "CL-ING-DOM-003",
+        "CL-ING-PIN-001",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "depends_on": [
+        "CL-ING-AIN-001",
+        "CL-ING-DOM-001",
+        "CL-ING-DOM-003",
+        "CL-ING-PIN-001",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-AIN-002.md",
+      "endpoints": [
+        "POST /api/v1/admin/ingest/seed"
+      ],
+      "feature": "ingestion",
+      "file": "backend/src/main/java/com/citelens/ingestion/adapter/in/web/SeedIngestionController.java",
+      "id": "CL-ING-AIN-002",
+      "imported_depends_on": [
+        "CL-ING-DOM-001",
+        "CL-ING-DOM-003",
+        "CL-ING-PIN-001",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "language": "java",
+      "layer": "adapter-in",
+      "line_count": 96,
+      "normalized_endpoints": [
+        "POST /api/v1/admin/ingest/seed"
+      ],
+      "pattern": "RestController",
+      "reqs": [
+        "FR-102",
+        "FR-501"
+      ],
+      "role": "seed-60-papers.json 또는 사용자 지정 arXiv ID 수동 적재 트리거 REST 컨트롤러",
+      "sha256": "9ba4a92d8d797d2da927c41bd1ce99376b6c6c0a4d243604aa37646919dcf758",
+      "symbols": [
+        "SeedIngestionController",
+        "com.citelens.ingestion.adapter.in.web.SeedIngestionController"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/ingestion/SeedIngestionEndpointIntegrationTest.java"
+      ],
+      "used_by": []
+    },
+    "CL-ING-AIN-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-ING-DOM-001",
+        "CL-ING-DOM-003",
+        "CL-ING-PIN-001"
+      ],
+      "depends_on": [
+        "CL-ING-DOM-001",
+        "CL-ING-DOM-003",
+        "CL-ING-PIN-001"
+      ],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-AIN-003.md",
+      "endpoints": [],
+      "feature": "ingestion",
+      "file": "backend/src/main/java/com/citelens/ingestion/adapter/in/cli/SeedIngestionCliRunner.java",
+      "id": "CL-ING-AIN-003",
+      "imported_depends_on": [
+        "CL-ING-DOM-001",
+        "CL-ING-DOM-003",
+        "CL-ING-PIN-001"
+      ],
+      "language": "java",
+      "layer": "adapter-in",
+      "line_count": 82,
+      "normalized_endpoints": [],
+      "pattern": "CliRunner",
+      "reqs": [
+        "FR-102",
+        "FR-501"
+      ],
+      "role": "--citelens.cli.ingest-seed=true 단발 CLI 시드 적재 ApplicationRunner",
+      "sha256": "4745027fab28fd46ed7476afe32a292c8c0c5553fcfe65845b43334733aad404",
+      "symbols": [
+        "SeedIngestionCliRunner",
+        "com.citelens.ingestion.adapter.in.cli.SeedIngestionCliRunner"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/ingestion/SeedIngestionEndpointIntegrationTest.java"
+      ],
+      "used_by": []
+    },
     "CL-ING-AOU-001": {
       "cross_stack_links": [
         {
@@ -6547,10 +6789,12 @@
       "db_tables": [],
       "declared_depends_on": [
         "CL-ING-DOM-002",
+        "CL-ING-DOM-003",
         "CL-SHR-CFG-003"
       ],
       "depends_on": [
         "CL-ING-DOM-002",
+        "CL-ING-DOM-003",
         "CL-SHR-CFG-003"
       ],
       "doc": "docs/code-map/modules/ingestion/CL-ING-CFG-001.md",
@@ -6560,19 +6804,21 @@
       "id": "CL-ING-CFG-001",
       "imported_depends_on": [
         "CL-ING-DOM-002",
+        "CL-ING-DOM-003",
         "CL-SHR-CFG-003"
       ],
       "language": "java",
       "layer": "config",
-      "line_count": 37,
+      "line_count": 70,
       "normalized_endpoints": [],
       "pattern": "BeanConfig",
       "reqs": [
+        "FR-102",
         "FR-501",
         "NFR-03"
       ],
-      "role": "학술 API RestClient 타임아웃 설정 및 일일 예산 추적기 빈 등록",
-      "sha256": "644a8deb72ceadad054f68e076dced43bca34ceabe77b3a380ab2424994e1b39",
+      "role": "학술 API RestClient 타임아웃 설정, 일일 예산 추적기 및 seed-60-papers.json 카탈로그 빈 등록",
+      "sha256": "63217c25a4a14ad5cf0449e1c5e726a108c4ee3421f8d8365669e738c54a6033",
       "symbols": [
         "IngestionConfig",
         "com.citelens.ingestion.config.IngestionConfig"
@@ -6606,8 +6852,13 @@
         "IngestionSummary",
         "com.citelens.ingestion.domain.IngestionSummary"
       ],
-      "tests": [],
+      "tests": [
+        "backend/src/test/java/com/citelens/ingestion/SeedIngestionEndpointIntegrationTest.java"
+      ],
       "used_by": [
+        "CL-ING-AIN-001",
+        "CL-ING-AIN-002",
+        "CL-ING-AIN-003",
         "CL-ING-APP-001",
         "CL-ING-PIN-001"
       ]
@@ -6656,6 +6907,41 @@
         "CL-ING-CFG-001"
       ]
     },
+    "CL-ING-DOM-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-DOM-003.md",
+      "endpoints": [],
+      "feature": "ingestion",
+      "file": "backend/src/main/java/com/citelens/ingestion/domain/SeedCatalog.java",
+      "id": "CL-ING-DOM-003",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 92,
+      "normalized_endpoints": [],
+      "pattern": "ValueObject",
+      "reqs": [
+        "FR-102",
+        "FR-501"
+      ],
+      "role": "seed-60-papers.json 기반 분야별 arXiv ID 시드 카탈로그 및 선택 해석기",
+      "sha256": "7f2c6d4386cc9eafcdbb00c92eadf6b757f14987fca348b5d5866c9f9809e1a5",
+      "symbols": [
+        "SeedCatalog",
+        "com.citelens.ingestion.domain.SeedCatalog"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/ingestion/SeedIngestionEndpointIntegrationTest.java"
+      ],
+      "used_by": [
+        "CL-ING-AIN-002",
+        "CL-ING-AIN-003",
+        "CL-ING-CFG-001"
+      ]
+    },
     "CL-ING-PIN-001": {
       "cross_stack_links": [],
       "db_tables": [],
@@ -6688,8 +6974,12 @@
         "IngestSeedCorpusUseCase",
         "com.citelens.ingestion.application.port.in.IngestSeedCorpusUseCase"
       ],
-      "tests": [],
+      "tests": [
+        "backend/src/test/java/com/citelens/ingestion/SeedIngestionEndpointIntegrationTest.java"
+      ],
       "used_by": [
+        "CL-ING-AIN-002",
+        "CL-ING-AIN-003",
         "CL-ING-APP-001"
       ]
     },
@@ -11724,7 +12014,7 @@
       "imported_depends_on": [],
       "language": "java",
       "layer": "config",
-      "line_count": 86,
+      "line_count": 89,
       "normalized_endpoints": [],
       "pattern": "ConfigPropertiesRecord",
       "reqs": [
@@ -11733,13 +12023,14 @@
         "NFR-06"
       ],
       "role": "Gemini, 프롬프트 버전, Dry-Run, 학술 API, GROBID, 비동기 작업 설정 불변 record",
-      "sha256": "999ceeba8b0912c24eb7bd5e7f7b980f947917e3382236b0699baf48870412b3",
+      "sha256": "8b104244aa649bb7595eb9090a2715f8c96f34575fed67c1c70e05d7bec69f61",
       "symbols": [
         "CiteLensRuntimeProperties",
         "com.citelens.shared.config.CiteLensRuntimeProperties"
       ],
       "tests": [
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
+        "backend/src/test/java/com/citelens/ingestion/SeedIngestionEndpointIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/SemanticScholarEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java"
       ],
@@ -11747,6 +12038,7 @@
         "CL-FLT-AOU-001",
         "CL-FLT-AOU-002",
         "CL-FLT-APP-001",
+        "CL-ING-AIN-002",
         "CL-ING-AOU-002",
         "CL-ING-AOU-003",
         "CL-ING-AOU-009",
@@ -11927,20 +12219,21 @@
       "imported_depends_on": [],
       "language": "java",
       "layer": "domain",
-      "line_count": 44,
+      "line_count": 45,
       "normalized_endpoints": [],
       "pattern": "ErrorCatalog",
       "reqs": [
         "SHARED"
       ],
       "role": "도메인 공통 오류 코드 및 HTTP 상태 정수 매핑 열거형",
-      "sha256": "f4a8424bac72d66e125cbe77ec9c1d37bf42f8395a4e0543709ce984d4d40e3c",
+      "sha256": "59bd9d49e386eab7f51052c522e434fdb5e0cfce43c628a7e5360b01fb35f7f9",
       "symbols": [
         "ErrorCode",
         "com.citelens.shared.domain.ErrorCode"
       ],
       "tests": [
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
+        "backend/src/test/java/com/citelens/ingestion/SeedIngestionEndpointIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/domain/DailyBudgetTrackerUnitTest.java",
         "backend/src/test/java/com/citelens/shared/adapter/in/web/SystemMetaAndErrorIntegrationTest.java",
         "backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java"
@@ -11948,6 +12241,7 @@
       "used_by": [
         "CL-FLT-AOU-001",
         "CL-FLT-APP-001",
+        "CL-ING-AIN-002",
         "CL-ING-AOU-002",
         "CL-ING-AOU-008",
         "CL-ING-DOM-002",
@@ -11993,6 +12287,7 @@
       ],
       "tests": [
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
+        "backend/src/test/java/com/citelens/ingestion/SeedIngestionEndpointIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/domain/DailyBudgetTrackerUnitTest.java",
         "backend/src/test/java/com/citelens/shared/adapter/in/web/SystemMetaAndErrorIntegrationTest.java",
         "backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java"
@@ -12000,6 +12295,7 @@
       "used_by": [
         "CL-FLT-AOU-001",
         "CL-FLT-APP-001",
+        "CL-ING-AIN-002",
         "CL-ING-AOU-002",
         "CL-ING-AOU-008",
         "CL-ING-DOM-002",
@@ -12998,35 +13294,35 @@
       "analysisjob": 19,
       "dependencytree": 19,
       "filterassist": 23,
-      "ingestion": 20,
+      "ingestion": 24,
       "lens": 32,
       "paper": 39,
       "shared": 14
     },
     "by_language": {
-      "java": 139,
+      "java": 143,
       "sql": 6,
       "ts": 21
     },
     "by_layer": {
-      "adapter-in": 15,
+      "adapter-in": 18,
       "adapter-out": 26,
       "api": 5,
       "application": 10,
       "components": 5,
       "config": 10,
-      "domain": 51,
+      "domain": 52,
       "hooks": 5,
       "migration": 6,
       "model": 5,
       "port-in": 10,
       "port-out": 18
     },
-    "component_count": 166,
+    "component_count": 170,
     "db_table_count": 6,
-    "edge_count": 547,
-    "endpoint_count": 7,
+    "edge_count": 559,
+    "endpoint_count": 8,
     "feature_count": 7,
-    "test_file_count": 29
+    "test_file_count": 30
   }
 }

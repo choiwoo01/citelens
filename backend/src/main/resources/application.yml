@@ -106,3 +106,5 @@ citelens:
     poll-interval-ms: ${ANALYSIS_JOB_POLL_INTERVAL_MS:2000}
     lease-seconds: ${ANALYSIS_JOB_LEASE_SECONDS:90}
     max-retries: ${ANALYSIS_JOB_MAX_RETRIES:3}
+  ingestion:
+    manual-trigger-enabled: ${MANUAL_INGESTION_ENABLED:true}

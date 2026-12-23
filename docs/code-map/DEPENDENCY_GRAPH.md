@@ -69,6 +69,9 @@ flowchart LR
     CL_FLT_POU_001["CL-FLT-POU-001 (filterassist/port-out)"]
     CL_FLT_POU_002["CL-FLT-POU-002 (filterassist/port-out)"]
     CL_FLT_POU_003["CL-FLT-POU-003 (filterassist/port-out)"]
+    CL_ING_AIN_001["CL-ING-AIN-001 (ingestion/adapter-in)"]
+    CL_ING_AIN_002["CL-ING-AIN-002 (ingestion/adapter-in)"]
+    CL_ING_AIN_003["CL-ING-AIN-003 (ingestion/adapter-in)"]
     CL_ING_AOU_001["CL-ING-AOU-001 (ingestion/adapter-out)"]
     CL_ING_AOU_002["CL-ING-AOU-002 (ingestion/adapter-out)"]
     CL_ING_AOU_003["CL-ING-AOU-003 (ingestion/adapter-out)"]
@@ -84,6 +87,7 @@ flowchart LR
     CL_ING_CFG_001["CL-ING-CFG-001 (ingestion/config)"]
     CL_ING_DOM_001["CL-ING-DOM-001 (ingestion/domain)"]
     CL_ING_DOM_002["CL-ING-DOM-002 (ingestion/domain)"]
+    CL_ING_DOM_003["CL-ING-DOM-003 (ingestion/domain)"]
     CL_ING_PIN_001["CL-ING-PIN-001 (ingestion/port-in)"]
     CL_ING_POU_001["CL-ING-POU-001 (ingestion/port-out)"]
     CL_ING_POU_002["CL-ING-POU-002 (ingestion/port-out)"]
@@ -305,6 +309,17 @@ flowchart LR
     CL_FLT_POU_002 --> CL_PPR_DOM_012
     CL_FLT_POU_003 --> CL_FLT_DOM_003
     CL_FLT_POU_003 --> CL_FLT_DOM_005
+    CL_ING_AIN_001 --> CL_ING_DOM_001
+    CL_ING_AIN_002 --> CL_ING_AIN_001
+    CL_ING_AIN_002 --> CL_ING_DOM_001
+    CL_ING_AIN_002 --> CL_ING_DOM_003
+    CL_ING_AIN_002 --> CL_ING_PIN_001
+    CL_ING_AIN_002 --> CL_SHR_CFG_003
+    CL_ING_AIN_002 --> CL_SHR_DOM_002
+    CL_ING_AIN_002 --> CL_SHR_DOM_003
+    CL_ING_AIN_003 --> CL_ING_DOM_001
+    CL_ING_AIN_003 --> CL_ING_DOM_003
+    CL_ING_AIN_003 --> CL_ING_PIN_001
     CL_ING_AOU_001 --> CL_ING_AOU_005
     CL_ING_AOU_001 --> CL_ING_POU_002
     CL_ING_AOU_001 -.->|"table"| CL_JOB_AOU_001
@@ -392,6 +407,7 @@ flowchart LR
     CL_ING_APP_001 --> CL_PPR_DOM_003
     CL_ING_APP_001 --> CL_PPR_DOM_011
     CL_ING_CFG_001 --> CL_ING_DOM_002
+    CL_ING_CFG_001 --> CL_ING_DOM_003
     CL_ING_CFG_001 --> CL_SHR_CFG_003
     CL_ING_DOM_002 --> CL_SHR_DOM_002
     CL_ING_DOM_002 --> CL_SHR_DOM_003
@@ -767,11 +783,11 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | `CL-SHR-DOM-001` | `shared/domain` | `27` | `0` | `5` |
 | `CL-PPR-DOM-012` | `paper/domain` | `22` | `0` | `8` |
+| `CL-SHR-CFG-003` | `shared/config` | `18` | `0` | `4` |
 | `CL-PPR-DOM-004` | `paper/domain` | `17` | `0` | `9` |
-| `CL-SHR-CFG-003` | `shared/config` | `17` | `0` | `3` |
 | `CL-PPR-DOM-014` | `paper/domain` | `16` | `0` | `8` |
-| `CL-SHR-DOM-002` | `shared/domain` | `14` | `0` | `4` |
-| `CL-SHR-DOM-003` | `shared/domain` | `14` | `0` | `4` |
+| `CL-SHR-DOM-002` | `shared/domain` | `15` | `0` | `5` |
+| `CL-SHR-DOM-003` | `shared/domain` | `15` | `0` | `5` |
 | `CL-PPR-DOM-011` | `paper/domain` | `13` | `0` | `4` |
 | `CL-FLT-DOM-003` | `filterassist/domain` | `12` | `0` | `2` |
 | `CL-LNS-DOM-004` | `lens/domain` | `12` | `0` | `2` |

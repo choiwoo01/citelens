@@ -34,12 +34,13 @@ pattern: BeanConfig
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-ING-CFG-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/config/IngestionConfig.java`](../../../../backend/src/main/java/com/citelens/ingestion/config/IngestionConfig.java) (`37줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/config/IngestionConfig.java`](../../../../backend/src/main/java/com/citelens/ingestion/config/IngestionConfig.java) (`70줄`, `java`)
 - **Bounded Context / Layer:** `ingestion` / `config`
-- **요구사항:** `FR-501`, `NFR-03`
+- **요구사항:** `FR-102`, `FR-501`, `NFR-03`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-ING-DOM-002`](CL-ING-DOM-002.md) — OpenAlex 일일 크레딧 예산(마이크로달러) 원자적 추적 및 하드캡 차단기 (`ingestion/domain`, `code_import`)
+- [`CL-ING-DOM-003`](CL-ING-DOM-003.md) — seed-60-papers.json 기반 분야별 arXiv ID 시드 카탈로그 및 선택 해석기 (`ingestion/domain`, `code_import`)
 - [`CL-SHR-CFG-003`](../shared/CL-SHR-CFG-003.md) — Gemini, 프롬프트 버전, Dry-Run, 학술 API, GROBID, 비동기 작업 설정 불변 record (`shared/config`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)

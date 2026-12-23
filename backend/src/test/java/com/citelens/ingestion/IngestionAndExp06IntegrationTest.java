@@ -275,7 +275,7 @@ class IngestionAndExp06IntegrationTest extends AbstractIntegrationTest {
                         new CiteLensRuntimeProperties.Dblp(false, "https://dblp.org", 1500L),
                         new CiteLensRuntimeProperties.EuropePmc(false, "https://www.ebi.ac.uk/europepmc/webservices/rest", 200L)
                 ),
-                null, null
+                null, null, null
         );
         OpenAlexBatchAdapter anonymousAdapter = new OpenAlexBatchAdapter(
                 RestClient.create(),

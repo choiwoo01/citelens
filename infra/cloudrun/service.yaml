@@ -101,5 +101,7 @@ spec:
               value: "false"
             - name: ANALYSIS_JOB_POLLER_ENABLED
               value: "true"
+            - name: MANUAL_INGESTION_ENABLED
+              value: "false"
             - name: OTEL_EXPORT_ENABLED
               value: "false"
