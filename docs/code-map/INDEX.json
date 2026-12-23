@@ -1552,6 +1552,9 @@
     "apiGetJson": [
       "CL-SHR-API-001"
     ],
+    "apiGetJsonOptional": [
+      "CL-SHR-API-001"
+    ],
     "apiPostJson": [
       "CL-SHR-API-001"
     ],
@@ -2006,6 +2009,9 @@
       "CL-TRE-API-001"
     ],
     "fetchPaperLens": [
+      "CL-LNS-API-001"
+    ],
+    "fetchPaperLensOptional": [
       "CL-LNS-API-001"
     ],
     "fetchSystemMeta": [
@@ -3490,6 +3496,16 @@
       "type": "code_import"
     },
     {
+      "from": "CL-LNS-AIN-003",
+      "to": "CL-SHR-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-AIN-003",
+      "to": "CL-SHR-DOM-003",
+      "type": "code_import"
+    },
+    {
       "from": "CL-LNS-AOU-001",
       "to": "CL-LNS-DOM-001",
       "type": "code_import"
@@ -3697,16 +3713,6 @@
     {
       "from": "CL-LNS-APP-001",
       "to": "CL-SHR-DOM-001",
-      "type": "code_import"
-    },
-    {
-      "from": "CL-LNS-APP-001",
-      "to": "CL-SHR-DOM-002",
-      "type": "code_import"
-    },
-    {
-      "from": "CL-LNS-APP-001",
-      "to": "CL-SHR-DOM-003",
       "type": "code_import"
     },
     {
@@ -4651,11 +4657,6 @@
     },
     {
       "from": "CL-SHR-CMP-001",
-      "to": "CL-LNS-MDL-001",
-      "type": "code_import"
-    },
-    {
-      "from": "CL-SHR-CMP-001",
       "to": "CL-PPR-CMP-001",
       "type": "code_import"
     },
@@ -5100,7 +5101,7 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-24T04:29:44+09:00",
+  "generated_at": "2026-12-24T04:48:53+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -8453,7 +8454,9 @@
         "CL-LNS-DOM-004",
         "CL-LNS-PIN-001",
         "CL-LNS-PIN-002",
-        "CL-SHR-DOM-001"
+        "CL-SHR-DOM-001",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
       ],
       "depends_on": [
         "CL-JOB-DOM-002",
@@ -8463,7 +8466,9 @@
         "CL-LNS-DOM-004",
         "CL-LNS-PIN-001",
         "CL-LNS-PIN-002",
-        "CL-SHR-DOM-001"
+        "CL-SHR-DOM-001",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
       ],
       "doc": "docs/code-map/modules/lens/CL-LNS-AIN-003.md",
       "endpoints": [
@@ -8479,11 +8484,13 @@
         "CL-LNS-DOM-004",
         "CL-LNS-PIN-001",
         "CL-LNS-PIN-002",
-        "CL-SHR-DOM-001"
+        "CL-SHR-DOM-001",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
       ],
       "language": "java",
       "layer": "adapter-in",
-      "line_count": 76,
+      "line_count": 89,
       "normalized_endpoints": [
         "GET /api/v1/papers/{param}/lens",
         "POST /api/v1/papers/{param}/lens/jobs"
@@ -8495,7 +8502,7 @@
         "FR-502"
       ],
       "role": "저자 관점 5축 조회·본문 비동기 Outbox 등록(202)·초록 동기 분석(200) 컨트롤러",
-      "sha256": "d5a5bd1ddc89f14a8ab93f4eaa0df9d3cd42ece948db7840eaf4b9ce18b452f7",
+      "sha256": "9646ad7092ba34809eb8fece0a3d46eb112e9c9bbb9890fad7ff20a7b2c56b87",
       "symbols": [
         "PaperLensController",
         "com.citelens.lens.adapter.in.web.PaperLensController"
@@ -8848,7 +8855,7 @@
       ],
       "language": "ts",
       "layer": "api",
-      "line_count": 46,
+      "line_count": 56,
       "normalized_endpoints": [
         "GET /api/v1/jobs/{param}",
         "GET /api/v1/papers/{param}/lens",
@@ -8861,10 +8868,11 @@
         "FR-502"
       ],
       "role": "5축 저자 관점 조회·비동기 본문 분석 등록·초록 동기 분석·작업 폴링 클라이언트",
-      "sha256": "3aef0fa8b161ea96ed94d1f6b9379de9837e0c0056ff1a5c019e492620b4e141",
+      "sha256": "c1c964d4fb066b252b3898561ed9b5bc0b8b5cd455c0780c93e170ed382283c7",
       "symbols": [
         "fetchAnalysisJobStatus",
         "fetchPaperLens",
+        "fetchPaperLensOptional",
         "lensApi",
         "triggerAbstractLens",
         "triggerFullTextLens"
@@ -8881,17 +8889,13 @@
         "CL-LNS-DOM-004",
         "CL-LNS-PIN-001",
         "CL-LNS-POU-001",
-        "CL-SHR-DOM-001",
-        "CL-SHR-DOM-002",
-        "CL-SHR-DOM-003"
+        "CL-SHR-DOM-001"
       ],
       "depends_on": [
         "CL-LNS-DOM-004",
         "CL-LNS-PIN-001",
         "CL-LNS-POU-001",
-        "CL-SHR-DOM-001",
-        "CL-SHR-DOM-002",
-        "CL-SHR-DOM-003"
+        "CL-SHR-DOM-001"
       ],
       "doc": "docs/code-map/modules/lens/CL-LNS-APP-001.md",
       "endpoints": [],
@@ -8902,13 +8906,11 @@
         "CL-LNS-DOM-004",
         "CL-LNS-PIN-001",
         "CL-LNS-POU-001",
-        "CL-SHR-DOM-001",
-        "CL-SHR-DOM-002",
-        "CL-SHR-DOM-003"
+        "CL-SHR-DOM-001"
       ],
       "language": "java",
       "layer": "application",
-      "line_count": 39,
+      "line_count": 34,
       "normalized_endpoints": [],
       "pattern": "UseCaseHandler",
       "reqs": [
@@ -8916,7 +8918,7 @@
         "FR-402"
       ],
       "role": "저장된 저자 관점 조회 유스케이스 핸들러",
-      "sha256": "dbc9d7a97298860aa733b7a44c58b27c57dcc4d42bedfc34376216bdc324464b",
+      "sha256": "4b916916c096858b8209e25e4c7e050937dfb5c8e83fde588bb2df0d1b3fd601",
       "symbols": [
         "GetPaperLensHandler",
         "com.citelens.lens.application.service.GetPaperLensHandler"
@@ -9139,7 +9141,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 157,
+      "line_count": 163,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -9147,8 +9149,8 @@
         "FR-402",
         "FR-502"
       ],
-      "role": "5축 저자 관점 카드·비동기 작업 상태·원문 문장 근거 검증/누락 배지 패널",
-      "sha256": "1e5198dc9d6492ba6b1cf0ab7a89842d45b1a085da89032e95b50089134982af",
+      "role": "5축 저자 관점 카드·미분석 액션 카드·선택형 자동 분석·근거 검증/누락 배지 패널",
+      "sha256": "81748e1e3867ed63a5eeccdbe8ca864032d89d569db60d37ce70cfc956b484ad",
       "symbols": [
         "PaperLensPanel",
         "PaperLensPanelProps"
@@ -9572,7 +9574,7 @@
       ],
       "language": "ts",
       "layer": "hooks",
-      "line_count": 164,
+      "line_count": 176,
       "normalized_endpoints": [],
       "pattern": "DataHook",
       "reqs": [
@@ -9580,8 +9582,8 @@
         "FR-402",
         "FR-502"
       ],
-      "role": "저자 관점 5축 조회·초록 동기 분석·본문 비동기 작업 폴링 상태 훅",
-      "sha256": "55b92063ee2b523aab46d3485a231b6475bf9ad4dd9406b9ae4cdc950a8c28e6",
+      "role": "저자 관점 5축 조회(204 무소음)·선택형 자동 초록 분석·본문 비동기 폴링 훅",
+      "sha256": "d463b3406dbab823c640c92c9a9e2049843da2b64c44ea579b0bf5a5c05223d8",
       "symbols": [
         "usePaperLens"
       ],
@@ -9628,7 +9630,6 @@
         "CL-LNS-API-001",
         "CL-LNS-CMP-001",
         "CL-LNS-HOK-001",
-        "CL-SHR-CMP-001",
         "CL-SHR-HOK-002",
         "CL-SHR-MDL-002"
       ]
@@ -9655,7 +9656,7 @@
       ],
       "language": "java",
       "layer": "port-in",
-      "line_count": 18,
+      "line_count": 19,
       "normalized_endpoints": [],
       "pattern": "InboundPort",
       "reqs": [
@@ -9663,7 +9664,7 @@
         "FR-402"
       ],
       "role": "저장된 저자 관점 5축 결과 조회 유스케이스 포트",
-      "sha256": "a161a370139de812fbdc3b3ae78699fae2740f25ac6fa50619529156e0de16bc",
+      "sha256": "71cd8bb32b2259642477057f20c7bd3d2e6c26f4521b2a030f078bd638734e79",
       "symbols": [
         "GetPaperLensUseCase",
         "com.citelens.lens.application.port.in.GetPaperLensUseCase"
@@ -12293,7 +12294,7 @@
       ],
       "language": "ts",
       "layer": "api",
-      "line_count": 96,
+      "line_count": 122,
       "normalized_endpoints": [
         "GET /api/v1/system/meta"
       ],
@@ -12303,10 +12304,11 @@
         "SHARED"
       ],
       "role": "RFC 7807 오류 파싱 포함 타입 안전 HTTP 클라이언트 및 시스템 메타 조회",
-      "sha256": "ca5a80e64e03e82a858998663cb721ec7f1611d98bc5e2b43968aedcb7c12d79",
+      "sha256": "63c3f06873ca28ec40c6b69049ace2a5093db0a1dc3570b7b0b40cc9cadbe953",
       "symbols": [
         "ApiError",
         "apiGetJson",
+        "apiGetJsonOptional",
         "apiPostJson",
         "fetchSystemMeta",
         "httpClient"
@@ -12477,7 +12479,6 @@
       "declared_depends_on": [
         "CL-FLT-CMP-001",
         "CL-LNS-CMP-001",
-        "CL-LNS-MDL-001",
         "CL-PPR-CMP-001",
         "CL-PPR-MDL-001",
         "CL-SHR-CMP-002",
@@ -12490,7 +12491,6 @@
       "depends_on": [
         "CL-FLT-CMP-001",
         "CL-LNS-CMP-001",
-        "CL-LNS-MDL-001",
         "CL-PPR-CMP-001",
         "CL-PPR-MDL-001",
         "CL-SHR-CMP-002",
@@ -12508,7 +12508,6 @@
       "imported_depends_on": [
         "CL-FLT-CMP-001",
         "CL-LNS-CMP-001",
-        "CL-LNS-MDL-001",
         "CL-PPR-CMP-001",
         "CL-PPR-MDL-001",
         "CL-SHR-CMP-002",
@@ -12520,7 +12519,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 159,
+      "line_count": 172,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -12531,7 +12530,7 @@
         "NFR-06"
       ],
       "role": "CiteLens v2.0 통합 셸(메타 + 프리셋 적용 + 검색 + 트리 + 5축 관점 + 연구 노트)",
-      "sha256": "5449ff888cbd1fedea0bea4ea8725bc09a59a1291961298a2fa8e892b36695af",
+      "sha256": "af545fe840902232dea25e606d15c69b1d2e2d3b690c60be9074199fff3f903f",
       "symbols": [
         "App"
       ],
@@ -12687,8 +12686,8 @@
         "CL-ING-DOM-002",
         "CL-JOB-APP-001",
         "CL-JOB-APP-002",
+        "CL-LNS-AIN-003",
         "CL-LNS-AOU-002",
-        "CL-LNS-APP-001",
         "CL-LNS-APP-002",
         "CL-LNS-APP-003",
         "CL-SHR-AIN-001",
@@ -12742,8 +12741,8 @@
         "CL-JOB-APP-001",
         "CL-JOB-APP-002",
         "CL-JOB-APP-003",
+        "CL-LNS-AIN-003",
         "CL-LNS-AOU-002",
-        "CL-LNS-APP-001",
         "CL-LNS-APP-002",
         "CL-LNS-APP-003",
         "CL-SHR-AIN-001",
@@ -12894,7 +12893,7 @@
       ],
       "language": "ts",
       "layer": "model",
-      "line_count": 185,
+      "line_count": 199,
       "normalized_endpoints": [],
       "pattern": "Model",
       "reqs": [
@@ -12904,7 +12903,7 @@
         "FR-401"
       ],
       "role": "연구 노트 기록(필터 맥락·5축 관점·읽기 순서·메모·스크랩) 순수 타입 및 불변 병합기",
-      "sha256": "5b16151c6da86e91d8e4d6b1d8c6d64497999529f6a16f5e6e674f42f5fe49fc",
+      "sha256": "2fe87bdf9a947487b42df60aed0d929beebbfd233fb2b780081d5026673760df",
       "symbols": [
         "RecordedLensAxisSummary",
         "RecordedLensSnapshot",
@@ -14112,7 +14111,7 @@
     },
     "component_count": 179,
     "db_table_count": 6,
-    "edge_count": 595,
+    "edge_count": 594,
     "endpoint_count": 8,
     "feature_count": 7,
     "test_file_count": 32

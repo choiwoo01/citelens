@@ -6,14 +6,13 @@
  * @citelens-role: CiteLens v2.0 통합 셸(메타 + 프리셋 적용 + 검색 + 트리 + 5축 관점 + 연구 노트)
  * @citelens-reqs: NFR-06, FR-101, FR-201, FR-301, FR-401
  * @citelens-doc: docs/code-map/modules/shared/CL-SHR-CMP-001.md
- * @citelens-depends-on: CL-FLT-CMP-001, CL-LNS-CMP-001, CL-LNS-MDL-001, CL-PPR-CMP-001, CL-PPR-MDL-001, CL-SHR-CMP-002, CL-SHR-HOK-001, CL-SHR-HOK-002, CL-SHR-MDL-003, CL-TRE-CMP-001, CL-TRE-MDL-001
+ * @citelens-depends-on: CL-FLT-CMP-001, CL-LNS-CMP-001, CL-PPR-CMP-001, CL-PPR-MDL-001, CL-SHR-CMP-002, CL-SHR-HOK-001, CL-SHR-HOK-002, CL-SHR-MDL-003, CL-TRE-CMP-001, CL-TRE-MDL-001
  */
 import { useCallback, useState } from 'react';
 import { DependencyTreePanel } from '@/features/dependencytree/components/DependencyTreePanel';
-import type { DependencyTreeResponse, TreeNode } from '@/features/dependencytree/model/treeTypes';
+import type { TreeNode } from '@/features/dependencytree/model/treeTypes';
 import { FilterAssistPanel } from '@/features/filterassist/components/FilterAssistPanel';
 import { PaperLensPanel } from '@/features/lens/components/PaperLensPanel';
-import type { PaperLensResponse } from '@/features/lens/model/lensTypes';
 import { PaperSearchPanel } from '@/features/paper/components/PaperSearchPanel';
 import type {
   ActivePaperFilterSnapshot,
@@ -29,7 +28,22 @@ export function App() {
   const { data, loading, errorMessage } = useSystemMeta();
   const [selectedPaperId, setSelectedPaperId] = useState<number | null>(null);
   const [appliedPreset, setAppliedPreset] = useState<AppliedFilterPreset | null>(null);
-  const notebook = useResearchNotebook();
+  const {
+    notes,
+    bookmarkedCount,
+    isBookmarked,
+    recordPaperView,
+    recordTreeNodeView,
+    attachLens,
+    attachTree,
+    toggleBookmark,
+    toggleBookmarkPaper,
+    toggleBookmarkNode,
+    updateMemo,
+    removeNote,
+    clearUnbookmarked,
+    clearAll,
+  } = useResearchNotebook();
 
   const handleApplyPreset = useCallback((preset: AppliedFilterPreset) => {
     setAppliedPreset(preset);
@@ -41,50 +55,49 @@ export function App() {
 
   const handlePresetSampleClick = useCallback(
     (paper: PaperSummary, presetLabel: string) => {
-      notebook.recordPaperView(paper, {
+      recordPaperView(paper, {
         source: 'PRESET',
         label: presetLabel,
         summary: '샘플 논문 클릭',
       });
     },
-    [notebook]
+    [recordPaperView]
   );
 
   const handleSearchPaperSelect = useCallback(
     (paper: PaperSummary, ctx: ActivePaperFilterSnapshot) => {
-      notebook.recordPaperView(paper, ctx);
+      recordPaperView(paper, ctx);
     },
-    [notebook]
-  );
-
-  const handleLensLoaded = useCallback(
-    (lens: PaperLensResponse) => {
-      notebook.attachLens(lens);
-    },
-    [notebook]
-  );
-
-  const handleTreeLoaded = useCallback(
-    (tree: DependencyTreeResponse) => {
-      notebook.attachTree(tree);
-    },
-    [notebook]
+    [recordPaperView]
   );
 
   const handleInspectLensFromTree = useCallback(
     (node: TreeNode) => {
-      notebook.recordTreeNodeView(node, '의존성 트리 인스펙터');
+      recordTreeNodeView(node, '의존성 트리 인스펙터');
       setSelectedPaperId(node.paperId);
     },
-    [notebook]
+    [recordTreeNodeView]
   );
 
   const handleCopyCurrentLensMarkdown = useCallback(() => {
-    const note = notebook.notes.find((n) => n.paperId === selectedPaperId);
+    const note = notes.find((n) => n.paperId === selectedPaperId);
     if (note && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
       void navigator.clipboard.writeText(formatSingleNoteAsMarkdown(note));
     }
-  }, [notebook.notes, selectedPaperId]);
+  }, [notes, selectedPaperId]);
+
+  const handleToggleBookmarkNode = useCallback(
+    (node: TreeNode) => {
+      toggleBookmarkNode(node, '의존성 트리');
+    },
+    [toggleBookmarkNode]
+  );
+
+  const handleToggleCurrentBookmark = useCallback(() => {
+    if (selectedPaperId !== null) {
+      toggleBookmark(selectedPaperId);
+    }
+  }, [selectedPaperId, toggleBookmark]);
 
   return (
     <main style={{ fontFamily: 'system-ui, sans-serif', maxWidth: 1200, margin: '2rem auto', padding: '0 1rem' }}>
@@ -123,14 +136,14 @@ export function App() {
           onSelectPaper={setSelectedPaperId}
           appliedPreset={appliedPreset}
           onSelectPaperSummary={handleSearchPaperSelect}
-          isBookmarked={notebook.isBookmarked}
-          onToggleBookmark={notebook.toggleBookmarkPaper}
+          isBookmarked={isBookmarked}
+          onToggleBookmark={toggleBookmarkPaper}
         />
         <PaperLensPanel
           paperId={selectedPaperId}
-          onLensLoaded={handleLensLoaded}
-          isBookmarked={selectedPaperId !== null ? notebook.isBookmarked(selectedPaperId) : false}
-          onToggleBookmark={selectedPaperId !== null ? () => notebook.toggleBookmark(selectedPaperId) : undefined}
+          onLensLoaded={attachLens}
+          isBookmarked={selectedPaperId !== null ? isBookmarked(selectedPaperId) : false}
+          onToggleBookmark={selectedPaperId !== null ? handleToggleCurrentBookmark : undefined}
           onCopyMarkdown={handleCopyCurrentLensMarkdown}
         />
       </div>
@@ -138,21 +151,21 @@ export function App() {
       <DependencyTreePanel
         paperId={selectedPaperId}
         onSelectPaper={setSelectedPaperId}
-        onTreeLoaded={handleTreeLoaded}
-        isBookmarked={notebook.isBookmarked}
-        onToggleBookmarkNode={(node) => notebook.toggleBookmarkNode(node, '의존성 트리')}
+        onTreeLoaded={attachTree}
+        isBookmarked={isBookmarked}
+        onToggleBookmarkNode={handleToggleBookmarkNode}
         onInspectLens={handleInspectLensFromTree}
       />
 
       <ResearchNotebookPanel
-        notes={notebook.notes}
-        bookmarkedCount={notebook.bookmarkedCount}
+        notes={notes}
+        bookmarkedCount={bookmarkedCount}
         onSelectPaper={setSelectedPaperId}
-        onToggleBookmark={notebook.toggleBookmark}
-        onUpdateMemo={notebook.updateMemo}
-        onRemoveNote={notebook.removeNote}
-        onClearUnbookmarked={notebook.clearUnbookmarked}
-        onClearAll={notebook.clearAll}
+        onToggleBookmark={toggleBookmark}
+        onUpdateMemo={updateMemo}
+        onRemoveNote={removeNote}
+        onClearUnbookmarked={clearUnbookmarked}
+        onClearAll={clearAll}
       />
     </main>
   );

@@ -34,7 +34,7 @@ pattern: ApiClient
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-API-001`
-- **소스 파일:** [`frontend/src/features/lens/api/lensApi.ts`](../../../../frontend/src/features/lens/api/lensApi.ts) (`46줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/lens/api/lensApi.ts`](../../../../frontend/src/features/lens/api/lensApi.ts) (`56줄`, `ts`)
 - **Bounded Context / Layer:** `lens` / `api`
 - **요구사항:** `FR-401`, `FR-402`, `FR-502`
 
@@ -43,7 +43,7 @@ pattern: ApiClient
 - [`CL-SHR-API-001`](../shared/CL-SHR-API-001.md) — RFC 7807 오류 파싱 포함 타입 안전 HTTP 클라이언트 및 시스템 메타 조회 (`shared/api`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-LNS-HOK-001`](CL-LNS-HOK-001.md) — 저자 관점 5축 조회·초록 동기 분석·본문 비동기 작업 폴링 상태 훅 (`lens/hooks`)
+- [`CL-LNS-HOK-001`](CL-LNS-HOK-001.md) — 저자 관점 5축 조회(204 무소음)·선택형 자동 초록 분석·본문 비동기 폴링 훅 (`lens/hooks`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - [`CL-JOB-AIN-002`](../analysisjob/CL-JOB-AIN-002.md) — 공유 엔드포인트 `GET /api/v1/jobs/{param}` (`analysisjob/adapter-in`)

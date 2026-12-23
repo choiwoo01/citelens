@@ -10,10 +10,20 @@
  * @citelens-endpoints: GET /api/v1/papers/{paperId}/lens, POST /api/v1/papers/{paperId}/lens/jobs, GET /api/v1/jobs/{jobId}
  */
 import type { AnalysisJobResponse, PaperLensResponse } from '@/features/lens/model/lensTypes';
-import { apiGetJson, apiPostJson } from '@/shared/api/httpClient';
+import { apiGetJson, apiGetJsonOptional, apiPostJson } from '@/shared/api/httpClient';
 
 export function fetchPaperLens(paperId: number, signal?: AbortSignal): Promise<PaperLensResponse> {
   return apiGetJson<PaperLensResponse>(`/api/v1/papers/${paperId}/lens`, signal);
+}
+
+export function fetchPaperLensOptional(
+  paperId: number,
+  signal?: AbortSignal
+): Promise<PaperLensResponse | null> {
+  return apiGetJsonOptional<PaperLensResponse>(
+    `/api/v1/papers/${paperId}/lens?allowEmpty=true`,
+    signal
+  );
 }
 
 export function triggerAbstractLens(

@@ -90,5 +90,34 @@ describe('researchNotebook & exporters', () => {
 
     const json = JSON.parse(formatNotesAsJson(withLens)) as Array<{ paperId: number }>;
     expect(json[0]?.paperId).toBe(42);
+
+    // No-op reference stability guards (prevents infinite React useEffect loops)
+    const missingLens = attachLensToNotes(withLens, {
+      paperId: 999,
+      sourceMode: 'ABSTRACT_ONLY',
+      schemaVersion: 1,
+      promptVersion: 'lens-v1.0',
+      modelName: 'gemini-helium',
+      omittedAxes: [],
+      axes: {},
+    });
+    expect(missingLens).toBe(withLens);
+
+    const sameLens = attachLensToNotes(withLens, {
+      paperId: 42,
+      sourceMode: 'ABSTRACT_ONLY',
+      schemaVersion: 1,
+      promptVersion: 'lens-v1.0',
+      modelName: 'gemini-helium',
+      omittedAxes: [],
+      axes: {
+        FRAMING: {
+          status: 'VERIFIED',
+          headline: '지식 외부화로 환각 완화',
+          evidence: [{ sectionTitle: 'Abstract', sentenceId: 'sec0_s01', verbatimQuote: 'RAG grounds generation.', matchScore: 1.0 }],
+        },
+      },
+    });
+    expect(sameLens).toBe(withLens);
   });
 });

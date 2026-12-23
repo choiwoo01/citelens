@@ -8,7 +8,7 @@
 | --- | --- |
 | 등록 컴포넌트 수 | `179` |
 | 활성 Feature (Bounded Context) 수 | `7` |
-| 정방향/크로스스택 의존 엣지 수 | `595` |
+| 정방향/크로스스택 의존 엣지 수 | `594` |
 | 공유 DB 테이블 / REST 엔드포인트 | `6` / `8` |
 | 감지된 테스트 파일 수 | `32` |
 
@@ -139,7 +139,7 @@
 | `CL-LNS-APP-002` | `application` | `UseCaseHandler` | 멱등 확인·외부 LLM 호출·원문 검증(트랜잭션 분리) 기반 초록 관점 추출 핸들러 | [`ExtractAbstractLensHandler.java`](../../backend/src/main/java/com/citelens/lens/application/service/ExtractAbstractLensHandler.java) | [문서](modules/lens/CL-LNS-APP-002.md) | `0` |
 | `CL-LNS-APP-003` | `application` | `UseCaseHandler` | OA 정책 판정·본문 파싱(JATS/GROBID)·원문 검증(>=0.90)·단일 축 1회 재시도 핸들러 | [`RunFullTextLensHandler.java`](../../backend/src/main/java/com/citelens/lens/application/service/RunFullTextLensHandler.java) | [문서](modules/lens/CL-LNS-APP-003.md) | `0` |
 | `CL-LNS-CFG-001` | `config` | `BeanConfig` | OA 라이선스 정책 및 원문 근거 검증기 도메인 스프링 빈 조립 | [`LensDomainConfig.java`](../../backend/src/main/java/com/citelens/lens/config/LensDomainConfig.java) | [문서](modules/lens/CL-LNS-CFG-001.md) | `0` |
-| `CL-LNS-CMP-001` | `components` | `PresentationalComponent` | 5축 저자 관점 카드·비동기 작업 상태·원문 문장 근거 검증/누락 배지 패널 | [`PaperLensPanel.tsx`](../../frontend/src/features/lens/components/PaperLensPanel.tsx) | [문서](modules/lens/CL-LNS-CMP-001.md) | `1` |
+| `CL-LNS-CMP-001` | `components` | `PresentationalComponent` | 5축 저자 관점 카드·미분석 액션 카드·선택형 자동 분석·근거 검증/누락 배지 패널 | [`PaperLensPanel.tsx`](../../frontend/src/features/lens/components/PaperLensPanel.tsx) | [문서](modules/lens/CL-LNS-CMP-001.md) | `1` |
 | `CL-LNS-DOM-001` | `domain` | `ValueEnum` | 단일 논문 저자 관점 5축 코드 열거형 | [`LensAxisType.java`](../../backend/src/main/java/com/citelens/lens/domain/LensAxisType.java) | [문서](modules/lens/CL-LNS-DOM-001.md) | `8` |
 | `CL-LNS-DOM-002` | `domain` | `SealedResultType` | 관점 축 검증 결과(Verified | OmittedUnverified) sealed interface | [`VerificationStatus.java`](../../backend/src/main/java/com/citelens/lens/domain/VerificationStatus.java) | [문서](modules/lens/CL-LNS-DOM-002.md) | `3` |
 | `CL-LNS-DOM-003` | `domain` | `ValueObject` | 프롬프트 버전 식별자 불변 값 객체 | [`PromptVersion.java`](../../backend/src/main/java/com/citelens/lens/domain/PromptVersion.java) | [문서](modules/lens/CL-LNS-DOM-003.md) | `3` |
@@ -149,8 +149,8 @@
 | `CL-LNS-DOM-007` | `domain` | `DomainPolicy` | Open Access 라이선스 화이트리스트 기반 본문 임시 파싱 허용 정책 | [`OaLicensePolicy.java`](../../backend/src/main/java/com/citelens/lens/domain/OaLicensePolicy.java) | [문서](modules/lens/CL-LNS-DOM-007.md) | `2` |
 | `CL-LNS-DOM-008` | `domain` | `DomainPolicy` | NFKC·합자·하이픈·인용괄호 정규화 기반 문장 ID 원문 근거 검증기(>=0.90 치환) | [`EvidenceVerifier.java`](../../backend/src/main/java/com/citelens/lens/domain/EvidenceVerifier.java) | [문서](modules/lens/CL-LNS-DOM-008.md) | `3` |
 | `CL-LNS-DOM-009` | `domain` | `ValueObject` | 본문 근거 검증 분석 대상 논문 메타 스냅샷(OA 라이선스·PMCID·분야 포함) | [`FullTextCandidate.java`](../../backend/src/main/java/com/citelens/lens/domain/FullTextCandidate.java) | [문서](modules/lens/CL-LNS-DOM-009.md) | `6` |
-| `CL-LNS-HOK-001` | `hooks` | `DataHook` | 저자 관점 5축 조회·초록 동기 분석·본문 비동기 작업 폴링 상태 훅 | [`usePaperLens.ts`](../../frontend/src/features/lens/hooks/usePaperLens.ts) | [문서](modules/lens/CL-LNS-HOK-001.md) | `1` |
-| `CL-LNS-MDL-001` | `model` | `Model` | 저자 관점 5축, 원문 문장 근거 검증, 비동기 작업 상태 타입 정의 | [`lensTypes.ts`](../../frontend/src/features/lens/model/lensTypes.ts) | [문서](modules/lens/CL-LNS-MDL-001.md) | `6` |
+| `CL-LNS-HOK-001` | `hooks` | `DataHook` | 저자 관점 5축 조회(204 무소음)·선택형 자동 초록 분석·본문 비동기 폴링 훅 | [`usePaperLens.ts`](../../frontend/src/features/lens/hooks/usePaperLens.ts) | [문서](modules/lens/CL-LNS-HOK-001.md) | `1` |
+| `CL-LNS-MDL-001` | `model` | `Model` | 저자 관점 5축, 원문 문장 근거 검증, 비동기 작업 상태 타입 정의 | [`lensTypes.ts`](../../frontend/src/features/lens/model/lensTypes.ts) | [문서](modules/lens/CL-LNS-MDL-001.md) | `5` |
 | `CL-LNS-PIN-001` | `port-in` | `InboundPort` | 저장된 저자 관점 5축 결과 조회 유스케이스 포트 | [`GetPaperLensUseCase.java`](../../backend/src/main/java/com/citelens/lens/application/port/in/GetPaperLensUseCase.java) | [문서](modules/lens/CL-LNS-PIN-001.md) | `2` |
 | `CL-LNS-PIN-002` | `port-in` | `InboundPort` | 초록 기반 5축 저자 관점 추출 작업 실행(v1.0 동기 Baseline) 유스케이스 포트 | [`ExtractAbstractLensUseCase.java`](../../backend/src/main/java/com/citelens/lens/application/port/in/ExtractAbstractLensUseCase.java) | [문서](modules/lens/CL-LNS-PIN-002.md) | `5` |
 | `CL-LNS-PIN-003` | `port-in` | `InboundPort` | 본문 파싱·원문 근거 검증(>=0.90)·1회 축 재시도 기반 저자 관점 실행 포트 | [`RunFullTextLensUseCase.java`](../../backend/src/main/java/com/citelens/lens/application/port/in/RunFullTextLensUseCase.java) | [문서](modules/lens/CL-LNS-PIN-003.md) | `2` |

@@ -175,4 +175,14 @@ class GeminiLensWireMockIntegrationTest extends AbstractIntegrationTest {
         assertThat(body).contains("402 Payment Required");
         assertThat(body).doesNotContain("wiremock-dummy-gemini-key");
     }
+
+    @Test
+    void returns204WhenAllowEmptyIsTrueAnd404ByDefaultForUnanalyzedPaper() throws Exception {
+        mockMvc.perform(get("/api/v1/papers/" + paperId + "/lens").param("allowEmpty", "true"))
+                .andExpect(status().isNoContent());
+
+        mockMvc.perform(get("/api/v1/papers/" + paperId + "/lens"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.errorCode").value("PAPER_NOT_FOUND"));
+    }
 }

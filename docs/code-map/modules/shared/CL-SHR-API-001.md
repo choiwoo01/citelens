@@ -34,7 +34,7 @@ pattern: ApiClient
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-SHR-API-001`
-- **소스 파일:** [`frontend/src/shared/api/httpClient.ts`](../../../../frontend/src/shared/api/httpClient.ts) (`96줄`, `ts`)
+- **소스 파일:** [`frontend/src/shared/api/httpClient.ts`](../../../../frontend/src/shared/api/httpClient.ts) (`122줄`, `ts`)
 - **Bounded Context / Layer:** `shared` / `api`
 - **요구사항:** `NFR-06`, `SHARED`
 
@@ -44,7 +44,7 @@ pattern: ApiClient
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-FLT-API-001`](../filterassist/CL-FLT-API-001.md) — 자연어 필터 프리셋 추천 및 Dry-Run 미리보기 POST API 클라이언트 (`filterassist/api`)
 - [`CL-LNS-API-001`](../lens/CL-LNS-API-001.md) — 5축 저자 관점 조회·비동기 본문 분석 등록·초록 동기 분석·작업 폴링 클라이언트 (`lens/api`)
-- [`CL-LNS-HOK-001`](../lens/CL-LNS-HOK-001.md) — 저자 관점 5축 조회·초록 동기 분석·본문 비동기 작업 폴링 상태 훅 (`lens/hooks`)
+- [`CL-LNS-HOK-001`](../lens/CL-LNS-HOK-001.md) — 저자 관점 5축 조회(204 무소음)·선택형 자동 초록 분석·본문 비동기 폴링 훅 (`lens/hooks`)
 - [`CL-PPR-API-001`](../paper/CL-PPR-API-001.md) — 고급 필터·분야 프로파일·동료심사·Keyset 페이징 논문 검색 REST 클라이언트 (`paper/api`)
 - [`CL-SHR-HOK-001`](CL-SHR-HOK-001.md) — 시스템 메타 정보 조회 상태(loading/data/error) 관리 React 훅 (`shared/hooks`)
 - [`CL-TRE-API-001`](../dependencytree/CL-TRE-API-001.md) — 선행/후속 의존성 트리 DAG 및 오염 경고 조회 REST 클라이언트 (`dependencytree/api`)

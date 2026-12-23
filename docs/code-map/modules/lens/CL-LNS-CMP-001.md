@@ -34,12 +34,12 @@ pattern: PresentationalComponent
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-CMP-001`
-- **소스 파일:** [`frontend/src/features/lens/components/PaperLensPanel.tsx`](../../../../frontend/src/features/lens/components/PaperLensPanel.tsx) (`157줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/lens/components/PaperLensPanel.tsx`](../../../../frontend/src/features/lens/components/PaperLensPanel.tsx) (`163줄`, `ts`)
 - **Bounded Context / Layer:** `lens` / `components`
 - **요구사항:** `FR-401`, `FR-402`, `FR-502`
 
 ### 정방향 의존 문서 (`depends_on`)
-- [`CL-LNS-HOK-001`](CL-LNS-HOK-001.md) — 저자 관점 5축 조회·초록 동기 분석·본문 비동기 작업 폴링 상태 훅 (`lens/hooks`, `code_import`)
+- [`CL-LNS-HOK-001`](CL-LNS-HOK-001.md) — 저자 관점 5축 조회(204 무소음)·선택형 자동 초록 분석·본문 비동기 폴링 훅 (`lens/hooks`, `code_import`)
 - [`CL-LNS-MDL-001`](CL-LNS-MDL-001.md) — 저자 관점 5축, 원문 문장 근거 검증, 비동기 작업 상태 타입 정의 (`lens/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)

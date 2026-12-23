@@ -12,7 +12,8 @@ package com.citelens.lens.application.port.in;
 
 import com.citelens.lens.domain.PaperLens;
 import com.citelens.shared.domain.PaperId;
+import java.util.Optional;
 
 public interface GetPaperLensUseCase {
-    PaperLens execute(PaperId paperId, String promptVersionOrNull);
+    Optional<PaperLens> execute(PaperId paperId, String promptVersionOrNull);
 }

@@ -112,7 +112,8 @@ describe('PaperLensPanel', () => {
 
     render(<PaperLensPanel paperId={4} />);
     await waitFor(() => {
-      expect(screen.getByText(/아직 추출된 관점이 없습니다/)).toBeTruthy();
+      expect(screen.getByText(/아직 이 논문의 5축 저자 관점이 추출되지 않았습니다/)).toBeTruthy();
+      expect(screen.getByRole('button', { name: '지금 초록 빠른 분석 실행' })).toBeTruthy();
     });
     expect(screen.queryByRole('alert')).toBeNull();
 
@@ -120,6 +121,56 @@ describe('PaperLensPanel', () => {
     await waitFor(() => {
       const alert = screen.getByRole('alert');
       expect(alert.textContent).toContain('402 Payment Required');
+    });
+  });
+
+  it('handles 204 No Content silently and supports opt-in auto abstract analysis', async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(new Response(null, { status: 204 }))
+      .mockResolvedValueOnce(new Response(null, { status: 204 }))
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            jobId: 'job-auto',
+            paperId: 2,
+            targetMode: 'ABSTRACT_FALLBACK',
+            schemaVersion: 1,
+            promptVersion: 'lens-v1.0',
+            status: 'DONE',
+            retryCount: 0,
+            lastErrorCode: null,
+            lastErrorDetail: null,
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        )
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            paperId: 2,
+            sourceMode: 'ABSTRACT_ONLY',
+            schemaVersion: 1,
+            promptVersion: 'lens-v1.0',
+            modelName: 'gemini-helium',
+            axes: { FRAMING: { status: 'VERIFIED', headline: '자동 초록 추출 완료', evidence: [] } },
+            omittedAxes: [],
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        )
+      );
+
+    const { rerender } = render(<PaperLensPanel paperId={1} />);
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: '지금 초록 빠른 분석 실행' })).toBeTruthy();
+    });
+    expect(String(fetchSpy.mock.calls[0]?.[0] ?? '')).toContain('allowEmpty=true');
+
+    fireEvent.click(screen.getByLabelText('미분석 논문 자동 초록 분석'));
+    rerender(<PaperLensPanel paperId={2} />);
+
+    await waitFor(() => {
+      expect(screen.getByText('자동 초록 추출 완료')).toBeTruthy();
     });
   });
 });

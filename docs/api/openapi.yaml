@@ -179,12 +179,17 @@ paths:
         - name: promptVersion
           in: query
           schema: { type: string }
+        - name: allowEmpty
+          in: query
+          schema: { type: boolean, default: false }
       responses:
         "200":
           description: 저자 관점 5축 분석 결과
           content:
             application/json:
               schema: { $ref: "#/components/schemas/PaperLensResponse" }
+        "204":
+          description: allowEmpty=true 요청 시 미분석 상태 (브라우저 404 콘솔 노이즈 방지)
         "404":
           $ref: "#/components/responses/NotFound"
 

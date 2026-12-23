@@ -42,9 +42,8 @@ pattern: Model
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-LNS-API-001`](CL-LNS-API-001.md) — 5축 저자 관점 조회·비동기 본문 분석 등록·초록 동기 분석·작업 폴링 클라이언트 (`lens/api`)
-- [`CL-LNS-CMP-001`](CL-LNS-CMP-001.md) — 5축 저자 관점 카드·비동기 작업 상태·원문 문장 근거 검증/누락 배지 패널 (`lens/components`)
-- [`CL-LNS-HOK-001`](CL-LNS-HOK-001.md) — 저자 관점 5축 조회·초록 동기 분석·본문 비동기 작업 폴링 상태 훅 (`lens/hooks`)
-- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v2.0 통합 셸(메타 + 프리셋 적용 + 검색 + 트리 + 5축 관점 + 연구 노트) (`shared/components`)
+- [`CL-LNS-CMP-001`](CL-LNS-CMP-001.md) — 5축 저자 관점 카드·미분석 액션 카드·선택형 자동 분석·근거 검증/누락 배지 패널 (`lens/components`)
+- [`CL-LNS-HOK-001`](CL-LNS-HOK-001.md) — 저자 관점 5축 조회(204 무소음)·선택형 자동 초록 분석·본문 비동기 폴링 훅 (`lens/hooks`)
 - [`CL-SHR-HOK-002`](../shared/CL-SHR-HOK-002.md) — localStorage 기반 열람 기록·스크랩·메모·관점/트리 자동 병합 상태 관리 훅 (`shared/hooks`)
 - [`CL-SHR-MDL-002`](../shared/CL-SHR-MDL-002.md) — 연구 노트 기록(필터 맥락·5축 관점·읽기 순서·메모·스크랩) 순수 타입 및 불변 병합기 (`shared/model`)
 

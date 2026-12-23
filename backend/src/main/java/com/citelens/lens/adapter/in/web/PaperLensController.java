@@ -6,7 +6,7 @@
  * @citelens-role: 저자 관점 5축 조회·본문 비동기 Outbox 등록(202)·초록 동기 분석(200) 컨트롤러
  * @citelens-reqs: FR-401, FR-402, FR-502
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-AIN-003.md
- * @citelens-depends-on: CL-JOB-DOM-002, CL-JOB-PIN-001, CL-LNS-AIN-001, CL-LNS-AIN-002, CL-LNS-DOM-004, CL-LNS-PIN-001, CL-LNS-PIN-002, CL-SHR-DOM-001
+ * @citelens-depends-on: CL-JOB-DOM-002, CL-JOB-PIN-001, CL-LNS-AIN-001, CL-LNS-AIN-002, CL-LNS-DOM-004, CL-LNS-PIN-001, CL-LNS-PIN-002, CL-SHR-DOM-001, CL-SHR-DOM-002, CL-SHR-DOM-003
  * @citelens-endpoints: GET /api/v1/papers/{paperId}/lens, POST /api/v1/papers/{paperId}/lens/jobs
  */
 package com.citelens.lens.adapter.in.web;
@@ -16,7 +16,10 @@ import com.citelens.analysisjob.domain.TargetMode;
 import com.citelens.lens.application.port.in.ExtractAbstractLensUseCase;
 import com.citelens.lens.application.port.in.GetPaperLensUseCase;
 import com.citelens.lens.domain.PaperLens;
+import com.citelens.shared.domain.DomainException;
+import com.citelens.shared.domain.ErrorCode;
 import com.citelens.shared.domain.PaperId;
+import java.util.Optional;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -44,12 +47,22 @@ public class PaperLensController {
     }
 
     @GetMapping
-    public PaperLensResponseDto getLens(
+    public ResponseEntity<PaperLensResponseDto> getLens(
             @PathVariable long paperId,
-            @RequestParam(required = false) String promptVersion
+            @RequestParam(required = false) String promptVersion,
+            @RequestParam(defaultValue = "false") boolean allowEmpty
     ) {
-        PaperLens lens = getPaperLensUseCase.execute(new PaperId(paperId), promptVersion);
-        return PaperLensResponseDto.from(lens);
+        Optional<PaperLens> found = getPaperLensUseCase.execute(new PaperId(paperId), promptVersion);
+        if (found.isPresent()) {
+            return ResponseEntity.ok(PaperLensResponseDto.from(found.get()));
+        }
+        if (allowEmpty) {
+            return ResponseEntity.noContent().build();
+        }
+        throw new DomainException(
+                ErrorCode.PAPER_NOT_FOUND,
+                "Lens analysis not found for paperId=" + paperId
+        );
     }
 
     @PostMapping("/jobs")

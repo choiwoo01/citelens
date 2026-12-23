@@ -58,6 +58,32 @@ export async function apiGetJson<T>(path: string, signal?: AbortSignal): Promise
   return (await response.json()) as T;
 }
 
+export async function apiGetJsonOptional<T>(path: string, signal?: AbortSignal): Promise<T | null> {
+  const response = await fetch(path, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+    signal,
+  });
+  if (response.status === 204) {
+    return null;
+  }
+  if (!response.ok) {
+    const body: unknown = await response.json().catch(() => null);
+    if (isProblemDetail(body)) {
+      throw new ApiError(body);
+    }
+    throw new ApiError({
+      type: 'about:blank',
+      title: response.statusText || 'Request failed',
+      status: response.status,
+      detail: `HTTP ${response.status} error for ${path}`,
+      errorCode: 'HTTP_ERROR',
+      traceId: 'none',
+    });
+  }
+  return (await response.json()) as T;
+}
+
 export function fetchSystemMeta(signal?: AbortSignal): Promise<SystemMeta> {
   return apiGetJson<SystemMeta>('/api/v1/system/meta', signal);
 }

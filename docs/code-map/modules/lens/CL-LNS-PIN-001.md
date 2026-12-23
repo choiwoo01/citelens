@@ -34,7 +34,7 @@ pattern: InboundPort
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-PIN-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/application/port/in/GetPaperLensUseCase.java`](../../../../backend/src/main/java/com/citelens/lens/application/port/in/GetPaperLensUseCase.java) (`18줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/application/port/in/GetPaperLensUseCase.java`](../../../../backend/src/main/java/com/citelens/lens/application/port/in/GetPaperLensUseCase.java) (`19줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `port-in`
 - **요구사항:** `FR-401`, `FR-402`
 

@@ -34,7 +34,7 @@ pattern: DataHook
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-HOK-001`
-- **소스 파일:** [`frontend/src/features/lens/hooks/usePaperLens.ts`](../../../../frontend/src/features/lens/hooks/usePaperLens.ts) (`164줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/lens/hooks/usePaperLens.ts`](../../../../frontend/src/features/lens/hooks/usePaperLens.ts) (`176줄`, `ts`)
 - **Bounded Context / Layer:** `lens` / `hooks`
 - **요구사항:** `FR-401`, `FR-402`, `FR-502`
 
@@ -44,7 +44,7 @@ pattern: DataHook
 - [`CL-SHR-API-001`](../shared/CL-SHR-API-001.md) — RFC 7807 오류 파싱 포함 타입 안전 HTTP 클라이언트 및 시스템 메타 조회 (`shared/api`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-LNS-CMP-001`](CL-LNS-CMP-001.md) — 5축 저자 관점 카드·비동기 작업 상태·원문 문장 근거 검증/누락 배지 패널 (`lens/components`)
+- [`CL-LNS-CMP-001`](CL-LNS-CMP-001.md) — 5축 저자 관점 카드·미분석 액션 카드·선택형 자동 분석·근거 검증/누락 배지 패널 (`lens/components`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

@@ -35,7 +35,7 @@ pattern: Model
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-SHR-MDL-002`
-- **소스 파일:** [`frontend/src/shared/model/researchNotebook.ts`](../../../../frontend/src/shared/model/researchNotebook.ts) (`185줄`, `ts`)
+- **소스 파일:** [`frontend/src/shared/model/researchNotebook.ts`](../../../../frontend/src/shared/model/researchNotebook.ts) (`199줄`, `ts`)
 - **Bounded Context / Layer:** `shared` / `model`
 - **요구사항:** `FR-101`, `FR-201`, `FR-301`, `FR-401`
 

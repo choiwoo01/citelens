@@ -33,14 +33,13 @@ pattern: PresentationalComponent
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-SHR-CMP-001`
-- **소스 파일:** [`frontend/src/App.tsx`](../../../../frontend/src/App.tsx) (`159줄`, `ts`)
+- **소스 파일:** [`frontend/src/App.tsx`](../../../../frontend/src/App.tsx) (`172줄`, `ts`)
 - **Bounded Context / Layer:** `shared` / `components`
 - **요구사항:** `FR-101`, `FR-201`, `FR-301`, `FR-401`, `NFR-06`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-FLT-CMP-001`](../filterassist/CL-FLT-CMP-001.md) — 자연어 입력 3종 필터 프리셋 추천·Dry-Run·FR-101 적용·자동 완화 이력 패널 (`filterassist/components`, `code_import`)
-- [`CL-LNS-CMP-001`](../lens/CL-LNS-CMP-001.md) — 5축 저자 관점 카드·비동기 작업 상태·원문 문장 근거 검증/누락 배지 패널 (`lens/components`, `code_import`)
-- [`CL-LNS-MDL-001`](../lens/CL-LNS-MDL-001.md) — 저자 관점 5축, 원문 문장 근거 검증, 비동기 작업 상태 타입 정의 (`lens/model`, `code_import`)
+- [`CL-LNS-CMP-001`](../lens/CL-LNS-CMP-001.md) — 5축 저자 관점 카드·미분석 액션 카드·선택형 자동 분석·근거 검증/누락 배지 패널 (`lens/components`, `code_import`)
 - [`CL-PPR-CMP-001`](../paper/CL-PPR-CMP-001.md) — 분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지·스크랩 목록 UI 패널 (`paper/components`, `code_import`)
 - [`CL-PPR-MDL-001`](../paper/CL-PPR-MDL-001.md) — 논문 검색·요약 응답, 분야 프로파일, 동료심사 신뢰 등급 도메인 타입 정의 (`paper/model`, `code_import`)
 - [`CL-SHR-CMP-002`](CL-SHR-CMP-002.md) — 열람/스크랩 연구 노트 패널(필터 맥락·메모·Markdown/BibTeX 복사·MD/CSV/JSON 다운로드) (`shared/components`, `code_import`)

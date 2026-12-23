@@ -148,6 +148,10 @@ export function attachLensToNotes(
   notes: readonly RecordedPaperNote[],
   lens: PaperLensResponse
 ): readonly RecordedPaperNote[] {
+  const idx = notes.findIndex((n) => n.paperId === lens.paperId);
+  if (idx < 0) {
+    return notes;
+  }
   const axes: RecordedLensAxisSummary[] = Object.entries(lens.axes).map(([axis, entry]) => ({
     axis,
     status: entry.status,
@@ -166,13 +170,20 @@ export function attachLensToNotes(
     promptVersion: lens.promptVersion,
     axes,
   };
-  return notes.map((n) => (n.paperId === lens.paperId ? { ...n, lens: snapshot } : n));
+  if (JSON.stringify(notes[idx]?.lens) === JSON.stringify(snapshot)) {
+    return notes;
+  }
+  return notes.map((n, i) => (i === idx ? { ...n, lens: snapshot } : n));
 }
 
 export function attachTreeToNotes(
   notes: readonly RecordedPaperNote[],
   tree: DependencyTreeResponse
 ): readonly RecordedPaperNote[] {
+  const idx = notes.findIndex((n) => n.paperId === tree.seedPaperId);
+  if (idx < 0) {
+    return notes;
+  }
   const steps: RecordedReadingStep[] = [...tree.nodes]
     .sort((a, b) => a.readingOrderRank - b.readingOrderRank)
     .map((node) => ({
@@ -181,5 +192,8 @@ export function attachTreeToNotes(
       publishedYear: node.publishedYear,
       reviewStatus: node.reviewStatus,
     }));
-  return notes.map((n) => (n.paperId === tree.seedPaperId ? { ...n, readingOrder: steps } : n));
+  if (JSON.stringify(notes[idx]?.readingOrder) === JSON.stringify(steps)) {
+    return notes;
+  }
+  return notes.map((n, i) => (i === idx ? { ...n, readingOrder: steps } : n));
 }

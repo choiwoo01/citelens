@@ -7,7 +7,7 @@
 ## 1. 프로젝트 스냅샷
 
 - **프로젝트:** CiteLens — 논문 의존성 트리 및 저자 관점 분석 플랫폼
-- **현재 마일스톤:** **`Stage D` (`v2.0`) 완료 + 수동 적재 + 프리셋 적용·연구 노트(복사/다운로드)·트리 가이드/양방향 탐색 고도화** (`179개` 컴포넌트, Backend **82/82** + `Vitest` **8 files / 16 tests**, 라이브 Gemini E2E 검증 완료)
+- **현재 마일스톤:** **`Stage D` (`v2.0`) 완료 + 수동 적재 + 프리셋 적용·연구 노트·트리 UX·Lens `204`/무한 루프 수정** (`179개` 컴포넌트, Backend **83/83** + `Vitest` **8 files / 18 tests**, 라이브 Gemini E2E 검증 완료)
 - **포트폴리오 포지셔닝:** 기존 졸업작품(`Capstone_AI_MoodSnapper` — WebSocket·파일 전송·Signed URL·스트리밍 ZIP)과 대비해 **대규모 복합 검색 · 인용 그래프 탐색 최적화 · LLM 비용/장애 제어 · 재현 가능한 쿼리/적재 튜닝**을 정량 증명
 - **목표 기술 스택:** `Java 21 + Spring Boot 3.3+`, `PostgreSQL 16` (`pg_trgm`/`tsvector`/`CYCLE`), `Redis 7`, `React 18 + TypeScript + React Flow`, `GROBID`, `Resilience4j`, `OpenTelemetry`, `Testcontainers`, `k6 + WireMock`
 - **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`)
@@ -23,7 +23,7 @@
 | --- | --- | --- |
 | 아키텍처 상태 | `활성 컴포넌트 179개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
 | 등록 컴포넌트 / Feature | `179` / `7` | 목표 Bounded Context 7개 |
-| 정방향·크로스스택 엣지 | `595` | DB 테이블 `6` · 엔드포인트 `8` |
+| 정방향·크로스스택 엣지 | `594` | DB 테이블 `6` · 엔드포인트 `8` |
 | 자동 매칭 테스트 파일 | `32` | `backend/src/test`, `frontend/src/**/*.test.*` |
 <!-- AUTO-DASHBOARD-METRICS:END -->
 
@@ -88,6 +88,14 @@
 ---
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
+
+### [2026-12-24 (18차)] 브라우저 테스트 피드백 수정 — `Maximum update depth` 무한 루프 차단 · Lens `allowEmpty=true`(`204`) · 미분석 분석 카드/자동 분석 토글
+- **무엇을 왜 했는가:** 사용자 브라우저 테스트에서 발견된 `PaperLensPanel` ↔ `App` 무한 재렌더링 경고(`Maximum update depth exceeded`)를 근본 수정하고, 미분석 논문의 콘솔 `404` 노이즈를 `204 No Content`로 제거하는 동시에 즉시 분석 실행 액션 카드·선택형 자동 초록 분석 토글을 추가함.
+- **적용한 OOP 패턴·설계 선택:** `GetPaperLensUseCase` 반환을 `Optional<PaperLens>`로 단순화하고 컨트롤러에서 `?allowEmpty=true` → `204`(기본 `404` 하위 호환 유지)로 분기. 무한 루프는 `researchNotebook.ts` 참조 안정성 no-op + `App.tsx` 개별 안정 콜백 + `PaperLensPanel` `lastNotifiedRef` + 회귀 테스트로 4중 차단함.
+- **변경 파일 및 코드 문서 링크:** `CL-LNS-PIN-001`, `CL-LNS-APP-001`, `CL-LNS-AIN-003`, `CL-LNS-API-001`, `CL-LNS-HOK-001`, `CL-LNS-CMP-001`, `CL-SHR-API-001`, `CL-SHR-MDL-002`, `CL-SHR-CMP-001`, [`openapi.yaml`](docs/api/openapi.yaml), [개발 일지 05](docs/devlog/2026-12-24-05-preset-apply-notebook-export-and-tree-ux.md)
+- **연관 모듈 영향 범위:** `lens`(조회 포트·컨트롤러·훅·UI), `shared`(HTTP `204` 헬퍼·노트 병합·`App.tsx`).
+- **검증 결과:** `validate_code_rules.py --strict` · `--check` (**`179/179`**), Frontend **`8 files / 18 passed` (`1.19s`)**, `vite build` (`436.08 kB`), Backend **`83/83 passed` (`31s`, `ArchUnit 10/10`)**, `citelens-api` **`Healthy` (`6.3s`)**, 라이브 `/lens?allowEmpty=true` (미분석 `paper 99999` → **`204`**, 기본 → **`404`**, 분석 완료 `paper 4` → **`200`**; `paper 2, 4, 7` 저장 확인).
+- **사용자 확인 포인트 및 다음 작업:** `http://localhost:5173` 새로고침 후 콘솔 경고 `0건`과 미분석 논문 액션 카드/`미분석 논문 자동 초록 분석` 토글 동작 확인.
 
 ### [2026-12-24 (17차)] 프리셋→검색 자동 적용 · 연구 노트(복사/다운로드) · 의존성 트리 가이드/인스펙터/양방향 탐색 · 라이브 Gemini E2E 실측
 - **무엇을 왜 했는가:** 사용자 요청 3가지(`FR-201` 프리셋 조건을 `FR-101` 검색창에 그대로 적용, 열람/스크랩 필터 맥락 기록 및 복사/다운로드, `FR-301`/`302` 직관 가이드·노드 인스펙터·이전/이후 이동)를 구현하고, 크레딧 충전이 끝난 라이브 Gemini API 환경에서 `http://localhost:5173` 프록시 E2E 성능을 실측 기록함.

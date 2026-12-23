@@ -61,6 +61,21 @@
 
 ---
 
-## 5. 다음 작업 (Next Step)
-- [ ] 사용자가 `http://localhost:5173`에서 프리셋 적용, 연구 노트 복사/다운로드, 트리 인스펙터·이전/이후 이동·후속 인용 탐색, 5축 관점 결과를 직접 체험
-- [ ] 브라우저 캡처가 필요할 경우 Chrome `chrome://inspect/#remote-debugging` 활성화 후 재실행
+## 5. 브라우저 테스트 피드백 후속 수정 (`Maximum update depth` · `204 No Content` · 분석 액션 카드)
+- **사용자 브라우저 발견 사항:**
+  1. `GET /api/v1/papers/2,3/lens` → `404 (Not Found)` 콘솔 로그 (미분석 논문) → *"관점을 바로 분석할 수 있게 하는 게 좋지 않을까?"*
+  2. `Warning: Maximum update depth exceeded` (`PaperLensPanel` ↔ `App`, 1,000회)
+- **원인 및 4중 해결:**
+  - **무한 재렌더링 버그:** `App.tsx`가 매 렌더링마다 새 `notebook` 객체에 의존하는 `useCallback`을 내려주고, `PaperLensPanel` `useEffect`가 `attachLens`를 호출하며, `attachLensToNotes`가 변경 없어도 매번 `notes.map(...)` 새 배열을 반환해 루프가 발생. → ① `researchNotebook.ts` `attachLensToNotes`/`attachTreeToNotes` 동등성 no-op 참조 보존, ② `App.tsx` 안정 개별 콜백 구조 분해, ③ `PaperLensPanel` `lastNotifiedRef` 중복 호출 차단, ④ `App.test.tsx` 무한 루프 회귀 테스트 추가.
+  - **미분석 콘솔 `404` 제거 & 액션 카드:** `GetPaperLensUseCase` → `Optional<PaperLens>` 반환, `PaperLensController` `?allowEmpty=true` 시 **`204 No Content`**(기본 `false`는 기존 `404` 유지), `httpClient.ts` `apiGetJsonOptional`, `lensApi.ts` `fetchPaperLensOptional`, `PaperLensPanel.tsx`에 **`지금 초록 빠른 분석 실행`** / **`본문 근거 검증 분석 실행`** 액션 카드 및 **`미분석 논문 자동 초록 분석`** 토글(크레딧 보호를 위해 기본 OFF) 추가.
+- **재검증 수치:**
+  - 거버넌스: `validate_code_rules.py --strict` · `index_codebase.py --check` (`179/179`, 드리프트 `0건`)
+  - Frontend: `typecheck` · `eslint` · `vitest run` **`8 files / 18 passed` (`1.19s`, `Maximum update depth` `0건`)** · `vite build` (`436.08 kB / gzip 142.30 kB`)
+  - Backend: `clean bootJar test --no-daemon` **`83/83 passed` (`31s`, `ArchUnit 10/10`)**
+  - 라이브 `citelens-api`: **`Healthy` (`6.3s`)**, 미분석 `/api/v1/papers/99999/lens?allowEmpty=true` → **`204`**, 기본 → **`404`**, 분석 완료 `/api/v1/papers/4/lens?allowEmpty=true` → **`200`** (`paper_lenses`에 논문 `2, 4, 7` 저장 확인)
+
+---
+
+## 6. 다음 작업 (Next Step)
+- [ ] 사용자가 `http://localhost:5173`을 새로고침해 `Maximum update depth` 오류·`404` 콘솔 소음 해소와 액션 카드/자동 분석 토글 동작 확인
+- [ ] 필요 시 Chrome `chrome://inspect/#remote-debugging` (`--browserUrl=http://127.0.0.1:9222`) 설정 후 브라우저 캡처 재실행

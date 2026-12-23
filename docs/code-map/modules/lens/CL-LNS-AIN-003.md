@@ -34,7 +34,7 @@ pattern: RestController
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-AIN-003`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/adapter/in/web/PaperLensController.java`](../../../../backend/src/main/java/com/citelens/lens/adapter/in/web/PaperLensController.java) (`76줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/adapter/in/web/PaperLensController.java`](../../../../backend/src/main/java/com/citelens/lens/adapter/in/web/PaperLensController.java) (`89줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `adapter-in`
 - **요구사항:** `FR-401`, `FR-402`, `FR-502`
 
@@ -47,6 +47,8 @@ pattern: RestController
 - [`CL-LNS-PIN-001`](CL-LNS-PIN-001.md) — 저장된 저자 관점 5축 결과 조회 유스케이스 포트 (`lens/port-in`, `code_import`)
 - [`CL-LNS-PIN-002`](CL-LNS-PIN-002.md) — 초록 기반 5축 저자 관점 추출 작업 실행(v1.0 동기 Baseline) 유스케이스 포트 (`lens/port-in`, `code_import`)
 - [`CL-SHR-DOM-001`](../shared/CL-SHR-DOM-001.md) — 정규화 논문 식별자(양수 long) 불변 값 객체 (`shared/domain`, `code_import`)
+- [`CL-SHR-DOM-002`](../shared/CL-SHR-DOM-002.md) — 도메인 공통 오류 코드 및 HTTP 상태 정수 매핑 열거형 (`shared/domain`, `code_import`)
+- [`CL-SHR-DOM-003`](../shared/CL-SHR-DOM-003.md) — ErrorCode를 보유하는 도메인 공통 런타임 예외 (`shared/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - 없음 (진입점 또는 리프 컴포넌트)
