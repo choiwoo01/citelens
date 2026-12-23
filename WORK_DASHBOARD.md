@@ -7,7 +7,7 @@
 ## 1. 프로젝트 스냅샷
 
 - **프로젝트:** CiteLens — 논문 의존성 트리 및 저자 관점 분석 플랫폼
-- **현재 마일스톤:** `v1.0` **핵심 기능 구현 · `EXP-01`/`EXP-06` Baseline · Zero-Trust 감사 통과** (`ee87c93` → `paper`·`ingestion`·`lens` + 최소 UI **72개 컴포넌트**, Backend **34/34** + `Vitest` **4 files / 6 tests**, 결함 `F-09` 보완 및 `F-10` 병목 기록 완료)
+- **현재 마일스톤:** `v1.0` **핵심 기능 구현 · `EXP-01`/`EXP-06` Baseline · Zero-Trust 감사 · 원격 푸시 완료** (`2ffa540` · `5c8da73`, `origin/main` 동기화, Backend **34/34** + `Vitest` **4 files / 6 tests**)
 - **포트폴리오 포지셔닝:** 기존 졸업작품(`Capstone_AI_MoodSnapper` — WebSocket·파일 전송·Signed URL·스트리밍 ZIP)과 대비해 **대규모 복합 검색 · 인용 그래프 탐색 최적화 · LLM 비용/장애 제어 · 재현 가능한 쿼리/적재 튜닝**을 정량 증명
 - **목표 기술 스택:** `Java 21 + Spring Boot 3.3+`, `PostgreSQL 16` (`pg_trgm`/`tsvector`/`CYCLE`), `Redis 7`, `React 18 + TypeScript + React Flow`, `GROBID`, `Resilience4j`, `OpenTelemetry`, `Testcontainers`, `k6 + WireMock`
 - **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`)
@@ -84,6 +84,14 @@
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
 
+### [2026-12-23 (8차)] `v1.0` 핵심 기능 커밋·원격 푸시 및 상시 커밋·푸시 원칙 제정
+- **무엇을 왜 했는가:** 사용자 요청에 따라 Zero-Trust 감사를 통과한 `v1.0` 핵심 기능 변경분을 독립 커밋으로 롤백 가능하게 분리하고 원격(`origin/main`)에 푸시했으며, 이후 모든 마일스톤에 적용되도록 [GEMINI.md](GEMINI.md#L7)에 단계별 커밋·푸시 원칙을 영구 반영함.
+- **적용한 Git 위생·롤백 전략:** 기능 커밋(`2ffa540`)과 거버넌스 규칙 커밋(`5c8da73`)을 분리해 개별 `revert`가 가능하도록 구성함(`.env`·`backend/bin/`·`docs/chat-raw/` 제외 확인, `.githooks/pre-commit` 통과).
+- **검증 결과:**
+  - `git push origin main` (`660e1aa..5c8da73 main -> main`, 기존 미푸시 `ee87c93` 포함) 성공
+  - `git log -n 4 --oneline --decorate` 확인: `HEAD -> main, origin/main, origin/HEAD` 일치
+- **다음 작업:** `v1.1` 구현 계획(`/plan`) 수립 (`FR-201~203`, `FR-301~302`, `FR-501`, `EXP-06` 다중 행 `INSERT`/`COPY` 최적화)
+
 ### [2026-12-23 (7차)] `v1.0` 핵심 기능(`FR-102`·`FR-101`·`FR-401`) 구현 · `EXP-01`/`EXP-06` 실측 · Zero-Trust 감사 통과
 - **무엇을 왜 했는가:** `v1.0` 스캐폴딩(`ee87c93`) 위에 OpenAlex+arXiv 정규화/배치 적재(`FR-102`), 고급 필터·Keyset 페이징 검색(`FR-101`), 초록 기반 `gemini-helium` 5축 관점 Baseline(`FR-401`)과 최소 UI(`paper`/`lens`)를 수직 슬라이스로 구현하고, 7대 Zero-Trust Stage-Gate Audit 및 실DB 기준선 측정을 완료함.
 - **적용한 OOP 패턴·설계 선택:**
@@ -100,7 +108,7 @@
   - 보안·계약·거버넌스: `openapi.yaml` DTO 1:1 일치, H2·시크릿·TS `any` `0건`, `validate_code_rules.py --strict` · `--check` · `.githooks/pre-commit` 통과
 - **상세 문서:** [EXP-01/06 리포트](docs/benchmarks/2026-12-23-01-exp01-exp06-v1-baseline.md) · [개발 일지 03](docs/devlog/2026-12-23-03-v1-core-features-and-baseline.md)
 - **사용자 확인 포인트 / 다음 작업:**
-  - [ ] `v1.0` 핵심 기능 변경분 커밋 승인 여부
+  - [x] `v1.0` 핵심 기능 변경분 커밋 및 원격 푸시 완료 (`2ffa540`, `5c8da73` → `origin/main`)
   - [ ] `v1.1` 착수(`FR-201~203`, `FR-301~302`, `FR-501`, `EXP-06` 다중 행 `INSERT`/`COPY` 최적화)
 
 ### [2026-12-23 (6차)] `v1.0` 스캐폴딩 Zero-Trust 감사(`F-01~F-08` 보완) · 상시 규칙 신설 · 클린 재검증

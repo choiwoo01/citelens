@@ -38,6 +38,10 @@
    - **확인:** `GeminiLensAdapter`는 API 키를 `x-goog-api-key` 헤더로만 전송하며 오류 응답에 키가 노출되지 않음을 WireMock 429 테스트로 실증. `ExtractAbstractLensHandler`는 외부 LLM 호출을 `@Transactional` 밖에 둠.
    - **참고 (`F-12`):** `DEPENDENCY_GRAPH.md`의 `CL-LNS-DOM-004`/`005`/`CL-LNS-PIN-002`/`CL-PPR-DOM-010`가 정적 import 매칭 기준 `0`으로 표시됨(실제로는 `MockMvc` 통합 테스트로 E2E 검증됨). `v1.1`/`v1.2`에서 `PaperLens` 순수 단위 테스트 추가 권장.
 
+7. **[단계별 커밋·푸시 원칙 제정 및 `origin/main` 안전 보관]**
+   - **사용자 요청:** 롤백과 대응을 위해 `v1.0` 변경분을 커밋·푸시하고, 앞으로도 항상 커밋·푸시로 안전 보관할 것.
+   - **조치:** 기능 커밋(`2ffa540`)과 거버넌스 커밋(`5c8da73`, [GEMINI.md](../../GEMINI.md#L7) 단계별 커밋·푸시 원칙 추가)을 분리 생성해 개별 롤백이 가능하게 했으며, `.githooks/pre-commit` 통과 후 `origin/main`에 푸시(`660e1aa..5c8da73`, 기존 미푸시 `ee87c93` 포함)함.
+
 ## 3. 구현 및 변경 내역
 - **공통 수정:**
   - [`ErrorCode.java`](../../backend/src/main/java/com/citelens/shared/domain/ErrorCode.java) (`EXTERNAL_LLM_ERROR`, `EXTERNAL_SOURCE_ERROR` 추가) + [`CL-SHR-DOM-002.md`](../code-map/modules/shared/CL-SHR-DOM-002.md)
@@ -69,6 +73,6 @@
   - `EXP-06`: `single_insert_1000=243ms (4,115.2 rows/s)` vs `batch_upsert_1000=393ms (2,544.5 rows/s)`, `replay_dupes=0`
 
 ## 5. 다음 작업 (Next Step)
-- [ ] 사용자 확인 후 `v1.0` 핵심 기능 커밋
+- [x] `v1.0` 핵심 기능 커밋(`2ffa540`) 및 `GEMINI.md` 커밋·푸시 원칙 반영(`5c8da73`) → `origin/main` 푸시 완료 (`660e1aa..5c8da73`)
 - [ ] `v1.1` 착수: `EXP-06` 동등 기준선 & 다중 행 `INSERT ... RETURNING` / `COPY` 개선, `FR-201~203`(자연어 필터 프리셋 `gemini-3.5-flash-lite` + Dry-Run + 자동 완화), `FR-301~302`(`WITH RECURSIVE ... CYCLE` 2단계 가지치기 + 읽기 순서 DAG), `FR-501`(중앙 Rate Limit + Snowball 스케줄러)
 - [ ] `PaperLens` 도메인 불변식 순수 단위 테스트 보강(`F-12`)
