@@ -34,7 +34,7 @@ pattern: ValueEnum
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-DOM-007`
-- **소스 파일:** [`backend/src/main/java/com/citelens/paper/domain/PaperSortBy.java`](../../../../backend/src/main/java/com/citelens/paper/domain/PaperSortBy.java) (`18줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/paper/domain/PaperSortBy.java`](../../../../backend/src/main/java/com/citelens/paper/domain/PaperSortBy.java) (`19줄`, `java`)
 - **Bounded Context / Layer:** `paper` / `domain`
 - **요구사항:** `FR-101`
 
@@ -42,10 +42,10 @@ pattern: ValueEnum
 - 없음 (`none`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-PPR-AIN-002`](CL-PPR-AIN-002.md) — 고급 필터·Keyset 페이징 논문 검색 REST 컨트롤러 (`paper/adapter-in`)
-- [`CL-PPR-AOU-001`](CL-PPR-AOU-001.md) — GIN(tsvector/pg_trgm/categories) 및 Keyset 커서 기반 명시적 SQL 검색 어댑터 (`paper/adapter-out`)
+- [`CL-PPR-AIN-002`](CL-PPR-AIN-002.md) — 고급 필터·분야 프로파일·동료심사·Keyset 페이징 논문 검색 REST 컨트롤러 (`paper/adapter-in`)
+- [`CL-PPR-AOU-001`](CL-PPR-AOU-001.md) — 동료심사 Partial Index·FWCI·Topics 및 Keyset 커서 기반 명시적 SQL 검색 어댑터 (`paper/adapter-out`)
 - [`CL-PPR-APP-001`](CL-PPR-APP-001.md) — 고급 필터 검색 및 limit+1 Keyset 커서 생성 유스케이스 핸들러 (`paper/application`)
-- [`CL-PPR-DOM-009`](CL-PPR-DOM-009.md) — 논문 고급 필터 검색 조건 불변 record 및 범위 불변식 검증 (`paper/domain`)
+- [`CL-PPR-DOM-009`](CL-PPR-DOM-009.md) — 논문 고급 필터·분야 프로파일·동료심사 신뢰 조건 불변 record (`paper/domain`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

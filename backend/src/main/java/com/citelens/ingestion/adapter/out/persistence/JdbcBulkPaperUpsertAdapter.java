@@ -3,10 +3,10 @@
  * @citelens-feature: ingestion
  * @citelens-layer: adapter-out
  * @citelens-pattern: JdbcBatchAdapter
- * @citelens-role: JDBC Batch 및 ON CONFLICT 기반 논문·별칭·인용 간선 멱등 대량 Upsert 어댑터
+ * @citelens-role: 다중 행 INSERT ... RETURNING 및 ON CONFLICT 기반 멱등 대량 Upsert 어댑터
  * @citelens-reqs: FR-102, NFR-03
  * @citelens-doc: docs/code-map/modules/ingestion/CL-ING-AOU-001.md
- * @citelens-depends-on: CL-ING-POU-002, CL-PPR-DOM-003, CL-PPR-DOM-011
+ * @citelens-depends-on: CL-ING-AOU-005, CL-ING-POU-002, CL-PPR-DOM-003, CL-PPR-DOM-011
  * @citelens-db-tables: papers, paper_external_ids, citation_edges
  */
 package com.citelens.ingestion.adapter.out.persistence;
@@ -14,10 +14,7 @@ package com.citelens.ingestion.adapter.out.persistence;
 import com.citelens.ingestion.application.port.out.BulkPaperUpsertPort;
 import com.citelens.paper.domain.ExternalIdType;
 import com.citelens.paper.domain.NormalizedPaperDraft;
-import java.sql.Date;
 import java.sql.PreparedStatement;
-import java.sql.SQLException;
-import java.sql.Types;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -28,14 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 public class JdbcBulkPaperUpsertAdapter implements BulkPaperUpsertPort {
-    private static final String INSERT_PAPER_SQL = """
-            INSERT INTO papers (
-                title, abstract_text, published_date, published_year, arxiv_version,
-                venue_raw, venue_tier, categories, has_code, primary_repo_url,
-                is_open_access, oa_pdf_url, oa_license, citation_count,
-                influential_citation_count, citation_acceleration
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id
-            """;
+    private static final int INSERT_CHUNK_SIZE = 200;
 
     private static final String UPDATE_PAPER_SQL = """
             UPDATE papers SET
@@ -50,6 +40,18 @@ public class JdbcBulkPaperUpsertAdapter implements BulkPaperUpsertPort {
                 citation_count = GREATEST(papers.citation_count, ?),
                 influential_citation_count = GREATEST(papers.influential_citation_count, ?),
                 citation_acceleration = ?,
+                domain_profile = ?,
+                document_type = ?,
+                review_status = CASE
+                    WHEN ? IN ('RETRACTED', 'CONCERN_FLAGGED') THEN ?
+                    WHEN papers.review_status = 'PREPRINT' THEN ?
+                    ELSE papers.review_status
+                END,
+                retraction_reason = COALESCE(?, papers.retraction_reason),
+                retraction_notice_doi = COALESCE(?, papers.retraction_notice_doi),
+                fwci = COALESCE(?, papers.fwci),
+                cited_by_percentile = COALESCE(?, papers.cited_by_percentile),
+                trust_signals = CAST(? AS jsonb),
                 updated_at = NOW()
             WHERE id = ?
             """;
@@ -65,9 +67,11 @@ public class JdbcBulkPaperUpsertAdapter implements BulkPaperUpsertPort {
                     + "SET base_edge_score = GREATEST(citation_edges.base_edge_score, EXCLUDED.base_edge_score)";
 
     private final JdbcTemplate jdbcTemplate;
+    private final PaperSqlBatchBinder batchBinder;
 
-    public JdbcBulkPaperUpsertAdapter(JdbcTemplate jdbcTemplate) {
+    public JdbcBulkPaperUpsertAdapter(JdbcTemplate jdbcTemplate, PaperSqlBatchBinder batchBinder) {
         this.jdbcTemplate = jdbcTemplate;
+        this.batchBinder = batchBinder;
     }
 
     @Override
@@ -77,22 +81,25 @@ public class JdbcBulkPaperUpsertAdapter implements BulkPaperUpsertPort {
             return new UpsertResult(0, 0);
         }
         Map<String, Long> aliasMap = loadExistingAliases(drafts);
+        List<NormalizedPaperDraft> toInsert = new ArrayList<>();
+        List<UpdateRow> toUpdate = new ArrayList<>();
         List<AliasRow> aliasRows = new ArrayList<>();
-        List<UpdateRow> updateRows = new ArrayList<>();
         Map<String, Long> openAlexMap = new HashMap<>();
 
         for (NormalizedPaperDraft draft : drafts) {
-            Long paperId = resolveExistingId(draft, aliasMap);
-            if (paperId == null) {
-                paperId = insertPaper(draft);
+            Long existingId = resolveExistingId(draft, aliasMap);
+            if (existingId == null) {
+                toInsert.add(draft);
             } else {
-                updateRows.add(new UpdateRow(paperId, draft));
+                toUpdate.add(new UpdateRow(existingId, draft));
+                registerAliases(existingId, draft, aliasMap, aliasRows, openAlexMap);
             }
-            registerAliases(paperId, draft, aliasMap, aliasRows, openAlexMap);
         }
 
-        if (!updateRows.isEmpty()) {
-            jdbcTemplate.batchUpdate(UPDATE_PAPER_SQL, updateRows, 200, this::bindUpdateRow);
+        bulkInsertNewPapers(toInsert, aliasMap, aliasRows, openAlexMap);
+        if (!toUpdate.isEmpty()) {
+            jdbcTemplate.batchUpdate(UPDATE_PAPER_SQL, toUpdate, INSERT_CHUNK_SIZE,
+                    (ps, row) -> batchBinder.bindUpdateRow(ps, row.paperId(), row.draft()));
         }
         if (!aliasRows.isEmpty()) {
             jdbcTemplate.batchUpdate(UPSERT_ALIAS_SQL, aliasRows, 500, (ps, r) -> {
@@ -104,6 +111,26 @@ public class JdbcBulkPaperUpsertAdapter implements BulkPaperUpsertPort {
         hydrateOpenAlexLookup(drafts, openAlexMap);
         int edges = batchUpsertEdges(drafts, openAlexMap);
         return new UpsertResult(drafts.size(), edges);
+    }
+
+    private void bulkInsertNewPapers(
+            List<NormalizedPaperDraft> toInsert, Map<String, Long> aliasMap,
+            List<AliasRow> aliasRows, Map<String, Long> openAlexMap
+    ) {
+        for (List<NormalizedPaperDraft> chunk : batchBinder.partition(toInsert, INSERT_CHUNK_SIZE)) {
+            String sql = batchBinder.buildMultiRowInsertSql(chunk.size());
+            List<Long> ids = jdbcTemplate.query(con -> {
+                PreparedStatement ps = con.prepareStatement(sql);
+                int idx = 1;
+                for (NormalizedPaperDraft draft : chunk) {
+                    idx = batchBinder.bindInsertRow(con, ps, idx, draft);
+                }
+                return ps;
+            }, (rs, rn) -> rs.getLong(1));
+            for (int i = 0; i < chunk.size(); i++) {
+                registerAliases(ids.get(i), chunk.get(i), aliasMap, aliasRows, openAlexMap);
+            }
+        }
     }
 
     private void registerAliases(
@@ -146,47 +173,6 @@ public class JdbcBulkPaperUpsertAdapter implements BulkPaperUpsertPort {
         return map;
     }
 
-    private Long insertPaper(NormalizedPaperDraft d) {
-        List<Long> ids = jdbcTemplate.query(con -> {
-            PreparedStatement ps = con.prepareStatement(INSERT_PAPER_SQL);
-            ps.setString(1, d.title());
-            ps.setString(2, d.abstractText());
-            ps.setDate(3, d.publishedDate() != null ? Date.valueOf(d.publishedDate()) : null);
-            setNullableShort(ps, 4, d.publishedYear());
-            setNullableShort(ps, 5, d.arxivVersion());
-            ps.setString(6, d.venueRaw());
-            ps.setString(7, d.venueTier().name());
-            ps.setArray(8, con.createArrayOf("text", d.categories().toArray(String[]::new)));
-            ps.setBoolean(9, d.hasCode());
-            ps.setString(10, d.primaryRepoUrl());
-            ps.setBoolean(11, d.isOpenAccess());
-            ps.setString(12, d.oaPdfUrl());
-            ps.setString(13, d.oaLicense());
-            ps.setInt(14, d.citationCount());
-            ps.setInt(15, d.influentialCitationCount());
-            ps.setBigDecimal(16, d.citationAcceleration());
-            return ps;
-        }, (rs, rn) -> rs.getLong(1));
-        return ids.get(0);
-    }
-
-    private void bindUpdateRow(PreparedStatement ps, UpdateRow row) throws SQLException {
-        NormalizedPaperDraft d = row.draft();
-        ps.setString(1, d.abstractText());
-        ps.setDate(2, d.publishedDate() != null ? Date.valueOf(d.publishedDate()) : null);
-        setNullableShort(ps, 3, d.publishedYear());
-        setNullableShort(ps, 4, d.arxivVersion());
-        ps.setString(5, d.venueTier().name());
-        ps.setString(6, d.venueRaw());
-        ps.setString(7, d.venueTier().name());
-        ps.setBoolean(8, d.hasCode());
-        ps.setString(9, d.primaryRepoUrl());
-        ps.setInt(10, d.citationCount());
-        ps.setInt(11, d.influentialCitationCount());
-        ps.setBigDecimal(12, d.citationAcceleration());
-        ps.setLong(13, row.paperId());
-    }
-
     private void hydrateOpenAlexLookup(List<NormalizedPaperDraft> drafts, Map<String, Long> map) {
         List<String> refIds = drafts.stream().flatMap(d -> d.referencedOpenAlexIds().stream())
                 .filter(id -> !map.containsKey(id)).distinct().toList();
@@ -226,14 +212,6 @@ public class JdbcBulkPaperUpsertAdapter implements BulkPaperUpsertPort {
             ps.setLong(2, e[1]);
         });
         return edges.size();
-    }
-
-    private void setNullableShort(PreparedStatement ps, int idx, Integer val) throws SQLException {
-        if (val != null) {
-            ps.setShort(idx, val.shortValue());
-        } else {
-            ps.setNull(idx, Types.SMALLINT);
-        }
     }
 
     private record AliasRow(long paperId, String idType, String externalId) {}

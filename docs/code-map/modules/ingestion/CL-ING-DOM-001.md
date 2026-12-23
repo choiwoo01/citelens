@@ -42,7 +42,7 @@ pattern: ValueObject
 - 없음 (`none`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-ING-APP-001`](CL-ING-APP-001.md) — Snowball 역방향 확장(Batch Coalescing) 시드 적재 유스케이스 핸들러 (`ingestion/application`)
+- [`CL-ING-APP-001`](CL-ING-APP-001.md) — Snowball 역방향 확장(Batch Coalescing) 및 Hub-and-Spoke 보강 적재 핸들러 (`ingestion/application`)
 - [`CL-ING-PIN-001`](CL-ING-PIN-001.md) — Snowball 시드 코퍼스 역방향 적재 유스케이스 포트 (`ingestion/port-in`)
 
 ### 크로스스택 / 공유 리소스 연관 문서

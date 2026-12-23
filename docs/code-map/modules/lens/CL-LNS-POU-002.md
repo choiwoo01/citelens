@@ -39,7 +39,7 @@ pattern: OutboundPort
 - **요구사항:** `FR-401`
 
 ### 정방향 의존 문서 (`depends_on`)
-- [`CL-LNS-DOM-005`](CL-LNS-DOM-005.md) — 초록 기반 관점 추출용 논문 입력 스냅샷 record (`lens/domain`, `code_import`)
+- [`CL-LNS-DOM-005`](CL-LNS-DOM-005.md) — 초록 기반 관점 추출용 논문 입력 스냅샷 record (동료심사 상태 포함) (`lens/domain`, `code_import`)
 - [`CL-SHR-DOM-001`](../shared/CL-SHR-DOM-001.md) — 정규화 논문 식별자(양수 long) 불변 값 객체 (`shared/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)

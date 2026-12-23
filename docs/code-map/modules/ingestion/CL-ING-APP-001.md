@@ -34,7 +34,7 @@ pattern: UseCaseHandler
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-ING-APP-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/application/service/IngestSeedCorpusHandler.java`](../../../../backend/src/main/java/com/citelens/ingestion/application/service/IngestSeedCorpusHandler.java) (`111줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/application/service/IngestSeedCorpusHandler.java`](../../../../backend/src/main/java/com/citelens/ingestion/application/service/IngestSeedCorpusHandler.java) (`131줄`, `java`)
 - **Bounded Context / Layer:** `ingestion` / `application`
 - **요구사항:** `FR-102`, `FR-501`
 
@@ -43,8 +43,9 @@ pattern: UseCaseHandler
 - [`CL-ING-PIN-001`](CL-ING-PIN-001.md) — Snowball 시드 코퍼스 역방향 적재 유스케이스 포트 (`ingestion/port-in`, `code_import`)
 - [`CL-ING-POU-001`](CL-ING-POU-001.md) — 외부 학술 API 배치 조회 반부패 계층(ACL) 포트 (`ingestion/port-out`, `code_import`)
 - [`CL-ING-POU-002`](CL-ING-POU-002.md) — JDBC Batch 멱등 Upsert 영속화 포트 (`ingestion/port-out`, `code_import`)
-- [`CL-PPR-DOM-003`](../paper/CL-PPR-DOM-003.md) — 외부 학술 식별자 유형(DOI, ARXIV, OPENALEX, S2) 열거형 (`paper/domain`, `code_import`)
-- [`CL-PPR-DOM-011`](../paper/CL-PPR-DOM-011.md) — 외부 학술 소스에서 정규화된 논문 적재 초안 record (`paper/domain`, `code_import`)
+- [`CL-ING-POU-003`](CL-ING-POU-003.md) — Hub-and-Spoke 분야별·신뢰성 보강(Enrichment) 어댑터 전략 포트 (`ingestion/port-out`, `code_import`)
+- [`CL-PPR-DOM-003`](../paper/CL-PPR-DOM-003.md) — 외부 학술 식별자 유형(DOI, ARXIV, OPENALEX, S2, DBLP, PMID, PMCID) 열거형 (`paper/domain`, `code_import`)
+- [`CL-PPR-DOM-011`](../paper/CL-PPR-DOM-011.md) — 외부 학술 소스에서 정규화된 논문 적재 초안 record (신뢰성 메타데이터 포함) (`paper/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - 없음 (진입점 또는 리프 컴포넌트)

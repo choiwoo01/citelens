@@ -1,0 +1,59 @@
+---
+id: CL-PPR-DOM-012
+feature: paper
+layer: domain
+file: backend/src/main/java/com/citelens/paper/domain/DomainProfile.java
+reqs: [FR-101, FR-102]
+pattern: ValueEnum
+---
+
+# CL-PPR-DOM-012 — `DomainProfile`
+
+## 1. 책임과 비책임 경계
+- **책임:** 연구 분야 프로파일(`CS_AI`, `BIOMED_HEALTH`, `GENERAL`) 정의 및 OpenAlex `domain`/`field` 매핑을 담당한다.
+- **비책임:** 분야별 외부 API 호출(`ingestion` 어댑터 담당).
+
+## 2. 공개 계약 및 불변식
+- `fromOpenAlexDomainField(String domain, String field)` -> `CS_AI | BIOMED_HEALTH | GENERAL`.
+
+## 3. 적용 OOP 패턴 및 선택 근거
+- 순수 Java 21 `enum`으로 `PaperEnrichmentPort.supports()` 전략 분기와 검색 필터의 타입 안전성을 보장한다.
+
+## 4. 연관 컴포넌트 상호작용
+- `CL-PPR-DOM-009`, `CL-PPR-DOM-010`, `CL-PPR-DOM-016`, `CL-ING-POU-003` 등이 참조한다.
+
+## 5. 수정 시 에이전트 주의사항
+- 신규 분야 추가 시 `V5+` CHECK 제약과 `openapi.yaml` `DomainProfile` Enum을 함께 동기화한다.
+
+## 6. 변경 이력
+- `2026-12-23`: Stage A 최초 작성
+
+<!-- AUTO-INDEX:START -->
+> 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
+
+- **Component ID:** `CL-PPR-DOM-012`
+- **소스 파일:** [`backend/src/main/java/com/citelens/paper/domain/DomainProfile.java`](../../../../backend/src/main/java/com/citelens/paper/domain/DomainProfile.java) (`34줄`, `java`)
+- **Bounded Context / Layer:** `paper` / `domain`
+- **요구사항:** `FR-101`, `FR-102`
+
+### 정방향 의존 문서 (`depends_on`)
+- 없음 (`none`)
+
+### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
+- [`CL-ING-AOU-004`](../ingestion/CL-ING-AOU-004.md) — OpenAlex Work JSON 전체 locations 순회·FWCI·Topics·동료심사 신호 매퍼 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-006`](../ingestion/CL-ING-AOU-006.md) — Retraction Watch CSV 로컬 사전 기반 철회·우려 표명 구분 보강 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-007`](../ingestion/CL-ING-AOU-007.md) — DOAJ OA 동료심사 저널 로컬 화이트리스트 보강 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-POU-003`](../ingestion/CL-ING-POU-003.md) — Hub-and-Spoke 분야별·신뢰성 보강(Enrichment) 어댑터 전략 포트 (`ingestion/port-out`)
+- [`CL-PPR-AIN-002`](CL-PPR-AIN-002.md) — 고급 필터·분야 프로파일·동료심사·Keyset 페이징 논문 검색 REST 컨트롤러 (`paper/adapter-in`)
+- [`CL-PPR-AOU-001`](CL-PPR-AOU-001.md) — 동료심사 Partial Index·FWCI·Topics 및 Keyset 커서 기반 명시적 SQL 검색 어댑터 (`paper/adapter-out`)
+- [`CL-PPR-DOM-009`](CL-PPR-DOM-009.md) — 논문 고급 필터·분야 프로파일·동료심사 신뢰 조건 불변 record (`paper/domain`)
+- [`CL-PPR-DOM-010`](CL-PPR-DOM-010.md) — 논문 검색 결과 요약 읽기 모델 불변 record (동료심사·FWCI·Topics 포함) (`paper/domain`)
+- [`CL-PPR-DOM-016`](CL-PPR-DOM-016.md) — 분야 프로파일·Topics·문서유형·동료심사 상태·FWCI 통합 메타데이터 record (`paper/domain`)
+
+### 크로스스택 / 공유 리소스 연관 문서
+- 없음
+
+### 연관 테스트 파일
+- [`backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java`](../../../../backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java)
+- [`backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java`](../../../../backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java)
+<!-- AUTO-INDEX:END -->

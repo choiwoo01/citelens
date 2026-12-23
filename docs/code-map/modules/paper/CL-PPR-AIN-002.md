@@ -34,7 +34,7 @@ pattern: RestController
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-AIN-002`
-- **소스 파일:** [`backend/src/main/java/com/citelens/paper/adapter/in/web/PaperSearchController.java`](../../../../backend/src/main/java/com/citelens/paper/adapter/in/web/PaperSearchController.java) (`74줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/paper/adapter/in/web/PaperSearchController.java`](../../../../backend/src/main/java/com/citelens/paper/adapter/in/web/PaperSearchController.java) (`93줄`, `java`)
 - **Bounded Context / Layer:** `paper` / `adapter-in`
 - **요구사항:** `FR-101`, `NFR-01`
 
@@ -43,7 +43,9 @@ pattern: RestController
 - [`CL-PPR-DOM-004`](CL-PPR-DOM-004.md) — 학회·저널 등급(TOP_CONF, TOP_JOURNAL, OTHER_VENUE, PREPRINT_ONLY) 열거형 (`paper/domain`, `code_import`)
 - [`CL-PPR-DOM-007`](CL-PPR-DOM-007.md) — 논문 검색 정렬 기준 열거형 (`paper/domain`, `code_import`)
 - [`CL-PPR-DOM-008`](CL-PPR-DOM-008.md) — Base64 URL-safe Keyset 커서 인코딩·디코딩 불변 값 객체 (`paper/domain`, `code_import`)
-- [`CL-PPR-DOM-009`](CL-PPR-DOM-009.md) — 논문 고급 필터 검색 조건 불변 record 및 범위 불변식 검증 (`paper/domain`, `code_import`)
+- [`CL-PPR-DOM-009`](CL-PPR-DOM-009.md) — 논문 고급 필터·분야 프로파일·동료심사 신뢰 조건 불변 record (`paper/domain`, `code_import`)
+- [`CL-PPR-DOM-012`](CL-PPR-DOM-012.md) — 연구 분야 프로파일(CS_AI, BIOMED_HEALTH, GENERAL) 열거형 및 OpenAlex 매핑 (`paper/domain`, `code_import`)
+- [`CL-PPR-DOM-013`](CL-PPR-DOM-013.md) — 학술 문서 유형(연구 논문, 메인 학회, 서베이, 워크숍, 프리프린트, 노이즈) 열거형 (`paper/domain`, `code_import`)
 - [`CL-PPR-PIN-001`](CL-PPR-PIN-001.md) — 고급 필터 및 Keyset 페이징 논문 검색 유스케이스 포트 (`paper/port-in`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)

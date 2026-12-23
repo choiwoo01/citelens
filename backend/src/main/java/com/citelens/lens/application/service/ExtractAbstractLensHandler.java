@@ -64,6 +64,14 @@ public class ExtractAbstractLensHandler implements ExtractAbstractLensUseCase {
                         "Paper with abstract not found for paperId=" + paperId.value()
                 ));
 
+        if (!snapshot.reviewStatus().isAllowedForLensExtraction()) {
+            throw new DomainException(
+                    ErrorCode.INVALID_REQUEST,
+                    "Lens analysis is restricted to peer-reviewed papers (current status: "
+                            + snapshot.reviewStatus().name() + ")"
+            );
+        }
+
         // Intentionally outside @Transactional so DB connections are never held during LLM I/O.
         PaperLens extracted = lensLlmPort.extractAbstractLens(snapshot, schemaVer, promptVer);
         return repositoryPort.saveLensAndCompletedJob(extracted, UUID.randomUUID(), effectiveMode, clock.instant());

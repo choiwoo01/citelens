@@ -3,19 +3,22 @@
  * @citelens-feature: paper
  * @citelens-layer: adapter-in
  * @citelens-pattern: RestController
- * @citelens-role: 고급 필터·Keyset 페이징 논문 검색 REST 컨트롤러
+ * @citelens-role: 고급 필터·분야 프로파일·동료심사·Keyset 페이징 논문 검색 REST 컨트롤러
  * @citelens-reqs: FR-101, NFR-01
  * @citelens-doc: docs/code-map/modules/paper/CL-PPR-AIN-002.md
- * @citelens-depends-on: CL-PPR-AIN-001, CL-PPR-DOM-004, CL-PPR-DOM-007, CL-PPR-DOM-008, CL-PPR-DOM-009, CL-PPR-PIN-001
+ * @citelens-depends-on: CL-PPR-AIN-001, CL-PPR-DOM-004, CL-PPR-DOM-007, CL-PPR-DOM-008, CL-PPR-DOM-009, CL-PPR-DOM-012, CL-PPR-DOM-013, CL-PPR-PIN-001
  * @citelens-endpoints: GET /api/v1/papers
  */
 package com.citelens.paper.adapter.in.web;
 
 import com.citelens.paper.application.port.in.SearchPapersUseCase;
+import com.citelens.paper.domain.DocumentType;
+import com.citelens.paper.domain.DomainProfile;
 import com.citelens.paper.domain.KeysetCursor;
 import com.citelens.paper.domain.PaperFilterCriteria;
 import com.citelens.paper.domain.PaperSortBy;
 import com.citelens.paper.domain.VenueTier;
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -41,6 +44,12 @@ public class PaperSearchController {
             @RequestParam(required = false) Integer yearTo,
             @RequestParam(required = false) Boolean hasCode,
             @RequestParam(required = false) Integer minCitations,
+            @RequestParam(required = false) DomainProfile domainProfile,
+            @RequestParam(defaultValue = "true") boolean peerReviewedOnly,
+            @RequestParam(defaultValue = "true") boolean excludeRetracted,
+            @RequestParam(required = false) String documentTypes,
+            @RequestParam(required = false) BigDecimal minFwci,
+            @RequestParam(required = false) String topics,
             @RequestParam(defaultValue = "CITATION_ACCELERATION") PaperSortBy sortBy,
             @RequestParam(required = false) String cursor,
             @RequestParam(defaultValue = "20") int limit
@@ -53,6 +62,12 @@ public class PaperSearchController {
                 yearTo,
                 hasCode,
                 minCitations,
+                domainProfile,
+                peerReviewedOnly,
+                excludeRetracted,
+                splitDocumentTypes(documentTypes),
+                minFwci,
+                splitCsv(topics),
                 sortBy,
                 cursor != null && !cursor.isBlank() ? KeysetCursor.decode(cursor) : null,
                 limit
@@ -70,5 +85,9 @@ public class PaperSearchController {
 
     private List<VenueTier> splitVenueTiers(String raw) {
         return splitCsv(raw).stream().map(VenueTier::valueOf).toList();
+    }
+
+    private List<DocumentType> splitDocumentTypes(String raw) {
+        return splitCsv(raw).stream().map(DocumentType::valueOf).toList();
     }
 }

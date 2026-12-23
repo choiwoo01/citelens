@@ -42,7 +42,7 @@ pattern: ExternalLlmAdapter
 - [`CL-LNS-DOM-001`](CL-LNS-DOM-001.md) — 단일 논문 저자 관점 5축 코드 열거형 (`lens/domain`, `code_import`)
 - [`CL-LNS-DOM-003`](CL-LNS-DOM-003.md) — 프롬프트 버전 식별자 불변 값 객체 (`lens/domain`, `code_import`)
 - [`CL-LNS-DOM-004`](CL-LNS-DOM-004.md) — 5축 저자 관점 분석 결과 불변 도메인 모델 (`lens/domain`, `code_import`)
-- [`CL-LNS-DOM-005`](CL-LNS-DOM-005.md) — 초록 기반 관점 추출용 논문 입력 스냅샷 record (`lens/domain`, `code_import`)
+- [`CL-LNS-DOM-005`](CL-LNS-DOM-005.md) — 초록 기반 관점 추출용 논문 입력 스냅샷 record (동료심사 상태 포함) (`lens/domain`, `code_import`)
 - [`CL-LNS-POU-003`](CL-LNS-POU-003.md) — 외부 LLM(Gemini) 5축 저자 관점 추출 포트 (`lens/port-out`, `code_import`)
 - [`CL-SHR-CFG-003`](../shared/CL-SHR-CFG-003.md) — Gemini, 프롬프트 버전, Dry-Run 및 학술 API 외부 설정 불변 record (`shared/config`, `code_import`)
 - [`CL-SHR-DOM-002`](../shared/CL-SHR-DOM-002.md) — 도메인 공통 오류 코드 및 HTTP 상태 정수 매핑 열거형 (`shared/domain`, `code_import`)

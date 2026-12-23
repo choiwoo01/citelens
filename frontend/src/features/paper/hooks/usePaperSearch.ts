@@ -3,14 +3,20 @@
  * @citelens-feature: paper
  * @citelens-layer: hooks
  * @citelens-pattern: DataHook
- * @citelens-role: 고급 필터 검색 및 Keyset 추가 로드 상태 관리 React 훅
+ * @citelens-role: 분야 프로파일·동료심사 기본 ON 필터 및 Keyset 추가 로드 상태 관리 훅
  * @citelens-reqs: FR-101
  * @citelens-doc: docs/code-map/modules/paper/CL-PPR-HOK-001.md
  * @citelens-depends-on: CL-PPR-API-001, CL-PPR-MDL-001
  */
 import { useCallback, useState } from 'react';
 import { searchPapers } from '@/features/paper/api/paperApi';
-import type { PaperSortBy, PaperSummary, VenueTier } from '@/features/paper/model/paperTypes';
+import type {
+  DocumentType,
+  DomainProfile,
+  PaperSortBy,
+  PaperSummary,
+  VenueTier,
+} from '@/features/paper/model/paperTypes';
 
 export interface PaperSearchState {
   readonly items: readonly PaperSummary[];
@@ -19,10 +25,18 @@ export interface PaperSearchState {
   readonly loading: boolean;
   readonly errorMessage: string | null;
   readonly query: string;
+  readonly domainProfile: DomainProfile | '';
+  readonly peerReviewedOnly: boolean;
+  readonly excludeRetracted: boolean;
+  readonly documentType: DocumentType | '';
   readonly venueTier: VenueTier | '';
   readonly hasCodeOnly: boolean;
   readonly sortBy: PaperSortBy;
   readonly setQuery: (q: string) => void;
+  readonly setDomainProfile: (profile: DomainProfile | '') => void;
+  readonly setPeerReviewedOnly: (value: boolean) => void;
+  readonly setExcludeRetracted: (value: boolean) => void;
+  readonly setDocumentType: (docType: DocumentType | '') => void;
   readonly setVenueTier: (tier: VenueTier | '') => void;
   readonly setHasCodeOnly: (value: boolean) => void;
   readonly setSortBy: (sort: PaperSortBy) => void;
@@ -32,9 +46,13 @@ export interface PaperSearchState {
 
 export function usePaperSearch(): PaperSearchState {
   const [query, setQuery] = useState('');
+  const [domainProfile, setDomainProfile] = useState<DomainProfile | ''>('CS_AI');
+  const [peerReviewedOnly, setPeerReviewedOnly] = useState(true);
+  const [excludeRetracted, setExcludeRetracted] = useState(true);
+  const [documentType, setDocumentType] = useState<DocumentType | ''>('');
   const [venueTier, setVenueTier] = useState<VenueTier | ''>('');
   const [hasCodeOnly, setHasCodeOnly] = useState(false);
-  const [sortBy, setSortBy] = useState<PaperSortBy>('CITATION_ACCELERATION');
+  const [sortBy, setSortBy] = useState<PaperSortBy>('FWCI');
   const [items, setItems] = useState<readonly PaperSummary[]>([]);
   const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [hasNext, setHasNext] = useState(false);
@@ -48,6 +66,10 @@ export function usePaperSearch(): PaperSearchState {
       try {
         const res = await searchPapers({
           query,
+          domainProfile,
+          peerReviewedOnly,
+          excludeRetracted,
+          documentTypes: documentType ? [documentType] : undefined,
           venueTiers: venueTier ? [venueTier] : undefined,
           hasCode: hasCodeOnly ? true : undefined,
           sortBy,
@@ -63,7 +85,7 @@ export function usePaperSearch(): PaperSearchState {
         setLoading(false);
       }
     },
-    [query, venueTier, hasCodeOnly, sortBy]
+    [query, domainProfile, peerReviewedOnly, excludeRetracted, documentType, venueTier, hasCodeOnly, sortBy]
   );
 
   const runSearch = useCallback(() => execute(null, false), [execute]);
@@ -75,20 +97,9 @@ export function usePaperSearch(): PaperSearchState {
   }, [execute, nextCursor]);
 
   return {
-    items,
-    nextCursor,
-    hasNext,
-    loading,
-    errorMessage,
-    query,
-    venueTier,
-    hasCodeOnly,
-    sortBy,
-    setQuery,
-    setVenueTier,
-    setHasCodeOnly,
-    setSortBy,
-    runSearch,
-    loadMore,
+    items, nextCursor, hasNext, loading, errorMessage,
+    query, domainProfile, peerReviewedOnly, excludeRetracted, documentType, venueTier, hasCodeOnly, sortBy,
+    setQuery, setDomainProfile, setPeerReviewedOnly, setExcludeRetracted, setDocumentType,
+    setVenueTier, setHasCodeOnly, setSortBy, runSearch, loadMore,
   };
 }

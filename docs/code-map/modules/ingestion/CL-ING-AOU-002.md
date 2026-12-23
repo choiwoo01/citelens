@@ -34,19 +34,15 @@ pattern: AntiCorruptionAdapter
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-ING-AOU-002`
-- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/external/OpenAlexBatchAdapter.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/external/OpenAlexBatchAdapter.java) (`241줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/external/OpenAlexBatchAdapter.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/external/OpenAlexBatchAdapter.java) (`93줄`, `java`)
 - **Bounded Context / Layer:** `ingestion` / `adapter-out`
 - **요구사항:** `FR-102`, `FR-501`, `NFR-03`, `NFR-07`
 
 ### 정방향 의존 문서 (`depends_on`)
+- [`CL-ING-AOU-004`](CL-ING-AOU-004.md) — OpenAlex Work JSON 전체 locations 순회·FWCI·Topics·동료심사 신호 매퍼 (`ingestion/adapter-out`, `declared`)
 - [`CL-ING-DOM-002`](CL-ING-DOM-002.md) — OpenAlex 일일 크레딧 예산(마이크로달러) 원자적 추적 및 하드캡 차단기 (`ingestion/domain`, `code_import`)
 - [`CL-ING-POU-001`](CL-ING-POU-001.md) — 외부 학술 API 배치 조회 반부패 계층(ACL) 포트 (`ingestion/port-out`, `code_import`)
-- [`CL-PPR-DOM-001`](../paper/CL-PPR-DOM-001.md) — DOI 정규화 및 10.48550/arxiv.* 프리프린트 강등 식별 값 객체 (`paper/domain`, `code_import`)
-- [`CL-PPR-DOM-002`](../paper/CL-PPR-DOM-002.md) — arXiv ID 정규화 및 버전 접미사(vN) 분리 값 객체 (`paper/domain`, `code_import`)
-- [`CL-PPR-DOM-003`](../paper/CL-PPR-DOM-003.md) — 외부 학술 식별자 유형(DOI, ARXIV, OPENALEX, S2) 열거형 (`paper/domain`, `code_import`)
-- [`CL-PPR-DOM-005`](../paper/CL-PPR-DOM-005.md) — 학회·저널 별칭 사전 기반 VenueTier 분류 정책 (`paper/domain`, `code_import`)
-- [`CL-PPR-DOM-006`](../paper/CL-PPR-DOM-006.md) — 라플라스 스무딩 기반 최근 피인용 가속도 계산기 (`paper/domain`, `code_import`)
-- [`CL-PPR-DOM-011`](../paper/CL-PPR-DOM-011.md) — 외부 학술 소스에서 정규화된 논문 적재 초안 record (`paper/domain`, `code_import`)
+- [`CL-PPR-DOM-011`](../paper/CL-PPR-DOM-011.md) — 외부 학술 소스에서 정규화된 논문 적재 초안 record (신뢰성 메타데이터 포함) (`paper/domain`, `code_import`)
 - [`CL-SHR-CFG-003`](../shared/CL-SHR-CFG-003.md) — Gemini, 프롬프트 버전, Dry-Run 및 학술 API 외부 설정 불변 record (`shared/config`, `code_import`)
 - [`CL-SHR-DOM-002`](../shared/CL-SHR-DOM-002.md) — 도메인 공통 오류 코드 및 HTTP 상태 정수 매핑 열거형 (`shared/domain`, `code_import`)
 - [`CL-SHR-DOM-003`](../shared/CL-SHR-DOM-003.md) — ErrorCode를 보유하는 도메인 공통 런타임 예외 (`shared/domain`, `code_import`)

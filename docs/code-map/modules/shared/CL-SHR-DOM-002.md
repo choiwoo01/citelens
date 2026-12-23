@@ -34,7 +34,7 @@ pattern: ErrorCatalog
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-SHR-DOM-002`
-- **소스 파일:** [`backend/src/main/java/com/citelens/shared/domain/ErrorCode.java`](../../../../backend/src/main/java/com/citelens/shared/domain/ErrorCode.java) (`43줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/shared/domain/ErrorCode.java`](../../../../backend/src/main/java/com/citelens/shared/domain/ErrorCode.java) (`44줄`, `java`)
 - **Bounded Context / Layer:** `shared` / `domain`
 - **요구사항:** `SHARED`
 
@@ -42,7 +42,7 @@ pattern: ErrorCatalog
 - 없음 (`none`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-ING-AOU-002`](../ingestion/CL-ING-AOU-002.md) — OpenAlex 파이프 배치 조회 및 예산 가드 기반 정규화 변환 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-002`](../ingestion/CL-ING-AOU-002.md) — OpenAlex 파이프 배치 조회 및 예산 가드 기반 정규화 어댑터 (`ingestion/adapter-out`)
 - [`CL-ING-DOM-002`](../ingestion/CL-ING-DOM-002.md) — OpenAlex 일일 크레딧 예산(마이크로달러) 원자적 추적 및 하드캡 차단기 (`ingestion/domain`)
 - [`CL-LNS-AOU-002`](../lens/CL-LNS-AOU-002.md) — Gemini generateContent(x-goog-api-key, responseJsonSchema, thinkingLevel) 어댑터 (`lens/adapter-out`)
 - [`CL-LNS-APP-001`](../lens/CL-LNS-APP-001.md) — 저장된 저자 관점 조회 유스케이스 핸들러 (`lens/application`)

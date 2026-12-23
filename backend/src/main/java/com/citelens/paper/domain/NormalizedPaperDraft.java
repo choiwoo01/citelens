@@ -3,10 +3,10 @@
  * @citelens-feature: paper
  * @citelens-layer: domain
  * @citelens-pattern: ValueObject
- * @citelens-role: 외부 학술 소스에서 정규화된 논문 적재 초안 record
+ * @citelens-role: 외부 학술 소스에서 정규화된 논문 적재 초안 record (신뢰성 메타데이터 포함)
  * @citelens-reqs: FR-102
  * @citelens-doc: docs/code-map/modules/paper/CL-PPR-DOM-011.md
- * @citelens-depends-on: CL-PPR-DOM-003, CL-PPR-DOM-004
+ * @citelens-depends-on: CL-PPR-DOM-003, CL-PPR-DOM-004, CL-PPR-DOM-016
  */
 package com.citelens.paper.domain;
 
@@ -33,7 +33,8 @@ public record NormalizedPaperDraft(
         int influentialCitationCount,
         BigDecimal citationAcceleration,
         Map<ExternalIdType, String> externalIds,
-        List<String> referencedOpenAlexIds
+        List<String> referencedOpenAlexIds,
+        PaperIntegrityMetadata integrity
 ) {
     public NormalizedPaperDraft {
         if (title == null || title.isBlank()) {
@@ -47,5 +48,28 @@ public record NormalizedPaperDraft(
         referencedOpenAlexIds = referencedOpenAlexIds == null ? List.of() : List.copyOf(referencedOpenAlexIds);
         venueTier = venueTier == null ? VenueTier.PREPRINT_ONLY : venueTier;
         citationAcceleration = citationAcceleration == null ? BigDecimal.ZERO : citationAcceleration;
+        integrity = integrity == null ? PaperIntegrityMetadata.defaultPreprint() : integrity;
+    }
+
+    public NormalizedPaperDraft(
+            String title, String abstractText, LocalDate publishedDate, Integer publishedYear,
+            Integer arxivVersion, String venueRaw, VenueTier venueTier, List<String> categories,
+            boolean hasCode, String primaryRepoUrl, boolean isOpenAccess, String oaPdfUrl,
+            String oaLicense, int citationCount, int influentialCitationCount,
+            BigDecimal citationAcceleration, Map<ExternalIdType, String> externalIds,
+            List<String> referencedOpenAlexIds
+    ) {
+        this(title, abstractText, publishedDate, publishedYear, arxivVersion, venueRaw, venueTier,
+                categories, hasCode, primaryRepoUrl, isOpenAccess, oaPdfUrl, oaLicense, citationCount,
+                influentialCitationCount, citationAcceleration, externalIds, referencedOpenAlexIds,
+                PaperIntegrityMetadata.defaultPreprint());
+    }
+
+    public NormalizedPaperDraft withIntegrity(PaperIntegrityMetadata updated) {
+        return new NormalizedPaperDraft(
+                title, abstractText, publishedDate, publishedYear, arxivVersion, venueRaw, venueTier,
+                categories, hasCode, primaryRepoUrl, isOpenAccess, oaPdfUrl, oaLicense, citationCount,
+                influentialCitationCount, citationAcceleration, externalIds, referencedOpenAlexIds, updated
+        );
     }
 }

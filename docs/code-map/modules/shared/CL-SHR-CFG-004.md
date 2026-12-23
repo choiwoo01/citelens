@@ -46,5 +46,5 @@ pattern: BootstrapEntry
 - 없음
 
 ### 연관 테스트 파일
-- 자동 매칭된 테스트 파일 없음
+- [`backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java`](../../../../backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java)
 <!-- AUTO-INDEX:END -->

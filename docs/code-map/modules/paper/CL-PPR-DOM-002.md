@@ -42,8 +42,8 @@ pattern: ValueObject
 - 없음 (`none`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-ING-AOU-002`](../ingestion/CL-ING-AOU-002.md) — OpenAlex 파이프 배치 조회 및 예산 가드 기반 정규화 변환 어댑터 (`ingestion/adapter-out`)
 - [`CL-ING-AOU-003`](../ingestion/CL-ING-AOU-003.md) — arXiv Atom XML 단건·소량 조회 어댑터(3.1초 간격 및 단일 동시성 준수) (`ingestion/adapter-out`)
+- [`CL-ING-AOU-004`](../ingestion/CL-ING-AOU-004.md) — OpenAlex Work JSON 전체 locations 순회·FWCI·Topics·동료심사 신호 매퍼 (`ingestion/adapter-out`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

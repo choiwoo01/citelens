@@ -34,7 +34,7 @@ pattern: ValueEnum
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-DOM-003`
-- **소스 파일:** [`backend/src/main/java/com/citelens/paper/domain/ExternalIdType.java`](../../../../backend/src/main/java/com/citelens/paper/domain/ExternalIdType.java) (`18줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/paper/domain/ExternalIdType.java`](../../../../backend/src/main/java/com/citelens/paper/domain/ExternalIdType.java) (`21줄`, `java`)
 - **Bounded Context / Layer:** `paper` / `domain`
 - **요구사항:** `FR-102`
 
@@ -42,10 +42,11 @@ pattern: ValueEnum
 - 없음 (`none`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-ING-AOU-001`](../ingestion/CL-ING-AOU-001.md) — JDBC Batch 및 ON CONFLICT 기반 논문·별칭·인용 간선 멱등 대량 Upsert 어댑터 (`ingestion/adapter-out`)
-- [`CL-ING-AOU-002`](../ingestion/CL-ING-AOU-002.md) — OpenAlex 파이프 배치 조회 및 예산 가드 기반 정규화 변환 어댑터 (`ingestion/adapter-out`)
-- [`CL-ING-APP-001`](../ingestion/CL-ING-APP-001.md) — Snowball 역방향 확장(Batch Coalescing) 시드 적재 유스케이스 핸들러 (`ingestion/application`)
-- [`CL-PPR-DOM-011`](CL-PPR-DOM-011.md) — 외부 학술 소스에서 정규화된 논문 적재 초안 record (`paper/domain`)
+- [`CL-ING-AOU-001`](../ingestion/CL-ING-AOU-001.md) — 다중 행 INSERT ... RETURNING 및 ON CONFLICT 기반 멱등 대량 Upsert 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-004`](../ingestion/CL-ING-AOU-004.md) — OpenAlex Work JSON 전체 locations 순회·FWCI·Topics·동료심사 신호 매퍼 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-006`](../ingestion/CL-ING-AOU-006.md) — Retraction Watch CSV 로컬 사전 기반 철회·우려 표명 구분 보강 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-APP-001`](../ingestion/CL-ING-APP-001.md) — Snowball 역방향 확장(Batch Coalescing) 및 Hub-and-Spoke 보강 적재 핸들러 (`ingestion/application`)
+- [`CL-PPR-DOM-011`](CL-PPR-DOM-011.md) — 외부 학술 소스에서 정규화된 논문 적재 초안 record (신뢰성 메타데이터 포함) (`paper/domain`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

@@ -65,7 +65,7 @@ class GeminiLensWireMockIntegrationTest extends AbstractIntegrationTest {
         WIREMOCK.resetAll();
         jdbcTemplate.execute("TRUNCATE TABLE outbox_events, analysis_jobs, paper_lenses, citation_edges, paper_external_ids, papers RESTART IDENTITY CASCADE");
         paperId = jdbcTemplate.queryForObject(
-                "INSERT INTO papers (title, abstract_text, published_year, venue_tier) VALUES ('Attention Is All You Need', 'We propose a new simple network architecture, the Transformer.', 2017, 'TOP_CONF') RETURNING id",
+                "INSERT INTO papers (title, abstract_text, published_year, venue_tier, review_status) VALUES ('Attention Is All You Need', 'We propose a new simple network architecture, the Transformer.', 2017, 'TOP_CONF', 'VERIFIED_HIGH') RETURNING id",
                 Long.class
         );
     }
@@ -97,7 +97,6 @@ class GeminiLensWireMockIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.status").value("DONE"))
                 .andExpect(jsonPath("$.promptVersion").value("lens-v1.0"));
 
-        // Second call must hit completed job idempotently (no second Gemini HTTP call)
         mockMvc.perform(post("/api/v1/papers/" + paperId + "/lens/jobs")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"targetMode\":\"ABSTRACT_FALLBACK\"}"))
@@ -113,6 +112,28 @@ class GeminiLensWireMockIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.promptVersion").value("lens-v1.0"))
                 .andExpect(jsonPath("$.axes.FRAMING.headline").value("순환 없는 병렬 시퀀스 모델링"))
                 .andExpect(jsonPath("$.axes.LIMITATIONS.boundary").value("긴 시퀀스"));
+    }
+
+    @Test
+    void blocksRetractedAndPreprintPapersWithoutCallingGemini() throws Exception {
+        long retractedId = jdbcTemplate.queryForObject(
+                "INSERT INTO papers (title, abstract_text, published_year, venue_tier, review_status) VALUES ('Retracted Paper', 'Abstract.', 2023, 'TOP_JOURNAL', 'RETRACTED') RETURNING id",
+                Long.class
+        );
+        long preprintId = jdbcTemplate.queryForObject(
+                "INSERT INTO papers (title, abstract_text, published_year, venue_tier, review_status) VALUES ('Unreviewed Preprint', 'Abstract.', 2025, 'PREPRINT_ONLY', 'PREPRINT') RETURNING id",
+                Long.class
+        );
+
+        mockMvc.perform(post("/api/v1/papers/" + retractedId + "/lens/jobs"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errorCode").value("INVALID_REQUEST"));
+
+        mockMvc.perform(post("/api/v1/papers/" + preprintId + "/lens/jobs"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errorCode").value("INVALID_REQUEST"));
+
+        WIREMOCK.verify(0, postRequestedFor(urlPathEqualTo("/models/gemini-helium:generateContent")));
     }
 
     @Test

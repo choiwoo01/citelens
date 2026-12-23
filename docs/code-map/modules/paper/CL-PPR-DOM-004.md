@@ -42,13 +42,15 @@ pattern: ValueEnum
 - 없음 (`none`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-PPR-AIN-002`](CL-PPR-AIN-002.md) — 고급 필터·Keyset 페이징 논문 검색 REST 컨트롤러 (`paper/adapter-in`)
-- [`CL-PPR-AOU-001`](CL-PPR-AOU-001.md) — GIN(tsvector/pg_trgm/categories) 및 Keyset 커서 기반 명시적 SQL 검색 어댑터 (`paper/adapter-out`)
+- [`CL-ING-AOU-004`](../ingestion/CL-ING-AOU-004.md) — OpenAlex Work JSON 전체 locations 순회·FWCI·Topics·동료심사 신호 매퍼 (`ingestion/adapter-out`)
+- [`CL-PPR-AIN-002`](CL-PPR-AIN-002.md) — 고급 필터·분야 프로파일·동료심사·Keyset 페이징 논문 검색 REST 컨트롤러 (`paper/adapter-in`)
+- [`CL-PPR-AOU-001`](CL-PPR-AOU-001.md) — 동료심사 Partial Index·FWCI·Topics 및 Keyset 커서 기반 명시적 SQL 검색 어댑터 (`paper/adapter-out`)
 - [`CL-PPR-CFG-001`](CL-PPR-CFG-001.md) — venue-dictionary.json 로드 및 paper 도메인 정책 빈 조립 (`paper/config`)
-- [`CL-PPR-DOM-005`](CL-PPR-DOM-005.md) — 학회·저널 별칭 사전 기반 VenueTier 분류 정책 (`paper/domain`)
-- [`CL-PPR-DOM-009`](CL-PPR-DOM-009.md) — 논문 고급 필터 검색 조건 불변 record 및 범위 불변식 검증 (`paper/domain`)
-- [`CL-PPR-DOM-010`](CL-PPR-DOM-010.md) — 논문 검색 결과 요약 읽기 모델 불변 record (`paper/domain`)
-- [`CL-PPR-DOM-011`](CL-PPR-DOM-011.md) — 외부 학술 소스에서 정규화된 논문 적재 초안 record (`paper/domain`)
+- [`CL-PPR-DOM-005`](CL-PPR-DOM-005.md) — 학회·저널 별칭 사전 기반 VenueTier, ICORE 랭크, 워크숍 판별 정책 (`paper/domain`)
+- [`CL-PPR-DOM-009`](CL-PPR-DOM-009.md) — 논문 고급 필터·분야 프로파일·동료심사 신뢰 조건 불변 record (`paper/domain`)
+- [`CL-PPR-DOM-010`](CL-PPR-DOM-010.md) — 논문 검색 결과 요약 읽기 모델 불변 record (동료심사·FWCI·Topics 포함) (`paper/domain`)
+- [`CL-PPR-DOM-011`](CL-PPR-DOM-011.md) — 외부 학술 소스에서 정규화된 논문 적재 초안 record (신뢰성 메타데이터 포함) (`paper/domain`)
+- [`CL-PPR-DOM-017`](CL-PPR-DOM-017.md) — 다중 신호(locations 전수·RetractionWatch·DOAJ·CWTS·DBLP) 기반 동료심사 및 문서유형 판정기 (`paper/domain`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

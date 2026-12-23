@@ -8,12 +8,14 @@
 
 | ID | 검증 영역 | 비교 시나리오 (Before → After) | 필수 측정 지표 & 도구 | 매핑 요구사항 / ADR | 대상 버전 | 현재 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
-| **`EXP-01`** | 다중 조건 필터 검색 | `ILIKE '%kw%'` 순차 스캔 + `OFFSET` 페이징 → **`GIN(pg_trgm / tsvector)` + 복합·부분 인덱스 + Keyset(커서) 페이징** | `p50/p95/p99` 지연, `EXPLAIN (ANALYZE, BUFFERS)` (`Shared Hit` vs `Shared Read`), RPS (`k6`) | `FR-101`, `NFR-01`, `ADR-001` | `v1.0`→`v1.1` | 설계 완료 (미측정) |
-| **`EXP-02`** | 필터 프리셋 Dry-Run | 매 요청 정밀 `COUNT(*)`·`GROUP BY` → **Filter AST + 정규화 해시 Redis 캐시(스탬피드 방어) + `statement_timeout` + 상한/근사 집계** | Dry-Run `p95` 지연, DB CPU 점유율, 캐시 히트율(%), `EXPLAIN` 비용 | `FR-202`, `FR-203`, `NFR-01`, `NFR-04`, `ADR-006` | `v1.1` | 설계 완료 (미측정) |
-| **`EXP-03`** | 인용 의존성 트리 탐색 | 앱 레벨 재귀 BFS/DFS (N+1) → **`WITH RECURSIVE ... CYCLE` + `LATERAL` Top-M + 양방향 커버링 인덱스 → Redis 서브그래프 캐시** | 요청당 SQL 쿼리 수(`N+1 → 1`), 깊이별(`1~4`) `p95` 지연, 응답 Payload 크기(KB), `EXPLAIN` | `FR-301`, `FR-302`, `NFR-02`, `ADR-001` | `v1.1` | 설계 완료 (미측정) |
+| **`EXP-01`** | 다중 조건 필터 검색 | `ILIKE '%kw%'` 순차 스캔 + `OFFSET` 페이징 → **`GIN(pg_trgm / tsvector)` + 복합·부분 인덱스 + Keyset(커서) 페이징** | `p50/p95/p99` 지연, `EXPLAIN (ANALYZE, BUFFERS)` (`Shared Hit` vs `Shared Read`), RPS (`k6`) | `FR-101`, `NFR-01`, `ADR-001` | `v1.0`→`v1.1` | `v1.0` Baseline 완료 (`2.202ms → 0.322ms`, [리포트](2026-12-23-01-exp01-exp06-v1-baseline.md)) |
+| **`EXP-01B`** | 동료심사 전용 Partial Index | 전체 테이블 인덱스 → **`WHERE review_status IN ('VERIFIED_HIGH', 'PEER_REVIEWED')` 부분 인덱스** (Soft Classification) | 인덱스 크기(`pg_relation_size` MB/kB), `EXPLAIN (ANALYZE, BUFFERS)`, 검색 `p95` | `FR-101`, `FR-102`, `NFR-01`, `ADR-008` | `Stage A`→`v1.1` | `Stage A` 완료 (FTS `-53.6%`, B-Tree `-50.0%`, `shared hit -54.5%`, [리포트](2026-12-23-02-exp01b-exp06-stage-a.md)) |
+| **`EXP-02`** | 필터 프리셋 Dry-Run | 매 요청 정밀 `COUNT(*)`·`GROUP BY` → **Filter AST + 정규화 해시 Redis 캐시(스탬피드 방어) + `statement_timeout` + 제외 프리프린트/철회 수 집계** | Dry-Run `p95` 지연, DB CPU 점유율, 캐시 히트율(%), 제외 건수 정확도 | `FR-202`, `FR-203`, `NFR-01`, `NFR-04`, `ADR-006` | `v1.1` | 설계 완료 (미측정) |
+| **`EXP-03`** | 인용 의존성 트리 탐색 | 앱 레벨 재귀 BFS/DFS (N+1) → **`WITH RECURSIVE ... CYCLE` + `LATERAL` Top-M + 양방향 커버링 인덱스 + 조상 철회/우려 집계 → Redis 캐시** | 요청당 SQL 쿼리 수(`N+1 → 1`), 깊이별(`1~4`) `p95` 지연, Payload(KB), 오염 집계 비용 | `FR-301`, `FR-302`, `NFR-02`, `ADR-001`, `ADR-008` | `v1.1` | 설계 완료 (미측정) |
 | **`EXP-04`** | 동시성 · 콜드스타트 | 단일 연결/기본 설정 → **HikariCP 커넥션 풀 · Cloud Run 동시성/최소 인스턴스 튜닝 (`k6` Ramp-up · Spike)** | TPS, 에러율(%), DB 커넥션 대기 시간, 콜드스타트 지연(초) | `NFR-01`, `NFR-02`, `NFR-06` | `v2.0` | 설계 완료 (미측정) |
 | **`EXP-05`** | AI 추천 · 저자 관점 파이프라인 | 동기 LLM 직결 → **정규화 질문 캐시 + JSON Schema + 서킷 브레이커/폴백 + Outbox 배치 분리 (`prompt_version`)** | 캐시 히트율(%), `p95` 응답 시간, 1,000요청당 토큰·추정 비용, 파싱 성공률, 20% 장애 주입 시 가용성(`WireMock`) | `FR-201`, `FR-401`, `FR-402`, `FR-502`, `NFR-03~05`, `ADR-003~005` | `v1.0`→`v1.2` | 설계 완료 (미측정) |
-| **`EXP-06`** | 대량 데이터 적재 | 단건 `INSERT` 반복(및 단건 API 루프) → **Batch API + JDBC Batch / PostgreSQL `COPY` + 멱등 `ON CONFLICT` Upsert** | 초당 적재 건수(`rows/s`), 전체 배치 소요 시간, 429 에러 건수, **재실행 시 중복 생성 0건** | `FR-102`, `FR-501`, `NFR-03`, `ADR-002` | `v1.0`→`v1.1` | 설계 완료 (미측정) |
+| **`EXP-06`** | 대량 데이터 적재 | 동등 단건 `INSERT` 루프 → **다중 행 `INSERT ... RETURNING` / `COPY` + 로컬 권위 사전 매칭 + 멱등 `ON CONFLICT` Upsert** | 초당 적재 건수(`rows/s`), 전체 배치 소요 시간, 429 에러 건수, **재실행 시 중복 생성 0건** | `FR-102`, `FR-501`, `NFR-03`, `ADR-002`, `ADR-007` | `v1.0`→`Stage A` | `Stage A` 완료 (`721ms → 186ms`, **3.88×**, `replay_dupes=0`, [리포트](2026-12-23-02-exp01b-exp06-stage-a.md)) |
+| **`EXP-07`** | 하이브리드 의미 검색 | `tsvector` + `pg_trgm` 단독 → **`pgvector` HNSW (`Gemini Embedding 2`) + `tsvector` RRF 하이브리드 검색** | `Recall@10`, MRR, 어휘 불일치 질의 적중률, `p95` 지연 | `FR-101`, `NFR-01`, `ADR-001` | `v2.0` | 설계 완료 (미측정) |
 
 ---
 

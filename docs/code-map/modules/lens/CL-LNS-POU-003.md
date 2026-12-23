@@ -40,7 +40,7 @@ pattern: OutboundPort
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-LNS-DOM-004`](CL-LNS-DOM-004.md) — 5축 저자 관점 분석 결과 불변 도메인 모델 (`lens/domain`, `code_import`)
-- [`CL-LNS-DOM-005`](CL-LNS-DOM-005.md) — 초록 기반 관점 추출용 논문 입력 스냅샷 record (`lens/domain`, `code_import`)
+- [`CL-LNS-DOM-005`](CL-LNS-DOM-005.md) — 초록 기반 관점 추출용 논문 입력 스냅샷 record (동료심사 상태 포함) (`lens/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-LNS-AOU-002`](CL-LNS-AOU-002.md) — Gemini generateContent(x-goog-api-key, responseJsonSchema, thinkingLevel) 어댑터 (`lens/adapter-out`)

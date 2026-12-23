@@ -7,7 +7,7 @@
 ## 1. 프로젝트 스냅샷
 
 - **프로젝트:** CiteLens — 논문 의존성 트리 및 저자 관점 분석 플랫폼
-- **현재 마일스톤:** `v1.0` **핵심 기능 구현 · `EXP-01`/`EXP-06` Baseline · Zero-Trust 감사 · 원격 푸시 완료** (`2ffa540` · `5c8da73`, `origin/main` 동기화, Backend **34/34** + `Vitest` **4 files / 6 tests**)
+- **현재 마일스톤:** **`Stage A` (`v1.1` 선행) 완료 — 분야 프로파일 · 동료심사 판정 엔진 · `V5` Partial Index · 다중 행 Bulk Upsert · Zero-Trust 감사 통과** (`84개` 컴포넌트, Backend **40/40** + `Vitest` **4 files / 7 tests**, `EXP-01B` 인덱스 `-53.6%`/`-50.0%`, `EXP-06` **3.88× 가속**)
 - **포트폴리오 포지셔닝:** 기존 졸업작품(`Capstone_AI_MoodSnapper` — WebSocket·파일 전송·Signed URL·스트리밍 ZIP)과 대비해 **대규모 복합 검색 · 인용 그래프 탐색 최적화 · LLM 비용/장애 제어 · 재현 가능한 쿼리/적재 튜닝**을 정량 증명
 - **목표 기술 스택:** `Java 21 + Spring Boot 3.3+`, `PostgreSQL 16` (`pg_trgm`/`tsvector`/`CYCLE`), `Redis 7`, `React 18 + TypeScript + React Flow`, `GROBID`, `Resilience4j`, `OpenTelemetry`, `Testcontainers`, `k6 + WireMock`
 - **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`)
@@ -21,10 +21,10 @@
 
 | 지표 | 현재 값 | 비고 |
 | --- | --- | --- |
-| 아키텍처 상태 | `활성 컴포넌트 72개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
-| 등록 컴포넌트 / Feature | `72` / `6` | 목표 Bounded Context 7개 |
-| 정방향·크로스스택 엣지 | `159` | DB 테이블 `6` · 엔드포인트 `4` |
-| 자동 매칭 테스트 파일 | `14` | `backend/src/test`, `frontend/src/**/*.test.*` |
+| 아키텍처 상태 | `활성 컴포넌트 84개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
+| 등록 컴포넌트 / Feature | `84` / `6` | 목표 Bounded Context 7개 |
+| 정방향·크로스스택 엣지 | `213` | DB 테이블 `6` · 엔드포인트 `4` |
+| 자동 매칭 테스트 파일 | `15` | `backend/src/test`, `frontend/src/**/*.test.*` |
 <!-- AUTO-DASHBOARD-METRICS:END -->
 
 ---
@@ -33,14 +33,14 @@
 
 | ID | 요구사항명 | 도입 버전 | 상태 | 구현 컴포넌트 ID | 근거 / 검증 링크 |
 | --- | --- | --- | --- | --- | --- |
-| `FR-101` | 연구자 고급 필터 검색 | `v1.0` | **구현·실DB 검증 완료** | `CL-PPR-DOM-001~011`, `CL-PPR-AIN-001~002`, `CL-PPR-AOU-001`, `CL-PPR-CMP-001` | [EXP-01 리포트](docs/benchmarks/2026-12-23-01-exp01-exp06-v1-baseline.md) · [개발 일지 03](docs/devlog/2026-12-23-03-v1-core-features-and-baseline.md) |
-| `FR-102` | 시드 메타데이터 정규화 적재 및 병합 | `v1.0` | **구현·멱등 검증 완료** | `CL-ING-DOM-001~002`, `CL-ING-APP-001`, `CL-ING-AOU-001~003` | [seed-60-papers.json](benchmarks/seed/seed-60-papers.json) · [EXP-06 리포트](docs/benchmarks/2026-12-23-01-exp01-exp06-v1-baseline.md) |
+| `FR-101` | 연구자 고급 필터 검색 | `v1.0`→`Stage A` | **신뢰성 필터·FWCI·Partial Index 완료** | `CL-PPR-SQL-002`, `CL-PPR-DOM-009~016`, `CL-PPR-AOU-001`, `CL-PPR-CMP-001` | [EXP-01B 리포트](docs/benchmarks/2026-12-23-02-exp01b-exp06-stage-a.md) · [개발 일지 05](docs/devlog/2026-12-23-05-stage-a-domain-profiles-peer-review.md) |
+| `FR-102` | Hub-and-Spoke 정규화·동료심사 판정·적재 | `v1.0`→`Stage A` | **다중 신호 판정·다중 행 Upsert 완료** | `CL-PPR-DOM-017`, `CL-ING-POU-003`, `CL-ING-AOU-001~007` | [ADR-007](docs/adr/007-hub-and-spoke-domain-enrichment-and-local-catalogs.md) · [EXP-06 리포트](docs/benchmarks/2026-12-23-02-exp01b-exp06-stage-a.md) |
 | `FR-201` | 자연어 → 구조화 필터 프리셋 변환 | `v1.1` | **API·프롬프트 스키마 완료** | - | [openapi.yaml](docs/api/openapi.yaml) · [filter-assist-v1.0.json](backend/src/main/resources/prompts/filter-assist-v1.0.json) |
 | `FR-202` | 고속 Dry-Run 미리보기 | `v1.1` | **API·인덱스 완료** | [`CL-PPR-SQL-001`](docs/code-map/modules/paper/CL-PPR-SQL-001.md) | [openapi.yaml](docs/api/openapi.yaml) |
 | `FR-203` | 과소 결과(0건) 방지 조건 자동 완화 | `v1.1` | API 계약 완료 | - | [openapi.yaml](docs/api/openapi.yaml) |
 | `FR-301` | 2단계 엣지 가중치 산정 및 가지치기 | `v1.1` | **DDL·API 계약 완료** | [`CL-TRE-SQL-001`](docs/code-map/modules/dependencytree/CL-TRE-SQL-001.md) | [openapi.yaml](docs/api/openapi.yaml) |
 | `FR-302` | 사이클 제거 및 읽기 순서 트리 투영 | `v1.1` | **DDL·API 계약 완료** | [`CL-TRE-SQL-001`](docs/code-map/modules/dependencytree/CL-TRE-SQL-001.md) | [openapi.yaml](docs/api/openapi.yaml) |
-| `FR-401` | 단일 논문 완결형 5축 저자 관점 추출 | `v1.0/v1.2/v2.0` | **초록 Baseline 완료** (`WireMock` 검증) | `CL-LNS-DOM-001~005`, `CL-LNS-APP-001~002`, `CL-LNS-AOU-001~002`, `CL-LNS-AIN-001~003`, `CL-LNS-CMP-001` | [lens-v1.0.json](backend/src/main/resources/prompts/lens-v1.0.json) · [개발 일지 03](docs/devlog/2026-12-23-03-v1-core-features-and-baseline.md) |
+| `FR-401` | 단일 논문 완결형 5축 저자 관점 추출 | `v1.0/Stage A/v1.2/v2.0` | **초록 Baseline + 무결성 가드 완료** (`RETRACTED`/`PREPRINT` 차단) | `CL-LNS-DOM-001~005`, `CL-LNS-APP-001~002`, `CL-LNS-AOU-001~002`, `CL-LNS-AIN-001~003`, `CL-LNS-CMP-001` | [개발 일지 05](docs/devlog/2026-12-23-05-stage-a-domain-profiles-peer-review.md) |
 | `FR-402` | 문장 ID 기반 원문 근거 검증 및 신뢰도 배지 | `v1.2` | **DDL·API·프롬프트 완료** | [`CL-LNS-SQL-001`](docs/code-map/modules/lens/CL-LNS-SQL-001.md) | [lens-v1.0.json](backend/src/main/resources/prompts/lens-v1.0.json) |
 | `FR-501` | 외부 소스 중앙 Rate Limit·배치 병합·예산 통제 | `v1.1` | 환경·설계 확정 | - | [.env.example](.env.example) · [ADR-002](docs/adr/002-academic-api-acl-batch-and-idempotent-ingestion.md) |
 | `FR-502` | 중복 분석 방지(Short-Lock+Lease)·비동기 상태 관리 | `v1.1~v1.2` | **DDL·API 계약 완료** | [`CL-JOB-SQL-001`](docs/code-map/modules/analysisjob/CL-JOB-SQL-001.md) | [openapi.yaml](docs/api/openapi.yaml) |
@@ -61,15 +61,17 @@
 | ID | 검증 영역 | Before → After 요약 | 대상 버전 | 상태 |
 | --- | --- | --- | --- | --- |
 | `EXP-01` | 다중 조건 필터 검색 | `ILIKE`·`OFFSET` → `GIN(pg_trgm/tsvector)` + 복합/부분 인덱스 + Keyset | `v1.0`→`v1.1` | **`v1.0` Baseline 실측 완료** (`2.202ms → 0.322ms`, `-85.4%`) |
+| `EXP-01B` | 동료심사 Partial Index | 전체 인덱스 → `WHERE review_status IN ('VERIFIED_HIGH','PEER_REVIEWED')` | `Stage A` | **실측 완료** (FTS `-53.6%`, B-Tree `-50.0%`, `shared hit 556→253`) |
 | `EXP-02` | 필터 프리셋 Dry-Run | 매 요청 정밀 `COUNT(*)` → Filter AST + 해시 캐시 + `statement_timeout` + 상한/근사 집계 | `v1.1` | 설계 완료 |
 | `EXP-03` | 인용 의존성 트리 | 앱 재귀 N+1 → `WITH RECURSIVE ... CYCLE` + `LATERAL` + 양방향 커버링 인덱스 + Redis | `v1.1` | 설계 완료 |
 | `EXP-04` | 동시성·콜드스타트 | 기본 설정 → HikariCP · Cloud Run 동시성 튜닝 (`k6` Ramp-up/Spike) | `v2.0` | 설계 완료 |
 | `EXP-05` | AI 추천·저자 관점 | 동기 LLM 직결 → 질문 캐시 + JSON Schema + 폴백 + Outbox 배치 (`prompt_version`) | `v1.0`→`v1.2` | 설계 완료 |
-| `EXP-06` | 대량 데이터 적재 | 단건 `INSERT`/API → Batch API + JDBC Batch/`COPY` + 멱등 Upsert (중복 0건) | `v1.0`→`v1.1` | **`v1.0` Baseline 실측 완료** (`243ms vs 393ms`, `replay_dupes=0`, 병목 식별) |
+| `EXP-06` | 대량 데이터 적재 | 동등 단건 `INSERT` → 다중 행 `INSERT ... RETURNING` + 멱등 Upsert | `v1.0`→`Stage A` | **실측 완료** (`721ms → 186ms`, **3.88×**, `replay_dupes=0`) |
+| `EXP-07` | 하이브리드 의미 검색 | `tsvector` 단독 → `pgvector`(`Gemini Embedding 2`) + `tsvector` RRF | `v2.0` | 설계 완료 |
 
 ---
 
-## 5. 아키텍처 의사결정 기록 (`ADR-001` ~ `ADR-006`)
+## 5. 아키텍처 의사결정 기록 (`ADR-001` ~ `ADR-008`)
 
 | ADR | 제목 | 상태 | 전환 임계점 요약 |
 | --- | --- | --- | --- |
@@ -79,10 +81,23 @@
 | [ADR-004](docs/adr/004-short-lock-lease-and-budget-guard.md) | Short-Lock + DB Lease · 일 \$0.95 예산 가드 · 스탬피드 방어 | `Accepted` | 다중 리전/샤딩 분리 또는 비용 임계 초과 시 재검토 |
 | [ADR-005](docs/adr/005-sentence-anchor-evidence-verification.md) | 문장 ID 앵커링 + 정규화 매칭($\ge 0.90$) 근거 검증 · OA 준수 | `Accepted` | 다국어/수식 논문 확대 시 Nougat/Marker FastAPI 분리 |
 | [ADR-006](docs/adr/006-filter-ast-and-dryrun-precision-tradeoff.md) | 화이트리스트 Filter AST 및 Dry-Run 정밀도 vs 지연 트레이드오프 | `Accepted` | 50만 편+ 패싯 집계 `p95 > 200ms` 시 MV/OpenSearch 검토 |
+| [ADR-007](docs/adr/007-hub-and-spoke-domain-enrichment-and-local-catalogs.md) | Hub-and-Spoke 분야별 보강 및 로컬 권위 사전 채택 | `Accepted` | 일 보강 5만 건+·배치 30분+ 시 `dblp.xml.gz`/S3 스냅샷 전환 |
+| [ADR-008](docs/adr/008-soft-classification-peer-review-and-partial-index.md) | 프리프린트 Soft Classification · 다중 신호 동료심사 · Partial Index | `Accepted` | 프리프린트 70%+ 쓰기 부하 시 상태별 파티셔닝 검토 |
 
 ---
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
+
+### [2026-12-23 (10차)] Stage A 완료 — 분야 프로파일 · 동료심사 판정 엔진 · `V5` Partial Index · 다중 행 Bulk Upsert (`F-10`·`F-12` 해결)
+- **무엇을 왜 했는가:** 분야별 DB 선택과 동료심사 검증 요구를 학술 API 6대 함정(`primary_location` 오판, `is_retracted` EoC 과분류, `paratext`/워크숍 혼재, `FWCI` 부재, 어휘 불일치, 트리 단절) 조사로 발전시켜 `SRS v0.4` · `ADR-007~008` · `OpenAPI 0.4.0` · Flyway `V5` · `PeerReviewStatusClassifier` · 로컬 사전(`Retraction Watch`, `DOAJ`, `ICORE`) · `lens` 무결성 가드 · UI를 구현하고, `F-10`(다중 행 `INSERT ... RETURNING`) 및 `F-12`(`PaperLensUnitTest`)를 해소함.
+- **최종 검증 결과 (7대 Zero-Trust 감사 통과):**
+  - Backend (`Gradle 8.11.1`, 경고 `0건`): **40/40 통과** (`ArchUnit` `10/10`, 단일 `app.jar` `67,823,730 B`, `Swap: 0B`)
+  - Frontend (`Node v26.15.1`): `typecheck` · `lint` · `vitest` **4 files / 7 tests (`903ms`)** · `vite build` (`154.94 kB / gzip 50.55 kB`)
+  - `EXP-01B` (10,000편 실 PostgreSQL 16): `full_fts 1.80MB → partial_fts 0.84MB (-53.6%)`, `full_btree 0.84MB → partial_btree 0.42MB (-50.0%)`, `shared hit 556 → 253 (-54.5%)`, `Execution 1.685 → 0.536 ms (-68.2%)`
+  - `EXP-06` (동등 1,000편+별칭+간선): `721ms → 186ms` (**3.88×**, `5,376.3 rows/s`, `replay_dupes=0`)
+  - 거버넌스·보안: `validate_code_rules.py --strict` · `--check` (`84/84`, 위반 `0건`), H2/시크릿/TS `any` `0건`, `RETRACTED`/`PREPRINT` LLM 호출 `0회`
+- **상세 문서:** [EXP-01B/06 리포트](docs/benchmarks/2026-12-23-02-exp01b-exp06-stage-a.md) · [개발 일지 05](docs/devlog/2026-12-23-05-stage-a-domain-profiles-peer-review.md)
+- **다음 작업:** Stage B (`v1.1`: `FR-201~203`, `FR-301~302` 철회/우려 오염 경고 트리, `FR-501` Redis Rate Limit + DBLP Spoke)
 
 ### [2026-12-23 (9차)] IDE(JDT) Null Analysis 비활성화
 - **무엇을 왜 했는가 (`NFR-06`):** VS Code Java 확장의 "null 분석 활성화" 알림에 대해, 자체 코드에 null 어노테이션이 0건이고 라이브러리(Spring `@Nullable`·JSpecify) 때문에 뜬 알림이라 활성화 시 경고 노이즈만 커진다고 판단해 비활성화함.

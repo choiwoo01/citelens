@@ -37,7 +37,7 @@ pattern: Model
 - **요구사항:** `FR-301`, `FR-302`
 
 ### 정방향 의존 문서 (`depends_on`)
-- [`CL-PPR-MDL-001`](../paper/CL-PPR-MDL-001.md) — 논문 검색·요약 응답 및 정렬/학회 등급 도메인 타입 정의 (`paper/model`, `code_import`)
+- [`CL-PPR-MDL-001`](../paper/CL-PPR-MDL-001.md) — 논문 검색·요약 응답, 분야 프로파일, 동료심사 신뢰 등급 도메인 타입 정의 (`paper/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - 없음 (진입점 또는 리프 컴포넌트)

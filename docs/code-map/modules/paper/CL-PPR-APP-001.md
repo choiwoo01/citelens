@@ -34,15 +34,15 @@ pattern: UseCaseHandler
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-APP-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/paper/application/service/SearchPapersQueryHandler.java`](../../../../backend/src/main/java/com/citelens/paper/application/service/SearchPapersQueryHandler.java) (`55줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/paper/application/service/SearchPapersQueryHandler.java`](../../../../backend/src/main/java/com/citelens/paper/application/service/SearchPapersQueryHandler.java) (`56줄`, `java`)
 - **Bounded Context / Layer:** `paper` / `application`
 - **요구사항:** `FR-101`, `NFR-01`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-PPR-DOM-007`](CL-PPR-DOM-007.md) — 논문 검색 정렬 기준 열거형 (`paper/domain`, `code_import`)
 - [`CL-PPR-DOM-008`](CL-PPR-DOM-008.md) — Base64 URL-safe Keyset 커서 인코딩·디코딩 불변 값 객체 (`paper/domain`, `code_import`)
-- [`CL-PPR-DOM-009`](CL-PPR-DOM-009.md) — 논문 고급 필터 검색 조건 불변 record 및 범위 불변식 검증 (`paper/domain`, `code_import`)
-- [`CL-PPR-DOM-010`](CL-PPR-DOM-010.md) — 논문 검색 결과 요약 읽기 모델 불변 record (`paper/domain`, `code_import`)
+- [`CL-PPR-DOM-009`](CL-PPR-DOM-009.md) — 논문 고급 필터·분야 프로파일·동료심사 신뢰 조건 불변 record (`paper/domain`, `code_import`)
+- [`CL-PPR-DOM-010`](CL-PPR-DOM-010.md) — 논문 검색 결과 요약 읽기 모델 불변 record (동료심사·FWCI·Topics 포함) (`paper/domain`, `code_import`)
 - [`CL-PPR-PIN-001`](CL-PPR-PIN-001.md) — 고급 필터 및 Keyset 페이징 논문 검색 유스케이스 포트 (`paper/port-in`, `code_import`)
 - [`CL-PPR-POU-001`](CL-PPR-POU-001.md) — 논문 검색 SQL 조회 아웃바운드 포트(CQRS Read Port) (`paper/port-out`, `code_import`)
 

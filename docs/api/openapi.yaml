@@ -1,9 +1,10 @@
 openapi: 3.1.0
 info:
   title: CiteLens API
-  version: 0.3.0-phase0
+  version: 0.4.0-stage-a
   description: >
-    논문 의존성 트리 및 저자 관점 분석 플랫폼(CiteLens) Phase 0 동결 REST API 계약.
+    논문 의존성 트리 및 저자 관점 분석 플랫폼(CiteLens) v0.4 REST API 계약.
+    분야 프로파일·동료심사 다중 신호 검증·철회/우려 전파 경고 필드를 포함하며,
     모든 오류 응답은 RFC 7807 (application/problem+json) 규격을 따른다.
 servers:
   - url: http://localhost:8080
@@ -71,6 +72,32 @@ paths:
         - name: minCitations
           in: query
           schema: { type: integer, minimum: 0 }
+        - name: domainProfile
+          in: query
+          schema: { $ref: "#/components/schemas/DomainProfile" }
+        - name: peerReviewedOnly
+          in: query
+          schema: { type: boolean, default: true }
+        - name: excludeRetracted
+          in: query
+          schema: { type: boolean, default: true }
+        - name: documentTypes
+          in: query
+          schema:
+            type: array
+            items: { $ref: "#/components/schemas/DocumentType" }
+          style: form
+          explode: false
+        - name: minFwci
+          in: query
+          schema: { type: number, minimum: 0 }
+        - name: topics
+          in: query
+          schema:
+            type: array
+            items: { type: string }
+          style: form
+          explode: false
         - name: sortBy
           in: query
           schema: { $ref: "#/components/schemas/PaperSortBy", default: CITATION_ACCELERATION }
@@ -246,13 +273,25 @@ components:
         errorCode: { type: string }
         traceId: { type: string }
 
+    DomainProfile:
+      type: string
+      enum: [CS_AI, BIOMED_HEALTH, GENERAL]
+
+    DocumentType:
+      type: string
+      enum: [RESEARCH_ARTICLE, CONFERENCE_MAIN, SURVEY_REVIEW, WORKSHOP, PREPRINT, EXCLUDED_NOISE]
+
+    ReviewStatus:
+      type: string
+      enum: [VERIFIED_HIGH, PEER_REVIEWED, CONCERN_FLAGGED, PREPRINT, RETRACTED, EXCLUDED_NOISE]
+
     VenueTier:
       type: string
       enum: [TOP_CONF, TOP_JOURNAL, OTHER_VENUE, PREPRINT_ONLY]
 
     PaperSortBy:
       type: string
-      enum: [CITATION_COUNT, INFLUENTIAL_CITATIONS, CITATION_ACCELERATION, PUBLISHED_DATE]
+      enum: [CITATION_COUNT, INFLUENTIAL_CITATIONS, CITATION_ACCELERATION, PUBLISHED_DATE, FWCI]
 
     PresetType:
       type: string
@@ -264,13 +303,22 @@ components:
 
     PaperSummary:
       type: object
-      required: [paperId, title, publishedYear, venueTier, hasCode, citationCount, influentialCitations, citationAcceleration]
+      required: [paperId, title, publishedYear, venueTier, domainProfile, documentType, reviewStatus, hasCode, citationCount, influentialCitations, citationAcceleration]
       properties:
         paperId: { type: integer, format: int64 }
         title: { type: string }
         publishedYear: { type: integer }
         venueRaw: { type: ["string", "null"] }
         venueTier: { $ref: "#/components/schemas/VenueTier" }
+        domainProfile: { $ref: "#/components/schemas/DomainProfile" }
+        documentType: { $ref: "#/components/schemas/DocumentType" }
+        reviewStatus: { $ref: "#/components/schemas/ReviewStatus" }
+        fwci: { type: ["number", "null"] }
+        citedByPercentile: { type: ["integer", "null"] }
+        topics:
+          type: array
+          items: { type: string }
+        retractionReason: { type: ["string", "null"] }
         categories:
           type: array
           items: { type: string }
@@ -296,6 +344,8 @@ components:
       required: [question]
       properties:
         question: { type: string, minLength: 2, maxLength: 500 }
+        domainProfile: { $ref: "#/components/schemas/DomainProfile", default: CS_AI }
+        peerReviewedOnly: { type: boolean, default: true }
 
     RelaxationEvent:
       type: object
@@ -337,12 +387,14 @@ components:
 
     FilterPresetPreview:
       type: object
-      required: [presetType, rationale, criteria, estimatedCount, countMode, cacheHit, fallbackBroadened, yearlyDistribution, samplePapers, relaxationHistory]
+      required: [presetType, rationale, criteria, estimatedCount, excludedPreprintCount, excludedRetractedCount, countMode, cacheHit, fallbackBroadened, yearlyDistribution, samplePapers, relaxationHistory]
       properties:
         presetType: { $ref: "#/components/schemas/PresetType" }
         rationale: { type: string }
         criteria: { $ref: "#/components/schemas/FilterPresetCriteria" }
         estimatedCount: { type: integer, minimum: 0 }
+        excludedPreprintCount: { type: integer, minimum: 0 }
+        excludedRetractedCount: { type: integer, minimum: 0 }
         countMode: { $ref: "#/components/schemas/CountMode" }
         cacheHit: { type: boolean }
         fallbackBroadened: { type: boolean }
@@ -371,23 +423,29 @@ components:
 
     TreeMeta:
       type: object
-      required: [requestedHops, maxNodes, totalNodes, cycleRemovedCount, partialGraph, cacheHit]
+      required: [requestedHops, maxNodes, totalNodes, cycleRemovedCount, retractedAncestorCount, concernAncestorCount, preprintAncestorCount, partialGraph, cacheHit]
       properties:
         requestedHops: { type: integer }
         maxNodes: { type: integer }
         totalNodes: { type: integer }
         cycleRemovedCount: { type: integer }
+        retractedAncestorCount: { type: integer, minimum: 0 }
+        concernAncestorCount: { type: integer, minimum: 0 }
+        preprintAncestorCount: { type: integer, minimum: 0 }
         partialGraph: { type: boolean }
         cacheHit: { type: boolean }
 
     TreeNode:
       type: object
-      required: [paperId, title, publishedYear, venueTier, depth, readingOrderRank, hasCode, influentialCitations]
+      required: [paperId, title, publishedYear, venueTier, reviewStatus, documentType, depth, readingOrderRank, hasCode, influentialCitations]
       properties:
         paperId: { type: integer, format: int64 }
         title: { type: string }
         publishedYear: { type: integer }
         venueTier: { $ref: "#/components/schemas/VenueTier" }
+        reviewStatus: { $ref: "#/components/schemas/ReviewStatus" }
+        documentType: { $ref: "#/components/schemas/DocumentType" }
+        fwci: { type: ["number", "null"] }
         depth: { type: integer, minimum: 0, maximum: 3 }
         readingOrderRank: { type: integer, minimum: 1 }
         hasCode: { type: boolean }

@@ -32,7 +32,7 @@ pattern: Model
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-MDL-001`
-- **소스 파일:** [`frontend/src/features/paper/model/paperTypes.ts`](../../../../frontend/src/features/paper/model/paperTypes.ts) (`38줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/paper/model/paperTypes.ts`](../../../../frontend/src/features/paper/model/paperTypes.ts) (`64줄`, `ts`)
 - **Bounded Context / Layer:** `paper` / `model`
 - **요구사항:** `FR-101`
 
@@ -40,9 +40,9 @@ pattern: Model
 - 없음 (`none`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-PPR-API-001`](CL-PPR-API-001.md) — 고급 필터 및 Keyset 페이징 논문 검색 REST 클라이언트 (`paper/api`)
-- [`CL-PPR-CMP-001`](CL-PPR-CMP-001.md) — 고급 필터 검색바·논문 목록·Keyset 더보기 UI 패널 (`paper/components`)
-- [`CL-PPR-HOK-001`](CL-PPR-HOK-001.md) — 고급 필터 검색 및 Keyset 추가 로드 상태 관리 React 훅 (`paper/hooks`)
+- [`CL-PPR-API-001`](CL-PPR-API-001.md) — 고급 필터·분야 프로파일·동료심사·Keyset 페이징 논문 검색 REST 클라이언트 (`paper/api`)
+- [`CL-PPR-CMP-001`](CL-PPR-CMP-001.md) — 분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지 목록 UI 패널 (`paper/components`)
+- [`CL-PPR-HOK-001`](CL-PPR-HOK-001.md) — 분야 프로파일·동료심사 기본 ON 필터 및 Keyset 추가 로드 상태 관리 훅 (`paper/hooks`)
 - [`CL-TRE-MDL-001`](../dependencytree/CL-TRE-MDL-001.md) — 선행 의존성 트리 DAG 노드·간선·메타 타입 정의 (`dependencytree/model`)
 
 ### 크로스스택 / 공유 리소스 연관 문서

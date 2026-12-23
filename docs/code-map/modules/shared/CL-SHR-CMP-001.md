@@ -38,7 +38,7 @@ pattern: PresentationalComponent
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-LNS-CMP-001`](../lens/CL-LNS-CMP-001.md) — 5축 저자 관점 카드 및 신뢰도 배지 표시 컴포넌트 (`lens/components`, `code_import`)
-- [`CL-PPR-CMP-001`](../paper/CL-PPR-CMP-001.md) — 고급 필터 검색바·논문 목록·Keyset 더보기 UI 패널 (`paper/components`, `code_import`)
+- [`CL-PPR-CMP-001`](../paper/CL-PPR-CMP-001.md) — 분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지 목록 UI 패널 (`paper/components`, `code_import`)
 - [`CL-SHR-HOK-001`](CL-SHR-HOK-001.md) — 시스템 메타 정보 조회 상태(loading/data/error) 관리 React 훅 (`shared/hooks`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)

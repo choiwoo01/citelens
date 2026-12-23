@@ -8,9 +8,9 @@ describe('PaperSearchPanel', () => {
     vi.restoreAllMocks();
   });
 
-  it('submits filter search and selects a paper item', async () => {
+  it('defaults to CS_AI with peerReviewedOnly=true and renders trust badge and FWCI', async () => {
     const onSelect = vi.fn();
-    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
       new Response(
         JSON.stringify({
           items: [
@@ -20,6 +20,13 @@ describe('PaperSearchPanel', () => {
               publishedYear: 2017,
               venueRaw: 'NeurIPS',
               venueTier: 'TOP_CONF',
+              domainProfile: 'CS_AI',
+              documentType: 'CONFERENCE_MAIN',
+              reviewStatus: 'VERIFIED_HIGH',
+              fwci: 12.5,
+              citedByPercentile: 99,
+              topics: ['Transformers'],
+              retractionReason: null,
               categories: ['cs.CL'],
               hasCode: true,
               primaryRepoUrl: 'https://github.com/example/transformer',
@@ -42,8 +49,31 @@ describe('PaperSearchPanel', () => {
 
     await waitFor(() => {
       expect(screen.getByText('Attention Is All You Need')).toBeTruthy();
+      expect(screen.getByText('최상위 검증')).toBeTruthy();
+      expect(screen.getByText(/FWCI 12\.50/)).toBeTruthy();
     });
+    const calledUrl = String(fetchSpy.mock.calls[0]?.[0] ?? '');
+    expect(calledUrl).toContain('peerReviewedOnly=true');
+    expect(calledUrl).toContain('domainProfile=CS_AI');
+    expect(calledUrl).toContain('sortBy=FWCI');
+
     fireEvent.click(screen.getByText('Attention Is All You Need'));
     expect(onSelect).toHaveBeenCalledWith(101);
+  });
+
+  it('allows toggling off strict peer-review filter', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(JSON.stringify({ items: [], nextCursor: null, hasNext: false }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    );
+
+    render(<PaperSearchPanel selectedPaperId={null} onSelectPaper={vi.fn()} />);
+    fireEvent.click(screen.getByLabelText('동료심사 논문만 보기'));
+    fireEvent.click(screen.getByRole('button', { name: '검색' }));
+
+    await waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(1));
+    expect(String(fetchSpy.mock.calls[0]?.[0] ?? '')).toContain('peerReviewedOnly=false');
   });
 });

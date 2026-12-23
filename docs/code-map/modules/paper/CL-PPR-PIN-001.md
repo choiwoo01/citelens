@@ -39,11 +39,11 @@ pattern: InboundPort
 - **요구사항:** `FR-101`, `NFR-01`
 
 ### 정방향 의존 문서 (`depends_on`)
-- [`CL-PPR-DOM-009`](CL-PPR-DOM-009.md) — 논문 고급 필터 검색 조건 불변 record 및 범위 불변식 검증 (`paper/domain`, `code_import`)
-- [`CL-PPR-DOM-010`](CL-PPR-DOM-010.md) — 논문 검색 결과 요약 읽기 모델 불변 record (`paper/domain`, `code_import`)
+- [`CL-PPR-DOM-009`](CL-PPR-DOM-009.md) — 논문 고급 필터·분야 프로파일·동료심사 신뢰 조건 불변 record (`paper/domain`, `code_import`)
+- [`CL-PPR-DOM-010`](CL-PPR-DOM-010.md) — 논문 검색 결과 요약 읽기 모델 불변 record (동료심사·FWCI·Topics 포함) (`paper/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-PPR-AIN-002`](CL-PPR-AIN-002.md) — 고급 필터·Keyset 페이징 논문 검색 REST 컨트롤러 (`paper/adapter-in`)
+- [`CL-PPR-AIN-002`](CL-PPR-AIN-002.md) — 고급 필터·분야 프로파일·동료심사·Keyset 페이징 논문 검색 REST 컨트롤러 (`paper/adapter-in`)
 - [`CL-PPR-APP-001`](CL-PPR-APP-001.md) — 고급 필터 검색 및 limit+1 Keyset 커서 생성 유스케이스 핸들러 (`paper/application`)
 
 ### 크로스스택 / 공유 리소스 연관 문서

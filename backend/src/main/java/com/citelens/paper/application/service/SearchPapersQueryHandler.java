@@ -50,6 +50,7 @@ public class SearchPapersQueryHandler implements SearchPapersUseCase {
             case PUBLISHED_DATE -> item.publishedDate() != null
                     ? item.publishedDate().toString()
                     : "1900-01-01";
+            case FWCI -> item.fwci() != null ? item.fwci().toPlainString() : "-1.0";
         };
     }
 }

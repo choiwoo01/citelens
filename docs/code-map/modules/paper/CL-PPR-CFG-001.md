@@ -34,14 +34,15 @@ pattern: BeanConfig
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-CFG-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/paper/config/PaperDomainConfig.java`](../../../../backend/src/main/java/com/citelens/paper/config/PaperDomainConfig.java) (`71줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/paper/config/PaperDomainConfig.java`](../../../../backend/src/main/java/com/citelens/paper/config/PaperDomainConfig.java) (`91줄`, `java`)
 - **Bounded Context / Layer:** `paper` / `config`
 - **요구사항:** `FR-101`, `FR-102`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-PPR-DOM-004`](CL-PPR-DOM-004.md) — 학회·저널 등급(TOP_CONF, TOP_JOURNAL, OTHER_VENUE, PREPRINT_ONLY) 열거형 (`paper/domain`, `code_import`)
-- [`CL-PPR-DOM-005`](CL-PPR-DOM-005.md) — 학회·저널 별칭 사전 기반 VenueTier 분류 정책 (`paper/domain`, `code_import`)
+- [`CL-PPR-DOM-005`](CL-PPR-DOM-005.md) — 학회·저널 별칭 사전 기반 VenueTier, ICORE 랭크, 워크숍 판별 정책 (`paper/domain`, `code_import`)
 - [`CL-PPR-DOM-006`](CL-PPR-DOM-006.md) — 라플라스 스무딩 기반 최근 피인용 가속도 계산기 (`paper/domain`, `code_import`)
+- [`CL-PPR-DOM-017`](CL-PPR-DOM-017.md) — 다중 신호(locations 전수·RetractionWatch·DOAJ·CWTS·DBLP) 기반 동료심사 및 문서유형 판정기 (`paper/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - 없음 (진입점 또는 리프 컴포넌트)

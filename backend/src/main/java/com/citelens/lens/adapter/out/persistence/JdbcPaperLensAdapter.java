@@ -6,7 +6,7 @@
  * @citelens-role: paper_lenses JSONB 및 analysis_jobs 완료 레코드 영속·조회 어댑터
  * @citelens-reqs: FR-401, FR-502, NFR-03
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-AOU-001.md
- * @citelens-depends-on: CL-LNS-DOM-001, CL-LNS-DOM-003, CL-LNS-DOM-004, CL-LNS-DOM-005, CL-LNS-PIN-002, CL-LNS-POU-001, CL-LNS-POU-002, CL-SHR-DOM-001
+ * @citelens-depends-on: CL-LNS-DOM-001, CL-LNS-DOM-003, CL-LNS-DOM-004, CL-LNS-DOM-005, CL-LNS-PIN-002, CL-LNS-POU-001, CL-LNS-POU-002, CL-PPR-DOM-014, CL-SHR-DOM-001
  * @citelens-db-tables: paper_lenses, papers, analysis_jobs
  */
 package com.citelens.lens.adapter.out.persistence;
@@ -18,6 +18,7 @@ import com.citelens.lens.domain.LensAxisType;
 import com.citelens.lens.domain.PaperAbstractSnapshot;
 import com.citelens.lens.domain.PaperLens;
 import com.citelens.lens.domain.PromptVersion;
+import com.citelens.paper.domain.ReviewStatus;
 import com.citelens.shared.domain.PaperId;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -48,14 +49,15 @@ public class JdbcPaperLensAdapter implements PaperLensRepositoryPort, LensPaperS
     @Override
     public Optional<PaperAbstractSnapshot> findAbstract(PaperId paperId) {
         return jdbcClient.sql("""
-                SELECT id, title, abstract_text FROM papers
+                SELECT id, title, abstract_text, review_status FROM papers
                 WHERE id = :paperId AND merged_into_id IS NULL AND abstract_text IS NOT NULL AND btrim(abstract_text) <> ''
                 """)
                 .param("paperId", paperId.value())
                 .query((rs, rn) -> new PaperAbstractSnapshot(
                         new PaperId(rs.getLong("id")),
                         rs.getString("title"),
-                        rs.getString("abstract_text")
+                        rs.getString("abstract_text"),
+                        ReviewStatus.valueOf(rs.getString("review_status"))
                 ))
                 .optional();
     }

@@ -34,11 +34,12 @@ pattern: ValueObject
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-DOM-005`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/domain/PaperAbstractSnapshot.java`](../../../../backend/src/main/java/com/citelens/lens/domain/PaperAbstractSnapshot.java) (`26줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/domain/PaperAbstractSnapshot.java`](../../../../backend/src/main/java/com/citelens/lens/domain/PaperAbstractSnapshot.java) (`33줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `domain`
-- **요구사항:** `FR-401`
+- **요구사항:** `FR-401`, `NFR-04`
 
 ### 정방향 의존 문서 (`depends_on`)
+- [`CL-PPR-DOM-014`](../paper/CL-PPR-DOM-014.md) — 동료심사 및 사후 철회 신뢰성 등급 상태 열거형 (`paper/domain`, `code_import`)
 - [`CL-SHR-DOM-001`](../shared/CL-SHR-DOM-001.md) — 정규화 논문 식별자(양수 long) 불변 값 객체 (`shared/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
@@ -52,5 +53,5 @@ pattern: ValueObject
 - 없음
 
 ### 연관 테스트 파일
-- 자동 매칭된 테스트 파일 없음
+- [`backend/src/test/java/com/citelens/lens/domain/PaperLensUnitTest.java`](../../../../backend/src/test/java/com/citelens/lens/domain/PaperLensUnitTest.java)
 <!-- AUTO-INDEX:END -->

@@ -34,15 +34,15 @@ pattern: ResponseDtoRecord
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-AIN-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/paper/adapter/in/web/PaperSearchResponseDto.java`](../../../../backend/src/main/java/com/citelens/paper/adapter/in/web/PaperSearchResponseDto.java) (`57줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/paper/adapter/in/web/PaperSearchResponseDto.java`](../../../../backend/src/main/java/com/citelens/paper/adapter/in/web/PaperSearchResponseDto.java) (`71줄`, `java`)
 - **Bounded Context / Layer:** `paper` / `adapter-in`
 - **요구사항:** `FR-101`
 
 ### 정방향 의존 문서 (`depends_on`)
-- [`CL-PPR-DOM-010`](CL-PPR-DOM-010.md) — 논문 검색 결과 요약 읽기 모델 불변 record (`paper/domain`, `code_import`)
+- [`CL-PPR-DOM-010`](CL-PPR-DOM-010.md) — 논문 검색 결과 요약 읽기 모델 불변 record (동료심사·FWCI·Topics 포함) (`paper/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-PPR-AIN-002`](CL-PPR-AIN-002.md) — 고급 필터·Keyset 페이징 논문 검색 REST 컨트롤러 (`paper/adapter-in`)
+- [`CL-PPR-AIN-002`](CL-PPR-AIN-002.md) — 고급 필터·분야 프로파일·동료심사·Keyset 페이징 논문 검색 REST 컨트롤러 (`paper/adapter-in`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

@@ -34,13 +34,13 @@ pattern: UseCaseHandler
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-APP-002`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/application/service/ExtractAbstractLensHandler.java`](../../../../backend/src/main/java/com/citelens/lens/application/service/ExtractAbstractLensHandler.java) (`71줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/application/service/ExtractAbstractLensHandler.java`](../../../../backend/src/main/java/com/citelens/lens/application/service/ExtractAbstractLensHandler.java) (`79줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `application`
 - **요구사항:** `FR-401`, `FR-502`, `NFR-03`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-LNS-DOM-004`](CL-LNS-DOM-004.md) — 5축 저자 관점 분석 결과 불변 도메인 모델 (`lens/domain`, `code_import`)
-- [`CL-LNS-DOM-005`](CL-LNS-DOM-005.md) — 초록 기반 관점 추출용 논문 입력 스냅샷 record (`lens/domain`, `code_import`)
+- [`CL-LNS-DOM-005`](CL-LNS-DOM-005.md) — 초록 기반 관점 추출용 논문 입력 스냅샷 record (동료심사 상태 포함) (`lens/domain`, `code_import`)
 - [`CL-LNS-PIN-002`](CL-LNS-PIN-002.md) — 초록 기반 5축 저자 관점 추출 작업 실행(v1.0 동기 Baseline) 유스케이스 포트 (`lens/port-in`, `code_import`)
 - [`CL-LNS-POU-001`](CL-LNS-POU-001.md) — 저자 관점 및 완료 작업 레코드 영속화 포트 (`lens/port-out`, `code_import`)
 - [`CL-LNS-POU-002`](CL-LNS-POU-002.md) — 관점 추출용 논문 초록 스냅샷 조회 포트 (`lens/port-out`, `code_import`)

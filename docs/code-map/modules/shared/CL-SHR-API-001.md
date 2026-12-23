@@ -43,7 +43,7 @@ pattern: ApiClient
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-LNS-API-001`](../lens/CL-LNS-API-001.md) — 5축 저자 관점 조회 및 초록 기반 분석 실행 REST 클라이언트 (`lens/api`)
-- [`CL-PPR-API-001`](../paper/CL-PPR-API-001.md) — 고급 필터 및 Keyset 페이징 논문 검색 REST 클라이언트 (`paper/api`)
+- [`CL-PPR-API-001`](../paper/CL-PPR-API-001.md) — 고급 필터·분야 프로파일·동료심사·Keyset 페이징 논문 검색 REST 클라이언트 (`paper/api`)
 - [`CL-SHR-HOK-001`](CL-SHR-HOK-001.md) — 시스템 메타 정보 조회 상태(loading/data/error) 관리 React 훅 (`shared/hooks`)
 
 ### 크로스스택 / 공유 리소스 연관 문서

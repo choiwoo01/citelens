@@ -34,7 +34,7 @@ pattern: DomainPolicy
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-DOM-005`
-- **소스 파일:** [`backend/src/main/java/com/citelens/paper/domain/VenueClassifier.java`](../../../../backend/src/main/java/com/citelens/paper/domain/VenueClassifier.java) (`48줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/paper/domain/VenueClassifier.java`](../../../../backend/src/main/java/com/citelens/paper/domain/VenueClassifier.java) (`91줄`, `java`)
 - **Bounded Context / Layer:** `paper` / `domain`
 - **요구사항:** `FR-101`, `FR-102`
 
@@ -42,7 +42,7 @@ pattern: DomainPolicy
 - [`CL-PPR-DOM-004`](CL-PPR-DOM-004.md) — 학회·저널 등급(TOP_CONF, TOP_JOURNAL, OTHER_VENUE, PREPRINT_ONLY) 열거형 (`paper/domain`, `declared`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-ING-AOU-002`](../ingestion/CL-ING-AOU-002.md) — OpenAlex 파이프 배치 조회 및 예산 가드 기반 정규화 변환 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-004`](../ingestion/CL-ING-AOU-004.md) — OpenAlex Work JSON 전체 locations 순회·FWCI·Topics·동료심사 신호 매퍼 (`ingestion/adapter-out`)
 - [`CL-PPR-CFG-001`](CL-PPR-CFG-001.md) — venue-dictionary.json 로드 및 paper 도메인 정책 빈 조립 (`paper/config`)
 
 ### 크로스스택 / 공유 리소스 연관 문서

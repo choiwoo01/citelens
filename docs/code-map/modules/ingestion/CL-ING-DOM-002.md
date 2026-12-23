@@ -43,7 +43,7 @@ pattern: DomainGuard
 - [`CL-SHR-DOM-003`](../shared/CL-SHR-DOM-003.md) — ErrorCode를 보유하는 도메인 공통 런타임 예외 (`shared/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-ING-AOU-002`](CL-ING-AOU-002.md) — OpenAlex 파이프 배치 조회 및 예산 가드 기반 정규화 변환 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-002`](CL-ING-AOU-002.md) — OpenAlex 파이프 배치 조회 및 예산 가드 기반 정규화 어댑터 (`ingestion/adapter-out`)
 - [`CL-ING-CFG-001`](CL-ING-CFG-001.md) — 학술 API RestClient 타임아웃 설정 및 일일 예산 추적기 빈 등록 (`ingestion/config`)
 
 ### 크로스스택 / 공유 리소스 연관 문서

@@ -21,7 +21,7 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
-    void appliesAllPhase0MigrationsAndRequiredIndexes() {
+    void appliesAllMigrationsIncludingV5AndRequiredIndexes() {
         Integer pgTrgm = jdbcClient.sql("SELECT COUNT(*) FROM pg_extension WHERE extname = 'pg_trgm'")
                 .query(Integer.class)
                 .single();
@@ -40,6 +40,24 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
                 "outbox_events"
         );
 
+        List<String> columns = jdbcClient.sql(
+                        "SELECT column_name FROM information_schema.columns WHERE table_name = 'papers'")
+                .query(String.class)
+                .list();
+        assertThat(columns).contains(
+                "domain_profile",
+                "primary_field",
+                "primary_subfield",
+                "topics",
+                "document_type",
+                "review_status",
+                "retraction_reason",
+                "retraction_notice_doi",
+                "fwci",
+                "cited_by_percentile",
+                "trust_signals"
+        );
+
         List<String> indexes = jdbcClient.sql(
                         "SELECT indexname FROM pg_indexes WHERE schemaname = 'public' ORDER BY indexname")
                 .query(String.class)
@@ -50,6 +68,11 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
                 "idx_papers_categories",
                 "idx_papers_active_tier_year_accel",
                 "idx_papers_active_has_code",
+                "idx_papers_topics",
+                "idx_papers_peer_reviewed_profile_fwci",
+                "idx_papers_peer_reviewed_tier_accel",
+                "idx_papers_peer_reviewed_fts",
+                "idx_papers_integrity_alerts",
                 "idx_citation_edges_forward_top_m",
                 "idx_citation_edges_reverse_covering",
                 "idx_paper_lenses_upgrade_pending",
@@ -65,9 +88,11 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
                 SELECT id, title, published_year, citation_acceleration
                 FROM papers
                 WHERE search_vector @@ plainto_tsquery('english', 'retrieval')
+                  AND domain_profile = 'CS_AI'
                   AND venue_tier = 'TOP_CONF'
                   AND published_year >= 2020
                   AND merged_into_id IS NULL
+                  AND review_status IN ('VERIFIED_HIGH', 'PEER_REVIEWED')
                 ORDER BY citation_acceleration DESC, id DESC
                 LIMIT 20
                 """).query(String.class).list();
@@ -96,9 +121,10 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
                     ) next_e
                     WHERE t.depth < 3
                 ) CYCLE cited_paper_id SET is_cycle USING path
-                SELECT citing_paper_id, cited_paper_id, depth, base_edge_score
-                FROM tree
-                WHERE NOT is_cycle
+                SELECT t.citing_paper_id, t.cited_paper_id, t.depth, t.base_edge_score, p.review_status
+                FROM tree t
+                JOIN papers p ON p.id = t.cited_paper_id
+                WHERE NOT t.is_cycle
                 """).query(String.class).list();
         assertThat(treePlan).isNotEmpty();
     }

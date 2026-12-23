@@ -48,6 +48,7 @@ pattern: SQL Migration
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-JOB-SQL-001`](../analysisjob/CL-JOB-SQL-001.md) — analysis_jobs Short-Lock/Lease 상태 및 outbox_events 비동기 발행 테이블 생성 (`analysisjob/migration`)
 - [`CL-LNS-SQL-001`](../lens/CL-LNS-SQL-001.md) — paper_lenses 5축 저자 관점 JSONB 및 prompt_version 버전 관리 스키마 생성 (`lens/migration`)
+- [`CL-PPR-SQL-002`](CL-PPR-SQL-002.md) — 분야 프로파일·동료심사 다중 신호 상태·FWCI·Topics 컬럼 및 동료심사 전용 부분 인덱스 확장 (`paper/migration`)
 - [`CL-TRE-SQL-001`](../dependencytree/CL-TRE-SQL-001.md) — citation_edges 테이블 및 양방향 커버링·LATERAL Top-M 인덱스 생성 (`dependencytree/migration`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
@@ -55,6 +56,8 @@ pattern: SQL Migration
 - [`CL-ING-AOU-001`](../ingestion/CL-ING-AOU-001.md) — 공유 DB 테이블 `papers` (`ingestion/adapter-out`)
 - [`CL-LNS-AOU-001`](../lens/CL-LNS-AOU-001.md) — 공유 DB 테이블 `papers` (`lens/adapter-out`)
 - [`CL-PPR-AOU-001`](CL-PPR-AOU-001.md) — 공유 DB 테이블 `papers` (`paper/adapter-out`)
+- [`CL-PPR-SQL-002`](CL-PPR-SQL-002.md) — 공유 DB 테이블 `paper_external_ids` (`paper/migration`)
+- [`CL-PPR-SQL-002`](CL-PPR-SQL-002.md) — 공유 DB 테이블 `papers` (`paper/migration`)
 
 ### 연관 테스트 파일
 - 자동 매칭된 테스트 파일 없음
