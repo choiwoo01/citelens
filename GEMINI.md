@@ -4,6 +4,7 @@
 - 현재 개발 버전(`Phase 0` / `v1.0` / `v1.1` / `v1.2` / `v2.0`) 범위를 넘는 기술(`Kafka`, `Neo4j`, `Elasticsearch`, `Kubernetes` 등)을 임의로 추가하지 않는다. 인프라 확장은 반드시 `docs/프로젝트기획.md` 9장(ADR 전환 임계점)의 병목 수치가 증명된 이후에만 제안한다.
 - 설계 변경이나 성능 개선을 제안할 때는 반드시 전후 검증 방법(`k6` 부하 테스트, PostgreSQL `EXPLAIN (ANALYZE, BUFFERS)`, `WireMock` 장애 주입, 단위·통합 테스트 코드)을 함께 제시한다.
 - 복잡한 작업은 반드시 Planning 모드(`/plan`)로 `Implementation Plan`을 먼저 제시하고 승인 후 구현한다.
+- **단계별 커밋·푸시 원칙:** 테스트·정적 검증(주요 전환 시 Zero-Trust 감사)을 통과한 논리적 작업 단위는 롤백과 안전 보관을 위해 항상 즉시 커밋하고 원격(`origin`)에 푸시한다(`.env`·시크릿·`backend/bin/`·`docs/chat-raw/` 제외 확인 필수).
 
 ## 2. Agent-First OOP · 강응집 · 약결합 코딩 규칙 (Always-On)
 - 모든 코딩 작업은 인간 편의가 아닌 **AI 에이전트가 기계적으로 탐색·수정·검증하기 좋은 OOP 구조**로 수행한다.
