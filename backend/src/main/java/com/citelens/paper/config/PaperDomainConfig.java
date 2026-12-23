@@ -6,12 +6,13 @@
  * @citelens-role: venue-dictionary.json 로드 및 paper 도메인 정책 빈 조립
  * @citelens-reqs: FR-101, FR-102
  * @citelens-doc: docs/code-map/modules/paper/CL-PPR-CFG-001.md
- * @citelens-depends-on: CL-PPR-DOM-004, CL-PPR-DOM-005, CL-PPR-DOM-006, CL-PPR-DOM-017
+ * @citelens-depends-on: CL-PPR-DOM-004, CL-PPR-DOM-005, CL-PPR-DOM-006, CL-PPR-DOM-017, CL-PPR-DOM-018
  */
 package com.citelens.paper.config;
 
 import com.citelens.paper.domain.CitationAccelerationCalculator;
 import com.citelens.paper.domain.PeerReviewStatusClassifier;
+import com.citelens.paper.domain.ReciprocalRankFusion;
 import com.citelens.paper.domain.VenueClassifier;
 import com.citelens.paper.domain.VenueTier;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -60,6 +61,11 @@ public class PaperDomainConfig {
     @Bean
     public PeerReviewStatusClassifier peerReviewStatusClassifier() {
         return new PeerReviewStatusClassifier();
+    }
+
+    @Bean
+    public ReciprocalRankFusion reciprocalRankFusion() {
+        return new ReciprocalRankFusion();
     }
 
     private void loadTier(

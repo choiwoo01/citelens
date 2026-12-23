@@ -34,7 +34,7 @@ pattern: DataHook
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-HOK-001`
-- **소스 파일:** [`frontend/src/features/paper/hooks/usePaperSearch.ts`](../../../../frontend/src/features/paper/hooks/usePaperSearch.ts) (`105줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/paper/hooks/usePaperSearch.ts`](../../../../frontend/src/features/paper/hooks/usePaperSearch.ts) (`114줄`, `ts`)
 - **Bounded Context / Layer:** `paper` / `hooks`
 - **요구사항:** `FR-101`
 

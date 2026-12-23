@@ -76,4 +76,23 @@ describe('PaperSearchPanel', () => {
     await waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(1));
     expect(String(fetchSpy.mock.calls[0]?.[0] ?? '')).toContain('peerReviewedOnly=false');
   });
+
+  it('sends hybrid=true and renders HYBRID_RRF mode badge', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(JSON.stringify({ items: [], nextCursor: null, hasNext: false, searchMode: 'HYBRID_RRF' }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    );
+
+    render(<PaperSearchPanel selectedPaperId={null} onSelectPaper={vi.fn()} />);
+    fireEvent.change(screen.getByLabelText('키워드 검색'), { target: { value: 'sub-quadratic memory' } });
+    fireEvent.click(screen.getByLabelText('의미 하이브리드 (RRF)'));
+    fireEvent.click(screen.getByRole('button', { name: '검색' }));
+
+    await waitFor(() => {
+      expect(screen.getByText('하이브리드 RRF')).toBeTruthy();
+    });
+    expect(String(fetchSpy.mock.calls[0]?.[0] ?? '')).toContain('hybrid=true');
+  });
 });

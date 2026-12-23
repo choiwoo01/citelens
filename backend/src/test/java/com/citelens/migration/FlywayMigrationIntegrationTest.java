@@ -21,11 +21,15 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
-    void appliesAllMigrationsIncludingV5AndRequiredIndexes() {
+    void appliesAllMigrationsIncludingV6AndRequiredIndexes() {
         Integer pgTrgm = jdbcClient.sql("SELECT COUNT(*) FROM pg_extension WHERE extname = 'pg_trgm'")
                 .query(Integer.class)
                 .single();
         assertThat(pgTrgm).isEqualTo(1);
+        Integer pgVector = jdbcClient.sql("SELECT COUNT(*) FROM pg_extension WHERE extname = 'vector'")
+                .query(Integer.class)
+                .single();
+        assertThat(pgVector).isEqualTo(1);
 
         List<String> tables = jdbcClient.sql(
                         "SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename")
@@ -55,7 +59,9 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
                 "retraction_notice_doi",
                 "fwci",
                 "cited_by_percentile",
-                "trust_signals"
+                "trust_signals",
+                "embedding",
+                "embedding_model"
         );
 
         List<String> indexes = jdbcClient.sql(
@@ -72,6 +78,7 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
                 "idx_papers_peer_reviewed_profile_fwci",
                 "idx_papers_peer_reviewed_tier_accel",
                 "idx_papers_peer_reviewed_fts",
+                "idx_papers_peer_reviewed_embedding_hnsw",
                 "idx_papers_integrity_alerts",
                 "idx_citation_edges_forward_top_m",
                 "idx_citation_edges_reverse_covering",

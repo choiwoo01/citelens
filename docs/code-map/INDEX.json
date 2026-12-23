@@ -30,8 +30,11 @@
       "CL-JOB-AOU-001",
       "CL-LNS-AOU-001",
       "CL-PPR-AOU-001",
+      "CL-PPR-AOU-003",
+      "CL-PPR-AOU-004",
       "CL-PPR-SQL-001",
       "CL-PPR-SQL-002",
+      "CL-PPR-SQL-003",
       "CL-TRE-AOU-001"
     ]
   },
@@ -193,6 +196,9 @@
       "CL-PPR-AIN-001",
       "CL-PPR-AIN-002",
       "CL-PPR-AOU-001",
+      "CL-PPR-AOU-002",
+      "CL-PPR-AOU-003",
+      "CL-PPR-AOU-004",
       "CL-PPR-API-001",
       "CL-PPR-APP-001",
       "CL-PPR-CFG-001",
@@ -214,12 +220,18 @@
       "CL-PPR-DOM-015",
       "CL-PPR-DOM-016",
       "CL-PPR-DOM-017",
+      "CL-PPR-DOM-018",
+      "CL-PPR-DOM-019",
+      "CL-PPR-DOM-020",
       "CL-PPR-HOK-001",
       "CL-PPR-MDL-001",
       "CL-PPR-PIN-001",
       "CL-PPR-POU-001",
+      "CL-PPR-POU-002",
+      "CL-PPR-POU-003",
       "CL-PPR-SQL-001",
-      "CL-PPR-SQL-002"
+      "CL-PPR-SQL-002",
+      "CL-PPR-SQL-003"
     ],
     "shared": [
       "CL-SHR-AIN-001",
@@ -278,6 +290,9 @@
       "CL-LNS-AOU-003",
       "CL-LNS-AOU-004",
       "CL-PPR-AOU-001",
+      "CL-PPR-AOU-002",
+      "CL-PPR-AOU-003",
+      "CL-PPR-AOU-004",
       "CL-TRE-AOU-001",
       "CL-TRE-AOU-002"
     ],
@@ -360,6 +375,9 @@
       "CL-PPR-DOM-015",
       "CL-PPR-DOM-016",
       "CL-PPR-DOM-017",
+      "CL-PPR-DOM-018",
+      "CL-PPR-DOM-019",
+      "CL-PPR-DOM-020",
       "CL-SHR-DOM-001",
       "CL-SHR-DOM-002",
       "CL-SHR-DOM-003",
@@ -381,6 +399,7 @@
       "CL-LNS-SQL-001",
       "CL-PPR-SQL-001",
       "CL-PPR-SQL-002",
+      "CL-PPR-SQL-003",
       "CL-TRE-SQL-001"
     ],
     "model": [
@@ -417,6 +436,8 @@
       "CL-LNS-POU-003",
       "CL-LNS-POU-004",
       "CL-PPR-POU-001",
+      "CL-PPR-POU-002",
+      "CL-PPR-POU-003",
       "CL-TRE-POU-001",
       "CL-TRE-POU-002"
     ]
@@ -426,6 +447,9 @@
       "CL-PPR-AIN-001",
       "CL-PPR-AIN-002",
       "CL-PPR-AOU-001",
+      "CL-PPR-AOU-002",
+      "CL-PPR-AOU-003",
+      "CL-PPR-AOU-004",
       "CL-PPR-API-001",
       "CL-PPR-APP-001",
       "CL-PPR-CFG-001",
@@ -441,12 +465,18 @@
       "CL-PPR-DOM-013",
       "CL-PPR-DOM-014",
       "CL-PPR-DOM-016",
+      "CL-PPR-DOM-018",
+      "CL-PPR-DOM-019",
+      "CL-PPR-DOM-020",
       "CL-PPR-HOK-001",
       "CL-PPR-MDL-001",
       "CL-PPR-PIN-001",
       "CL-PPR-POU-001",
+      "CL-PPR-POU-002",
+      "CL-PPR-POU-003",
       "CL-PPR-SQL-001",
       "CL-PPR-SQL-002",
+      "CL-PPR-SQL-003",
       "CL-SHR-CMP-001"
     ],
     "FR-102": [
@@ -701,12 +731,18 @@
       "CL-FLT-POU-003",
       "CL-PPR-AIN-002",
       "CL-PPR-AOU-001",
+      "CL-PPR-AOU-003",
+      "CL-PPR-AOU-004",
       "CL-PPR-APP-001",
       "CL-PPR-DOM-008",
+      "CL-PPR-DOM-018",
+      "CL-PPR-DOM-019",
       "CL-PPR-PIN-001",
       "CL-PPR-POU-001",
+      "CL-PPR-POU-003",
       "CL-PPR-SQL-001",
-      "CL-PPR-SQL-002"
+      "CL-PPR-SQL-002",
+      "CL-PPR-SQL-003"
     ],
     "NFR-02": [
       "CL-TRE-AIN-002",
@@ -750,6 +786,7 @@
       "CL-LNS-AOU-002",
       "CL-LNS-APP-002",
       "CL-LNS-POU-003",
+      "CL-PPR-AOU-002",
       "CL-SHR-CFG-003"
     ],
     "NFR-04": [
@@ -799,6 +836,10 @@
       "CL-LNS-AOU-003",
       "CL-LNS-AOU-004",
       "CL-LNS-APP-003",
+      "CL-PPR-AOU-002",
+      "CL-PPR-APP-001",
+      "CL-PPR-DOM-020",
+      "CL-PPR-POU-002",
       "CL-SHR-AIN-001",
       "CL-TRE-AOU-002"
     ],
@@ -951,6 +992,9 @@
       "CL-PPR-DOM-012",
       "CL-PPR-MDL-001"
     ],
+    "EmbeddingVector": [
+      "CL-PPR-DOM-019"
+    ],
     "EnqueueLensAnalysisJobHandler": [
       "CL-JOB-APP-001"
     ],
@@ -1032,6 +1076,9 @@
     "FullTextSourcePort": [
       "CL-LNS-POU-004"
     ],
+    "GeminiEmbeddingAdapter": [
+      "CL-PPR-AOU-002"
+    ],
     "GeminiFilterAssistAdapter": [
       "CL-FLT-AOU-001"
     ],
@@ -1094,6 +1141,9 @@
     ],
     "JdbcPaperSearchAdapter": [
       "CL-PPR-AOU-001"
+    ],
+    "JdbcPaperVectorSearchAdapter": [
+      "CL-PPR-AOU-003"
     ],
     "JobShortLockPort": [
       "CL-JOB-POU-002"
@@ -1161,6 +1211,9 @@
     "PaperFilterCriteria": [
       "CL-PPR-DOM-009"
     ],
+    "PaperFilterSqlBuilder": [
+      "CL-PPR-AOU-004"
+    ],
     "PaperId": [
       "CL-SHR-DOM-001"
     ],
@@ -1190,6 +1243,10 @@
     ],
     "PaperSearchController": [
       "CL-PPR-AIN-002"
+    ],
+    "PaperSearchMode": [
+      "CL-PPR-DOM-020",
+      "CL-PPR-MDL-001"
     ],
     "PaperSearchPanel": [
       "CL-PPR-CMP-001"
@@ -1225,6 +1282,9 @@
     "PaperSummaryView": [
       "CL-PPR-DOM-010"
     ],
+    "PaperVectorSearchPort": [
+      "CL-PPR-POU-003"
+    ],
     "PeerReviewStatusClassifier": [
       "CL-PPR-DOM-017"
     ],
@@ -1249,6 +1309,9 @@
     ],
     "PromptVersion": [
       "CL-LNS-DOM-003"
+    ],
+    "ReciprocalRankFusion": [
+      "CL-PPR-DOM-018"
     ],
     "RedisDependencyTreeCacheAdapter": [
       "CL-TRE-AOU-002"
@@ -1306,6 +1369,9 @@
     "TargetMode": [
       "CL-JOB-DOM-002"
     ],
+    "TextEmbeddingPort": [
+      "CL-PPR-POU-002"
+    ],
     "TreeEdge": [
       "CL-TRE-MDL-001"
     ],
@@ -1336,6 +1402,9 @@
     ],
     "V5__add_domain_profiles_peer_review_and_integrity": [
       "CL-PPR-SQL-002"
+    ],
+    "V6__add_pgvector_embeddings": [
+      "CL-PPR-SQL-003"
     ],
     "VenueClassifier": [
       "CL-PPR-DOM-005"
@@ -1662,14 +1731,29 @@
     "com.citelens.paper.adapter.in.web.PaperSearchResponseDto": [
       "CL-PPR-AIN-001"
     ],
+    "com.citelens.paper.adapter.out.external.GeminiEmbeddingAdapter": [
+      "CL-PPR-AOU-002"
+    ],
     "com.citelens.paper.adapter.out.persistence.JdbcPaperSearchAdapter": [
       "CL-PPR-AOU-001"
+    ],
+    "com.citelens.paper.adapter.out.persistence.JdbcPaperVectorSearchAdapter": [
+      "CL-PPR-AOU-003"
+    ],
+    "com.citelens.paper.adapter.out.persistence.PaperFilterSqlBuilder": [
+      "CL-PPR-AOU-004"
     ],
     "com.citelens.paper.application.port.in.SearchPapersUseCase": [
       "CL-PPR-PIN-001"
     ],
     "com.citelens.paper.application.port.out.PaperSearchQueryPort": [
       "CL-PPR-POU-001"
+    ],
+    "com.citelens.paper.application.port.out.PaperVectorSearchPort": [
+      "CL-PPR-POU-003"
+    ],
+    "com.citelens.paper.application.port.out.TextEmbeddingPort": [
+      "CL-PPR-POU-002"
     ],
     "com.citelens.paper.application.service.SearchPapersQueryHandler": [
       "CL-PPR-APP-001"
@@ -1692,6 +1776,9 @@
     "com.citelens.paper.domain.DomainProfile": [
       "CL-PPR-DOM-012"
     ],
+    "com.citelens.paper.domain.EmbeddingVector": [
+      "CL-PPR-DOM-019"
+    ],
     "com.citelens.paper.domain.ExternalIdType": [
       "CL-PPR-DOM-003"
     ],
@@ -1707,6 +1794,9 @@
     "com.citelens.paper.domain.PaperIntegrityMetadata": [
       "CL-PPR-DOM-016"
     ],
+    "com.citelens.paper.domain.PaperSearchMode": [
+      "CL-PPR-DOM-020"
+    ],
     "com.citelens.paper.domain.PaperSortBy": [
       "CL-PPR-DOM-007"
     ],
@@ -1715,6 +1805,9 @@
     ],
     "com.citelens.paper.domain.PeerReviewStatusClassifier": [
       "CL-PPR-DOM-017"
+    ],
+    "com.citelens.paper.domain.ReciprocalRankFusion": [
+      "CL-PPR-DOM-018"
     ],
     "com.citelens.paper.domain.ReviewStatus": [
       "CL-PPR-DOM-014"
@@ -1803,7 +1896,8 @@
     ],
     "papers": [
       "CL-PPR-SQL-001",
-      "CL-PPR-SQL-002"
+      "CL-PPR-SQL-002",
+      "CL-PPR-SQL-003"
     ],
     "previewFilterPresets": [
       "CL-FLT-API-001"
@@ -1970,6 +2064,16 @@
     },
     {
       "from": "CL-FLT-AOU-002",
+      "to": "CL-PPR-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-PPR-AOU-004",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
       "to": "CL-PPR-DOM-004",
       "type": "code_import"
     },
@@ -2006,6 +2110,11 @@
     {
       "from": "CL-FLT-AOU-002",
       "to": "CL-PPR-SQL-002",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-PPR-SQL-003",
       "type": "shared_db_table"
     },
     {
@@ -2320,6 +2429,16 @@
     },
     {
       "from": "CL-ING-AOU-001",
+      "to": "CL-PPR-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-ING-AOU-001",
+      "to": "CL-PPR-AOU-004",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-ING-AOU-001",
       "to": "CL-PPR-DOM-003",
       "type": "code_import"
     },
@@ -2336,6 +2455,11 @@
     {
       "from": "CL-ING-AOU-001",
       "to": "CL-PPR-SQL-002",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-ING-AOU-001",
+      "to": "CL-PPR-SQL-003",
       "type": "shared_db_table"
     },
     {
@@ -2820,6 +2944,16 @@
     },
     {
       "from": "CL-JOB-AOU-001",
+      "to": "CL-PPR-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
+      "to": "CL-PPR-AOU-004",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
       "to": "CL-PPR-DOM-014",
       "type": "code_import"
     },
@@ -2831,6 +2965,11 @@
     {
       "from": "CL-JOB-AOU-001",
       "to": "CL-PPR-SQL-002",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
+      "to": "CL-PPR-SQL-003",
       "type": "shared_db_table"
     },
     {
@@ -3155,6 +3294,16 @@
     },
     {
       "from": "CL-LNS-AOU-001",
+      "to": "CL-PPR-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-LNS-AOU-001",
+      "to": "CL-PPR-AOU-004",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-LNS-AOU-001",
       "to": "CL-PPR-DOM-012",
       "type": "code_import"
     },
@@ -3171,6 +3320,11 @@
     {
       "from": "CL-LNS-AOU-001",
       "to": "CL-PPR-SQL-002",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-LNS-AOU-001",
+      "to": "CL-PPR-SQL-003",
       "type": "shared_db_table"
     },
     {
@@ -3639,6 +3793,11 @@
       "type": "code_import"
     },
     {
+      "from": "CL-PPR-AIN-001",
+      "to": "CL-PPR-DOM-020",
+      "type": "code_import"
+    },
+    {
       "from": "CL-PPR-AIN-002",
       "to": "CL-PPR-AIN-001",
       "type": "declared"
@@ -3685,8 +3844,18 @@
     },
     {
       "from": "CL-PPR-AOU-001",
-      "to": "CL-PPR-DOM-004",
-      "type": "code_import"
+      "to": "CL-PPR-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-AOU-001",
+      "to": "CL-PPR-AOU-004",
+      "type": "declared"
+    },
+    {
+      "from": "CL-PPR-AOU-001",
+      "to": "CL-PPR-AOU-004",
+      "type": "shared_db_table"
     },
     {
       "from": "CL-PPR-AOU-001",
@@ -3710,21 +3879,6 @@
     },
     {
       "from": "CL-PPR-AOU-001",
-      "to": "CL-PPR-DOM-012",
-      "type": "code_import"
-    },
-    {
-      "from": "CL-PPR-AOU-001",
-      "to": "CL-PPR-DOM-013",
-      "type": "code_import"
-    },
-    {
-      "from": "CL-PPR-AOU-001",
-      "to": "CL-PPR-DOM-014",
-      "type": "code_import"
-    },
-    {
-      "from": "CL-PPR-AOU-001",
       "to": "CL-PPR-POU-001",
       "type": "code_import"
     },
@@ -3740,11 +3894,136 @@
     },
     {
       "from": "CL-PPR-AOU-001",
+      "to": "CL-PPR-SQL-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-AOU-001",
+      "to": "CL-TRE-AOU-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-AOU-002",
+      "to": "CL-PPR-DOM-019",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-AOU-002",
+      "to": "CL-PPR-POU-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-AOU-002",
+      "to": "CL-SHR-CFG-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-AOU-003",
+      "to": "CL-PPR-AOU-004",
+      "type": "declared"
+    },
+    {
+      "from": "CL-PPR-AOU-003",
+      "to": "CL-PPR-AOU-004",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-AOU-003",
+      "to": "CL-PPR-DOM-009",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-AOU-003",
+      "to": "CL-PPR-DOM-010",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-AOU-003",
+      "to": "CL-PPR-DOM-019",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-AOU-003",
+      "to": "CL-PPR-POU-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-AOU-003",
+      "to": "CL-PPR-SQL-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-AOU-003",
+      "to": "CL-PPR-SQL-002",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-AOU-003",
+      "to": "CL-PPR-SQL-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-AOU-003",
       "to": "CL-SHR-DOM-001",
       "type": "code_import"
     },
     {
-      "from": "CL-PPR-AOU-001",
+      "from": "CL-PPR-AOU-003",
+      "to": "CL-TRE-AOU-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-AOU-004",
+      "to": "CL-PPR-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-AOU-004",
+      "to": "CL-PPR-DOM-009",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-AOU-004",
+      "to": "CL-PPR-DOM-010",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-AOU-004",
+      "to": "CL-PPR-DOM-012",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-AOU-004",
+      "to": "CL-PPR-DOM-013",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-AOU-004",
+      "to": "CL-PPR-DOM-014",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-AOU-004",
+      "to": "CL-PPR-SQL-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-AOU-004",
+      "to": "CL-PPR-SQL-002",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-AOU-004",
+      "to": "CL-PPR-SQL-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-AOU-004",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-AOU-004",
       "to": "CL-TRE-AOU-001",
       "type": "shared_db_table"
     },
@@ -3780,12 +4059,37 @@
     },
     {
       "from": "CL-PPR-APP-001",
+      "to": "CL-PPR-DOM-018",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-APP-001",
+      "to": "CL-PPR-DOM-019",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-APP-001",
+      "to": "CL-PPR-DOM-020",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-APP-001",
       "to": "CL-PPR-PIN-001",
       "type": "code_import"
     },
     {
       "from": "CL-PPR-APP-001",
       "to": "CL-PPR-POU-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-APP-001",
+      "to": "CL-PPR-POU-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-APP-001",
+      "to": "CL-PPR-POU-003",
       "type": "code_import"
     },
     {
@@ -3806,6 +4110,11 @@
     {
       "from": "CL-PPR-CFG-001",
       "to": "CL-PPR-DOM-017",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-CFG-001",
+      "to": "CL-PPR-DOM-018",
       "type": "code_import"
     },
     {
@@ -3929,6 +4238,11 @@
       "type": "declared"
     },
     {
+      "from": "CL-PPR-DOM-018",
+      "to": "CL-PPR-DOM-010",
+      "type": "declared"
+    },
+    {
       "from": "CL-PPR-HOK-001",
       "to": "CL-PPR-API-001",
       "type": "code_import"
@@ -3949,6 +4263,11 @@
       "type": "code_import"
     },
     {
+      "from": "CL-PPR-PIN-001",
+      "to": "CL-PPR-DOM-020",
+      "type": "code_import"
+    },
+    {
       "from": "CL-PPR-POU-001",
       "to": "CL-PPR-DOM-009",
       "type": "code_import"
@@ -3959,8 +4278,38 @@
       "type": "code_import"
     },
     {
+      "from": "CL-PPR-POU-002",
+      "to": "CL-PPR-DOM-019",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-POU-003",
+      "to": "CL-PPR-DOM-009",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-POU-003",
+      "to": "CL-PPR-DOM-010",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-POU-003",
+      "to": "CL-PPR-DOM-019",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-POU-003",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
       "from": "CL-PPR-SQL-001",
       "to": "CL-PPR-SQL-002",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-SQL-001",
+      "to": "CL-PPR-SQL-003",
       "type": "shared_db_table"
     },
     {
@@ -3975,6 +4324,21 @@
     },
     {
       "from": "CL-PPR-SQL-002",
+      "to": "CL-PPR-SQL-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-SQL-002",
+      "to": "CL-TRE-AOU-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-SQL-003",
+      "to": "CL-PPR-SQL-002",
+      "type": "declared"
+    },
+    {
+      "from": "CL-PPR-SQL-003",
       "to": "CL-TRE-AOU-001",
       "type": "shared_db_table"
     },
@@ -4309,7 +4673,7 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-24T00:06:48+09:00",
+  "generated_at": "2026-12-24T00:13:43+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -4495,12 +4859,27 @@
         },
         {
           "detail": "papers",
+          "id": "CL-PPR-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-004",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
           "id": "CL-PPR-SQL-001",
           "reason": "shared_db_table"
         },
         {
           "detail": "papers",
           "id": "CL-PPR-SQL-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-003",
           "reason": "shared_db_table"
         },
         {
@@ -5470,6 +5849,16 @@
           "reason": "shared_db_table"
         },
         {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-004",
+          "reason": "shared_db_table"
+        },
+        {
           "detail": "paper_external_ids",
           "id": "CL-PPR-SQL-001",
           "reason": "shared_db_table"
@@ -5487,6 +5876,11 @@
         {
           "detail": "papers",
           "id": "CL-PPR-SQL-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-003",
           "reason": "shared_db_table"
         },
         {
@@ -6618,12 +7012,27 @@
         },
         {
           "detail": "papers",
+          "id": "CL-PPR-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-004",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
           "id": "CL-PPR-SQL-001",
           "reason": "shared_db_table"
         },
         {
           "detail": "papers",
           "id": "CL-PPR-SQL-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-003",
           "reason": "shared_db_table"
         },
         {
@@ -7524,6 +7933,16 @@
           "reason": "shared_db_table"
         },
         {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-004",
+          "reason": "shared_db_table"
+        },
+        {
           "detail": "paper_external_ids",
           "id": "CL-PPR-SQL-001",
           "reason": "shared_db_table"
@@ -7541,6 +7960,11 @@
         {
           "detail": "papers",
           "id": "CL-PPR-SQL-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-003",
           "reason": "shared_db_table"
         },
         {
@@ -8944,10 +9368,12 @@
       "cross_stack_links": [],
       "db_tables": [],
       "declared_depends_on": [
-        "CL-PPR-DOM-010"
+        "CL-PPR-DOM-010",
+        "CL-PPR-DOM-020"
       ],
       "depends_on": [
-        "CL-PPR-DOM-010"
+        "CL-PPR-DOM-010",
+        "CL-PPR-DOM-020"
       ],
       "doc": "docs/code-map/modules/paper/CL-PPR-AIN-001.md",
       "endpoints": [],
@@ -8955,18 +9381,19 @@
       "file": "backend/src/main/java/com/citelens/paper/adapter/in/web/PaperSearchResponseDto.java",
       "id": "CL-PPR-AIN-001",
       "imported_depends_on": [
-        "CL-PPR-DOM-010"
+        "CL-PPR-DOM-010",
+        "CL-PPR-DOM-020"
       ],
       "language": "java",
       "layer": "adapter-in",
-      "line_count": 71,
+      "line_count": 80,
       "normalized_endpoints": [],
       "pattern": "ResponseDtoRecord",
       "reqs": [
         "FR-101"
       ],
-      "role": "논문 검색 응답 OpenAPI 1:1 매핑 DTO 및 명시적 Mapper",
-      "sha256": "8e785115718c7a49bebab73be5979cf632033b2ef477a5f28841ac9b8f6c1cc6",
+      "role": "논문 검색 응답 OpenAPI 1:1 매핑 DTO(searchMode 포함) 및 명시적 Mapper",
+      "sha256": "e7ccf62893ee76d83a275b7e8639164cae3b9da5d5b5a42333848bffcac212d9",
       "symbols": [
         "PaperSearchResponseDto",
         "com.citelens.paper.adapter.in.web.PaperSearchResponseDto"
@@ -9023,7 +9450,7 @@
       ],
       "language": "java",
       "layer": "adapter-in",
-      "line_count": 93,
+      "line_count": 95,
       "normalized_endpoints": [
         "GET /api/v1/papers"
       ],
@@ -9033,7 +9460,7 @@
         "NFR-01"
       ],
       "role": "고급 필터·분야 프로파일·동료심사·Keyset 페이징 논문 검색 REST 컨트롤러",
-      "sha256": "cebe5b22147506a555bb8c556868be0ee27176b4dfefd74c889f3268a75d9de6",
+      "sha256": "ef56093783ce2ae9903d3bafb9614db7a9158195dae948acee40602109a570dc",
       "symbols": [
         "PaperSearchController",
         "com.citelens.paper.adapter.in.web.PaperSearchController"
@@ -9065,12 +9492,273 @@
         },
         {
           "detail": "papers",
+          "id": "CL-PPR-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-004",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
           "id": "CL-PPR-SQL-001",
           "reason": "shared_db_table"
         },
         {
           "detail": "papers",
           "id": "CL-PPR-SQL-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        }
+      ],
+      "db_tables": [
+        "papers"
+      ],
+      "declared_depends_on": [
+        "CL-PPR-AOU-004",
+        "CL-PPR-DOM-007",
+        "CL-PPR-DOM-008",
+        "CL-PPR-DOM-009",
+        "CL-PPR-DOM-010",
+        "CL-PPR-POU-001"
+      ],
+      "depends_on": [
+        "CL-PPR-AOU-004",
+        "CL-PPR-DOM-007",
+        "CL-PPR-DOM-008",
+        "CL-PPR-DOM-009",
+        "CL-PPR-DOM-010",
+        "CL-PPR-POU-001"
+      ],
+      "doc": "docs/code-map/modules/paper/CL-PPR-AOU-001.md",
+      "endpoints": [],
+      "feature": "paper",
+      "file": "backend/src/main/java/com/citelens/paper/adapter/out/persistence/JdbcPaperSearchAdapter.java",
+      "id": "CL-PPR-AOU-001",
+      "imported_depends_on": [
+        "CL-PPR-DOM-007",
+        "CL-PPR-DOM-008",
+        "CL-PPR-DOM-009",
+        "CL-PPR-DOM-010",
+        "CL-PPR-POU-001"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 94,
+      "normalized_endpoints": [],
+      "pattern": "JdbcQueryAdapter",
+      "reqs": [
+        "FR-101",
+        "NFR-01"
+      ],
+      "role": "동료심사 Partial Index·FWCI·Topics 및 Keyset 커서 기반 명시적 SQL 검색 어댑터",
+      "sha256": "91133ae2c7e03fb7962d815e33826f319d9a6554673051e81f66031593cd2443",
+      "symbols": [
+        "JdbcPaperSearchAdapter",
+        "com.citelens.paper.adapter.out.persistence.JdbcPaperSearchAdapter"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-PPR-AOU-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-PPR-DOM-019",
+        "CL-PPR-POU-002",
+        "CL-SHR-CFG-003"
+      ],
+      "depends_on": [
+        "CL-PPR-DOM-019",
+        "CL-PPR-POU-002",
+        "CL-SHR-CFG-003"
+      ],
+      "doc": "docs/code-map/modules/paper/CL-PPR-AOU-002.md",
+      "endpoints": [],
+      "feature": "paper",
+      "file": "backend/src/main/java/com/citelens/paper/adapter/out/external/GeminiEmbeddingAdapter.java",
+      "id": "CL-PPR-AOU-002",
+      "imported_depends_on": [
+        "CL-PPR-DOM-019",
+        "CL-PPR-POU-002",
+        "CL-SHR-CFG-003"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 125,
+      "normalized_endpoints": [],
+      "pattern": "ExternalLlmAdapter",
+      "reqs": [
+        "FR-101",
+        "NFR-03",
+        "NFR-05"
+      ],
+      "role": "Gemini Embedding 2(embedContent·768d MRL·CircuitBreaker·폴백) 임베딩 어댑터",
+      "sha256": "998932e8fb1aa7b03c8ed1797921bd44f9033506a8977f3e3ffaad9d1b8880a4",
+      "symbols": [
+        "GeminiEmbeddingAdapter",
+        "com.citelens.paper.adapter.out.external.GeminiEmbeddingAdapter"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-PPR-AOU-003": {
+      "cross_stack_links": [
+        {
+          "detail": "papers",
+          "id": "CL-FLT-AOU-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-JOB-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-LNS-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-004",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        }
+      ],
+      "db_tables": [
+        "papers"
+      ],
+      "declared_depends_on": [
+        "CL-PPR-AOU-004",
+        "CL-PPR-DOM-009",
+        "CL-PPR-DOM-010",
+        "CL-PPR-DOM-019",
+        "CL-PPR-POU-003",
+        "CL-SHR-DOM-001"
+      ],
+      "depends_on": [
+        "CL-PPR-AOU-004",
+        "CL-PPR-DOM-009",
+        "CL-PPR-DOM-010",
+        "CL-PPR-DOM-019",
+        "CL-PPR-POU-003",
+        "CL-SHR-DOM-001"
+      ],
+      "doc": "docs/code-map/modules/paper/CL-PPR-AOU-003.md",
+      "endpoints": [],
+      "feature": "paper",
+      "file": "backend/src/main/java/com/citelens/paper/adapter/out/persistence/JdbcPaperVectorSearchAdapter.java",
+      "id": "CL-PPR-AOU-003",
+      "imported_depends_on": [
+        "CL-PPR-DOM-009",
+        "CL-PPR-DOM-010",
+        "CL-PPR-DOM-019",
+        "CL-PPR-POU-003",
+        "CL-SHR-DOM-001"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 68,
+      "normalized_endpoints": [],
+      "pattern": "JdbcQueryAdapter",
+      "reqs": [
+        "FR-101",
+        "NFR-01"
+      ],
+      "role": "pgvector Partial HNSW 코사인 거리 기반 Top-K 검색 및 임베딩 저장 어댑터",
+      "sha256": "dc16a54226b5d9486a602cab77a202d3e1fc39b8ba1fbf26f29e65d8dffabb30",
+      "symbols": [
+        "JdbcPaperVectorSearchAdapter",
+        "com.citelens.paper.adapter.out.persistence.JdbcPaperVectorSearchAdapter"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-PPR-AOU-004": {
+      "cross_stack_links": [
+        {
+          "detail": "papers",
+          "id": "CL-FLT-AOU-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-JOB-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-LNS-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-003",
           "reason": "shared_db_table"
         },
         {
@@ -9084,62 +9772,56 @@
       ],
       "declared_depends_on": [
         "CL-PPR-DOM-004",
-        "CL-PPR-DOM-007",
-        "CL-PPR-DOM-008",
         "CL-PPR-DOM-009",
         "CL-PPR-DOM-010",
         "CL-PPR-DOM-012",
         "CL-PPR-DOM-013",
         "CL-PPR-DOM-014",
-        "CL-PPR-POU-001",
         "CL-SHR-DOM-001"
       ],
       "depends_on": [
         "CL-PPR-DOM-004",
-        "CL-PPR-DOM-007",
-        "CL-PPR-DOM-008",
         "CL-PPR-DOM-009",
         "CL-PPR-DOM-010",
         "CL-PPR-DOM-012",
         "CL-PPR-DOM-013",
         "CL-PPR-DOM-014",
-        "CL-PPR-POU-001",
         "CL-SHR-DOM-001"
       ],
-      "doc": "docs/code-map/modules/paper/CL-PPR-AOU-001.md",
+      "doc": "docs/code-map/modules/paper/CL-PPR-AOU-004.md",
       "endpoints": [],
       "feature": "paper",
-      "file": "backend/src/main/java/com/citelens/paper/adapter/out/persistence/JdbcPaperSearchAdapter.java",
-      "id": "CL-PPR-AOU-001",
+      "file": "backend/src/main/java/com/citelens/paper/adapter/out/persistence/PaperFilterSqlBuilder.java",
+      "id": "CL-PPR-AOU-004",
       "imported_depends_on": [
         "CL-PPR-DOM-004",
-        "CL-PPR-DOM-007",
-        "CL-PPR-DOM-008",
         "CL-PPR-DOM-009",
         "CL-PPR-DOM-010",
         "CL-PPR-DOM-012",
         "CL-PPR-DOM-013",
         "CL-PPR-DOM-014",
-        "CL-PPR-POU-001",
         "CL-SHR-DOM-001"
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 202,
+      "line_count": 137,
       "normalized_endpoints": [],
-      "pattern": "JdbcQueryAdapter",
+      "pattern": "SqlBuilderHelper",
       "reqs": [
         "FR-101",
         "NFR-01"
       ],
-      "role": "동료심사 Partial Index·FWCI·Topics 및 Keyset 커서 기반 명시적 SQL 검색 어댑터",
-      "sha256": "64ad5fc5f6cc092dfe6c1ac7922cd11f656af9ead250aca5767e3b3e15b9e2d2",
+      "role": "어휘·벡터 검색 어댑터 공용 SQL SELECT/WHERE 조건 빌더 및 ResultSet 매퍼",
+      "sha256": "13ff0d22070d311ea4521732f51cdd09213b39a92f6a50d802273177bb853a59",
       "symbols": [
-        "JdbcPaperSearchAdapter",
-        "com.citelens.paper.adapter.out.persistence.JdbcPaperSearchAdapter"
+        "PaperFilterSqlBuilder",
+        "com.citelens.paper.adapter.out.persistence.PaperFilterSqlBuilder"
       ],
       "tests": [],
-      "used_by": []
+      "used_by": [
+        "CL-PPR-AOU-001",
+        "CL-PPR-AOU-003"
+      ]
     },
     "CL-PPR-API-001": {
       "cross_stack_links": [
@@ -9171,7 +9853,7 @@
       ],
       "language": "ts",
       "layer": "api",
-      "line_count": 70,
+      "line_count": 74,
       "normalized_endpoints": [
         "GET /api/v1/papers"
       ],
@@ -9180,7 +9862,7 @@
         "FR-101"
       ],
       "role": "고급 필터·분야 프로파일·동료심사·Keyset 페이징 논문 검색 REST 클라이언트",
-      "sha256": "28051744d51540f81acf33ec38fcaf171dbccf3061007274d3776c322eda037e",
+      "sha256": "925f9d1734c4fe4558d24566cefaea5dbce8637a908a43e616558ddac1eff89b",
       "symbols": [
         "PaperSearchParams",
         "paperApi",
@@ -9199,16 +9881,26 @@
         "CL-PPR-DOM-008",
         "CL-PPR-DOM-009",
         "CL-PPR-DOM-010",
+        "CL-PPR-DOM-018",
+        "CL-PPR-DOM-019",
+        "CL-PPR-DOM-020",
         "CL-PPR-PIN-001",
-        "CL-PPR-POU-001"
+        "CL-PPR-POU-001",
+        "CL-PPR-POU-002",
+        "CL-PPR-POU-003"
       ],
       "depends_on": [
         "CL-PPR-DOM-007",
         "CL-PPR-DOM-008",
         "CL-PPR-DOM-009",
         "CL-PPR-DOM-010",
+        "CL-PPR-DOM-018",
+        "CL-PPR-DOM-019",
+        "CL-PPR-DOM-020",
         "CL-PPR-PIN-001",
-        "CL-PPR-POU-001"
+        "CL-PPR-POU-001",
+        "CL-PPR-POU-002",
+        "CL-PPR-POU-003"
       ],
       "doc": "docs/code-map/modules/paper/CL-PPR-APP-001.md",
       "endpoints": [],
@@ -9220,20 +9912,26 @@
         "CL-PPR-DOM-008",
         "CL-PPR-DOM-009",
         "CL-PPR-DOM-010",
+        "CL-PPR-DOM-018",
+        "CL-PPR-DOM-019",
+        "CL-PPR-DOM-020",
         "CL-PPR-PIN-001",
-        "CL-PPR-POU-001"
+        "CL-PPR-POU-001",
+        "CL-PPR-POU-002",
+        "CL-PPR-POU-003"
       ],
       "language": "java",
       "layer": "application",
-      "line_count": 56,
+      "line_count": 89,
       "normalized_endpoints": [],
       "pattern": "UseCaseHandler",
       "reqs": [
         "FR-101",
-        "NFR-01"
+        "NFR-01",
+        "NFR-05"
       ],
-      "role": "고급 필터 검색 및 limit+1 Keyset 커서 생성 유스케이스 핸들러",
-      "sha256": "b6649327c51f750856148ac46c7e227e6f6543ad814e7ffdac8a232af86d8393",
+      "role": "어휘 Keyset 검색·pgvector+RRF 하이브리드 검색·장애 폴백 유스케이스 핸들러",
+      "sha256": "bcebc339db31d62a9316f7925261462c051753ff45cc94187581ab44f759f647",
       "symbols": [
         "SearchPapersQueryHandler",
         "com.citelens.paper.application.service.SearchPapersQueryHandler"
@@ -9248,13 +9946,15 @@
         "CL-PPR-DOM-004",
         "CL-PPR-DOM-005",
         "CL-PPR-DOM-006",
-        "CL-PPR-DOM-017"
+        "CL-PPR-DOM-017",
+        "CL-PPR-DOM-018"
       ],
       "depends_on": [
         "CL-PPR-DOM-004",
         "CL-PPR-DOM-005",
         "CL-PPR-DOM-006",
-        "CL-PPR-DOM-017"
+        "CL-PPR-DOM-017",
+        "CL-PPR-DOM-018"
       ],
       "doc": "docs/code-map/modules/paper/CL-PPR-CFG-001.md",
       "endpoints": [],
@@ -9265,11 +9965,12 @@
         "CL-PPR-DOM-004",
         "CL-PPR-DOM-005",
         "CL-PPR-DOM-006",
-        "CL-PPR-DOM-017"
+        "CL-PPR-DOM-017",
+        "CL-PPR-DOM-018"
       ],
       "language": "java",
       "layer": "config",
-      "line_count": 91,
+      "line_count": 97,
       "normalized_endpoints": [],
       "pattern": "BeanConfig",
       "reqs": [
@@ -9277,7 +9978,7 @@
         "FR-102"
       ],
       "role": "venue-dictionary.json 로드 및 paper 도메인 정책 빈 조립",
-      "sha256": "4b93ba004b8abe8302bc3c1a87a94c7f18844c9eb9283474f3781e698331853a",
+      "sha256": "c524345e435ebab799d75db231e246052d1c6253e2b76c08a39e4ef6d4b4a193",
       "symbols": [
         "PaperDomainConfig",
         "com.citelens.paper.config.PaperDomainConfig"
@@ -9307,14 +10008,14 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 158,
+      "line_count": 180,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
         "FR-101"
       ],
       "role": "분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지 목록 UI 패널",
-      "sha256": "2b1271025ac7ebe7d838cdd833a76c7c9e8fdcc0d01b2b3d0065dce0fbbb6895",
+      "sha256": "7c37a4042186d0d41909ce4f6187ba54066adbd5ba79c2bc8fef5792b203332a",
       "symbols": [
         "PaperSearchPanel",
         "PaperSearchPanelProps"
@@ -9467,6 +10168,7 @@
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/SemanticScholarEnrichmentIntegrationTest.java",
+        "backend/src/test/java/com/citelens/paper/domain/HybridSearchDomainUnitTest.java",
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
       ],
       "used_by": [
@@ -9477,7 +10179,7 @@
         "CL-FLT-DOM-008",
         "CL-ING-AOU-004",
         "CL-PPR-AIN-002",
-        "CL-PPR-AOU-001",
+        "CL-PPR-AOU-004",
         "CL-PPR-CFG-001",
         "CL-PPR-DOM-005",
         "CL-PPR-DOM-009",
@@ -9663,14 +10365,14 @@
       "imported_depends_on": [],
       "language": "java",
       "layer": "domain",
-      "line_count": 71,
+      "line_count": 92,
       "normalized_endpoints": [],
       "pattern": "ValueObject",
       "reqs": [
         "FR-101"
       ],
       "role": "논문 고급 필터·분야 프로파일·동료심사 신뢰 조건 불변 record",
-      "sha256": "5606ead4c31fbfc9710aa9511fb217c54b33706ed2112f2c12e805ffbc5e2a6a",
+      "sha256": "67a0730eedc6bc2a94d5bbc60df98145521142372bd7ea0e858d09dd419eb368",
       "symbols": [
         "PaperFilterCriteria",
         "com.citelens.paper.domain.PaperFilterCriteria"
@@ -9681,9 +10383,12 @@
       "used_by": [
         "CL-PPR-AIN-002",
         "CL-PPR-AOU-001",
+        "CL-PPR-AOU-003",
+        "CL-PPR-AOU-004",
         "CL-PPR-APP-001",
         "CL-PPR-PIN-001",
-        "CL-PPR-POU-001"
+        "CL-PPR-POU-001",
+        "CL-PPR-POU-003"
       ]
     },
     "CL-PPR-DOM-010": {
@@ -9725,16 +10430,22 @@
         "PaperSummaryView",
         "com.citelens.paper.domain.PaperSummaryView"
       ],
-      "tests": [],
+      "tests": [
+        "backend/src/test/java/com/citelens/paper/domain/HybridSearchDomainUnitTest.java"
+      ],
       "used_by": [
         "CL-FLT-AIN-001",
         "CL-FLT-AOU-002",
         "CL-FLT-DOM-005",
         "CL-PPR-AIN-001",
         "CL-PPR-AOU-001",
+        "CL-PPR-AOU-003",
+        "CL-PPR-AOU-004",
         "CL-PPR-APP-001",
+        "CL-PPR-DOM-018",
         "CL-PPR-PIN-001",
-        "CL-PPR-POU-001"
+        "CL-PPR-POU-001",
+        "CL-PPR-POU-003"
       ]
     },
     "CL-PPR-DOM-011": {
@@ -9825,6 +10536,7 @@
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/SemanticScholarEnrichmentIntegrationTest.java",
+        "backend/src/test/java/com/citelens/paper/domain/HybridSearchDomainUnitTest.java",
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
       ],
       "used_by": [
@@ -9846,7 +10558,7 @@
         "CL-LNS-AOU-001",
         "CL-LNS-DOM-009",
         "CL-PPR-AIN-002",
-        "CL-PPR-AOU-001",
+        "CL-PPR-AOU-004",
         "CL-PPR-DOM-009",
         "CL-PPR-DOM-010",
         "CL-PPR-DOM-016"
@@ -9884,12 +10596,13 @@
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/SemanticScholarEnrichmentIntegrationTest.java",
+        "backend/src/test/java/com/citelens/paper/domain/HybridSearchDomainUnitTest.java",
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
       ],
       "used_by": [
         "CL-FLT-AOU-002",
         "CL-PPR-AIN-002",
-        "CL-PPR-AOU-001",
+        "CL-PPR-AOU-004",
         "CL-PPR-DOM-009",
         "CL-PPR-DOM-010",
         "CL-PPR-DOM-016",
@@ -9935,6 +10648,7 @@
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/SemanticScholarEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/lens/domain/PaperLensUnitTest.java",
+        "backend/src/test/java/com/citelens/paper/domain/HybridSearchDomainUnitTest.java",
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
       ],
       "used_by": [
@@ -9946,7 +10660,7 @@
         "CL-LNS-AOU-001",
         "CL-LNS-DOM-005",
         "CL-LNS-DOM-009",
-        "CL-PPR-AOU-001",
+        "CL-PPR-AOU-004",
         "CL-PPR-DOM-010",
         "CL-PPR-DOM-016",
         "CL-PPR-DOM-017",
@@ -10101,6 +10815,115 @@
         "CL-PPR-CFG-001"
       ]
     },
+    "CL-PPR-DOM-018": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-PPR-DOM-010"
+      ],
+      "depends_on": [
+        "CL-PPR-DOM-010"
+      ],
+      "doc": "docs/code-map/modules/paper/CL-PPR-DOM-018.md",
+      "endpoints": [],
+      "feature": "paper",
+      "file": "backend/src/main/java/com/citelens/paper/domain/ReciprocalRankFusion.java",
+      "id": "CL-PPR-DOM-018",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 72,
+      "normalized_endpoints": [],
+      "pattern": "DomainPolicy",
+      "reqs": [
+        "FR-101",
+        "NFR-01"
+      ],
+      "role": "순수 Java 21 k=60 Reciprocal Rank Fusion(RRF) 어휘·벡터 순위 융합기",
+      "sha256": "0f3f64bb3c1d42aa6170c5642eb6add54956ade99d13aee26e64abde85e65755",
+      "symbols": [
+        "ReciprocalRankFusion",
+        "com.citelens.paper.domain.ReciprocalRankFusion"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/paper/domain/HybridSearchDomainUnitTest.java"
+      ],
+      "used_by": [
+        "CL-PPR-APP-001",
+        "CL-PPR-CFG-001"
+      ]
+    },
+    "CL-PPR-DOM-019": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/paper/CL-PPR-DOM-019.md",
+      "endpoints": [],
+      "feature": "paper",
+      "file": "backend/src/main/java/com/citelens/paper/domain/EmbeddingVector.java",
+      "id": "CL-PPR-DOM-019",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 79,
+      "normalized_endpoints": [],
+      "pattern": "ValueObject",
+      "reqs": [
+        "FR-101",
+        "NFR-01"
+      ],
+      "role": "768차원 L2 정규화 임베딩 벡터 불변 값 객체 및 pgvector 리터럴 변환기",
+      "sha256": "f48572e3558496f12717ed3ab721f170f1526aaddd1a5e40178dc47da3f5caf1",
+      "symbols": [
+        "EmbeddingVector",
+        "com.citelens.paper.domain.EmbeddingVector"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/paper/PaperHybridSearchAndExp07IntegrationTest.java",
+        "backend/src/test/java/com/citelens/paper/domain/HybridSearchDomainUnitTest.java"
+      ],
+      "used_by": [
+        "CL-PPR-AOU-002",
+        "CL-PPR-AOU-003",
+        "CL-PPR-APP-001",
+        "CL-PPR-POU-002",
+        "CL-PPR-POU-003"
+      ]
+    },
+    "CL-PPR-DOM-020": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/paper/CL-PPR-DOM-020.md",
+      "endpoints": [],
+      "feature": "paper",
+      "file": "backend/src/main/java/com/citelens/paper/domain/PaperSearchMode.java",
+      "id": "CL-PPR-DOM-020",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 17,
+      "normalized_endpoints": [],
+      "pattern": "DomainEnum",
+      "reqs": [
+        "FR-101",
+        "NFR-05"
+      ],
+      "role": "논문 검색 실행 모드(LEXICAL, HYBRID_RRF, LEXICAL_FALLBACK) 열거형",
+      "sha256": "53d1744fec2599f390f125f44cedb5b667f5825f02f6a256c28a0aaca4584213",
+      "symbols": [
+        "PaperSearchMode",
+        "com.citelens.paper.domain.PaperSearchMode"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-PPR-AIN-001",
+        "CL-PPR-APP-001",
+        "CL-PPR-PIN-001"
+      ]
+    },
     "CL-PPR-HOK-001": {
       "cross_stack_links": [],
       "db_tables": [],
@@ -10123,14 +10946,14 @@
       ],
       "language": "ts",
       "layer": "hooks",
-      "line_count": 105,
+      "line_count": 114,
       "normalized_endpoints": [],
       "pattern": "DataHook",
       "reqs": [
         "FR-101"
       ],
       "role": "분야 프로파일·동료심사 기본 ON 필터 및 Keyset 추가 로드 상태 관리 훅",
-      "sha256": "594d5052de896f305d917f7ef5f61784bb95577b1292741b200b9ada469e17f5",
+      "sha256": "ff1ee17babe6133bd8ed23b29d64eba375c0a1598f2ea985f1179be3a9922cfa",
       "symbols": [
         "PaperSearchState",
         "usePaperSearch"
@@ -10153,17 +10976,18 @@
       "imported_depends_on": [],
       "language": "ts",
       "layer": "model",
-      "line_count": 64,
+      "line_count": 67,
       "normalized_endpoints": [],
       "pattern": "Model",
       "reqs": [
         "FR-101"
       ],
       "role": "논문 검색·요약 응답, 분야 프로파일, 동료심사 신뢰 등급 도메인 타입 정의",
-      "sha256": "80388f3f602609661e8f87424b1e8a7d90fb1b76fe24bf1474a6a5a80cccfc61",
+      "sha256": "dd07633a1383a17f026061648bab09e702f27880eec65e079af569f11c9c287b",
       "symbols": [
         "DocumentType",
         "DomainProfile",
+        "PaperSearchMode",
         "PaperSearchResponse",
         "PaperSortBy",
         "PaperSummary",
@@ -10189,11 +11013,13 @@
       "db_tables": [],
       "declared_depends_on": [
         "CL-PPR-DOM-009",
-        "CL-PPR-DOM-010"
+        "CL-PPR-DOM-010",
+        "CL-PPR-DOM-020"
       ],
       "depends_on": [
         "CL-PPR-DOM-009",
-        "CL-PPR-DOM-010"
+        "CL-PPR-DOM-010",
+        "CL-PPR-DOM-020"
       ],
       "doc": "docs/code-map/modules/paper/CL-PPR-PIN-001.md",
       "endpoints": [],
@@ -10202,11 +11028,12 @@
       "id": "CL-PPR-PIN-001",
       "imported_depends_on": [
         "CL-PPR-DOM-009",
-        "CL-PPR-DOM-010"
+        "CL-PPR-DOM-010",
+        "CL-PPR-DOM-020"
       ],
       "language": "java",
       "layer": "port-in",
-      "line_count": 21,
+      "line_count": 31,
       "normalized_endpoints": [],
       "pattern": "InboundPort",
       "reqs": [
@@ -10214,7 +11041,7 @@
         "NFR-01"
       ],
       "role": "고급 필터 및 Keyset 페이징 논문 검색 유스케이스 포트",
-      "sha256": "eda0c99821efaa61772b355f4c06e8a0b0a1cb7b3118e57dc9bfa8c7a4382f72",
+      "sha256": "ba2fbaa3af2903d319497264d0dda298783d0b0a8b40c8830d5e0cb091e9d97a",
       "symbols": [
         "SearchPapersUseCase",
         "com.citelens.paper.application.port.in.SearchPapersUseCase"
@@ -10266,6 +11093,91 @@
         "CL-PPR-APP-001"
       ]
     },
+    "CL-PPR-POU-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-PPR-DOM-019"
+      ],
+      "depends_on": [
+        "CL-PPR-DOM-019"
+      ],
+      "doc": "docs/code-map/modules/paper/CL-PPR-POU-002.md",
+      "endpoints": [],
+      "feature": "paper",
+      "file": "backend/src/main/java/com/citelens/paper/application/port/out/TextEmbeddingPort.java",
+      "id": "CL-PPR-POU-002",
+      "imported_depends_on": [
+        "CL-PPR-DOM-019"
+      ],
+      "language": "java",
+      "layer": "port-out",
+      "line_count": 20,
+      "normalized_endpoints": [],
+      "pattern": "OutboundPort",
+      "reqs": [
+        "FR-101",
+        "NFR-05"
+      ],
+      "role": "질의·문서 텍스트를 768차원 임베딩 벡터로 변환하는 아웃바운드 포트",
+      "sha256": "b533510bb50a9ab1f69364afa67e952c557343b2cff8bf36319a024cbc3df1d4",
+      "symbols": [
+        "TextEmbeddingPort",
+        "com.citelens.paper.application.port.out.TextEmbeddingPort"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-PPR-AOU-002",
+        "CL-PPR-APP-001"
+      ]
+    },
+    "CL-PPR-POU-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-PPR-DOM-009",
+        "CL-PPR-DOM-010",
+        "CL-PPR-DOM-019",
+        "CL-SHR-DOM-001"
+      ],
+      "depends_on": [
+        "CL-PPR-DOM-009",
+        "CL-PPR-DOM-010",
+        "CL-PPR-DOM-019",
+        "CL-SHR-DOM-001"
+      ],
+      "doc": "docs/code-map/modules/paper/CL-PPR-POU-003.md",
+      "endpoints": [],
+      "feature": "paper",
+      "file": "backend/src/main/java/com/citelens/paper/application/port/out/PaperVectorSearchPort.java",
+      "id": "CL-PPR-POU-003",
+      "imported_depends_on": [
+        "CL-PPR-DOM-009",
+        "CL-PPR-DOM-010",
+        "CL-PPR-DOM-019",
+        "CL-SHR-DOM-001"
+      ],
+      "language": "java",
+      "layer": "port-out",
+      "line_count": 23,
+      "normalized_endpoints": [],
+      "pattern": "OutboundPort",
+      "reqs": [
+        "FR-101",
+        "NFR-01"
+      ],
+      "role": "pgvector 코사인 유사도 Top-K 조회 및 임베딩 저장 아웃바운드 포트",
+      "sha256": "f4b7bbcdff24559b95d6a56311e0dc1088783dc1c2b8faeacffbf8fa405b1713",
+      "symbols": [
+        "PaperVectorSearchPort",
+        "com.citelens.paper.application.port.out.PaperVectorSearchPort"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-PPR-AOU-003",
+        "CL-PPR-APP-001"
+      ]
+    },
     "CL-PPR-SQL-001": {
       "cross_stack_links": [
         {
@@ -10304,6 +11216,16 @@
           "reason": "shared_db_table"
         },
         {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-004",
+          "reason": "shared_db_table"
+        },
+        {
           "detail": "paper_external_ids",
           "id": "CL-PPR-SQL-002",
           "reason": "shared_db_table"
@@ -10311,6 +11233,11 @@
         {
           "detail": "papers",
           "id": "CL-PPR-SQL-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-003",
           "reason": "shared_db_table"
         },
         {
@@ -10395,6 +11322,16 @@
           "reason": "shared_db_table"
         },
         {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-004",
+          "reason": "shared_db_table"
+        },
+        {
           "detail": "paper_external_ids",
           "id": "CL-PPR-SQL-001",
           "reason": "shared_db_table"
@@ -10402,6 +11339,11 @@
         {
           "detail": "papers",
           "id": "CL-PPR-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-003",
           "reason": "shared_db_table"
         },
         {
@@ -10444,6 +11386,94 @@
       "symbols": [
         "V5__add_domain_profiles_peer_review_and_integrity",
         "paper_external_ids",
+        "papers"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-PPR-SQL-003"
+      ]
+    },
+    "CL-PPR-SQL-003": {
+      "cross_stack_links": [
+        {
+          "detail": "papers",
+          "id": "CL-FLT-AOU-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-JOB-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-LNS-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-004",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        }
+      ],
+      "db_tables": [
+        "papers"
+      ],
+      "declared_depends_on": [
+        "CL-PPR-SQL-002"
+      ],
+      "depends_on": [
+        "CL-PPR-SQL-002"
+      ],
+      "doc": "docs/code-map/modules/paper/CL-PPR-SQL-003.md",
+      "endpoints": [],
+      "feature": "paper",
+      "file": "backend/src/main/resources/db/migration/V6__add_pgvector_embeddings.sql",
+      "id": "CL-PPR-SQL-003",
+      "imported_depends_on": [],
+      "language": "sql",
+      "layer": "migration",
+      "line_count": 21,
+      "normalized_endpoints": [],
+      "pattern": "SQL Migration",
+      "reqs": [
+        "FR-101",
+        "NFR-01"
+      ],
+      "role": "pgvector 확장, 768차원 임베딩 컬럼 및 동료심사 전용 Partial HNSW 인덱스 추가",
+      "sha256": "5b1c741881c8b59339e52b26c2b50382ea1a501c0ac5ef5cffded035a0313278",
+      "symbols": [
+        "V6__add_pgvector_embeddings",
         "papers"
       ],
       "tests": [],
@@ -10729,6 +11759,7 @@
         "CL-LNS-AOU-003",
         "CL-LNS-AOU-004",
         "CL-LNS-APP-002",
+        "CL-PPR-AOU-002",
         "CL-SHR-AIN-002"
       ]
     },
@@ -10810,7 +11841,7 @@
         "NFR-06"
       ],
       "role": "CiteLens v1.1 통합 셸(메타 + 필터 추천 + 검색 + 의존성 트리 + 5축 관점)",
-      "sha256": "5801ca4f743988e51bb8cf8a55ad361b844e3ec884b212c88b3250eb7fb40c27",
+      "sha256": "c036d36efbb989f7efdc0b1934edbc3ac926930d8c706899f62e00e23cf8a951",
       "symbols": [
         "App"
       ],
@@ -10850,6 +11881,7 @@
         "backend/src/test/java/com/citelens/analysisjob/domain/AnalysisJobDomainUnitTest.java",
         "backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java",
         "backend/src/test/java/com/citelens/lens/domain/PaperLensUnitTest.java",
+        "backend/src/test/java/com/citelens/paper/domain/HybridSearchDomainUnitTest.java",
         "backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java"
       ],
       "used_by": [
@@ -10871,8 +11903,10 @@
         "CL-LNS-PIN-003",
         "CL-LNS-POU-001",
         "CL-LNS-POU-002",
-        "CL-PPR-AOU-001",
+        "CL-PPR-AOU-003",
+        "CL-PPR-AOU-004",
         "CL-PPR-DOM-010",
+        "CL-PPR-POU-003",
         "CL-TRE-AIN-002",
         "CL-TRE-AOU-001",
         "CL-TRE-APP-001",
@@ -11174,12 +12208,27 @@
         },
         {
           "detail": "papers",
+          "id": "CL-PPR-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-004",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
           "id": "CL-PPR-SQL-001",
           "reason": "shared_db_table"
         },
         {
           "detail": "papers",
           "id": "CL-PPR-SQL-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-003",
           "reason": "shared_db_table"
         },
         {
@@ -11951,33 +13000,33 @@
       "filterassist": 23,
       "ingestion": 20,
       "lens": 32,
-      "paper": 30,
+      "paper": 39,
       "shared": 14
     },
     "by_language": {
-      "java": 131,
-      "sql": 5,
+      "java": 139,
+      "sql": 6,
       "ts": 21
     },
     "by_layer": {
       "adapter-in": 15,
-      "adapter-out": 23,
+      "adapter-out": 26,
       "api": 5,
       "application": 10,
       "components": 5,
       "config": 10,
-      "domain": 48,
+      "domain": 51,
       "hooks": 5,
-      "migration": 5,
+      "migration": 6,
       "model": 5,
       "port-in": 10,
-      "port-out": 16
+      "port-out": 18
     },
-    "component_count": 157,
+    "component_count": 166,
     "db_table_count": 6,
-    "edge_count": 493,
+    "edge_count": 547,
     "endpoint_count": 7,
     "feature_count": 7,
-    "test_file_count": 27
+    "test_file_count": 29
   }
 }

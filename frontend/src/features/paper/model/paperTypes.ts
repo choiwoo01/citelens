@@ -57,8 +57,11 @@ export interface PaperSummary {
   readonly citationAcceleration: number;
 }
 
+export type PaperSearchMode = 'LEXICAL' | 'HYBRID_RRF' | 'LEXICAL_FALLBACK';
+
 export interface PaperSearchResponse {
   readonly items: readonly PaperSummary[];
   readonly nextCursor: string | null;
   readonly hasNext: boolean;
+  readonly searchMode?: PaperSearchMode;
 }

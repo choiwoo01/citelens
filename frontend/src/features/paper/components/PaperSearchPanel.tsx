@@ -108,10 +108,32 @@ export function PaperSearchPanel({ selectedPaperId, onSelectPaper }: PaperSearch
           />
           코드 공개만
         </label>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+          <input
+            type="checkbox"
+            checked={s.hybrid}
+            onChange={(e) => s.setHybrid(e.target.checked)}
+          />
+          의미 하이브리드 (RRF)
+        </label>
         <button type="submit" disabled={s.loading}>
           {s.loading ? '검색 중...' : '검색'}
         </button>
       </form>
+
+      {s.searchMode && s.searchMode !== 'LEXICAL' && (
+        <p style={{ margin: '0 0 8px', fontSize: 12 }}>
+          <span
+            style={{
+              padding: '2px 8px',
+              borderRadius: 10,
+              background: s.searchMode === 'HYBRID_RRF' ? '#ddf4ff' : '#fff8c5',
+            }}
+          >
+            {s.searchMode === 'HYBRID_RRF' ? '하이브리드 RRF' : '어휘 폴백'}
+          </span>
+        </p>
+      )}
 
       {s.errorMessage && <p role="alert">{s.errorMessage}</p>}
       <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8 }}>

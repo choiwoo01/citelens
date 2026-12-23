@@ -52,7 +52,8 @@ public class PaperSearchController {
             @RequestParam(required = false) String topics,
             @RequestParam(defaultValue = "CITATION_ACCELERATION") PaperSortBy sortBy,
             @RequestParam(required = false) String cursor,
-            @RequestParam(defaultValue = "20") int limit
+            @RequestParam(defaultValue = "20") int limit,
+            @RequestParam(defaultValue = "false") boolean hybrid
     ) {
         PaperFilterCriteria criteria = new PaperFilterCriteria(
                 query,
@@ -70,10 +71,11 @@ public class PaperSearchController {
                 splitCsv(topics),
                 sortBy,
                 cursor != null && !cursor.isBlank() ? KeysetCursor.decode(cursor) : null,
-                limit
+                limit,
+                hybrid
         );
         SearchPapersUseCase.Result result = searchPapersUseCase.execute(criteria);
-        return PaperSearchResponseDto.from(result.items(), result.nextCursor(), result.hasNext());
+        return PaperSearchResponseDto.from(result.items(), result.nextCursor(), result.hasNext(), result.searchMode());
     }
 
     private List<String> splitCsv(String raw) {

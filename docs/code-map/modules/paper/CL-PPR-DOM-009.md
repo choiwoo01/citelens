@@ -34,7 +34,7 @@ pattern: ValueObject
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-DOM-009`
-- **소스 파일:** [`backend/src/main/java/com/citelens/paper/domain/PaperFilterCriteria.java`](../../../../backend/src/main/java/com/citelens/paper/domain/PaperFilterCriteria.java) (`71줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/paper/domain/PaperFilterCriteria.java`](../../../../backend/src/main/java/com/citelens/paper/domain/PaperFilterCriteria.java) (`92줄`, `java`)
 - **Bounded Context / Layer:** `paper` / `domain`
 - **요구사항:** `FR-101`
 
@@ -48,9 +48,12 @@ pattern: ValueObject
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-PPR-AIN-002`](CL-PPR-AIN-002.md) — 고급 필터·분야 프로파일·동료심사·Keyset 페이징 논문 검색 REST 컨트롤러 (`paper/adapter-in`)
 - [`CL-PPR-AOU-001`](CL-PPR-AOU-001.md) — 동료심사 Partial Index·FWCI·Topics 및 Keyset 커서 기반 명시적 SQL 검색 어댑터 (`paper/adapter-out`)
-- [`CL-PPR-APP-001`](CL-PPR-APP-001.md) — 고급 필터 검색 및 limit+1 Keyset 커서 생성 유스케이스 핸들러 (`paper/application`)
+- [`CL-PPR-AOU-003`](CL-PPR-AOU-003.md) — pgvector Partial HNSW 코사인 거리 기반 Top-K 검색 및 임베딩 저장 어댑터 (`paper/adapter-out`)
+- [`CL-PPR-AOU-004`](CL-PPR-AOU-004.md) — 어휘·벡터 검색 어댑터 공용 SQL SELECT/WHERE 조건 빌더 및 ResultSet 매퍼 (`paper/adapter-out`)
+- [`CL-PPR-APP-001`](CL-PPR-APP-001.md) — 어휘 Keyset 검색·pgvector+RRF 하이브리드 검색·장애 폴백 유스케이스 핸들러 (`paper/application`)
 - [`CL-PPR-PIN-001`](CL-PPR-PIN-001.md) — 고급 필터 및 Keyset 페이징 논문 검색 유스케이스 포트 (`paper/port-in`)
 - [`CL-PPR-POU-001`](CL-PPR-POU-001.md) — 논문 검색 SQL 조회 아웃바운드 포트(CQRS Read Port) (`paper/port-out`)
+- [`CL-PPR-POU-003`](CL-PPR-POU-003.md) — pgvector 코사인 유사도 Top-K 조회 및 임베딩 저장 아웃바운드 포트 (`paper/port-out`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

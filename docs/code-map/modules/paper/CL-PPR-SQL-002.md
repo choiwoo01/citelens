@@ -42,7 +42,7 @@ pattern: FlywayMigration
 - [`CL-PPR-SQL-001`](CL-PPR-SQL-001.md) — pg_trgm 확장 및 papers, paper_external_ids 초기 스키마와 검색·필터 인덱스 생성 (`paper/migration`, `declared`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- 없음 (진입점 또는 리프 컴포넌트)
+- [`CL-PPR-SQL-003`](CL-PPR-SQL-003.md) — pgvector 확장, 768차원 임베딩 컬럼 및 동료심사 전용 Partial HNSW 인덱스 추가 (`paper/migration`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - [`CL-FLT-AOU-002`](../filterassist/CL-FLT-AOU-002.md) — 공유 DB 테이블 `papers` (`filterassist/adapter-out`)
@@ -52,8 +52,11 @@ pattern: FlywayMigration
 - [`CL-LNS-AOU-001`](../lens/CL-LNS-AOU-001.md) — 공유 DB 테이블 `paper_external_ids` (`lens/adapter-out`)
 - [`CL-LNS-AOU-001`](../lens/CL-LNS-AOU-001.md) — 공유 DB 테이블 `papers` (`lens/adapter-out`)
 - [`CL-PPR-AOU-001`](CL-PPR-AOU-001.md) — 공유 DB 테이블 `papers` (`paper/adapter-out`)
+- [`CL-PPR-AOU-003`](CL-PPR-AOU-003.md) — 공유 DB 테이블 `papers` (`paper/adapter-out`)
+- [`CL-PPR-AOU-004`](CL-PPR-AOU-004.md) — 공유 DB 테이블 `papers` (`paper/adapter-out`)
 - [`CL-PPR-SQL-001`](CL-PPR-SQL-001.md) — 공유 DB 테이블 `paper_external_ids` (`paper/migration`)
 - [`CL-PPR-SQL-001`](CL-PPR-SQL-001.md) — 공유 DB 테이블 `papers` (`paper/migration`)
+- [`CL-PPR-SQL-003`](CL-PPR-SQL-003.md) — 공유 DB 테이블 `papers` (`paper/migration`)
 - [`CL-TRE-AOU-001`](../dependencytree/CL-TRE-AOU-001.md) — 공유 DB 테이블 `papers` (`dependencytree/adapter-out`)
 
 ### 연관 테스트 파일

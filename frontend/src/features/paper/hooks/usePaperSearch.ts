@@ -13,6 +13,7 @@ import { searchPapers } from '@/features/paper/api/paperApi';
 import type {
   DocumentType,
   DomainProfile,
+  PaperSearchMode,
   PaperSortBy,
   PaperSummary,
   VenueTier,
@@ -31,6 +32,8 @@ export interface PaperSearchState {
   readonly documentType: DocumentType | '';
   readonly venueTier: VenueTier | '';
   readonly hasCodeOnly: boolean;
+  readonly hybrid: boolean;
+  readonly searchMode: PaperSearchMode | null;
   readonly sortBy: PaperSortBy;
   readonly setQuery: (q: string) => void;
   readonly setDomainProfile: (profile: DomainProfile | '') => void;
@@ -39,6 +42,7 @@ export interface PaperSearchState {
   readonly setDocumentType: (docType: DocumentType | '') => void;
   readonly setVenueTier: (tier: VenueTier | '') => void;
   readonly setHasCodeOnly: (value: boolean) => void;
+  readonly setHybrid: (value: boolean) => void;
   readonly setSortBy: (sort: PaperSortBy) => void;
   readonly runSearch: () => Promise<void>;
   readonly loadMore: () => Promise<void>;
@@ -52,6 +56,8 @@ export function usePaperSearch(): PaperSearchState {
   const [documentType, setDocumentType] = useState<DocumentType | ''>('');
   const [venueTier, setVenueTier] = useState<VenueTier | ''>('');
   const [hasCodeOnly, setHasCodeOnly] = useState(false);
+  const [hybrid, setHybrid] = useState(false);
+  const [searchMode, setSearchMode] = useState<PaperSearchMode | null>(null);
   const [sortBy, setSortBy] = useState<PaperSortBy>('FWCI');
   const [items, setItems] = useState<readonly PaperSummary[]>([]);
   const [nextCursor, setNextCursor] = useState<string | null>(null);
@@ -72,6 +78,7 @@ export function usePaperSearch(): PaperSearchState {
           documentTypes: documentType ? [documentType] : undefined,
           venueTiers: venueTier ? [venueTier] : undefined,
           hasCode: hasCodeOnly ? true : undefined,
+          hybrid,
           sortBy,
           cursor,
           limit: 20,
@@ -79,13 +86,14 @@ export function usePaperSearch(): PaperSearchState {
         setItems((prev) => (append ? [...prev, ...res.items] : res.items));
         setNextCursor(res.nextCursor);
         setHasNext(res.hasNext);
+        setSearchMode(res.searchMode ?? 'LEXICAL');
       } catch (err: unknown) {
         setErrorMessage(err instanceof Error ? err.message : '검색 요청에 실패했습니다.');
       } finally {
         setLoading(false);
       }
     },
-    [query, domainProfile, peerReviewedOnly, excludeRetracted, documentType, venueTier, hasCodeOnly, sortBy]
+    [query, domainProfile, peerReviewedOnly, excludeRetracted, documentType, venueTier, hasCodeOnly, hybrid, sortBy]
   );
 
   const runSearch = useCallback(() => execute(null, false), [execute]);
@@ -98,8 +106,9 @@ export function usePaperSearch(): PaperSearchState {
 
   return {
     items, nextCursor, hasNext, loading, errorMessage,
-    query, domainProfile, peerReviewedOnly, excludeRetracted, documentType, venueTier, hasCodeOnly, sortBy,
+    query, domainProfile, peerReviewedOnly, excludeRetracted, documentType, venueTier, hasCodeOnly,
+    hybrid, searchMode, sortBy,
     setQuery, setDomainProfile, setPeerReviewedOnly, setExcludeRetracted, setDocumentType,
-    setVenueTier, setHasCodeOnly, setSortBy, runSearch, loadMore,
+    setVenueTier, setHasCodeOnly, setHybrid, setSortBy, runSearch, loadMore,
   };
 }

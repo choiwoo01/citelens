@@ -49,15 +49,19 @@ pattern: ReadModelRecord
 - [`CL-FLT-AIN-001`](../filterassist/CL-FLT-AIN-001.md) — FilterAssistPreviewResponse OpenAPI 1:1 매핑 응답 DTO 및 명시적 Mapper (`filterassist/adapter-in`)
 - [`CL-FLT-AOU-002`](../filterassist/CL-FLT-AOU-002.md) — statement_timeout·LIMIT 1001 상한 집계·부분 인덱스·제외 논문 건수 Dry-Run 어댑터 (`filterassist/adapter-out`)
 - [`CL-FLT-DOM-005`](../filterassist/CL-FLT-DOM-005.md) — 필터 추천 3종 프리셋 및 Dry-Run 미리보기 통합 도메인 결과 record (`filterassist/domain`)
-- [`CL-PPR-AIN-001`](CL-PPR-AIN-001.md) — 논문 검색 응답 OpenAPI 1:1 매핑 DTO 및 명시적 Mapper (`paper/adapter-in`)
+- [`CL-PPR-AIN-001`](CL-PPR-AIN-001.md) — 논문 검색 응답 OpenAPI 1:1 매핑 DTO(searchMode 포함) 및 명시적 Mapper (`paper/adapter-in`)
 - [`CL-PPR-AOU-001`](CL-PPR-AOU-001.md) — 동료심사 Partial Index·FWCI·Topics 및 Keyset 커서 기반 명시적 SQL 검색 어댑터 (`paper/adapter-out`)
-- [`CL-PPR-APP-001`](CL-PPR-APP-001.md) — 고급 필터 검색 및 limit+1 Keyset 커서 생성 유스케이스 핸들러 (`paper/application`)
+- [`CL-PPR-AOU-003`](CL-PPR-AOU-003.md) — pgvector Partial HNSW 코사인 거리 기반 Top-K 검색 및 임베딩 저장 어댑터 (`paper/adapter-out`)
+- [`CL-PPR-AOU-004`](CL-PPR-AOU-004.md) — 어휘·벡터 검색 어댑터 공용 SQL SELECT/WHERE 조건 빌더 및 ResultSet 매퍼 (`paper/adapter-out`)
+- [`CL-PPR-APP-001`](CL-PPR-APP-001.md) — 어휘 Keyset 검색·pgvector+RRF 하이브리드 검색·장애 폴백 유스케이스 핸들러 (`paper/application`)
+- [`CL-PPR-DOM-018`](CL-PPR-DOM-018.md) — 순수 Java 21 k=60 Reciprocal Rank Fusion(RRF) 어휘·벡터 순위 융합기 (`paper/domain`)
 - [`CL-PPR-PIN-001`](CL-PPR-PIN-001.md) — 고급 필터 및 Keyset 페이징 논문 검색 유스케이스 포트 (`paper/port-in`)
 - [`CL-PPR-POU-001`](CL-PPR-POU-001.md) — 논문 검색 SQL 조회 아웃바운드 포트(CQRS Read Port) (`paper/port-out`)
+- [`CL-PPR-POU-003`](CL-PPR-POU-003.md) — pgvector 코사인 유사도 Top-K 조회 및 임베딩 저장 아웃바운드 포트 (`paper/port-out`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음
 
 ### 연관 테스트 파일
-- 자동 매칭된 테스트 파일 없음
+- [`backend/src/test/java/com/citelens/paper/domain/HybridSearchDomainUnitTest.java`](../../../../backend/src/test/java/com/citelens/paper/domain/HybridSearchDomainUnitTest.java)
 <!-- AUTO-INDEX:END -->

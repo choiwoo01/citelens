@@ -30,6 +30,7 @@ export interface PaperSearchParams {
   readonly sortBy: PaperSortBy;
   readonly cursor?: string | null;
   readonly limit?: number;
+  readonly hybrid?: boolean;
 }
 
 export function searchPapers(
@@ -60,6 +61,9 @@ export function searchPapers(
   }
   if (params.hasCode === true) {
     qs.set('hasCode', 'true');
+  }
+  if (params.hybrid === true) {
+    qs.set('hybrid', 'true');
   }
   qs.set('sortBy', params.sortBy);
   qs.set('limit', String(params.limit ?? 20));

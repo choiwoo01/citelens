@@ -22,7 +22,7 @@ export function App() {
   return (
     <main style={{ fontFamily: 'system-ui, sans-serif', maxWidth: 1200, margin: '2rem auto', padding: '0 1rem' }}>
       <h1>CiteLens</h1>
-      <p>논문 의존성 트리 및 저자 관점 5축 분석 플랫폼 (v1.2)</p>
+      <p>논문 의존성 트리 및 저자 관점 5축 분석 플랫폼 (v2.0)</p>
 
       <section style={{ border: '1px solid #d0d7de', borderRadius: 8, padding: '1rem', marginTop: '1rem' }}>
         <h2>백엔드 연결 상태</h2>

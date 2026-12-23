@@ -29,7 +29,8 @@ public record PaperFilterCriteria(
         List<String> topics,
         PaperSortBy sortBy,
         KeysetCursor cursor,
-        int limit
+        int limit,
+        boolean hybrid
 ) {
     public PaperFilterCriteria {
         categories = categories == null ? List.of() : List.copyOf(categories);
@@ -63,9 +64,29 @@ public record PaperFilterCriteria(
     public PaperFilterCriteria(
             String query, List<String> categories, List<VenueTier> venueTiers,
             Integer yearFrom, Integer yearTo, Boolean hasCode, Integer minCitations,
+            DomainProfile domainProfile, boolean peerReviewedOnly, boolean excludeRetracted,
+            List<DocumentType> documentTypes, BigDecimal minFwci, List<String> topics,
             PaperSortBy sortBy, KeysetCursor cursor, int limit
     ) {
         this(query, categories, venueTiers, yearFrom, yearTo, hasCode, minCitations,
-                null, true, true, List.of(), null, List.of(), sortBy, cursor, limit);
+                domainProfile, peerReviewedOnly, excludeRetracted, documentTypes, minFwci, topics,
+                sortBy, cursor, limit, false);
+    }
+
+    public PaperFilterCriteria(
+            String query, List<String> categories, List<VenueTier> venueTiers,
+            Integer yearFrom, Integer yearTo, Boolean hasCode, Integer minCitations,
+            PaperSortBy sortBy, KeysetCursor cursor, int limit
+    ) {
+        this(query, categories, venueTiers, yearFrom, yearTo, hasCode, minCitations,
+                null, true, true, List.of(), null, List.of(), sortBy, cursor, limit, false);
+    }
+
+    public PaperFilterCriteria withoutCursor() {
+        return new PaperFilterCriteria(
+                query, categories, venueTiers, yearFrom, yearTo, hasCode, minCitations,
+                domainProfile, peerReviewedOnly, excludeRetracted, documentTypes, minFwci, topics,
+                sortBy, null, limit, hybrid
+        );
     }
 }

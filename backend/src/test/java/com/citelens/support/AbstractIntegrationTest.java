@@ -18,10 +18,12 @@ public abstract class AbstractIntegrationTest {
     // cached TestContexts never point at a stopped container port between test classes.
     @ServiceConnection
     static final PostgreSQLContainer<?> POSTGRES =
-            new PostgreSQLContainer<>(DockerImageName.parse("postgres:16-alpine"))
+            new PostgreSQLContainer<>(
+                    DockerImageName.parse("pgvector/pgvector:pg16").asCompatibleSubstituteFor("postgres"))
                     .withDatabaseName("citelens")
                     .withUsername("citelens")
-                    .withPassword("citelens_test");
+                    .withPassword("citelens_test")
+                    .withCommand("postgres", "-c", "random_page_cost=1.1");
 
     static final GenericContainer<?> REDIS =
             new GenericContainer<>(DockerImageName.parse("redis:7-alpine"))

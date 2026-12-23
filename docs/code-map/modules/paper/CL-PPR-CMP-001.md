@@ -34,7 +34,7 @@ pattern: PresentationalComponent
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-CMP-001`
-- **소스 파일:** [`frontend/src/features/paper/components/PaperSearchPanel.tsx`](../../../../frontend/src/features/paper/components/PaperSearchPanel.tsx) (`158줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/paper/components/PaperSearchPanel.tsx`](../../../../frontend/src/features/paper/components/PaperSearchPanel.tsx) (`180줄`, `ts`)
 - **Bounded Context / Layer:** `paper` / `components`
 - **요구사항:** `FR-101`
 

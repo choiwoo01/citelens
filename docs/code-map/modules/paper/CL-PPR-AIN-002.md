@@ -34,12 +34,12 @@ pattern: RestController
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-AIN-002`
-- **소스 파일:** [`backend/src/main/java/com/citelens/paper/adapter/in/web/PaperSearchController.java`](../../../../backend/src/main/java/com/citelens/paper/adapter/in/web/PaperSearchController.java) (`93줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/paper/adapter/in/web/PaperSearchController.java`](../../../../backend/src/main/java/com/citelens/paper/adapter/in/web/PaperSearchController.java) (`95줄`, `java`)
 - **Bounded Context / Layer:** `paper` / `adapter-in`
 - **요구사항:** `FR-101`, `NFR-01`
 
 ### 정방향 의존 문서 (`depends_on`)
-- [`CL-PPR-AIN-001`](CL-PPR-AIN-001.md) — 논문 검색 응답 OpenAPI 1:1 매핑 DTO 및 명시적 Mapper (`paper/adapter-in`, `declared`)
+- [`CL-PPR-AIN-001`](CL-PPR-AIN-001.md) — 논문 검색 응답 OpenAPI 1:1 매핑 DTO(searchMode 포함) 및 명시적 Mapper (`paper/adapter-in`, `declared`)
 - [`CL-PPR-DOM-004`](CL-PPR-DOM-004.md) — 학회·저널 등급(TOP_CONF, TOP_JOURNAL, OTHER_VENUE, PREPRINT_ONLY) 열거형 (`paper/domain`, `code_import`)
 - [`CL-PPR-DOM-007`](CL-PPR-DOM-007.md) — 논문 검색 정렬 기준 열거형 (`paper/domain`, `code_import`)
 - [`CL-PPR-DOM-008`](CL-PPR-DOM-008.md) — Base64 URL-safe Keyset 커서 인코딩·디코딩 불변 값 객체 (`paper/domain`, `code_import`)

@@ -1,0 +1,68 @@
+/*
+ * @citelens-id: CL-PPR-AOU-003
+ * @citelens-feature: paper
+ * @citelens-layer: adapter-out
+ * @citelens-pattern: JdbcQueryAdapter
+ * @citelens-role: pgvector Partial HNSW 코사인 거리 기반 Top-K 검색 및 임베딩 저장 어댑터
+ * @citelens-reqs: FR-101, NFR-01
+ * @citelens-doc: docs/code-map/modules/paper/CL-PPR-AOU-003.md
+ * @citelens-depends-on: CL-PPR-AOU-004, CL-PPR-DOM-009, CL-PPR-DOM-010, CL-PPR-DOM-019, CL-PPR-POU-003, CL-SHR-DOM-001
+ * @citelens-db-tables: papers
+ */
+package com.citelens.paper.adapter.out.persistence;
+
+import com.citelens.paper.application.port.out.PaperVectorSearchPort;
+import com.citelens.paper.domain.EmbeddingVector;
+import com.citelens.paper.domain.PaperFilterCriteria;
+import com.citelens.paper.domain.PaperSummaryView;
+import com.citelens.shared.domain.PaperId;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public class JdbcPaperVectorSearchAdapter implements PaperVectorSearchPort {
+    private final JdbcClient jdbcClient;
+    private final PaperFilterSqlBuilder sqlBuilder;
+
+    public JdbcPaperVectorSearchAdapter(JdbcClient jdbcClient, PaperFilterSqlBuilder sqlBuilder) {
+        this.jdbcClient = jdbcClient;
+        this.sqlBuilder = sqlBuilder;
+    }
+
+    @Override
+    public List<PaperSummaryView> searchByVector(
+            PaperFilterCriteria criteria, EmbeddingVector queryVector, int topK
+    ) {
+        StringBuilder sql = new StringBuilder(PaperFilterSqlBuilder.BASE_SELECT);
+        sql.append(" AND embedding IS NOT NULL");
+        Map<String, Object> params = new HashMap<>();
+        sqlBuilder.appendIntegrityFilter(criteria, sql);
+        sqlBuilder.appendMetadataFilters(criteria, sql, params);
+        sql.append(" ORDER BY embedding <=> CAST(:queryEmbedding AS vector) ASC LIMIT :topK");
+        params.put("queryEmbedding", queryVector.toPgVectorLiteral());
+        params.put("topK", topK);
+
+        JdbcClient.StatementSpec spec = jdbcClient.sql(sql.toString());
+        for (Map.Entry<String, Object> entry : params.entrySet()) {
+            spec = spec.param(entry.getKey(), entry.getValue());
+        }
+        return spec.query(sqlBuilder::mapRow).list();
+    }
+
+    @Override
+    public void saveEmbedding(PaperId paperId, EmbeddingVector vector, String modelName) {
+        jdbcClient.sql("""
+                UPDATE papers
+                SET embedding = CAST(:embedding AS vector),
+                    embedding_model = :modelName
+                WHERE id = :paperId
+                """)
+                .param("embedding", vector.toPgVectorLiteral())
+                .param("modelName", modelName)
+                .param("paperId", paperId.value())
+                .update();
+    }
+}
