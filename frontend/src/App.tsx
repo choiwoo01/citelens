@@ -3,7 +3,7 @@
  * @citelens-feature: shared
  * @citelens-layer: components
  * @citelens-pattern: PresentationalComponent
- * @citelens-role: CiteLens v2.0 통합 셸(메타 + 프리셋 적용 + 검색 + 트리 + 5축 관점 + 연구 노트)
+ * @citelens-role: CiteLens v2.0 통합 워크벤치 셸(헤더 + 프리셋 + 검색/관점 + 트리 + 연구 노트)
  * @citelens-reqs: NFR-06, FR-101, FR-201, FR-301, FR-401
  * @citelens-doc: docs/code-map/modules/shared/CL-SHR-CMP-001.md
  * @citelens-depends-on: CL-FLT-CMP-001, CL-LNS-CMP-001, CL-PPR-CMP-001, CL-PPR-MDL-001, CL-SHR-CMP-002, CL-SHR-HOK-001, CL-SHR-HOK-002, CL-SHR-MDL-003, CL-TRE-CMP-001, CL-TRE-MDL-001
@@ -55,11 +55,7 @@ export function App() {
 
   const handlePresetSampleClick = useCallback(
     (paper: PaperSummary, presetLabel: string) => {
-      recordPaperView(paper, {
-        source: 'PRESET',
-        label: presetLabel,
-        summary: '샘플 논문 클릭',
-      });
+      recordPaperView(paper, { source: 'PRESET', label: presetLabel, summary: '샘플 논문 클릭' });
     },
     [recordPaperView]
   );
@@ -87,42 +83,48 @@ export function App() {
   }, [notes, selectedPaperId]);
 
   const handleToggleBookmarkNode = useCallback(
-    (node: TreeNode) => {
-      toggleBookmarkNode(node, '의존성 트리');
-    },
+    (node: TreeNode) => toggleBookmarkNode(node, '의존성 트리'),
     [toggleBookmarkNode]
   );
 
   const handleToggleCurrentBookmark = useCallback(() => {
-    if (selectedPaperId !== null) {
-      toggleBookmark(selectedPaperId);
-    }
+    if (selectedPaperId !== null) toggleBookmark(selectedPaperId);
   }, [selectedPaperId, toggleBookmark]);
 
   return (
-    <main style={{ fontFamily: 'system-ui, sans-serif', maxWidth: 1200, margin: '2rem auto', padding: '0 1rem' }}>
-      <h1>CiteLens</h1>
-      <p>논문 의존성 트리 및 저자 관점 5축 분석 플랫폼 (v2.0)</p>
+    <main className="cl-shell">
+      <header className="cl-header">
+        <div className="cl-brand">
+          <h1>
+            CiteLens <span className="cl-brand-pill">v2.0</span>
+          </h1>
+          <p>동료심사 검증 논문 의존성 트리 · 하이브리드 RRF 검색 · 5축 저자 관점 분석 워크벤치</p>
+        </div>
 
-      <section style={{ border: '1px solid #d0d7de', borderRadius: 8, padding: '1rem', marginTop: '1rem' }}>
-        <h2>백엔드 연결 상태</h2>
-        {loading && <p>시스템 메타 정보를 조회 중입니다...</p>}
-        {!loading && errorMessage && <p role="alert">연결 대기 중: {errorMessage}</p>}
-        {!loading && data && (
-          <dl>
-            <dt>서비스</dt>
-            <dd>{data.service}</dd>
-            <dt>LLM 공급자 / 모델</dt>
-            <dd>
-              {data.llmProvider} ({data.filterModel} / {data.lensModel})
-            </dd>
-            <dt>프롬프트 / 스키마 버전</dt>
-            <dd>
-              {data.filterPromptVersion} / {data.lensPromptVersion} (v{data.lensSchemaVersion})
-            </dd>
-          </dl>
-        )}
-      </section>
+        <section className="cl-status-card" aria-label="백엔드 연결 상태">
+          <h2>백엔드 연결 상태</h2>
+          {loading && <p style={{ margin: 0 }}>시스템 메타 정보를 조회 중입니다...</p>}
+          {!loading && errorMessage && (
+            <p role="alert" className="cl-alert cl-alert-danger" style={{ color: '#82071e' }}>
+              연결 대기 중: {errorMessage}
+            </p>
+          )}
+          {!loading && data && (
+            <dl>
+              <dt>서비스</dt>
+              <dd>{data.service}</dd>
+              <dt>LLM 모델</dt>
+              <dd>
+                {data.llmProvider} ({data.filterModel} / {data.lensModel})
+              </dd>
+              <dt>프롬프트</dt>
+              <dd>
+                {data.filterPromptVersion} / {data.lensPromptVersion} (v{data.lensSchemaVersion})
+              </dd>
+            </dl>
+          )}
+        </section>
+      </header>
 
       <FilterAssistPanel
         onSelectPaper={setSelectedPaperId}
@@ -130,7 +132,7 @@ export function App() {
         onSelectPaperSummary={handlePresetSampleClick}
       />
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 16, marginTop: 16 }}>
+      <div className="cl-main-grid">
         <PaperSearchPanel
           selectedPaperId={selectedPaperId}
           onSelectPaper={setSelectedPaperId}

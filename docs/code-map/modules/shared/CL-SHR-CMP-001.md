@@ -33,7 +33,7 @@ pattern: PresentationalComponent
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-SHR-CMP-001`
-- **소스 파일:** [`frontend/src/App.tsx`](../../../../frontend/src/App.tsx) (`172줄`, `ts`)
+- **소스 파일:** [`frontend/src/App.tsx`](../../../../frontend/src/App.tsx) (`174줄`, `ts`)
 - **Bounded Context / Layer:** `shared` / `components`
 - **요구사항:** `FR-101`, `FR-201`, `FR-301`, `FR-401`, `NFR-06`
 

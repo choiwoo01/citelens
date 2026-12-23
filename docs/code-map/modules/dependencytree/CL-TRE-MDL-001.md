@@ -43,7 +43,7 @@ pattern: Model
 - [`CL-PPR-MDL-001`](../paper/CL-PPR-MDL-001.md) — 논문 검색·요약 응답, 분야 프로파일, 동료심사 신뢰 등급 도메인 타입 정의 (`paper/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v2.0 통합 셸(메타 + 프리셋 적용 + 검색 + 트리 + 5축 관점 + 연구 노트) (`shared/components`)
+- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v2.0 통합 워크벤치 셸(헤더 + 프리셋 + 검색/관점 + 트리 + 연구 노트) (`shared/components`)
 - [`CL-SHR-HOK-002`](../shared/CL-SHR-HOK-002.md) — localStorage 기반 열람 기록·스크랩·메모·관점/트리 자동 병합 상태 관리 훅 (`shared/hooks`)
 - [`CL-SHR-MDL-002`](../shared/CL-SHR-MDL-002.md) — 연구 노트 기록(필터 맥락·5축 관점·읽기 순서·메모·스크랩) 순수 타입 및 불변 병합기 (`shared/model`)
 - [`CL-TRE-API-001`](CL-TRE-API-001.md) — 선행/후속 의존성 트리 DAG 및 오염 경고 조회 REST 클라이언트 (`dependencytree/api`)

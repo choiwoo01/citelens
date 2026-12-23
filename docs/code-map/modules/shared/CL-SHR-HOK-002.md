@@ -45,7 +45,7 @@ pattern: DataHook
 - [`CL-TRE-MDL-001`](../dependencytree/CL-TRE-MDL-001.md) — 선행 의존성 트리 DAG 노드·간선·오염 경고 메타 타입 정의 (`dependencytree/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-SHR-CMP-001`](CL-SHR-CMP-001.md) — CiteLens v2.0 통합 셸(메타 + 프리셋 적용 + 검색 + 트리 + 5축 관점 + 연구 노트) (`shared/components`)
+- [`CL-SHR-CMP-001`](CL-SHR-CMP-001.md) — CiteLens v2.0 통합 워크벤치 셸(헤더 + 프리셋 + 검색/관점 + 트리 + 연구 노트) (`shared/components`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

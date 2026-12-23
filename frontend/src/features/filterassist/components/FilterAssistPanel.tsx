@@ -64,18 +64,24 @@ export function FilterAssistPanel({
   };
 
   return (
-    <section style={{ border: '1px solid #d0d7de', borderRadius: 8, padding: '1rem', marginTop: 16 }}>
-      <h2 style={{ marginTop: 0 }}>자연어 필터 프리셋 추천 & Dry-Run (`FR-201` ~ `FR-203`)</h2>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+    <section className="cl-card">
+      <div className="cl-card-header">
+        <h2>자연어 필터 프리셋 추천 & Dry-Run (`FR-201` ~ `FR-203`)</h2>
+        <span className="cl-meta">질문 1회로 3가지 탐색 전략과 예상 편수·제외 통계를 미리 계산합니다.</span>
+      </div>
+
+      <form onSubmit={handleSubmit} className="cl-filter-row">
         <input
           type="text"
+          className="cl-input"
           aria-label="연구 질문 입력"
           placeholder="예: RAG 검색 정확도 개선을 위한 핵심 논문과 최신 코드 공개 연구"
           value={s.question}
           onChange={(e) => s.setQuestion(e.target.value)}
-          style={{ flex: '1 1 320px', padding: '6px 8px' }}
+          style={{ flex: '1 1 340px' }}
         />
         <select
+          className="cl-select"
           aria-label="추천 분야 프로파일"
           value={s.domainProfile}
           onChange={(e) => s.setDomainProfile(e.target.value as DomainProfile)}
@@ -84,7 +90,7 @@ export function FilterAssistPanel({
           <option value="BIOMED_HEALTH">의학 / 바이오 (확장)</option>
           <option value="GENERAL">전 분야</option>
         </select>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13 }}>
+        <label className="cl-check">
           <input
             type="checkbox"
             checked={s.peerReviewedOnly}
@@ -92,65 +98,67 @@ export function FilterAssistPanel({
           />
           동료심사 논문만 보기
         </label>
-        <button type="submit" disabled={s.loading}>
+        <button type="submit" className="cl-btn cl-btn-primary" disabled={s.loading}>
           {s.loading ? '분석 중...' : '프리셋 3종 추천 + Dry-Run'}
         </button>
       </form>
 
-      {s.errorMessage && <p role="alert">{s.errorMessage}</p>}
+      {s.loading && <div className="cl-loading-bar" style={{ marginTop: 10 }} aria-hidden="true" />}
+      {s.errorMessage && <p role="alert" className="cl-alert cl-alert-danger" style={{ marginTop: 10 }}>{s.errorMessage}</p>}
 
       {s.data && (
-        <div style={{ marginTop: 12 }}>
+        <div style={{ marginTop: 12, display: 'grid', gap: 10 }}>
           {s.data.degradedMode && (
-            <div role="status" style={{ padding: '6px 10px', marginBottom: 10, borderRadius: 6, background: '#fff8c5', border: '1px solid #9a6700', fontSize: 12 }}>
+            <div role="status" className="cl-alert cl-alert-warn">
               규칙 기반 폴백 모드(LLM 장애 격리 동작) · 프롬프트 {s.data.promptVersion}
             </div>
           )}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 12 }}>
+          <div className="cl-preset-grid">
             {s.data.presets.map((preset) => (
-              <article key={preset.presetType} style={{ border: '1px solid #d8dee4', borderRadius: 6, padding: 10, display: 'grid', gap: 6 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4 }}>
+              <article key={preset.presetType} className="cl-preset-card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
                   <strong style={{ fontSize: 14 }}>{PRESET_TITLE[preset.presetType]}</strong>
-                  <span style={{ fontSize: 11, padding: '1px 6px', borderRadius: 10, background: preset.cacheHit ? '#dafbe1' : '#ddf4ff' }}>
+                  <span className={`cl-badge ${preset.cacheHit ? 'cl-badge-hit' : 'cl-badge-info'}`}>
                     {preset.cacheHit ? 'HIT' : preset.countMode}
                   </span>
                 </div>
-                <p style={{ margin: 0, fontSize: 12, color: '#57606a' }}>{preset.rationale}</p>
-                <div style={{ fontSize: 12, display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                  <span>예상 {preset.estimatedCount}편</span>
-                  <span style={{ color: '#6e7781' }}>프리프린트 제외 {preset.excludedPreprintCount}</span>
-                  <span style={{ color: '#cf222e' }}>철회 제외 {preset.excludedRetractedCount}</span>
+                <p style={{ margin: 0, fontSize: 12, color: '#59636e' }}>{preset.rationale}</p>
+                <div style={{ fontSize: 12, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <strong>예상 {preset.estimatedCount}편</strong>
+                  <span className="cl-meta">프리프린트 제외 {preset.excludedPreprintCount}</span>
+                  <span style={{ color: '#cf222e', fontWeight: 500 }}>철회 제외 {preset.excludedRetractedCount}</span>
                 </div>
                 {preset.relaxationHistory.length > 0 && (
-                  <div style={{ fontSize: 11, background: '#fff8c5', padding: '4px 6px', borderRadius: 4 }}>
+                  <div className="cl-badge cl-badge-warn" style={{ justifySelf: 'start', borderRadius: 6 }}>
                     자동 완화 {preset.relaxationHistory.length}회
                     {preset.fallbackBroadened ? ' (범위 확장)' : ''}
                   </div>
                 )}
                 {preset.yearlyDistribution.length > 0 && (
-                  <div style={{ fontSize: 11, color: '#57606a' }}>
+                  <div className="cl-meta">
                     연도 분포: {preset.yearlyDistribution.map((y) => `${y.year}(${y.count})`).join(' · ')}
                   </div>
                 )}
                 {onApplyPreset && (
                   <button
                     type="button"
+                    className="cl-btn cl-btn-primary cl-btn-sm"
                     onClick={() => onApplyPreset(toAppliedPreset(preset, s.domainProfile, s.peerReviewedOnly))}
-                    style={{ padding: '4px 8px', fontSize: 12, cursor: 'pointer', background: '#0969da', color: '#fff', border: 'none', borderRadius: 4 }}
                   >
                     이 조건을 검색에 적용
                   </button>
                 )}
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 4 }}>
+                <ul className="cl-list" style={{ gap: 4 }}>
                   {preset.samplePapers.map((paper) => (
                     <li key={paper.paperId}>
                       <button
                         type="button"
+                        className="cl-link-btn"
+                        style={{ fontSize: 12 }}
                         onClick={() => {
                           onSelectPaper(paper.paperId);
                           onSelectPaperSummary?.(paper, PRESET_TITLE[preset.presetType]);
                         }}
-                        style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', cursor: 'pointer', fontSize: 12, color: '#0969da' }}
                       >
                         {paper.title} ({paper.publishedYear})
                       </button>

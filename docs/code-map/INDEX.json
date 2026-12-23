@@ -5192,7 +5192,7 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-24T05:01:13+09:00",
+  "generated_at": "2026-12-24T05:13:20+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -5708,7 +5708,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 167,
+      "line_count": 175,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -5717,7 +5717,7 @@
         "FR-203"
       ],
       "role": "자연어 입력 3종 필터 프리셋 추천·Dry-Run·FR-101 적용·자동 완화 이력 패널",
-      "sha256": "7d93237640fd9da17fdfca8ba1cadec690dbf66ebfb572dff48205b2aaedcf41",
+      "sha256": "190af52d31240d796975588b1c86b44fce8023467beb850f10b7677b37957eb4",
       "symbols": [
         "FilterAssistPanel",
         "FilterAssistPanelProps"
@@ -9232,7 +9232,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 163,
+      "line_count": 162,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -9241,7 +9241,7 @@
         "FR-502"
       ],
       "role": "5축 저자 관점 카드·미분석 액션 카드·선택형 자동 분석·근거 검증/누락 배지 패널",
-      "sha256": "81748e1e3867ed63a5eeccdbe8ca864032d89d569db60d37ce70cfc956b484ad",
+      "sha256": "b8fe43e2f84478b4a383028694ab07550353fdb97dcf976af0b5651543518992",
       "symbols": [
         "PaperLensPanel",
         "PaperLensPanelProps"
@@ -10825,7 +10825,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 153,
+      "line_count": 152,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -10833,7 +10833,7 @@
         "FR-201"
       ],
       "role": "분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지·스크랩 목록 UI 패널",
-      "sha256": "82bae57e8dce5547220515c21ddb1627fe3d47baaae02f4af3a6eb50f88b7e7f",
+      "sha256": "3cb85190fc8de3c26630801635972f859f57ab46eb5db22ca09941757a7df3d1",
       "symbols": [
         "PaperSearchPanel",
         "PaperSearchPanelProps"
@@ -10864,7 +10864,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 186,
+      "line_count": 156,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -10872,7 +10872,7 @@
         "FR-201"
       ],
       "role": "FR-101 고급 필터 입력 폼 및 적용된 프리셋 요약 배지 바",
-      "sha256": "75d7b0d55228d0e204b7abc7255aef99111f93a2f73b0bf9959a32f0b67f6877",
+      "sha256": "ccf041d658789e3a28925d7c762e6f17a59db1c69b0e505f2a5839a2ca1b140f",
       "symbols": [
         "PaperSearchFilters",
         "PaperSearchFiltersProps"
@@ -12689,14 +12689,14 @@
       ],
       "language": "ts",
       "layer": "config",
-      "line_count": 24,
+      "line_count": 25,
       "normalized_endpoints": [],
       "pattern": "BootstrapEntry",
       "reqs": [
         "INFRA"
       ],
       "role": "React 18 애플리케이션 루트 마운트 진입점",
-      "sha256": "24305b9029a583840c7f6a7065953e75bfa8c2dd93cd9b140dbc67759b157d0e",
+      "sha256": "59c6e4f0d5a2b4dcfa190a23d56dd6cb8daf3c9911a74173e29f20339da3a8e1",
       "symbols": [
         "main"
       ],
@@ -12752,7 +12752,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 172,
+      "line_count": 174,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -12762,8 +12762,8 @@
         "FR-401",
         "NFR-06"
       ],
-      "role": "CiteLens v2.0 통합 셸(메타 + 프리셋 적용 + 검색 + 트리 + 5축 관점 + 연구 노트)",
-      "sha256": "af545fe840902232dea25e606d15c69b1d2e2d3b690c60be9074199fff3f903f",
+      "role": "CiteLens v2.0 통합 워크벤치 셸(헤더 + 프리셋 + 검색/관점 + 트리 + 연구 노트)",
+      "sha256": "8ef58ac84d381331b9da399ca8b4cacf09d58e9cb8ccc1f5c2786a37f51a8cf8",
       "symbols": [
         "App"
       ],
@@ -12796,7 +12796,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 212,
+      "line_count": 201,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -12806,7 +12806,7 @@
         "FR-401"
       ],
       "role": "열람/스크랩 연구 노트 패널(필터 맥락·메모·Markdown/BibTeX 복사·MD/CSV/JSON 다운로드)",
-      "sha256": "f0f3b96e0f9fdc599bc3278cff97c416d79be3014e555983183d3cf557bed354",
+      "sha256": "12f5194e236981f4cc4726960d0090993691a0bf91810a7ff6d62e020630ba0e",
       "symbols": [
         "ResearchNotebookPanel",
         "ResearchNotebookPanelProps"
@@ -13644,7 +13644,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 215,
+      "line_count": 216,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -13652,7 +13652,7 @@
         "FR-302"
       ],
       "role": "React Flow DAG·가이드·노드 인스펙터·이전/다음 히스토리·선행/후속 전환 패널",
-      "sha256": "326fb9702286b3cb8680b9205ef4b43b982caba24455d7aaf9966d901feaad2c",
+      "sha256": "fd22628c265dfbe668aaddea94908681efd03856ce8c9ce272a046c6b07e298e",
       "symbols": [
         "DependencyTreePanel",
         "DependencyTreePanelProps"
@@ -13691,7 +13691,7 @@
         "FR-302"
       ],
       "role": "의존성 트리 방향 설명·시각 범례·접이식 사용 가이드 컴포넌트",
-      "sha256": "ad54b696f106793bd6b6f1659d73ad8cbddf940fa49a4b57d3bc54037cc21acc",
+      "sha256": "077ad1f2dca4493b65861c0835d3bb623f92a988e6ec8607f2bb719bafeec339",
       "symbols": [
         "DependencyTreeGuide",
         "DependencyTreeGuideProps"
@@ -13723,7 +13723,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 140,
+      "line_count": 138,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -13731,7 +13731,7 @@
         "FR-302"
       ],
       "role": "선택 노드 상세 인스펙터(메타·선행/후속 연결 목록·중심 탐색·관점/스크랩 액션)",
-      "sha256": "0a18c92717e7ebda020f03e5e4bc253d2ea6e87dbd7988e4633eb5a4d47fd941",
+      "sha256": "1353b7fe882b5c68c01585be0781b3c9d1df285ce5602b0a38747783c925c052",
       "symbols": [
         "TreeNodeInspector",
         "TreeNodeInspectorProps"

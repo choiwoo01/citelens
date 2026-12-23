@@ -53,19 +53,8 @@ export function PaperSearchFilters(p: PaperSearchFiltersProps) {
       {p.activePresetLabel && (
         <div
           role="status"
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: 8,
-            flexWrap: 'wrap',
-            padding: '6px 10px',
-            marginBottom: 10,
-            borderRadius: 6,
-            background: '#ddf4ff',
-            border: '1px solid #54aeff',
-            fontSize: 12,
-          }}
+          className="cl-alert cl-alert-info"
+          style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}
         >
           <span>
             적용된 프리셋: <strong>{p.activePresetLabel}</strong>
@@ -74,112 +63,93 @@ export function PaperSearchFilters(p: PaperSearchFiltersProps) {
             {p.minCitations ? ` · 인용 ≥${p.minCitations}` : ''}
             {p.categories.length > 0 ? ` · 분류 ${p.categories.join(',')}` : ''}
           </span>
-          <button type="button" onClick={p.onClearPreset} style={{ fontSize: 11, padding: '2px 8px' }}>
+          <button type="button" className="cl-btn cl-btn-sm" onClick={p.onClearPreset}>
             프리셋 해제
           </button>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
-        <select
-          aria-label="분야 프로파일"
-          value={p.domainProfile}
-          onChange={(e) => p.onDomainProfile(e.target.value as DomainProfile | '')}
-        >
-          <option value="CS_AI">CS / AI</option>
-          <option value="BIOMED_HEALTH">의학 / 바이오 (확장)</option>
-          <option value="">전 분야</option>
-        </select>
-        <input
-          type="text"
-          aria-label="키워드 검색"
-          placeholder="키워드 (예: retrieval, attention)"
-          value={p.query}
-          onChange={(e) => p.onQuery(e.target.value)}
-        />
-        <select
-          aria-label="문서 유형"
-          value={p.documentType}
-          onChange={(e) => p.onDocumentType(e.target.value as DocumentType | '')}
-        >
-          <option value="">전체 유형</option>
-          <option value="RESEARCH_ARTICLE">연구 논문</option>
-          <option value="CONFERENCE_MAIN">메인 학회</option>
-          <option value="SURVEY_REVIEW">서베이/리뷰</option>
-        </select>
-        <select
-          aria-label="학회 등급"
-          value={selectedVenue}
-          onChange={(e) => p.onVenueTier(e.target.value as VenueTier | '')}
-        >
-          <option value="">전체 등급{p.venueTiers.length > 1 ? ` (다중 ${p.venueTiers.length})` : ''}</option>
-          <option value="TOP_CONF">TOP_CONF</option>
-          <option value="TOP_JOURNAL">TOP_JOURNAL</option>
-          <option value="OTHER_VENUE">OTHER_VENUE</option>
-          <option value="PREPRINT_ONLY">PREPRINT_ONLY</option>
-        </select>
-        <input
-          type="number"
-          aria-label="연도 시작"
-          placeholder="시작 연도"
-          value={p.yearFrom}
-          onChange={(e) => p.onYearFrom(e.target.value)}
-          style={{ width: 88 }}
-        />
-        <input
-          type="number"
-          aria-label="연도 끝"
-          placeholder="끝 연도"
-          value={p.yearTo}
-          onChange={(e) => p.onYearTo(e.target.value)}
-          style={{ width: 88 }}
-        />
-        <input
-          type="number"
-          aria-label="최소 인용"
-          placeholder="최소 인용"
-          value={p.minCitations}
-          onChange={(e) => p.onMinCitations(e.target.value)}
-          style={{ width: 88 }}
-        />
-        <select
-          aria-label="정렬 기준"
-          value={p.sortBy}
-          onChange={(e) => p.onSortBy(e.target.value as PaperSortBy)}
-        >
-          <option value="FWCI">FWCI순 (분야 정규화)</option>
-          <option value="CITATION_ACCELERATION">가속도순</option>
-          <option value="CITATION_COUNT">총 인용순</option>
-          <option value="INFLUENTIAL_CITATIONS">영향력 인용순</option>
-          <option value="PUBLISHED_DATE">최신순</option>
-        </select>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+      <form onSubmit={handleSubmit} className="cl-filter-form">
+        <div className="cl-filter-row">
+          <select
+            className="cl-select"
+            aria-label="분야 프로파일"
+            value={p.domainProfile}
+            onChange={(e) => p.onDomainProfile(e.target.value as DomainProfile | '')}
+          >
+            <option value="CS_AI">CS / AI</option>
+            <option value="BIOMED_HEALTH">의학 / 바이오 (확장)</option>
+            <option value="">전 분야</option>
+          </select>
           <input
-            type="checkbox"
-            checked={p.peerReviewedOnly}
-            onChange={(e) => p.onPeerReviewedOnly(e.target.checked)}
+            type="text"
+            className="cl-input"
+            aria-label="키워드 검색"
+            placeholder="키워드 (예: retrieval, attention)"
+            value={p.query}
+            onChange={(e) => p.onQuery(e.target.value)}
+            style={{ flex: '1 1 200px' }}
           />
-          동료심사 논문만 보기
-        </label>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-          <input
-            type="checkbox"
-            checked={p.hasCodeOnly}
-            onChange={(e) => p.onHasCodeOnly(e.target.checked)}
-          />
-          코드 공개만
-        </label>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-          <input
-            type="checkbox"
-            checked={p.hybrid}
-            onChange={(e) => p.onHybrid(e.target.checked)}
-          />
-          의미 하이브리드 (RRF)
-        </label>
-        <button type="submit" disabled={p.loading}>
-          {p.loading ? '검색 중...' : '검색'}
-        </button>
+          <button type="submit" className="cl-btn cl-btn-primary" disabled={p.loading}>
+            {p.loading ? '검색 중...' : '검색'}
+          </button>
+        </div>
+
+        <div className="cl-filter-row">
+          <select
+            className="cl-select"
+            aria-label="문서 유형"
+            value={p.documentType}
+            onChange={(e) => p.onDocumentType(e.target.value as DocumentType | '')}
+          >
+            <option value="">전체 유형</option>
+            <option value="RESEARCH_ARTICLE">연구 논문</option>
+            <option value="CONFERENCE_MAIN">메인 학회</option>
+            <option value="SURVEY_REVIEW">서베이/리뷰</option>
+          </select>
+          <select
+            className="cl-select"
+            aria-label="학회 등급"
+            value={selectedVenue}
+            onChange={(e) => p.onVenueTier(e.target.value as VenueTier | '')}
+          >
+            <option value="">전체 등급{p.venueTiers.length > 1 ? ` (다중 ${p.venueTiers.length})` : ''}</option>
+            <option value="TOP_CONF">TOP_CONF</option>
+            <option value="TOP_JOURNAL">TOP_JOURNAL</option>
+            <option value="OTHER_VENUE">OTHER_VENUE</option>
+            <option value="PREPRINT_ONLY">PREPRINT_ONLY</option>
+          </select>
+          <select
+            className="cl-select"
+            aria-label="정렬 기준"
+            value={p.sortBy}
+            onChange={(e) => p.onSortBy(e.target.value as PaperSortBy)}
+          >
+            <option value="FWCI">FWCI순 (분야 정규화)</option>
+            <option value="CITATION_ACCELERATION">가속도순</option>
+            <option value="CITATION_COUNT">총 인용순</option>
+            <option value="INFLUENTIAL_CITATIONS">영향력 인용순</option>
+            <option value="PUBLISHED_DATE">최신순</option>
+          </select>
+          <input type="number" className="cl-input" aria-label="연도 시작" placeholder="시작 연도" value={p.yearFrom} onChange={(e) => p.onYearFrom(e.target.value)} style={{ width: 92 }} />
+          <input type="number" className="cl-input" aria-label="연도 끝" placeholder="끝 연도" value={p.yearTo} onChange={(e) => p.onYearTo(e.target.value)} style={{ width: 92 }} />
+          <input type="number" className="cl-input" aria-label="최소 인용" placeholder="최소 인용" value={p.minCitations} onChange={(e) => p.onMinCitations(e.target.value)} style={{ width: 92 }} />
+        </div>
+
+        <div className="cl-filter-row">
+          <label className="cl-check">
+            <input type="checkbox" checked={p.peerReviewedOnly} onChange={(e) => p.onPeerReviewedOnly(e.target.checked)} />
+            동료심사 논문만 보기
+          </label>
+          <label className="cl-check">
+            <input type="checkbox" checked={p.hasCodeOnly} onChange={(e) => p.onHasCodeOnly(e.target.checked)} />
+            코드 공개만
+          </label>
+          <label className="cl-check">
+            <input type="checkbox" checked={p.hybrid} onChange={(e) => p.onHybrid(e.target.checked)} />
+            의미 하이브리드 (RRF)
+          </label>
+        </div>
       </form>
     </>
   );

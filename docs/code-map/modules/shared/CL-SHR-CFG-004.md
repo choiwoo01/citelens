@@ -32,12 +32,12 @@ pattern: BootstrapEntry
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-SHR-CFG-004`
-- **소스 파일:** [`frontend/src/main.tsx`](../../../../frontend/src/main.tsx) (`24줄`, `ts`)
+- **소스 파일:** [`frontend/src/main.tsx`](../../../../frontend/src/main.tsx) (`25줄`, `ts`)
 - **Bounded Context / Layer:** `shared` / `config`
 - **요구사항:** `INFRA`
 
 ### 정방향 의존 문서 (`depends_on`)
-- [`CL-SHR-CMP-001`](CL-SHR-CMP-001.md) — CiteLens v2.0 통합 셸(메타 + 프리셋 적용 + 검색 + 트리 + 5축 관점 + 연구 노트) (`shared/components`, `code_import`)
+- [`CL-SHR-CMP-001`](CL-SHR-CMP-001.md) — CiteLens v2.0 통합 워크벤치 셸(헤더 + 프리셋 + 검색/관점 + 트리 + 연구 노트) (`shared/components`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - 없음 (진입점 또는 리프 컴포넌트)

@@ -34,7 +34,7 @@ pattern: PresentationalComponent
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-CMP-001`
-- **소스 파일:** [`frontend/src/features/paper/components/PaperSearchPanel.tsx`](../../../../frontend/src/features/paper/components/PaperSearchPanel.tsx) (`153줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/paper/components/PaperSearchPanel.tsx`](../../../../frontend/src/features/paper/components/PaperSearchPanel.tsx) (`152줄`, `ts`)
 - **Bounded Context / Layer:** `paper` / `components`
 - **요구사항:** `FR-101`, `FR-201`
 
@@ -44,7 +44,7 @@ pattern: PresentationalComponent
 - [`CL-PPR-MDL-001`](CL-PPR-MDL-001.md) — 논문 검색·요약 응답, 분야 프로파일, 동료심사 신뢰 등급 도메인 타입 정의 (`paper/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v2.0 통합 셸(메타 + 프리셋 적용 + 검색 + 트리 + 5축 관점 + 연구 노트) (`shared/components`)
+- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v2.0 통합 워크벤치 셸(헤더 + 프리셋 + 검색/관점 + 트리 + 연구 노트) (`shared/components`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

@@ -26,13 +26,13 @@ export interface PaperSearchPanelProps {
   readonly onToggleBookmark?: (paper: PaperSummary, ctx: ActivePaperFilterSnapshot) => void;
 }
 
-const REVIEW_BADGE: Readonly<Record<ReviewStatus, { readonly label: string; readonly bg: string }>> = {
-  VERIFIED_HIGH: { label: '최상위 검증', bg: '#dafbe1' },
-  PEER_REVIEWED: { label: '동료심사 통과', bg: '#ddf4ff' },
-  CONCERN_FLAGGED: { label: '우려 표명', bg: '#fff8c5' },
-  PREPRINT: { label: '프리프린트', bg: '#eaeef2' },
-  RETRACTED: { label: '철회됨', bg: '#ffebe9' },
-  EXCLUDED_NOISE: { label: '제외 문서', bg: '#eaeef2' },
+const REVIEW_BADGE: Readonly<Record<ReviewStatus, { readonly label: string; readonly cls: string }>> = {
+  VERIFIED_HIGH: { label: '최상위 검증', cls: 'cl-badge-verified' },
+  PEER_REVIEWED: { label: '동료심사 통과', cls: 'cl-badge-peer' },
+  CONCERN_FLAGGED: { label: '우려 표명', cls: 'cl-badge-concern' },
+  PREPRINT: { label: '프리프린트', cls: 'cl-badge-neutral' },
+  RETRACTED: { label: '철회됨', cls: 'cl-badge-retracted' },
+  EXCLUDED_NOISE: { label: '제외 문서', cls: 'cl-badge-neutral' },
 };
 
 export function PaperSearchPanel({
@@ -46,8 +46,12 @@ export function PaperSearchPanel({
   const s = usePaperSearch(appliedPreset);
 
   return (
-    <section id="paper-search-panel" style={{ border: '1px solid #d0d7de', borderRadius: 8, padding: '1rem' }}>
-      <h2>논문 신뢰성 필터 검색 (`FR-101`)</h2>
+    <section id="paper-search-panel" className="cl-card">
+      <div className="cl-card-header">
+        <h2>논문 신뢰성 필터 검색 (`FR-101`)</h2>
+        {s.items.length > 0 && <span className="cl-badge cl-badge-neutral">{s.items.length}편 표시</span>}
+      </div>
+
       <PaperSearchFilters
         domainProfile={s.domainProfile}
         query={s.query}
@@ -78,65 +82,60 @@ export function PaperSearchPanel({
         onSubmit={() => void s.runSearch()}
       />
 
+      {s.loading && <div className="cl-loading-bar" style={{ marginBottom: 10 }} aria-hidden="true" />}
+
       {s.searchMode && s.searchMode !== 'LEXICAL' && (
-        <p style={{ margin: '0 0 8px', fontSize: 12 }}>
-          <span
-            style={{
-              padding: '2px 8px',
-              borderRadius: 10,
-              background: s.searchMode === 'HYBRID_RRF' ? '#ddf4ff' : '#fff8c5',
-            }}
-          >
+        <div style={{ marginBottom: 8 }}>
+          <span className={`cl-badge ${s.searchMode === 'HYBRID_RRF' ? 'cl-badge-info' : 'cl-badge-warn'}`}>
             {s.searchMode === 'HYBRID_RRF' ? '하이브리드 RRF' : '어휘 폴백'}
           </span>
-        </p>
+        </div>
       )}
 
-      {s.errorMessage && <p role="alert">{s.errorMessage}</p>}
-      <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8 }}>
+      {s.errorMessage && <p role="alert" className="cl-alert cl-alert-danger">{s.errorMessage}</p>}
+
+      {!s.loading && s.items.length === 0 && !s.errorMessage && (
+        <p className="cl-empty">조건을 입력하고 검색 버튼을 눌러 검증된 논문을 탐색하세요.</p>
+      )}
+
+      <ul className="cl-list">
         {s.items.map((paper) => {
           const badge = REVIEW_BADGE[paper.reviewStatus];
           const starred = isBookmarked ? isBookmarked(paper.paperId) : false;
+          const selected = selectedPaperId === paper.paperId;
           return (
-            <li
-              key={paper.paperId}
-              style={{
-                border: selectedPaperId === paper.paperId ? '2px solid #0969da' : '1px solid #d8dee4',
-                borderRadius: 6,
-                padding: '0.6rem',
-              }}
-            >
+            <li key={paper.paperId} className={`cl-subcard${selected ? ' cl-subcard-selected' : ''}`}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6, alignItems: 'flex-start' }}>
                 <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
                   <button
                     type="button"
+                    className="cl-link-btn"
+                    style={{ color: '#1f2328', fontSize: 13.5 }}
                     onClick={() => {
                       onSelectPaper(paper.paperId);
                       onSelectPaperSummary?.(paper, s.filterSnapshot);
                     }}
-                    style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', cursor: 'pointer', fontWeight: 600 }}
                   >
                     {paper.title}
                   </button>
-                  <span style={{ fontSize: 11, padding: '1px 6px', borderRadius: 10, background: badge.bg }}>
-                    {badge.label}
-                  </span>
+                  <span className={`cl-badge ${badge.cls}`}>{badge.label}</span>
                 </div>
                 {onToggleBookmark && (
                   <button
                     type="button"
+                    className="cl-btn cl-btn-sm"
                     aria-label={starred ? '스크랩 해제' : '노트에 스크랩'}
                     onClick={() => onToggleBookmark(paper, s.filterSnapshot)}
-                    style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 16, padding: '0 4px', color: starred ? '#bf8700' : '#8c959f' }}
+                    style={{ border: 'none', background: 'transparent', fontSize: 16, padding: '0 4px', color: starred ? '#bf8700' : '#8c959f' }}
                   >
                     {starred ? '★' : '☆'}
                   </button>
                 )}
               </div>
-              <div style={{ fontSize: 12, color: '#57606a' }}>
+              <div className="cl-meta" style={{ marginTop: 4 }}>
                 {paper.publishedYear} · {paper.venueTier} · {paper.documentType}
                 {paper.fwci !== null ? ` · FWCI ${paper.fwci.toFixed(2)}` : ''}
-                {` · 인용 ${paper.citationCount}`}
+                {` · 인용 ${paper.citationCount.toLocaleString()}`}
                 {paper.hasCode ? ' · 코드 공개' : ''}
               </div>
             </li>
@@ -144,7 +143,7 @@ export function PaperSearchPanel({
         })}
       </ul>
       {s.hasNext && (
-        <button type="button" onClick={() => void s.loadMore()} disabled={s.loading} style={{ marginTop: 12 }}>
+        <button type="button" className="cl-btn" onClick={() => void s.loadMore()} disabled={s.loading} style={{ marginTop: 12, width: '100%' }}>
           더 보기 (Keyset)
         </button>
       )}
