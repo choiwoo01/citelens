@@ -3,14 +3,29 @@
  * @citelens-feature: lens
  * @citelens-layer: model
  * @citelens-pattern: Model
- * @citelens-role: 저자 관점 5축 및 원문 문장 근거 검증 응답 타입 정의
- * @citelens-reqs: FR-401, FR-402
+ * @citelens-role: 저자 관점 5축, 원문 문장 근거 검증, 비동기 작업 상태 타입 정의
+ * @citelens-reqs: FR-401, FR-402, FR-502
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-MDL-001.md
  * @citelens-depends-on: none
  */
 export type LensSourceMode = 'FULL_TEXT_VERIFIED' | 'ABSTRACT_ONLY';
 
 export type LensVerificationStatus = 'VERIFIED' | 'OMITTED_UNVERIFIED';
+
+export type AnalysisJobStatus = 'PENDING' | 'PROCESSING' | 'DONE' | 'PARTIAL' | 'FAILED' | 'DLQ';
+
+export interface AnalysisJobResponse {
+  readonly jobId: string;
+  readonly paperId: number;
+  readonly targetMode: string;
+  readonly schemaVersion: number;
+  readonly promptVersion: string;
+  readonly status: AnalysisJobStatus;
+  readonly retryCount: number;
+  readonly lastErrorCode: string | null;
+  readonly createdAt?: string;
+  readonly updatedAt?: string;
+}
 
 export interface EvidenceSnippet {
   readonly sectionTitle: string;

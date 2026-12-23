@@ -7,7 +7,7 @@
 ## 1. 프로젝트 스냅샷
 
 - **프로젝트:** CiteLens — 논문 의존성 트리 및 저자 관점 분석 플랫폼
-- **현재 마일스톤:** **`Stage B` (`v1.1`) 완료 — `FR-201~203` 필터 추천·Dry-Run·자동 완화 · `FR-301~302` 의존성 트리·오염 전파 · `FR-501` Rate Limiter/DBLP · `v1.1` UI · Zero-Trust 감사 통과** (`127개` 컴포넌트, Backend **55/55** + `Vitest` **6 files / 10 tests**, `EXP-02` `5.133→0.801ms` / GIN `0.567ms` / Redis `4.310ms`, `EXP-03` `124→1`쿼리 `0.130ms`)
+- **현재 마일스톤:** **`Stage C` (`v1.2`) 완료 — 7/7 Bounded Context 가동 · `FR-402` GROBID/JATS 근거 검증 · `FR-502` Outbox/Lease/DLQ · `BIOMED_HEALTH` Europe PMC Spoke · `v1.2` UI · `EXP-05` 실측 · Zero-Trust 감사 통과** (`156개` 컴포넌트, Backend **65/65** + `Vitest` **6 files / 11 tests**)
 - **포트폴리오 포지셔닝:** 기존 졸업작품(`Capstone_AI_MoodSnapper` — WebSocket·파일 전송·Signed URL·스트리밍 ZIP)과 대비해 **대규모 복합 검색 · 인용 그래프 탐색 최적화 · LLM 비용/장애 제어 · 재현 가능한 쿼리/적재 튜닝**을 정량 증명
 - **목표 기술 스택:** `Java 21 + Spring Boot 3.3+`, `PostgreSQL 16` (`pg_trgm`/`tsvector`/`CYCLE`), `Redis 7`, `React 18 + TypeScript + React Flow`, `GROBID`, `Resilience4j`, `OpenTelemetry`, `Testcontainers`, `k6 + WireMock`
 - **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`)
@@ -23,8 +23,8 @@
 | --- | --- | --- |
 | 아키텍처 상태 | `활성 컴포넌트 156개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
 | 등록 컴포넌트 / Feature | `156` / `7` | 목표 Bounded Context 7개 |
-| 정방향·크로스스택 엣지 | `486` | DB 테이블 `6` · 엔드포인트 `7` |
-| 자동 매칭 테스트 파일 | `25` | `backend/src/test`, `frontend/src/**/*.test.*` |
+| 정방향·크로스스택 엣지 | `487` | DB 테이블 `6` · 엔드포인트 `7` |
+| 자동 매칭 테스트 파일 | `26` | `backend/src/test`, `frontend/src/**/*.test.*` |
 <!-- AUTO-DASHBOARD-METRICS:END -->
 
 ---
@@ -40,10 +40,10 @@
 | `FR-203` | 과소 결과(0건) 방지 조건 자동 완화 | `v1.1` | **구현 완료** (3단계 상태 머신, `RETRACTED` 제외 불변) | `CL-FLT-DOM-004`, `CL-FLT-DOM-008`, `CL-FLT-APP-001`, `CL-FLT-CMP-001` | [개발 일지 06](docs/devlog/2026-12-23-06-stage-b-v1-1-filterassist-tree-ratelimit.md) |
 | `FR-301` | 2단계 엣지 가중치 산정 및 가지치기 | `v1.1` | **구현·`EXP-03` 실측 완료** (`WITH RECURSIVE` + `LATERAL` + Redis + React Flow) | `CL-TRE-DOM-001~005`, `CL-TRE-AOU-001~002`, `CL-TRE-APP-001`, `CL-TRE-AIN-001~002`, `CL-TRE-HOK-001`, `CL-TRE-CMP-001` | [EXP-02/03 리포트](docs/benchmarks/2026-12-23-03-exp02-exp03-v1-1-stage-b.md) |
 | `FR-302` | 사이클 제거 및 읽기 순서 트리 투영 | `v1.1` | **구현 완료** (`CYCLE` 절 + 전순서 DAG + 철회/우려/프리프린트 경고 배너) | `CL-TRE-DOM-004~005`, `CL-TRE-AOU-001`, `CL-TRE-MDL-001`, `CL-TRE-HOK-001`, `CL-TRE-CMP-001` | [EXP-02/03 리포트](docs/benchmarks/2026-12-23-03-exp02-exp03-v1-1-stage-b.md) |
-| `FR-401` | 단일 논문 완결형 5축 저자 관점 추출 | `v1.0/Stage A/v1.2/v2.0` | **초록 Baseline + 무결성 가드 완료** (`RETRACTED`/`PREPRINT` 차단) | `CL-LNS-DOM-001~005`, `CL-LNS-APP-001~002`, `CL-LNS-AOU-001~002`, `CL-LNS-AIN-001~003`, `CL-LNS-CMP-001` | [개발 일지 05](docs/devlog/2026-12-23-05-stage-a-domain-profiles-peer-review.md) |
-| `FR-402` | 문장 ID 기반 원문 근거 검증 및 신뢰도 배지 | `v1.2` | **DDL·API·프롬프트 완료** | [`CL-LNS-SQL-001`](docs/code-map/modules/lens/CL-LNS-SQL-001.md) | [lens-v1.0.json](backend/src/main/resources/prompts/lens-v1.0.json) |
-| `FR-501` | 외부 소스 중앙 Rate Limit·배치 병합·예산 통제 | `v1.1` | **구현 완료** (Redis Lua 토큰 버킷 + Resilience4j + DBLP Spoke) | `CL-ING-POU-004`, `CL-ING-AOU-008`, `CL-ING-AOU-009`, `CL-ING-DOM-002` | [개발 일지 06](docs/devlog/2026-12-23-06-stage-b-v1-1-filterassist-tree-ratelimit.md) |
-| `FR-502` | 중복 분석 방지(Short-Lock+Lease)·비동기 상태 관리 | `v1.1~v1.2` | **DDL·API 계약 완료** | [`CL-JOB-SQL-001`](docs/code-map/modules/analysisjob/CL-JOB-SQL-001.md) | [openapi.yaml](docs/api/openapi.yaml) |
+| `FR-401` | 단일 논문 완결형 5축 저자 관점 추출 | `v1.0/v1.2` | **완료** (초록 `EvidenceVerifier` + 본문 전략 파싱 + 무결성 가드) | `CL-LNS-DOM-001~009`, `CL-LNS-APP-001~003`, `CL-LNS-AOU-001~004`, `CL-LNS-CMP-001` | [개발 일지 07](docs/devlog/2026-12-23-07-stage-c-v1-2-outbox-evidence-biomed.md) |
+| `FR-402` | 문장 ID 기반 원문 근거 검증 및 신뢰도 배지 | `v1.2` | **구현·`EXP-05` 검증 완료** (GROBID/JATS + `>=0.90` 원본 치환 + 1회 재시도 + `OMITTED_UNVERIFIED`) | `CL-LNS-DOM-006~009`, `CL-LNS-AOU-003~004`, `CL-LNS-APP-003`, `CL-LNS-CMP-001` | [EXP-05 리포트](docs/benchmarks/2026-12-23-04-exp05-v1-2-async-evidence-fault.md) |
+| `FR-501` | 외부 소스 중앙 Rate Limit·배치 병합·예산 통제 | `v1.1`→`v1.2` | **구현 완료** (Redis Lua + DBLP CS/AI + Europe PMC BIOMED Spoke) | `CL-ING-POU-004`, `CL-ING-AOU-008~010`, `CL-ING-DOM-002` | [개발 일지 07](docs/devlog/2026-12-23-07-stage-c-v1-2-outbox-evidence-biomed.md) |
+| `FR-502` | 중복 분석 방지(Short-Lock+Lease)·비동기 상태 관리 | `v1.2` | **구현·`EXP-05` 실측 완료** (`202 Accepted`, Outbox `SKIP LOCKED`, Fencing, 백오프, DLQ) | `CL-JOB-DOM-001~004`, `CL-JOB-PIN-001~003`, `CL-JOB-APP-001~003`, `CL-JOB-AOU-001~002`, `CL-JOB-AIN-001~003` | [EXP-05 리포트](docs/benchmarks/2026-12-23-04-exp05-v1-2-async-evidence-fault.md) |
 | `NFR-01` | 응답 지연 (Dry-Run p95 200ms / E2E 2.5s) | `v1.1` | 목표 정의 완료 | - | [프로젝트기획.md](docs/프로젝트기획.md) |
 | `NFR-02` | 응답 지연 (3홉 트리 p95 500ms / 캐시 50ms) | `v1.1` | 목표 정의 완료 | - | [프로젝트기획.md](docs/프로젝트기획.md) |
 | `NFR-03` | 비용·호출 안전성 (429 0건, 일 \$0.95 하드캡) | `v1.1` | 목표 정의 완료 | - | [프로젝트기획.md](docs/프로젝트기획.md) |
@@ -65,7 +65,7 @@
 | `EXP-02` | 필터 프리셋 Dry-Run | 매 요청 정밀 `COUNT(*)` → Filter AST + 해시 캐시 + `statement_timeout` + 상한/근사 집계 | `v1.1` | **실측 완료** (`5.133→0.801ms`, GIN `0.567ms`, Redis `4.310ms`) |
 | `EXP-03` | 인용 의존성 트리 | 앱 재귀 N+1 → `WITH RECURSIVE ... CYCLE` + `LATERAL` + 양방향 커버링 인덱스 + Redis | `v1.1` | **실측 완료** (`124→1`쿼리, `17.56→1.03ms`, `hit=40`, `10.68KB`) |
 | `EXP-04` | 동시성·콜드스타트 | 기본 설정 → HikariCP · Cloud Run 동시성 튜닝 (`k6` Ramp-up/Spike) | `v2.0` | 설계 완료 |
-| `EXP-05` | AI 추천·저자 관점 | 동기 LLM 직결 → 질문 캐시 + JSON Schema + 폴백 + Outbox 배치 (`prompt_version`) | `v1.0`→`v1.2` | 설계 완료 |
+| `EXP-05` | AI 추천·저자 관점 | 동기 LLM 직결 → 질문 캐시 + JSON Schema + 폴백 + Outbox 배치 (`prompt_version`) | `v1.0`→`v1.2` | **실측 완료** (`265.49→12.62ms`, 중복 `0건`, DLQ/Lease 검증, 환각 `0건`) |
 | `EXP-06` | 대량 데이터 적재 | 동등 단건 `INSERT` → 다중 행 `INSERT ... RETURNING` + 멱등 Upsert | `v1.0`→`Stage A` | **실측 완료** (`721ms → 186ms`, **3.88×**, `replay_dupes=0`) |
 | `EXP-07` | 하이브리드 의미 검색 | `tsvector` 단독 → `pgvector`(`Gemini Embedding 2`) + `tsvector` RRF | `v2.0` | 설계 완료 |
 
@@ -87,6 +87,16 @@
 ---
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
+
+### [2026-12-23 (12차)] `Stage C` (`v1.2`) 완료 — 7/7 Bounded Context 가동 · `FR-402` GROBID/JATS · `FR-502` Outbox/Lease/DLQ · `EXP-05` 실측
+- **무엇을 왜 했는가:** 추가 DDL 없이 `V3`/`V4` 스키마 위에 **7번째 Bounded Context(`analysisjob`)**를 개설하고, `FR-402`(OA 라이선스 화이트리스트, `EvidenceVerifier`, GROBID TEI + Europe PMC JATS, XXE 방어, 1회 축 재시도, `OMITTED_UNVERIFIED`), `FR-502`(Short-Lock, DB Unique, `SKIP LOCKED`, Lease 90s, Fencing, `10s→30s→90s` 백오프, DLQ), `BIOMED_HEALTH` Europe PMC Spoke(코어 수정 0줄 OCP 증명), `v1.2` 비동기 폴링 UI를 완성함.
+- **최종 검증 결과 (7대 Zero-Trust 감사 통과):**
+  - Backend (`Gradle 8.11.1`, 경고 `0건`): **65/65 통과** (`ArchUnit` `10/10`, 단일 `app.jar` `68,247,513 B`, `Swap: 0B`)
+  - Frontend (`Node v26.15.1`): `typecheck` · `lint` · `vitest` **6 files / 11 tests (`1.28s`)** · `vite build` (`402.61 kB / gzip 132.04 kB`)
+  - `EXP-05` (`WireMock` + `PostgreSQL 16.16` + `Redis 7`): `sync_avg 265.49 ms → async_enqueue_p95 12.62 ms` (**-95.2%, 21.0×**), 20스레드 중복 **`0건`**, 429→`DLQ`, 만료 Lease 회수, GROBID `504`→`ABSTRACT_ONLY`, 환각 노출 **`0건`**, 추정 단가 `$0.8550/1k`
+  - 거버넌스·보안: `validate_code_rules.py --strict` · `--check` (`156/156`, 7/7 Bounded Contexts, 위반 `0건`), `openapi.yaml`(`0.6.0-v1.2`) 1:1 일치, H2/시크릿/TS `any` `0건`, XXE 방어 확인
+- **상세 문서:** [EXP-05 리포트](docs/benchmarks/2026-12-23-04-exp05-v1-2-async-evidence-fault.md) · [개발 일지 07](docs/devlog/2026-12-23-07-stage-c-v1-2-outbox-evidence-biomed.md)
+- **다음 작업:** `Stage D` (`v2.0`: `pgvector` + `Gemini Embedding 2` RRF `EXP-07`, `k6` 동시성·콜드스타트 `EXP-04`, Docker Compose `api` 서비스·Cloud Run 패키징)
 
 ### [2026-12-23 (11차)] `Stage B` (`v1.1`) 완료 — CI 핫픽스 · `FR-501` · `FR-301~302` · `FR-201~203` · `v1.1` UI · `EXP-02/03` 실측 · Zero-Trust 감사 통과
 - **무엇을 왜 했는가:** GitHub Actions의 `gradle-wrapper.jar` 누락 오류를 수정(`a9b5529`)하고, `v1.1` 전 기능을 수직 슬라이스로 완성함: Redis Lua 토큰 버킷 Rate Limiter + DBLP Spoke(`FR-501`), `WITH RECURSIVE ... CYCLE` + `LATERAL` Top-M + 조상 철회/우려/프리프린트 오염 경고 트리(`FR-301~302`, `79c625d`), 화이트리스트 `FilterPresetAst` + `gemini-3.5-flash-lite` + 규칙 폴백 + `LIMIT 1001` Dry-Run + 3단계 자동 완화(`FR-201~203`), 프론트엔드 `FilterAssistPanel` & `DependencyTreePanel`(React Flow + Dagre).

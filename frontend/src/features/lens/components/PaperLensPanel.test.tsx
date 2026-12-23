@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PaperLensPanel } from '@/features/lens/components/PaperLensPanel';
 
@@ -35,6 +35,47 @@ describe('PaperLensPanel', () => {
       expect(screen.getByText(/ABSTRACT_ONLY/)).toBeTruthy();
       expect(screen.getByText(/gemini-helium/)).toBeTruthy();
       expect(screen.getByText('순환 없는 병렬 어텐션 재정의')).toBeTruthy();
+    });
+  });
+
+  it('enqueues async FULL_TEXT job, polls status, and displays verified quotes and omitted badge', async () => {
+    vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(new Response(JSON.stringify({ errorCode: 'PAPER_NOT_FOUND', title: 'Not found', status: 404, detail: 'missing', type: 'about:blank', traceId: 't1' }), { status: 404, headers: { 'Content-Type': 'application/problem+json' } }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ jobId: 'job-1', paperId: 102, targetMode: 'FULL_TEXT', schemaVersion: 1, promptVersion: 'lens-v1.0', status: 'PENDING', retryCount: 0, lastErrorCode: null }), { status: 202, headers: { 'Content-Type': 'application/json' } }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ jobId: 'job-1', paperId: 102, targetMode: 'FULL_TEXT', schemaVersion: 1, promptVersion: 'lens-v1.0', status: 'PARTIAL', retryCount: 0, lastErrorCode: null }), { status: 200, headers: { 'Content-Type': 'application/json' } }))
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            paperId: 102,
+            sourceMode: 'FULL_TEXT_VERIFIED',
+            schemaVersion: 1,
+            promptVersion: 'lens-v1.0',
+            modelName: 'gemini-helium',
+            axes: {
+              FRAMING: {
+                status: 'VERIFIED',
+                headline: '원문 기반 검증 성공',
+                evidence: [{ sectionTitle: 'Method', sentenceId: 'sec2_s01', verbatimQuote: 'Our fine-tuning method improves transformer accuracy.', matchScore: 0.96 }],
+              },
+              LIMITATIONS: { status: 'OMITTED_UNVERIFIED', evidence: [] },
+            },
+            omittedAxes: ['LIMITATIONS'],
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        )
+      );
+
+    render(<PaperLensPanel paperId={102} />);
+    await waitFor(() => expect(screen.getByRole('button', { name: '본문 근거 검증 분석 (비동기)' })).toBeTruthy());
+
+    fireEvent.click(screen.getByRole('button', { name: '본문 근거 검증 분석 (비동기)' }));
+    await waitFor(() => {
+      expect(screen.getByText(/FULL_TEXT_VERIFIED/)).toBeTruthy();
+      expect(screen.getByText(/작업 PARTIAL/)).toBeTruthy();
+      expect(screen.getByText(/sec2_s01/)).toBeTruthy();
+      expect(screen.getByText(/96%/)).toBeTruthy();
+      expect(screen.getByText(/근거 미검증 제외 축: LIMITATIONS/)).toBeTruthy();
+      expect(screen.getByText('OMITTED_UNVERIFIED')).toBeTruthy();
     });
   });
 });

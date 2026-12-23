@@ -3,23 +3,14 @@
  * @citelens-feature: lens
  * @citelens-layer: api
  * @citelens-pattern: ApiClient
- * @citelens-role: 5축 저자 관점 조회 및 초록 기반 분석 실행 REST 클라이언트
- * @citelens-reqs: FR-401, FR-402
+ * @citelens-role: 5축 저자 관점 조회·비동기 본문 분석 등록·초록 동기 분석·작업 폴링 클라이언트
+ * @citelens-reqs: FR-401, FR-402, FR-502
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-API-001.md
  * @citelens-depends-on: CL-LNS-MDL-001, CL-SHR-API-001
- * @citelens-endpoints: GET /api/v1/papers/${paperId}/lens, POST /api/v1/papers/${paperId}/lens/jobs
+ * @citelens-endpoints: GET /api/v1/papers/{paperId}/lens, POST /api/v1/papers/{paperId}/lens/jobs, GET /api/v1/jobs/{jobId}
  */
-import type { PaperLensResponse } from '@/features/lens/model/lensTypes';
+import type { AnalysisJobResponse, PaperLensResponse } from '@/features/lens/model/lensTypes';
 import { apiGetJson, apiPostJson } from '@/shared/api/httpClient';
-
-export interface AnalysisJobReceipt {
-  readonly jobId: string;
-  readonly paperId: number;
-  readonly targetMode: string;
-  readonly schemaVersion: number;
-  readonly promptVersion: string;
-  readonly status: string;
-}
 
 export function fetchPaperLens(paperId: number, signal?: AbortSignal): Promise<PaperLensResponse> {
   return apiGetJson<PaperLensResponse>(`/api/v1/papers/${paperId}/lens`, signal);
@@ -28,10 +19,28 @@ export function fetchPaperLens(paperId: number, signal?: AbortSignal): Promise<P
 export function triggerAbstractLens(
   paperId: number,
   signal?: AbortSignal
-): Promise<AnalysisJobReceipt> {
-  return apiPostJson<AnalysisJobReceipt>(
+): Promise<AnalysisJobResponse> {
+  return apiPostJson<AnalysisJobResponse>(
     `/api/v1/papers/${paperId}/lens/jobs`,
     { targetMode: 'ABSTRACT_FALLBACK' },
     signal
   );
+}
+
+export function triggerFullTextLens(
+  paperId: number,
+  signal?: AbortSignal
+): Promise<AnalysisJobResponse> {
+  return apiPostJson<AnalysisJobResponse>(
+    `/api/v1/papers/${paperId}/lens/jobs`,
+    { targetMode: 'FULL_TEXT' },
+    signal
+  );
+}
+
+export function fetchAnalysisJobStatus(
+  jobId: string,
+  signal?: AbortSignal
+): Promise<AnalysisJobResponse> {
+  return apiGetJson<AnalysisJobResponse>(`/api/v1/jobs/${jobId}`, signal);
 }

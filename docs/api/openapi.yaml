@@ -1,10 +1,11 @@
 openapi: 3.1.0
 info:
   title: CiteLens API
-  version: 0.5.0-v1.1
+  version: 0.6.0-v1.2
   description: >
-    논문 의존성 트리 및 저자 관점 분석 플랫폼(CiteLens) v1.1 REST API 계약.
-    자연어 필터 추천·Dry-Run·자동 완화, 선행 의존성 트리 DAG·철회/우려 전파 경고,
+    논문 의존성 트리 및 저자 관점 분석 플랫폼(CiteLens) v1.2 REST API 계약.
+    비동기 Outbox/Short-Lock/Lease/DLQ 분석 작업, GROBID/JATS 원문 근거 검증,
+    자연어 필터 추천·Dry-Run, 선행 의존성 트리 DAG·철회/우려 전파 경고,
     분야 프로파일·동료심사 다중 신호 검증 필드를 포함하며,
     모든 오류 응답은 RFC 7807 (application/problem+json) 규격을 따른다.
 servers:

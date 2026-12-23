@@ -39,7 +39,7 @@ pattern: PresentationalComponent
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-FLT-CMP-001`](../filterassist/CL-FLT-CMP-001.md) — 자연어 입력 3종 필터 프리셋 추천·Dry-Run·제외 통계·자동 완화 이력 패널 (`filterassist/components`, `code_import`)
-- [`CL-LNS-CMP-001`](../lens/CL-LNS-CMP-001.md) — 5축 저자 관점 카드 및 신뢰도 배지 표시 컴포넌트 (`lens/components`, `code_import`)
+- [`CL-LNS-CMP-001`](../lens/CL-LNS-CMP-001.md) — 5축 저자 관점 카드·비동기 작업 상태·원문 문장 근거 검증/누락 배지 패널 (`lens/components`, `code_import`)
 - [`CL-PPR-CMP-001`](../paper/CL-PPR-CMP-001.md) — 분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지 목록 UI 패널 (`paper/components`, `code_import`)
 - [`CL-SHR-HOK-001`](CL-SHR-HOK-001.md) — 시스템 메타 정보 조회 상태(loading/data/error) 관리 React 훅 (`shared/hooks`, `code_import`)
 - [`CL-TRE-CMP-001`](../dependencytree/CL-TRE-CMP-001.md) — React Flow DAG·철회/우려 전파 경고 배너·추천 읽기 순서 패널 (`dependencytree/components`, `code_import`)

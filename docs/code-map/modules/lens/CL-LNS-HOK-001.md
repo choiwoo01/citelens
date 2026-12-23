@@ -34,16 +34,16 @@ pattern: DataHook
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-HOK-001`
-- **소스 파일:** [`frontend/src/features/lens/hooks/usePaperLens.ts`](../../../../frontend/src/features/lens/hooks/usePaperLens.ts) (`72줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/lens/hooks/usePaperLens.ts`](../../../../frontend/src/features/lens/hooks/usePaperLens.ts) (`147줄`, `ts`)
 - **Bounded Context / Layer:** `lens` / `hooks`
-- **요구사항:** `FR-401`, `FR-402`
+- **요구사항:** `FR-401`, `FR-402`, `FR-502`
 
 ### 정방향 의존 문서 (`depends_on`)
-- [`CL-LNS-API-001`](CL-LNS-API-001.md) — 5축 저자 관점 조회 및 초록 기반 분석 실행 REST 클라이언트 (`lens/api`, `code_import`)
-- [`CL-LNS-MDL-001`](CL-LNS-MDL-001.md) — 저자 관점 5축 및 원문 문장 근거 검증 응답 타입 정의 (`lens/model`, `code_import`)
+- [`CL-LNS-API-001`](CL-LNS-API-001.md) — 5축 저자 관점 조회·비동기 본문 분석 등록·초록 동기 분석·작업 폴링 클라이언트 (`lens/api`, `code_import`)
+- [`CL-LNS-MDL-001`](CL-LNS-MDL-001.md) — 저자 관점 5축, 원문 문장 근거 검증, 비동기 작업 상태 타입 정의 (`lens/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-LNS-CMP-001`](CL-LNS-CMP-001.md) — 5축 저자 관점 카드 및 신뢰도 배지 표시 컴포넌트 (`lens/components`)
+- [`CL-LNS-CMP-001`](CL-LNS-CMP-001.md) — 5축 저자 관점 카드·비동기 작업 상태·원문 문장 근거 검증/누락 배지 패널 (`lens/components`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

@@ -66,7 +66,7 @@ public class JdbcPaperLensAdapter implements PaperLensRepositoryPort, LensPaperS
     public Optional<FullTextCandidate> findFullTextCandidate(PaperId paperId) {
         return jdbcClient.sql("""
                 SELECT p.id, p.title, p.abstract_text, p.review_status, p.domain_profile,
-                       p.is_open_access, p.oa_pdf_url, p.oa_license, e.id_value AS pmcid
+                       p.is_open_access, p.oa_pdf_url, p.oa_license, e.external_id AS pmcid
                 FROM papers p
                 LEFT JOIN paper_external_ids e ON e.paper_id = p.id AND e.id_type = 'PMCID'
                 WHERE p.id = :paperId AND p.merged_into_id IS NULL

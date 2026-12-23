@@ -92,8 +92,9 @@ public class ProcessOutboxBatchHandler implements ProcessOutboxBatchUseCase {
                 } else {
                     retried++;
                 }
-                log.warn("Analysis job {} transitioned to {} (retry={})",
-                        job.jobId(), transition.nextStatus(), transition.nextRetryCount());
+                log.warn("Analysis job {} transitioned to {} (retry={}, err={} {})",
+                        job.jobId(), transition.nextStatus(), transition.nextRetryCount(),
+                        errCode, ex.getClass().getSimpleName());
             }
         }
         return new BatchSummary(recovered, events.size(), succeeded, retried, dlq);

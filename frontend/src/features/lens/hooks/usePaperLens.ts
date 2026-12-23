@@ -3,37 +3,53 @@
  * @citelens-feature: lens
  * @citelens-layer: hooks
  * @citelens-pattern: DataHook
- * @citelens-role: 저자 관점 5축 조회·분석 실행 상태 관리 React 훅
- * @citelens-reqs: FR-401, FR-402
+ * @citelens-role: 저자 관점 5축 조회·초록 동기 분석·본문 비동기 작업 폴링 상태 훅
+ * @citelens-reqs: FR-401, FR-402, FR-502
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-HOK-001.md
  * @citelens-depends-on: CL-LNS-API-001, CL-LNS-MDL-001
  */
-import { useCallback, useEffect, useState } from 'react';
-import { fetchPaperLens, triggerAbstractLens } from '@/features/lens/api/lensApi';
-import type { PaperLensResponse } from '@/features/lens/model/lensTypes';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  fetchAnalysisJobStatus,
+  fetchPaperLens,
+  triggerAbstractLens,
+  triggerFullTextLens,
+} from '@/features/lens/api/lensApi';
+import type { AnalysisJobResponse, PaperLensResponse } from '@/features/lens/model/lensTypes';
 
-export interface PaperLensState {
-  readonly lens: PaperLensResponse | null;
-  readonly loading: boolean;
-  readonly analyzing: boolean;
-  readonly errorMessage: string | null;
-  readonly runAnalysis: () => Promise<void>;
+const POLL_INTERVAL_MS = 1_000;
+const MAX_POLL_ATTEMPTS = 30;
+
+function isTerminal(status: AnalysisJobResponse['status']): boolean {
+  return status === 'DONE' || status === 'PARTIAL' || status === 'FAILED' || status === 'DLQ';
 }
 
-export function usePaperLens(paperId: number | null): PaperLensState {
+export function usePaperLens(paperId: number | null) {
   const [lens, setLens] = useState<PaperLensResponse | null>(null);
+  const [job, setJob] = useState<AnalysisJobResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [analyzing, setAnalyzing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const pollTimerRef = useRef<number | null>(null);
+
+  const clearPoll = useCallback(() => {
+    if (pollTimerRef.current !== null) {
+      window.clearTimeout(pollTimerRef.current);
+      pollTimerRef.current = null;
+    }
+  }, []);
 
   useEffect(() => {
+    clearPoll();
     if (paperId === null) {
       setLens(null);
+      setJob(null);
       setErrorMessage(null);
       return;
     }
     const controller = new AbortController();
     setLoading(true);
+    setJob(null);
     setErrorMessage(null);
     fetchPaperLens(paperId, controller.signal)
       .then((data) => {
@@ -48,25 +64,84 @@ export function usePaperLens(paperId: number | null): PaperLensState {
         setLoading(false);
         setErrorMessage(err instanceof Error ? err.message : '관점 결과를 불러오지 못했습니다.');
       });
-    return () => controller.abort();
-  }, [paperId]);
+    return () => {
+      clearPoll();
+      controller.abort();
+    };
+  }, [paperId, clearPoll]);
 
-  const runAnalysis = useCallback(async () => {
+  const runAbstractAnalysis = useCallback(async () => {
     if (paperId === null) {
       return;
     }
+    clearPoll();
     setAnalyzing(true);
     setErrorMessage(null);
     try {
-      await triggerAbstractLens(paperId);
+      const receipt = await triggerAbstractLens(paperId);
+      setJob(receipt);
       const updated = await fetchPaperLens(paperId);
       setLens(updated);
     } catch (err: unknown) {
-      setErrorMessage(err instanceof Error ? err.message : '관점 분석 실행에 실패했습니다.');
+      setErrorMessage(err instanceof Error ? err.message : '초록 관점 분석 실행에 실패했습니다.');
     } finally {
       setAnalyzing(false);
     }
-  }, [paperId]);
+  }, [paperId, clearPoll]);
 
-  return { lens, loading, analyzing, errorMessage, runAnalysis };
+  const pollJob = useCallback(
+    async (jobId: string, targetPaperId: number, attempt: number) => {
+      try {
+        const current = await fetchAnalysisJobStatus(jobId);
+        setJob(current);
+        if (current.status === 'DONE' || current.status === 'PARTIAL') {
+          const updated = await fetchPaperLens(targetPaperId);
+          setLens(updated);
+          setAnalyzing(false);
+          return;
+        }
+        if (isTerminal(current.status)) {
+          setAnalyzing(false);
+          setErrorMessage(`분석 작업이 ${current.status} 상태로 종료되었습니다 (${current.lastErrorCode ?? 'UNKNOWN'}).`);
+          return;
+        }
+        if (attempt >= MAX_POLL_ATTEMPTS) {
+          setAnalyzing(false);
+          return;
+        }
+        pollTimerRef.current = window.setTimeout(() => {
+          void pollJob(jobId, targetPaperId, attempt + 1);
+        }, POLL_INTERVAL_MS);
+      } catch (err: unknown) {
+        setAnalyzing(false);
+        setErrorMessage(err instanceof Error ? err.message : '작업 상태 조회에 실패했습니다.');
+      }
+    },
+    []
+  );
+
+  const runFullTextAnalysis = useCallback(async () => {
+    if (paperId === null) {
+      return;
+    }
+    clearPoll();
+    setAnalyzing(true);
+    setErrorMessage(null);
+    try {
+      const receipt = await triggerFullTextLens(paperId);
+      setJob(receipt);
+      if (receipt.status === 'DONE' || receipt.status === 'PARTIAL') {
+        const updated = await fetchPaperLens(paperId);
+        setLens(updated);
+        setAnalyzing(false);
+        return;
+      }
+      await pollJob(receipt.jobId, paperId, 1);
+    } catch (err: unknown) {
+      setAnalyzing(false);
+      setErrorMessage(err instanceof Error ? err.message : '본문 검증 분석 요청에 실패했습니다.');
+    }
+  }, [paperId, clearPoll, pollJob]);
+
+  return { lens, job, loading, analyzing, errorMessage, runAbstractAnalysis, runFullTextAnalysis };
 }

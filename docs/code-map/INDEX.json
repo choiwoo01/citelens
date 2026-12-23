@@ -37,7 +37,8 @@
   },
   "by_endpoint": {
     "GET /api/v1/jobs/{param}": [
-      "CL-JOB-AIN-002"
+      "CL-JOB-AIN-002",
+      "CL-LNS-API-001"
     ],
     "GET /api/v1/papers": [
       "CL-PPR-AIN-002",
@@ -669,7 +670,11 @@
       "CL-LNS-AIN-002",
       "CL-LNS-AIN-003",
       "CL-LNS-AOU-001",
+      "CL-LNS-API-001",
       "CL-LNS-APP-002",
+      "CL-LNS-CMP-001",
+      "CL-LNS-HOK-001",
+      "CL-LNS-MDL-001",
       "CL-LNS-PIN-002",
       "CL-LNS-POU-001"
     ],
@@ -834,14 +839,17 @@
     "AnalysisJobController": [
       "CL-JOB-AIN-002"
     ],
-    "AnalysisJobReceipt": [
-      "CL-LNS-API-001"
-    ],
     "AnalysisJobRepositoryPort": [
       "CL-JOB-POU-001"
     ],
+    "AnalysisJobResponse": [
+      "CL-LNS-MDL-001"
+    ],
     "AnalysisJobResponseDto": [
       "CL-LNS-AIN-002"
+    ],
+    "AnalysisJobStatus": [
+      "CL-LNS-MDL-001"
     ],
     "ApiError": [
       "CL-SHR-API-001"
@@ -1172,9 +1180,6 @@
     ],
     "PaperLensResponseDto": [
       "CL-LNS-AIN-001"
-    ],
-    "PaperLensState": [
-      "CL-LNS-HOK-001"
     ],
     "PaperSearchController": [
       "CL-PPR-AIN-002"
@@ -1737,6 +1742,9 @@
     "com.citelens.shared.domain.PaperId": [
       "CL-SHR-DOM-001"
     ],
+    "fetchAnalysisJobStatus": [
+      "CL-LNS-API-001"
+    ],
     "fetchDependencyTree": [
       "CL-TRE-API-001"
     ],
@@ -1800,6 +1808,9 @@
       "CL-TRE-MDL-001"
     ],
     "triggerAbstractLens": [
+      "CL-LNS-API-001"
+    ],
+    "triggerFullTextLens": [
       "CL-LNS-API-001"
     ],
     "useDependencyTree": [
@@ -2713,6 +2724,11 @@
       "from": "CL-JOB-AIN-002",
       "to": "CL-JOB-PIN-002",
       "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-AIN-002",
+      "to": "CL-LNS-API-001",
+      "type": "shared_endpoint"
     },
     {
       "from": "CL-JOB-AIN-003",
@@ -4250,7 +4266,7 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-23T23:48:58+09:00",
+  "generated_at": "2026-12-23T23:53:56+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -6378,7 +6394,13 @@
       ]
     },
     "CL-JOB-AIN-002": {
-      "cross_stack_links": [],
+      "cross_stack_links": [
+        {
+          "detail": "GET /api/v1/jobs/{param}",
+          "id": "CL-LNS-API-001",
+          "reason": "shared_endpoint"
+        }
+      ],
       "db_tables": [],
       "declared_depends_on": [
         "CL-JOB-AIN-001",
@@ -6744,7 +6766,7 @@
       ],
       "language": "java",
       "layer": "application",
-      "line_count": 109,
+      "line_count": 110,
       "normalized_endpoints": [],
       "pattern": "UseCaseHandler",
       "reqs": [
@@ -6753,7 +6775,7 @@
         "NFR-05"
       ],
       "role": "Lease 회수·SKIP LOCKED 소비·트랜잭션 외 본문 분석 실행·Fencing 확정 핸들러",
-      "sha256": "5da838ec90e486b55f5d5c358f17014bb2a0e7c4fb5056392c0865cd647e28aa",
+      "sha256": "71836733e57b4f2fe1b9b98f7fbde57abc51a1c86d33395ff68b4a43a55fca13",
       "symbols": [
         "ProcessOutboxBatchHandler",
         "com.citelens.analysisjob.application.service.ProcessOutboxBatchHandler"
@@ -7053,7 +7075,9 @@
         "ProcessOutboxBatchUseCase",
         "com.citelens.analysisjob.application.port.in.ProcessOutboxBatchUseCase"
       ],
-      "tests": [],
+      "tests": [
+        "backend/src/test/java/com/citelens/analysisjob/AsyncLensAndExp05IntegrationTest.java"
+      ],
       "used_by": [
         "CL-JOB-AIN-003",
         "CL-JOB-APP-003"
@@ -7481,7 +7505,7 @@
         "NFR-03"
       ],
       "role": "paper_lenses JSONB(검증·누락 축 복원), 본문 후보 조회 및 완료 작업 영속 어댑터",
-      "sha256": "4a5df8a8f0e20ce02f72281cbc4fabc4cb2b862a4537960c58ea6f02e94ec0f6",
+      "sha256": "d52711a86b8bbbf8656bc95795cff0168baa8959633548cb240a508200a685a4",
       "symbols": [
         "JdbcPaperLensAdapter",
         "com.citelens.lens.adapter.out.persistence.JdbcPaperLensAdapter"
@@ -7643,6 +7667,11 @@
     "CL-LNS-API-001": {
       "cross_stack_links": [
         {
+          "detail": "GET /api/v1/jobs/{param}",
+          "id": "CL-JOB-AIN-002",
+          "reason": "shared_endpoint"
+        },
+        {
           "detail": "GET /api/v1/papers/{param}/lens",
           "id": "CL-LNS-AIN-003",
           "reason": "shared_endpoint"
@@ -7664,8 +7693,9 @@
       ],
       "doc": "docs/code-map/modules/lens/CL-LNS-API-001.md",
       "endpoints": [
-        "GET /api/v1/papers/${paperId}/lens",
-        "POST /api/v1/papers/${paperId}/lens/jobs"
+        "GET /api/v1/jobs/{jobId}",
+        "GET /api/v1/papers/{paperId}/lens",
+        "POST /api/v1/papers/{paperId}/lens/jobs"
       ],
       "feature": "lens",
       "file": "frontend/src/features/lens/api/lensApi.ts",
@@ -7676,23 +7706,26 @@
       ],
       "language": "ts",
       "layer": "api",
-      "line_count": 37,
+      "line_count": 46,
       "normalized_endpoints": [
+        "GET /api/v1/jobs/{param}",
         "GET /api/v1/papers/{param}/lens",
         "POST /api/v1/papers/{param}/lens/jobs"
       ],
       "pattern": "ApiClient",
       "reqs": [
         "FR-401",
-        "FR-402"
+        "FR-402",
+        "FR-502"
       ],
-      "role": "5축 저자 관점 조회 및 초록 기반 분석 실행 REST 클라이언트",
-      "sha256": "a6d9002a623cd009128e3196d9af3038f529468663fbabe2bd8a941cd5f6e3e1",
+      "role": "5축 저자 관점 조회·비동기 본문 분석 등록·초록 동기 분석·작업 폴링 클라이언트",
+      "sha256": "3aef0fa8b161ea96ed94d1f6b9379de9837e0c0056ff1a5c019e492620b4e141",
       "symbols": [
-        "AnalysisJobReceipt",
+        "fetchAnalysisJobStatus",
         "fetchPaperLens",
         "lensApi",
-        "triggerAbstractLens"
+        "triggerAbstractLens",
+        "triggerFullTextLens"
       ],
       "tests": [],
       "used_by": [
@@ -7964,15 +7997,16 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 72,
+      "line_count": 117,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
         "FR-401",
-        "FR-402"
+        "FR-402",
+        "FR-502"
       ],
-      "role": "5축 저자 관점 카드 및 신뢰도 배지 표시 컴포넌트",
-      "sha256": "575c83e3f051a86edd3e5a908135a5355a414d5d5e8db86e2b9dd250695e06ee",
+      "role": "5축 저자 관점 카드·비동기 작업 상태·원문 문장 근거 검증/누락 배지 패널",
+      "sha256": "eba8b25575434b604bca9ee18ce1da4bf9052460d89a6895168d558b079a2673",
       "symbols": [
         "PaperLensPanel",
         "PaperLensPanelProps"
@@ -8393,17 +8427,17 @@
       ],
       "language": "ts",
       "layer": "hooks",
-      "line_count": 72,
+      "line_count": 147,
       "normalized_endpoints": [],
       "pattern": "DataHook",
       "reqs": [
         "FR-401",
-        "FR-402"
+        "FR-402",
+        "FR-502"
       ],
-      "role": "저자 관점 5축 조회·분석 실행 상태 관리 React 훅",
-      "sha256": "2d48ff1349fbe7d3eca427dac295cf258431e1ec11f20cae079d7d31d6f7a396",
+      "role": "저자 관점 5축 조회·초록 동기 분석·본문 비동기 작업 폴링 상태 훅",
+      "sha256": "2523b845bf314e096fb9488b5d61288bad3e04f94a39a9dff279ac306991c830",
       "symbols": [
-        "PaperLensState",
         "usePaperLens"
       ],
       "tests": [],
@@ -8424,16 +8458,19 @@
       "imported_depends_on": [],
       "language": "ts",
       "layer": "model",
-      "line_count": 43,
+      "line_count": 58,
       "normalized_endpoints": [],
       "pattern": "Model",
       "reqs": [
         "FR-401",
-        "FR-402"
+        "FR-402",
+        "FR-502"
       ],
-      "role": "저자 관점 5축 및 원문 문장 근거 검증 응답 타입 정의",
-      "sha256": "1ac2b60d2d12899414eb3b71d5ad23550cafe1c912550d15e623891679a355e3",
+      "role": "저자 관점 5축, 원문 문장 근거 검증, 비동기 작업 상태 타입 정의",
+      "sha256": "4222a8b837f9f58cccbc457c3e6607e1dc797cff0061fcf8dd2abad359d67217",
       "symbols": [
+        "AnalysisJobResponse",
+        "AnalysisJobStatus",
         "EvidenceSnippet",
         "LensAxisEntry",
         "LensSourceMode",
@@ -10654,7 +10691,7 @@
         "NFR-06"
       ],
       "role": "CiteLens v1.1 통합 셸(메타 + 필터 추천 + 검색 + 의존성 트리 + 5축 관점)",
-      "sha256": "32cfc6db559e2883fc243d4627917422f2abfa3b86b791aee548c04523975122",
+      "sha256": "5801ca4f743988e51bb8cf8a55ad361b844e3ec884b212c88b3250eb7fb40c27",
       "symbols": [
         "App"
       ],
@@ -11819,9 +11856,9 @@
     },
     "component_count": 156,
     "db_table_count": 6,
-    "edge_count": 486,
+    "edge_count": 487,
     "endpoint_count": 7,
     "feature_count": 7,
-    "test_file_count": 25
+    "test_file_count": 26
   }
 }
