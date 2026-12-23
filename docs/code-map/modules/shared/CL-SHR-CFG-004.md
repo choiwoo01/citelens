@@ -37,7 +37,7 @@ pattern: BootstrapEntry
 - **요구사항:** `INFRA`
 
 ### 정방향 의존 문서 (`depends_on`)
-- [`CL-SHR-CMP-001`](CL-SHR-CMP-001.md) — CiteLens v1.0 통합 셸(런타임 메타 + 검색 패널 + 5축 관점 패널) (`shared/components`, `code_import`)
+- [`CL-SHR-CMP-001`](CL-SHR-CMP-001.md) — CiteLens v1.1 통합 셸(메타 + 필터 추천 + 검색 + 의존성 트리 + 5축 관점) (`shared/components`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - 없음 (진입점 또는 리프 컴포넌트)

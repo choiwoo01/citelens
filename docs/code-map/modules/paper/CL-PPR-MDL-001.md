@@ -40,10 +40,15 @@ pattern: Model
 - 없음 (`none`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
+- [`CL-FLT-CMP-001`](../filterassist/CL-FLT-CMP-001.md) — 자연어 입력 3종 필터 프리셋 추천·Dry-Run·제외 통계·자동 완화 이력 패널 (`filterassist/components`)
+- [`CL-FLT-HOK-001`](../filterassist/CL-FLT-HOK-001.md) — 자연어 필터 추천 입력·실행·오류 상태 관리 React 훅 (`filterassist/hooks`)
+- [`CL-FLT-MDL-001`](../filterassist/CL-FLT-MDL-001.md) — 자연어 필터 추천 3종 프리셋·Dry-Run·자동 완화 이력 타입 정의 (`filterassist/model`)
 - [`CL-PPR-API-001`](CL-PPR-API-001.md) — 고급 필터·분야 프로파일·동료심사·Keyset 페이징 논문 검색 REST 클라이언트 (`paper/api`)
 - [`CL-PPR-CMP-001`](CL-PPR-CMP-001.md) — 분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지 목록 UI 패널 (`paper/components`)
 - [`CL-PPR-HOK-001`](CL-PPR-HOK-001.md) — 분야 프로파일·동료심사 기본 ON 필터 및 Keyset 추가 로드 상태 관리 훅 (`paper/hooks`)
-- [`CL-TRE-MDL-001`](../dependencytree/CL-TRE-MDL-001.md) — 선행 의존성 트리 DAG 노드·간선·메타 타입 정의 (`dependencytree/model`)
+- [`CL-TRE-CMP-001`](../dependencytree/CL-TRE-CMP-001.md) — React Flow DAG·철회/우려 전파 경고 배너·추천 읽기 순서 패널 (`dependencytree/components`)
+- [`CL-TRE-HOK-001`](../dependencytree/CL-TRE-HOK-001.md) — 의존성 트리 조회 및 Dagre 좌→우 레이아웃·React Flow 노드/간선 변환 훅 (`dependencytree/hooks`)
+- [`CL-TRE-MDL-001`](../dependencytree/CL-TRE-MDL-001.md) — 선행 의존성 트리 DAG 노드·간선·오염 경고 메타 타입 정의 (`dependencytree/model`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

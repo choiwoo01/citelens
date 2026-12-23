@@ -46,6 +46,9 @@ pattern: ReadModelRecord
 - [`CL-SHR-DOM-001`](../shared/CL-SHR-DOM-001.md) — 정규화 논문 식별자(양수 long) 불변 값 객체 (`shared/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
+- [`CL-FLT-AIN-001`](../filterassist/CL-FLT-AIN-001.md) — FilterAssistPreviewResponse OpenAPI 1:1 매핑 응답 DTO 및 명시적 Mapper (`filterassist/adapter-in`)
+- [`CL-FLT-AOU-002`](../filterassist/CL-FLT-AOU-002.md) — statement_timeout·LIMIT 1001 상한 집계·부분 인덱스·제외 논문 건수 Dry-Run 어댑터 (`filterassist/adapter-out`)
+- [`CL-FLT-DOM-005`](../filterassist/CL-FLT-DOM-005.md) — 필터 추천 3종 프리셋 및 Dry-Run 미리보기 통합 도메인 결과 record (`filterassist/domain`)
 - [`CL-PPR-AIN-001`](CL-PPR-AIN-001.md) — 논문 검색 응답 OpenAPI 1:1 매핑 DTO 및 명시적 Mapper (`paper/adapter-in`)
 - [`CL-PPR-AOU-001`](CL-PPR-AOU-001.md) — 동료심사 Partial Index·FWCI·Topics 및 Keyset 커서 기반 명시적 SQL 검색 어댑터 (`paper/adapter-out`)
 - [`CL-PPR-APP-001`](CL-PPR-APP-001.md) — 고급 필터 검색 및 limit+1 Keyset 커서 생성 유스케이스 핸들러 (`paper/application`)

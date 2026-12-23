@@ -40,6 +40,14 @@ pattern: ValueEnum
 - 없음 (`none`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
+- [`CL-FLT-AIN-002`](../filterassist/CL-FLT-AIN-002.md) — 자연어 필터 프리셋 추천 및 Dry-Run 미리보기 REST 컨트롤러 (`filterassist/adapter-in`)
+- [`CL-FLT-AOU-001`](../filterassist/CL-FLT-AOU-001.md) — Gemini generateContent(flash-lite, thinkingLevel=minimal, CircuitBreaker) 프리셋 어댑터 (`filterassist/adapter-out`)
+- [`CL-FLT-AOU-002`](../filterassist/CL-FLT-AOU-002.md) — statement_timeout·LIMIT 1001 상한 집계·부분 인덱스·제외 논문 건수 Dry-Run 어댑터 (`filterassist/adapter-out`)
+- [`CL-FLT-APP-001`](../filterassist/CL-FLT-APP-001.md) — 질문 캐시·LLM 폴백·스탬피드 방지 Dry-Run·3단계 자동 완화 오케스트레이션 핸들러 (`filterassist/application`)
+- [`CL-FLT-DOM-006`](../filterassist/CL-FLT-DOM-006.md) — 순서 불변 정규화 질문·필터 AST SHA-256 캐시 해시 생성기 (`filterassist/domain`)
+- [`CL-FLT-PIN-001`](../filterassist/CL-FLT-PIN-001.md) — 자연어 필터 프리셋 추천·Dry-Run·자동 완화 유스케이스 인바운드 포트 (`filterassist/port-in`)
+- [`CL-FLT-POU-001`](../filterassist/CL-FLT-POU-001.md) — 외부 LLM(Gemini) 3종 필터 프리셋 AST 생성 포트 (`filterassist/port-out`)
+- [`CL-FLT-POU-002`](../filterassist/CL-FLT-POU-002.md) — PostgreSQL statement_timeout 가드 기반 고속 Dry-Run 집계 포트 (`filterassist/port-out`)
 - [`CL-ING-AOU-004`](../ingestion/CL-ING-AOU-004.md) — OpenAlex Work JSON 전체 locations 순회·FWCI·Topics·동료심사 신호 매퍼 (`ingestion/adapter-out`)
 - [`CL-ING-AOU-006`](../ingestion/CL-ING-AOU-006.md) — Retraction Watch CSV 로컬 사전 기반 철회·우려 표명 구분 보강 어댑터 (`ingestion/adapter-out`)
 - [`CL-ING-AOU-007`](../ingestion/CL-ING-AOU-007.md) — DOAJ OA 동료심사 저널 로컬 화이트리스트 보강 어댑터 (`ingestion/adapter-out`)
@@ -55,6 +63,8 @@ pattern: ValueEnum
 - 없음
 
 ### 연관 테스트 파일
+- [`backend/src/test/java/com/citelens/filterassist/FilterAssistAndExp02IntegrationTest.java`](../../../../backend/src/test/java/com/citelens/filterassist/FilterAssistAndExp02IntegrationTest.java)
+- [`backend/src/test/java/com/citelens/filterassist/domain/FilterAssistDomainUnitTest.java`](../../../../backend/src/test/java/com/citelens/filterassist/domain/FilterAssistDomainUnitTest.java)
 - [`backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java`](../../../../backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java)
 - [`backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java`](../../../../backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java)
 - [`backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java`](../../../../backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java)

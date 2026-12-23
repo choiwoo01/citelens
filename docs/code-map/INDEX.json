@@ -22,6 +22,7 @@
       "CL-LNS-SQL-001"
     ],
     "papers": [
+      "CL-FLT-AOU-002",
       "CL-ING-AOU-001",
       "CL-LNS-AOU-001",
       "CL-PPR-AOU-001",
@@ -36,7 +37,8 @@
       "CL-PPR-API-001"
     ],
     "GET /api/v1/papers/{param}/dependency-tree": [
-      "CL-TRE-AIN-002"
+      "CL-TRE-AIN-002",
+      "CL-TRE-API-001"
     ],
     "GET /api/v1/papers/{param}/lens": [
       "CL-LNS-AIN-003",
@@ -45,6 +47,10 @@
     "GET /api/v1/system/meta": [
       "CL-SHR-AIN-002",
       "CL-SHR-API-001"
+    ],
+    "POST /api/v1/filter-assist/preview": [
+      "CL-FLT-AIN-002",
+      "CL-FLT-API-001"
     ],
     "POST /api/v1/papers/{param}/lens/jobs": [
       "CL-LNS-AIN-003",
@@ -60,18 +66,46 @@
       "CL-TRE-AIN-002",
       "CL-TRE-AOU-001",
       "CL-TRE-AOU-002",
+      "CL-TRE-API-001",
       "CL-TRE-APP-001",
       "CL-TRE-CFG-001",
+      "CL-TRE-CMP-001",
       "CL-TRE-DOM-001",
       "CL-TRE-DOM-002",
       "CL-TRE-DOM-003",
       "CL-TRE-DOM-004",
       "CL-TRE-DOM-005",
+      "CL-TRE-HOK-001",
       "CL-TRE-MDL-001",
       "CL-TRE-PIN-001",
       "CL-TRE-POU-001",
       "CL-TRE-POU-002",
       "CL-TRE-SQL-001"
+    ],
+    "filterassist": [
+      "CL-FLT-AIN-001",
+      "CL-FLT-AIN-002",
+      "CL-FLT-AOU-001",
+      "CL-FLT-AOU-002",
+      "CL-FLT-AOU-003",
+      "CL-FLT-API-001",
+      "CL-FLT-APP-001",
+      "CL-FLT-CFG-001",
+      "CL-FLT-CMP-001",
+      "CL-FLT-DOM-001",
+      "CL-FLT-DOM-002",
+      "CL-FLT-DOM-003",
+      "CL-FLT-DOM-004",
+      "CL-FLT-DOM-005",
+      "CL-FLT-DOM-006",
+      "CL-FLT-DOM-007",
+      "CL-FLT-DOM-008",
+      "CL-FLT-HOK-001",
+      "CL-FLT-MDL-001",
+      "CL-FLT-PIN-001",
+      "CL-FLT-POU-001",
+      "CL-FLT-POU-002",
+      "CL-FLT-POU-003"
     ],
     "ingestion": [
       "CL-ING-AOU-001",
@@ -168,6 +202,8 @@
   },
   "by_layer": {
     "adapter-in": [
+      "CL-FLT-AIN-001",
+      "CL-FLT-AIN-002",
       "CL-LNS-AIN-001",
       "CL-LNS-AIN-002",
       "CL-LNS-AIN-003",
@@ -180,6 +216,9 @@
       "CL-TRE-AIN-002"
     ],
     "adapter-out": [
+      "CL-FLT-AOU-001",
+      "CL-FLT-AOU-002",
+      "CL-FLT-AOU-003",
       "CL-ING-AOU-001",
       "CL-ING-AOU-002",
       "CL-ING-AOU-003",
@@ -196,11 +235,14 @@
       "CL-TRE-AOU-002"
     ],
     "api": [
+      "CL-FLT-API-001",
       "CL-LNS-API-001",
       "CL-PPR-API-001",
-      "CL-SHR-API-001"
+      "CL-SHR-API-001",
+      "CL-TRE-API-001"
     ],
     "application": [
+      "CL-FLT-APP-001",
       "CL-ING-APP-001",
       "CL-LNS-APP-001",
       "CL-LNS-APP-002",
@@ -208,11 +250,14 @@
       "CL-TRE-APP-001"
     ],
     "components": [
+      "CL-FLT-CMP-001",
       "CL-LNS-CMP-001",
       "CL-PPR-CMP-001",
-      "CL-SHR-CMP-001"
+      "CL-SHR-CMP-001",
+      "CL-TRE-CMP-001"
     ],
     "config": [
+      "CL-FLT-CFG-001",
       "CL-ING-CFG-001",
       "CL-PPR-CFG-001",
       "CL-SHR-CFG-001",
@@ -222,6 +267,14 @@
       "CL-TRE-CFG-001"
     ],
     "domain": [
+      "CL-FLT-DOM-001",
+      "CL-FLT-DOM-002",
+      "CL-FLT-DOM-003",
+      "CL-FLT-DOM-004",
+      "CL-FLT-DOM-005",
+      "CL-FLT-DOM-006",
+      "CL-FLT-DOM-007",
+      "CL-FLT-DOM-008",
       "CL-ING-DOM-001",
       "CL-ING-DOM-002",
       "CL-LNS-DOM-001",
@@ -256,9 +309,11 @@
       "CL-TRE-DOM-005"
     ],
     "hooks": [
+      "CL-FLT-HOK-001",
       "CL-LNS-HOK-001",
       "CL-PPR-HOK-001",
-      "CL-SHR-HOK-001"
+      "CL-SHR-HOK-001",
+      "CL-TRE-HOK-001"
     ],
     "migration": [
       "CL-JOB-SQL-001",
@@ -268,12 +323,14 @@
       "CL-TRE-SQL-001"
     ],
     "model": [
+      "CL-FLT-MDL-001",
       "CL-LNS-MDL-001",
       "CL-PPR-MDL-001",
       "CL-SHR-MDL-001",
       "CL-TRE-MDL-001"
     ],
     "port-in": [
+      "CL-FLT-PIN-001",
       "CL-ING-PIN-001",
       "CL-LNS-PIN-001",
       "CL-LNS-PIN-002",
@@ -281,6 +338,9 @@
       "CL-TRE-PIN-001"
     ],
     "port-out": [
+      "CL-FLT-POU-001",
+      "CL-FLT-POU-002",
+      "CL-FLT-POU-003",
       "CL-ING-POU-001",
       "CL-ING-POU-002",
       "CL-ING-POU-003",
@@ -353,18 +413,74 @@
       "CL-PPR-SQL-001",
       "CL-PPR-SQL-002"
     ],
+    "FR-201": [
+      "CL-FLT-AIN-001",
+      "CL-FLT-AIN-002",
+      "CL-FLT-AOU-001",
+      "CL-FLT-AOU-003",
+      "CL-FLT-API-001",
+      "CL-FLT-APP-001",
+      "CL-FLT-CFG-001",
+      "CL-FLT-CMP-001",
+      "CL-FLT-DOM-001",
+      "CL-FLT-DOM-003",
+      "CL-FLT-DOM-005",
+      "CL-FLT-DOM-007",
+      "CL-FLT-HOK-001",
+      "CL-FLT-MDL-001",
+      "CL-FLT-PIN-001",
+      "CL-FLT-POU-001",
+      "CL-FLT-POU-003",
+      "CL-SHR-CMP-001"
+    ],
+    "FR-202": [
+      "CL-FLT-AIN-001",
+      "CL-FLT-AIN-002",
+      "CL-FLT-AOU-002",
+      "CL-FLT-AOU-003",
+      "CL-FLT-API-001",
+      "CL-FLT-APP-001",
+      "CL-FLT-CMP-001",
+      "CL-FLT-DOM-002",
+      "CL-FLT-DOM-003",
+      "CL-FLT-DOM-005",
+      "CL-FLT-DOM-006",
+      "CL-FLT-HOK-001",
+      "CL-FLT-MDL-001",
+      "CL-FLT-PIN-001",
+      "CL-FLT-POU-002",
+      "CL-FLT-POU-003"
+    ],
+    "FR-203": [
+      "CL-FLT-AIN-001",
+      "CL-FLT-AIN-002",
+      "CL-FLT-API-001",
+      "CL-FLT-APP-001",
+      "CL-FLT-CFG-001",
+      "CL-FLT-CMP-001",
+      "CL-FLT-DOM-004",
+      "CL-FLT-DOM-005",
+      "CL-FLT-DOM-008",
+      "CL-FLT-HOK-001",
+      "CL-FLT-MDL-001",
+      "CL-FLT-PIN-001"
+    ],
     "FR-301": [
+      "CL-SHR-CMP-001",
       "CL-TRE-AIN-001",
       "CL-TRE-AIN-002",
       "CL-TRE-AOU-001",
       "CL-TRE-AOU-002",
+      "CL-TRE-API-001",
       "CL-TRE-APP-001",
       "CL-TRE-CFG-001",
+      "CL-TRE-CMP-001",
       "CL-TRE-DOM-001",
       "CL-TRE-DOM-002",
       "CL-TRE-DOM-003",
       "CL-TRE-DOM-004",
       "CL-TRE-DOM-005",
+      "CL-TRE-HOK-001",
       "CL-TRE-MDL-001",
       "CL-TRE-PIN-001",
       "CL-TRE-POU-001",
@@ -378,12 +494,15 @@
       "CL-TRE-AIN-001",
       "CL-TRE-AIN-002",
       "CL-TRE-AOU-001",
+      "CL-TRE-API-001",
       "CL-TRE-APP-001",
       "CL-TRE-CFG-001",
+      "CL-TRE-CMP-001",
       "CL-TRE-DOM-001",
       "CL-TRE-DOM-003",
       "CL-TRE-DOM-004",
       "CL-TRE-DOM-005",
+      "CL-TRE-HOK-001",
       "CL-TRE-MDL-001",
       "CL-TRE-PIN-001",
       "CL-TRE-POU-001",
@@ -459,6 +578,14 @@
       "CL-SHR-CFG-004"
     ],
     "NFR-01": [
+      "CL-FLT-AIN-002",
+      "CL-FLT-AOU-001",
+      "CL-FLT-AOU-002",
+      "CL-FLT-AOU-003",
+      "CL-FLT-APP-001",
+      "CL-FLT-DOM-006",
+      "CL-FLT-POU-002",
+      "CL-FLT-POU-003",
       "CL-PPR-AIN-002",
       "CL-PPR-AOU-001",
       "CL-PPR-APP-001",
@@ -472,15 +599,19 @@
       "CL-TRE-AIN-002",
       "CL-TRE-AOU-001",
       "CL-TRE-AOU-002",
+      "CL-TRE-API-001",
       "CL-TRE-APP-001",
       "CL-TRE-DOM-004",
       "CL-TRE-DOM-005",
+      "CL-TRE-HOK-001",
       "CL-TRE-PIN-001",
       "CL-TRE-POU-001",
       "CL-TRE-POU-002",
       "CL-TRE-SQL-001"
     ],
     "NFR-03": [
+      "CL-FLT-AOU-001",
+      "CL-FLT-POU-001",
       "CL-ING-AOU-001",
       "CL-ING-AOU-002",
       "CL-ING-AOU-005",
@@ -500,6 +631,10 @@
       "CL-SHR-CFG-003"
     ],
     "NFR-04": [
+      "CL-FLT-AOU-002",
+      "CL-FLT-APP-001",
+      "CL-FLT-DOM-003",
+      "CL-FLT-DOM-008",
       "CL-ING-AOU-004",
       "CL-ING-AOU-006",
       "CL-ING-AOU-007",
@@ -515,6 +650,11 @@
       "CL-TRE-DOM-005"
     ],
     "NFR-05": [
+      "CL-FLT-AOU-001",
+      "CL-FLT-AOU-003",
+      "CL-FLT-APP-001",
+      "CL-FLT-DOM-007",
+      "CL-FLT-POU-003",
       "CL-ING-AOU-008",
       "CL-ING-AOU-009",
       "CL-JOB-SQL-001",
@@ -568,6 +708,9 @@
     "ArxivMetadataAdapter": [
       "CL-ING-AOU-003"
     ],
+    "AutoRelaxationEngine": [
+      "CL-FLT-DOM-008"
+    ],
     "BulkPaperUpsertPort": [
       "CL-ING-POU-002"
     ],
@@ -592,6 +735,10 @@
     "ClockConfig": [
       "CL-SHR-CFG-002"
     ],
+    "CountMode": [
+      "CL-FLT-DOM-002",
+      "CL-FLT-MDL-001"
+    ],
     "DailyBudgetTracker": [
       "CL-ING-DOM-002"
     ],
@@ -609,6 +756,12 @@
     ],
     "DependencyTreeGraph": [
       "CL-TRE-DOM-004"
+    ],
+    "DependencyTreePanel": [
+      "CL-TRE-CMP-001"
+    ],
+    "DependencyTreePanelProps": [
+      "CL-TRE-CMP-001"
     ],
     "DependencyTreePruner": [
       "CL-TRE-DOM-005"
@@ -654,6 +807,51 @@
     "ExtractAbstractLensUseCase": [
       "CL-LNS-PIN-002"
     ],
+    "FilterAssistCachePort": [
+      "CL-FLT-POU-003"
+    ],
+    "FilterAssistConfig": [
+      "CL-FLT-CFG-001"
+    ],
+    "FilterAssistController": [
+      "CL-FLT-AIN-002"
+    ],
+    "FilterAssistPanel": [
+      "CL-FLT-CMP-001"
+    ],
+    "FilterAssistPanelProps": [
+      "CL-FLT-CMP-001"
+    ],
+    "FilterAssistPreview": [
+      "CL-FLT-DOM-005"
+    ],
+    "FilterAssistPreviewResponse": [
+      "CL-FLT-MDL-001"
+    ],
+    "FilterAssistRequest": [
+      "CL-FLT-MDL-001"
+    ],
+    "FilterAssistResponseDto": [
+      "CL-FLT-AIN-001"
+    ],
+    "FilterDryRunPort": [
+      "CL-FLT-POU-002"
+    ],
+    "FilterPresetAst": [
+      "CL-FLT-DOM-003"
+    ],
+    "FilterPresetCriteria": [
+      "CL-FLT-MDL-001"
+    ],
+    "FilterPresetLlmPort": [
+      "CL-FLT-POU-001"
+    ],
+    "FilterPresetPreview": [
+      "CL-FLT-MDL-001"
+    ],
+    "GeminiFilterAssistAdapter": [
+      "CL-FLT-AOU-001"
+    ],
     "GeminiLensAdapter": [
       "CL-LNS-AOU-002"
     ],
@@ -690,6 +888,9 @@
     "JdbcCitationSubgraphAdapter": [
       "CL-TRE-AOU-001"
     ],
+    "JdbcFilterDryRunAdapter": [
+      "CL-FLT-AOU-002"
+    ],
     "JdbcPaperLensAdapter": [
       "CL-LNS-AOU-001"
     ],
@@ -716,6 +917,9 @@
     ],
     "LensVerificationStatus": [
       "CL-LNS-MDL-001"
+    ],
+    "NormalizedFilterHash": [
+      "CL-FLT-DOM-006"
     ],
     "NormalizedPaperDraft": [
       "CL-PPR-DOM-011"
@@ -808,6 +1012,16 @@
     "PeerReviewStatusClassifier": [
       "CL-PPR-DOM-017"
     ],
+    "PresetType": [
+      "CL-FLT-DOM-001",
+      "CL-FLT-MDL-001"
+    ],
+    "PreviewFilterPresetsHandler": [
+      "CL-FLT-APP-001"
+    ],
+    "PreviewFilterPresetsUseCase": [
+      "CL-FLT-PIN-001"
+    ],
     "ProblemDetail": [
       "CL-SHR-MDL-001"
     ],
@@ -817,8 +1031,15 @@
     "RedisDependencyTreeCacheAdapter": [
       "CL-TRE-AOU-002"
     ],
+    "RedisFilterAssistCacheAdapter": [
+      "CL-FLT-AOU-003"
+    ],
     "RedisLuaRateLimiterAdapter": [
       "CL-ING-AOU-008"
+    ],
+    "RelaxationEvent": [
+      "CL-FLT-DOM-004",
+      "CL-FLT-MDL-001"
     ],
     "RetractionWatchCatalogAdapter": [
       "CL-ING-AOU-006"
@@ -826,6 +1047,9 @@
     "ReviewStatus": [
       "CL-PPR-DOM-014",
       "CL-PPR-MDL-001"
+    ],
+    "RuleBasedPresetFallback": [
+      "CL-FLT-DOM-007"
     ],
     "SearchPapersQueryHandler": [
       "CL-PPR-APP-001"
@@ -886,6 +1110,9 @@
     "VerificationStatus": [
       "CL-LNS-DOM-002"
     ],
+    "YearlyCount": [
+      "CL-FLT-MDL-001"
+    ],
     "analysis_jobs": [
       "CL-JOB-SQL-001"
     ],
@@ -939,6 +1166,63 @@
     ],
     "com.citelens.dependencytree.domain.TreeEdgeRole": [
       "CL-TRE-DOM-001"
+    ],
+    "com.citelens.filterassist.adapter.in.web.FilterAssistController": [
+      "CL-FLT-AIN-002"
+    ],
+    "com.citelens.filterassist.adapter.in.web.FilterAssistResponseDto": [
+      "CL-FLT-AIN-001"
+    ],
+    "com.citelens.filterassist.adapter.out.cache.RedisFilterAssistCacheAdapter": [
+      "CL-FLT-AOU-003"
+    ],
+    "com.citelens.filterassist.adapter.out.external.GeminiFilterAssistAdapter": [
+      "CL-FLT-AOU-001"
+    ],
+    "com.citelens.filterassist.adapter.out.persistence.JdbcFilterDryRunAdapter": [
+      "CL-FLT-AOU-002"
+    ],
+    "com.citelens.filterassist.application.port.in.PreviewFilterPresetsUseCase": [
+      "CL-FLT-PIN-001"
+    ],
+    "com.citelens.filterassist.application.port.out.FilterAssistCachePort": [
+      "CL-FLT-POU-003"
+    ],
+    "com.citelens.filterassist.application.port.out.FilterDryRunPort": [
+      "CL-FLT-POU-002"
+    ],
+    "com.citelens.filterassist.application.port.out.FilterPresetLlmPort": [
+      "CL-FLT-POU-001"
+    ],
+    "com.citelens.filterassist.application.service.PreviewFilterPresetsHandler": [
+      "CL-FLT-APP-001"
+    ],
+    "com.citelens.filterassist.config.FilterAssistConfig": [
+      "CL-FLT-CFG-001"
+    ],
+    "com.citelens.filterassist.domain.AutoRelaxationEngine": [
+      "CL-FLT-DOM-008"
+    ],
+    "com.citelens.filterassist.domain.CountMode": [
+      "CL-FLT-DOM-002"
+    ],
+    "com.citelens.filterassist.domain.FilterAssistPreview": [
+      "CL-FLT-DOM-005"
+    ],
+    "com.citelens.filterassist.domain.FilterPresetAst": [
+      "CL-FLT-DOM-003"
+    ],
+    "com.citelens.filterassist.domain.NormalizedFilterHash": [
+      "CL-FLT-DOM-006"
+    ],
+    "com.citelens.filterassist.domain.PresetType": [
+      "CL-FLT-DOM-001"
+    ],
+    "com.citelens.filterassist.domain.RelaxationEvent": [
+      "CL-FLT-DOM-004"
+    ],
+    "com.citelens.filterassist.domain.RuleBasedPresetFallback": [
+      "CL-FLT-DOM-007"
     ],
     "com.citelens.ingestion.adapter.out.cache.RedisLuaRateLimiterAdapter": [
       "CL-ING-AOU-008"
@@ -1144,11 +1428,20 @@
     "com.citelens.shared.domain.PaperId": [
       "CL-SHR-DOM-001"
     ],
+    "fetchDependencyTree": [
+      "CL-TRE-API-001"
+    ],
     "fetchPaperLens": [
       "CL-LNS-API-001"
     ],
     "fetchSystemMeta": [
       "CL-SHR-API-001"
+    ],
+    "filterAssistApi": [
+      "CL-FLT-API-001"
+    ],
+    "filterAssistTypes": [
+      "CL-FLT-MDL-001"
     ],
     "httpClient": [
       "CL-SHR-API-001"
@@ -1182,17 +1475,29 @@
       "CL-PPR-SQL-001",
       "CL-PPR-SQL-002"
     ],
+    "previewFilterPresets": [
+      "CL-FLT-API-001"
+    ],
     "problemDetail": [
       "CL-SHR-MDL-001"
     ],
     "searchPapers": [
       "CL-PPR-API-001"
     ],
+    "treeApi": [
+      "CL-TRE-API-001"
+    ],
     "treeTypes": [
       "CL-TRE-MDL-001"
     ],
     "triggerAbstractLens": [
       "CL-LNS-API-001"
+    ],
+    "useDependencyTree": [
+      "CL-TRE-HOK-001"
+    ],
+    "useFilterAssist": [
+      "CL-FLT-HOK-001"
     ],
     "usePaperLens": [
       "CL-LNS-HOK-001"
@@ -1205,6 +1510,451 @@
     ]
   },
   "edges": [
+    {
+      "from": "CL-FLT-AIN-001",
+      "to": "CL-FLT-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AIN-001",
+      "to": "CL-FLT-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AIN-001",
+      "to": "CL-FLT-DOM-005",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AIN-001",
+      "to": "CL-PPR-DOM-010",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AIN-002",
+      "to": "CL-FLT-AIN-001",
+      "type": "declared"
+    },
+    {
+      "from": "CL-FLT-AIN-002",
+      "to": "CL-FLT-API-001",
+      "type": "shared_endpoint"
+    },
+    {
+      "from": "CL-FLT-AIN-002",
+      "to": "CL-FLT-PIN-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AIN-002",
+      "to": "CL-PPR-DOM-012",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-001",
+      "to": "CL-FLT-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-001",
+      "to": "CL-FLT-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-001",
+      "to": "CL-FLT-POU-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-001",
+      "to": "CL-PPR-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-001",
+      "to": "CL-PPR-DOM-007",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-001",
+      "to": "CL-PPR-DOM-012",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-001",
+      "to": "CL-SHR-CFG-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-001",
+      "to": "CL-SHR-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-001",
+      "to": "CL-SHR-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-FLT-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-FLT-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-FLT-DOM-005",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-FLT-POU-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-ING-AOU-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-LNS-AOU-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-PPR-AOU-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-PPR-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-PPR-DOM-007",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-PPR-DOM-010",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-PPR-DOM-012",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-PPR-DOM-013",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-PPR-DOM-014",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-PPR-SQL-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-PPR-SQL-002",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-SHR-CFG-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-TRE-AOU-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-FLT-AOU-003",
+      "to": "CL-FLT-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-003",
+      "to": "CL-FLT-DOM-005",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-003",
+      "to": "CL-FLT-POU-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-API-001",
+      "to": "CL-FLT-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-API-001",
+      "to": "CL-SHR-API-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-APP-001",
+      "to": "CL-FLT-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-APP-001",
+      "to": "CL-FLT-DOM-005",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-APP-001",
+      "to": "CL-FLT-DOM-006",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-APP-001",
+      "to": "CL-FLT-DOM-007",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-APP-001",
+      "to": "CL-FLT-DOM-008",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-APP-001",
+      "to": "CL-FLT-PIN-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-APP-001",
+      "to": "CL-FLT-POU-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-APP-001",
+      "to": "CL-FLT-POU-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-APP-001",
+      "to": "CL-FLT-POU-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-APP-001",
+      "to": "CL-PPR-DOM-012",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-APP-001",
+      "to": "CL-SHR-CFG-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-APP-001",
+      "to": "CL-SHR-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-APP-001",
+      "to": "CL-SHR-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-CFG-001",
+      "to": "CL-FLT-DOM-007",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-CFG-001",
+      "to": "CL-FLT-DOM-008",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-CMP-001",
+      "to": "CL-FLT-HOK-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-CMP-001",
+      "to": "CL-FLT-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-CMP-001",
+      "to": "CL-PPR-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-DOM-003",
+      "to": "CL-FLT-DOM-001",
+      "type": "declared"
+    },
+    {
+      "from": "CL-FLT-DOM-003",
+      "to": "CL-PPR-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-DOM-003",
+      "to": "CL-PPR-DOM-007",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-DOM-005",
+      "to": "CL-FLT-DOM-001",
+      "type": "declared"
+    },
+    {
+      "from": "CL-FLT-DOM-005",
+      "to": "CL-FLT-DOM-002",
+      "type": "declared"
+    },
+    {
+      "from": "CL-FLT-DOM-005",
+      "to": "CL-FLT-DOM-003",
+      "type": "declared"
+    },
+    {
+      "from": "CL-FLT-DOM-005",
+      "to": "CL-FLT-DOM-004",
+      "type": "declared"
+    },
+    {
+      "from": "CL-FLT-DOM-005",
+      "to": "CL-PPR-DOM-010",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-DOM-006",
+      "to": "CL-FLT-DOM-003",
+      "type": "declared"
+    },
+    {
+      "from": "CL-FLT-DOM-006",
+      "to": "CL-PPR-DOM-012",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-DOM-007",
+      "to": "CL-FLT-DOM-001",
+      "type": "declared"
+    },
+    {
+      "from": "CL-FLT-DOM-007",
+      "to": "CL-FLT-DOM-003",
+      "type": "declared"
+    },
+    {
+      "from": "CL-FLT-DOM-007",
+      "to": "CL-PPR-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-DOM-007",
+      "to": "CL-PPR-DOM-007",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-DOM-008",
+      "to": "CL-FLT-DOM-003",
+      "type": "declared"
+    },
+    {
+      "from": "CL-FLT-DOM-008",
+      "to": "CL-FLT-DOM-004",
+      "type": "declared"
+    },
+    {
+      "from": "CL-FLT-DOM-008",
+      "to": "CL-FLT-DOM-005",
+      "type": "declared"
+    },
+    {
+      "from": "CL-FLT-DOM-008",
+      "to": "CL-PPR-DOM-004",
+      "type": "declared"
+    },
+    {
+      "from": "CL-FLT-HOK-001",
+      "to": "CL-FLT-API-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-HOK-001",
+      "to": "CL-FLT-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-HOK-001",
+      "to": "CL-PPR-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-MDL-001",
+      "to": "CL-PPR-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-PIN-001",
+      "to": "CL-FLT-DOM-005",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-PIN-001",
+      "to": "CL-PPR-DOM-012",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-POU-001",
+      "to": "CL-FLT-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-POU-001",
+      "to": "CL-PPR-DOM-012",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-POU-002",
+      "to": "CL-FLT-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-POU-002",
+      "to": "CL-FLT-DOM-005",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-POU-002",
+      "to": "CL-PPR-DOM-012",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-POU-003",
+      "to": "CL-FLT-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-POU-003",
+      "to": "CL-FLT-DOM-005",
+      "type": "code_import"
+    },
     {
       "from": "CL-ING-AOU-001",
       "to": "CL-ING-AOU-005",
@@ -2327,6 +3077,11 @@
     },
     {
       "from": "CL-SHR-CMP-001",
+      "to": "CL-FLT-CMP-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-CMP-001",
       "to": "CL-LNS-CMP-001",
       "type": "code_import"
     },
@@ -2338,6 +3093,11 @@
     {
       "from": "CL-SHR-CMP-001",
       "to": "CL-SHR-HOK-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-CMP-001",
+      "to": "CL-TRE-CMP-001",
       "type": "code_import"
     },
     {
@@ -2369,6 +3129,11 @@
       "from": "CL-TRE-AIN-002",
       "to": "CL-TRE-AIN-001",
       "type": "declared"
+    },
+    {
+      "from": "CL-TRE-AIN-002",
+      "to": "CL-TRE-API-001",
+      "type": "shared_endpoint"
     },
     {
       "from": "CL-TRE-AIN-002",
@@ -2426,6 +3191,16 @@
       "type": "code_import"
     },
     {
+      "from": "CL-TRE-API-001",
+      "to": "CL-SHR-API-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-API-001",
+      "to": "CL-TRE-MDL-001",
+      "type": "code_import"
+    },
+    {
       "from": "CL-TRE-APP-001",
       "to": "CL-SHR-DOM-001",
       "type": "code_import"
@@ -2471,6 +3246,16 @@
       "type": "code_import"
     },
     {
+      "from": "CL-TRE-CMP-001",
+      "to": "CL-PPR-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-CMP-001",
+      "to": "CL-TRE-HOK-001",
+      "type": "code_import"
+    },
+    {
       "from": "CL-TRE-DOM-003",
       "to": "CL-PPR-DOM-004",
       "type": "code_import"
@@ -2529,6 +3314,21 @@
       "from": "CL-TRE-DOM-005",
       "to": "CL-TRE-DOM-004",
       "type": "declared"
+    },
+    {
+      "from": "CL-TRE-HOK-001",
+      "to": "CL-PPR-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-HOK-001",
+      "to": "CL-TRE-API-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-HOK-001",
+      "to": "CL-TRE-MDL-001",
+      "type": "code_import"
     },
     {
       "from": "CL-TRE-MDL-001",
@@ -2571,10 +3371,1141 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-23T23:05:31+09:00",
+  "generated_at": "2026-12-23T23:15:34+09:00",
   "nodes": {
+    "CL-FLT-AIN-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-004",
+        "CL-FLT-DOM-005",
+        "CL-PPR-DOM-010"
+      ],
+      "depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-004",
+        "CL-FLT-DOM-005",
+        "CL-PPR-DOM-010"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-AIN-001.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/adapter/in/web/FilterAssistResponseDto.java",
+      "id": "CL-FLT-AIN-001",
+      "imported_depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-004",
+        "CL-FLT-DOM-005",
+        "CL-PPR-DOM-010"
+      ],
+      "language": "java",
+      "layer": "adapter-in",
+      "line_count": 119,
+      "normalized_endpoints": [],
+      "pattern": "ResponseDtoRecord",
+      "reqs": [
+        "FR-201",
+        "FR-202",
+        "FR-203"
+      ],
+      "role": "FilterAssistPreviewResponse OpenAPI 1:1 매핑 응답 DTO 및 명시적 Mapper",
+      "sha256": "3eddf940adc988e5f69a73b45e231cb790316f0be7fea3637ae31035a874e5eb",
+      "symbols": [
+        "FilterAssistResponseDto",
+        "com.citelens.filterassist.adapter.in.web.FilterAssistResponseDto"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-FLT-AIN-002"
+      ]
+    },
+    "CL-FLT-AIN-002": {
+      "cross_stack_links": [
+        {
+          "detail": "POST /api/v1/filter-assist/preview",
+          "id": "CL-FLT-API-001",
+          "reason": "shared_endpoint"
+        }
+      ],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-FLT-AIN-001",
+        "CL-FLT-PIN-001",
+        "CL-PPR-DOM-012"
+      ],
+      "depends_on": [
+        "CL-FLT-AIN-001",
+        "CL-FLT-PIN-001",
+        "CL-PPR-DOM-012"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-AIN-002.md",
+      "endpoints": [
+        "POST /api/v1/filter-assist/preview"
+      ],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/adapter/in/web/FilterAssistController.java",
+      "id": "CL-FLT-AIN-002",
+      "imported_depends_on": [
+        "CL-FLT-PIN-001",
+        "CL-PPR-DOM-012"
+      ],
+      "language": "java",
+      "layer": "adapter-in",
+      "line_count": 43,
+      "normalized_endpoints": [
+        "POST /api/v1/filter-assist/preview"
+      ],
+      "pattern": "RestController",
+      "reqs": [
+        "FR-201",
+        "FR-202",
+        "FR-203",
+        "NFR-01"
+      ],
+      "role": "자연어 필터 프리셋 추천 및 Dry-Run 미리보기 REST 컨트롤러",
+      "sha256": "346279e69c99443d0dd7542536d2b62157790eb0b39a661b2d991853f4bf24df",
+      "symbols": [
+        "FilterAssistController",
+        "com.citelens.filterassist.adapter.in.web.FilterAssistController"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-FLT-AOU-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-FLT-DOM-001",
+        "CL-FLT-DOM-003",
+        "CL-FLT-POU-001",
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-007",
+        "CL-PPR-DOM-012",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "depends_on": [
+        "CL-FLT-DOM-001",
+        "CL-FLT-DOM-003",
+        "CL-FLT-POU-001",
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-007",
+        "CL-PPR-DOM-012",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-AOU-001.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/adapter/out/external/GeminiFilterAssistAdapter.java",
+      "id": "CL-FLT-AOU-001",
+      "imported_depends_on": [
+        "CL-FLT-DOM-001",
+        "CL-FLT-DOM-003",
+        "CL-FLT-POU-001",
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-007",
+        "CL-PPR-DOM-012",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 186,
+      "normalized_endpoints": [],
+      "pattern": "ExternalLlmAdapter",
+      "reqs": [
+        "FR-201",
+        "NFR-01",
+        "NFR-03",
+        "NFR-05"
+      ],
+      "role": "Gemini generateContent(flash-lite, thinkingLevel=minimal, CircuitBreaker) 프리셋 어댑터",
+      "sha256": "7de2f02834a5c1b5d62b6d214fcb11788852e3fbc71cda1ca7e038ce7f3d77ec",
+      "symbols": [
+        "GeminiFilterAssistAdapter",
+        "com.citelens.filterassist.adapter.out.external.GeminiFilterAssistAdapter"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-FLT-AOU-002": {
+      "cross_stack_links": [
+        {
+          "detail": "papers",
+          "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-LNS-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        }
+      ],
+      "db_tables": [
+        "papers"
+      ],
+      "declared_depends_on": [
+        "CL-FLT-DOM-002",
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-005",
+        "CL-FLT-POU-002",
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-007",
+        "CL-PPR-DOM-010",
+        "CL-PPR-DOM-012",
+        "CL-PPR-DOM-013",
+        "CL-PPR-DOM-014",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-001"
+      ],
+      "depends_on": [
+        "CL-FLT-DOM-002",
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-005",
+        "CL-FLT-POU-002",
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-007",
+        "CL-PPR-DOM-010",
+        "CL-PPR-DOM-012",
+        "CL-PPR-DOM-013",
+        "CL-PPR-DOM-014",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-001"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-AOU-002.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/adapter/out/persistence/JdbcFilterDryRunAdapter.java",
+      "id": "CL-FLT-AOU-002",
+      "imported_depends_on": [
+        "CL-FLT-DOM-002",
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-005",
+        "CL-FLT-POU-002",
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-007",
+        "CL-PPR-DOM-010",
+        "CL-PPR-DOM-012",
+        "CL-PPR-DOM-013",
+        "CL-PPR-DOM-014",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-001"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 249,
+      "normalized_endpoints": [],
+      "pattern": "JdbcQueryAdapter",
+      "reqs": [
+        "FR-202",
+        "NFR-01",
+        "NFR-04"
+      ],
+      "role": "statement_timeout·LIMIT 1001 상한 집계·부분 인덱스·제외 논문 건수 Dry-Run 어댑터",
+      "sha256": "7a4bbb398bd18ef8c3239185d32bb6b7fb3a8d2b541831ff88b0cb78989af6c5",
+      "symbols": [
+        "JdbcFilterDryRunAdapter",
+        "com.citelens.filterassist.adapter.out.persistence.JdbcFilterDryRunAdapter"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-FLT-AOU-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-005",
+        "CL-FLT-POU-003"
+      ],
+      "depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-005",
+        "CL-FLT-POU-003"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-AOU-003.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/adapter/out/cache/RedisFilterAssistCacheAdapter.java",
+      "id": "CL-FLT-AOU-003",
+      "imported_depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-005",
+        "CL-FLT-POU-003"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 110,
+      "normalized_endpoints": [],
+      "pattern": "RedisCacheAdapter",
+      "reqs": [
+        "FR-201",
+        "FR-202",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "role": "필터 추천 질문·Dry-Run 해시 Redis JSON 캐시 및 SET NX 스탬피드 락 어댑터",
+      "sha256": "95cf8eaae061edf2f309754fcca176edf720f5f1dab1d9f108d761821c14378f",
+      "symbols": [
+        "RedisFilterAssistCacheAdapter",
+        "com.citelens.filterassist.adapter.out.cache.RedisFilterAssistCacheAdapter"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-FLT-API-001": {
+      "cross_stack_links": [
+        {
+          "detail": "POST /api/v1/filter-assist/preview",
+          "id": "CL-FLT-AIN-002",
+          "reason": "shared_endpoint"
+        }
+      ],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-FLT-MDL-001",
+        "CL-SHR-API-001"
+      ],
+      "depends_on": [
+        "CL-FLT-MDL-001",
+        "CL-SHR-API-001"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-API-001.md",
+      "endpoints": [
+        "POST /api/v1/filter-assist/preview"
+      ],
+      "feature": "filterassist",
+      "file": "frontend/src/features/filterassist/api/filterAssistApi.ts",
+      "id": "CL-FLT-API-001",
+      "imported_depends_on": [
+        "CL-FLT-MDL-001",
+        "CL-SHR-API-001"
+      ],
+      "language": "ts",
+      "layer": "api",
+      "line_count": 23,
+      "normalized_endpoints": [
+        "POST /api/v1/filter-assist/preview"
+      ],
+      "pattern": "ApiClient",
+      "reqs": [
+        "FR-201",
+        "FR-202",
+        "FR-203"
+      ],
+      "role": "자연어 필터 프리셋 추천 및 Dry-Run 미리보기 POST API 클라이언트",
+      "sha256": "b0693d99b774f3b2a653465739fd268c310bae262b85d1713029a1e1e83441b5",
+      "symbols": [
+        "filterAssistApi",
+        "previewFilterPresets"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-FLT-HOK-001"
+      ]
+    },
+    "CL-FLT-APP-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-005",
+        "CL-FLT-DOM-006",
+        "CL-FLT-DOM-007",
+        "CL-FLT-DOM-008",
+        "CL-FLT-PIN-001",
+        "CL-FLT-POU-001",
+        "CL-FLT-POU-002",
+        "CL-FLT-POU-003",
+        "CL-PPR-DOM-012",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-005",
+        "CL-FLT-DOM-006",
+        "CL-FLT-DOM-007",
+        "CL-FLT-DOM-008",
+        "CL-FLT-PIN-001",
+        "CL-FLT-POU-001",
+        "CL-FLT-POU-002",
+        "CL-FLT-POU-003",
+        "CL-PPR-DOM-012",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-APP-001.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/application/service/PreviewFilterPresetsHandler.java",
+      "id": "CL-FLT-APP-001",
+      "imported_depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-005",
+        "CL-FLT-DOM-006",
+        "CL-FLT-DOM-007",
+        "CL-FLT-DOM-008",
+        "CL-FLT-PIN-001",
+        "CL-FLT-POU-001",
+        "CL-FLT-POU-002",
+        "CL-FLT-POU-003",
+        "CL-PPR-DOM-012",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "language": "java",
+      "layer": "application",
+      "line_count": 156,
+      "normalized_endpoints": [],
+      "pattern": "UseCaseHandler",
+      "reqs": [
+        "FR-201",
+        "FR-202",
+        "FR-203",
+        "NFR-01",
+        "NFR-04",
+        "NFR-05"
+      ],
+      "role": "질문 캐시·LLM 폴백·스탬피드 방지 Dry-Run·3단계 자동 완화 오케스트레이션 핸들러",
+      "sha256": "91501f4755c01b488c16877e16bf082be82c312bb9d7266a1b24d878de9b207c",
+      "symbols": [
+        "PreviewFilterPresetsHandler",
+        "com.citelens.filterassist.application.service.PreviewFilterPresetsHandler"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-FLT-CFG-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-FLT-DOM-007",
+        "CL-FLT-DOM-008"
+      ],
+      "depends_on": [
+        "CL-FLT-DOM-007",
+        "CL-FLT-DOM-008"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-CFG-001.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/config/FilterAssistConfig.java",
+      "id": "CL-FLT-CFG-001",
+      "imported_depends_on": [
+        "CL-FLT-DOM-007",
+        "CL-FLT-DOM-008"
+      ],
+      "language": "java",
+      "layer": "config",
+      "line_count": 29,
+      "normalized_endpoints": [],
+      "pattern": "BeanConfig",
+      "reqs": [
+        "FR-201",
+        "FR-203"
+      ],
+      "role": "filterassist 도메인 정책(규칙 폴백, 자동 완화 엔진) 스프링 빈 조립",
+      "sha256": "06e3a0f656a6bbd9a96394bf12d85a0684b1a7eacd44b94320023e5dd1218b86",
+      "symbols": [
+        "FilterAssistConfig",
+        "com.citelens.filterassist.config.FilterAssistConfig"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-FLT-CMP-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-FLT-HOK-001",
+        "CL-FLT-MDL-001",
+        "CL-PPR-MDL-001"
+      ],
+      "depends_on": [
+        "CL-FLT-HOK-001",
+        "CL-FLT-MDL-001",
+        "CL-PPR-MDL-001"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-CMP-001.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "frontend/src/features/filterassist/components/FilterAssistPanel.tsx",
+      "id": "CL-FLT-CMP-001",
+      "imported_depends_on": [
+        "CL-FLT-HOK-001",
+        "CL-FLT-MDL-001",
+        "CL-PPR-MDL-001"
+      ],
+      "language": "ts",
+      "layer": "components",
+      "line_count": 123,
+      "normalized_endpoints": [],
+      "pattern": "PresentationalComponent",
+      "reqs": [
+        "FR-201",
+        "FR-202",
+        "FR-203"
+      ],
+      "role": "자연어 입력 3종 필터 프리셋 추천·Dry-Run·제외 통계·자동 완화 이력 패널",
+      "sha256": "581a4429dd30565d0ad673bfc0114a1a1b758ffe0f419297cfe35e5e36949dc5",
+      "symbols": [
+        "FilterAssistPanel",
+        "FilterAssistPanelProps"
+      ],
+      "tests": [
+        "frontend/src/features/filterassist/components/FilterAssistPanel.test.tsx"
+      ],
+      "used_by": [
+        "CL-SHR-CMP-001"
+      ]
+    },
+    "CL-FLT-DOM-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-DOM-001.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/domain/PresetType.java",
+      "id": "CL-FLT-DOM-001",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 17,
+      "normalized_endpoints": [],
+      "pattern": "ValueEnum",
+      "reqs": [
+        "FR-201"
+      ],
+      "role": "자연어 필터 추천 3종 프리셋 유형 열거형",
+      "sha256": "89d63448a6a9c247f87cb734e3b8333e023208601f744acab9b03ab152e723d1",
+      "symbols": [
+        "PresetType",
+        "com.citelens.filterassist.domain.PresetType"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/filterassist/FilterAssistAndExp02IntegrationTest.java",
+        "backend/src/test/java/com/citelens/filterassist/domain/FilterAssistDomainUnitTest.java"
+      ],
+      "used_by": [
+        "CL-FLT-AOU-001",
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-005",
+        "CL-FLT-DOM-007"
+      ]
+    },
+    "CL-FLT-DOM-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-DOM-002.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/domain/CountMode.java",
+      "id": "CL-FLT-DOM-002",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 17,
+      "normalized_endpoints": [],
+      "pattern": "ValueEnum",
+      "reqs": [
+        "FR-202"
+      ],
+      "role": "Dry-Run 예상 건수 산정 모드(EXACT, CAPPED, APPROXIMATE) 열거형",
+      "sha256": "55fe73f1e487a2e84ef69df62a31867847225eebbb2c595feb2ed83a310be786",
+      "symbols": [
+        "CountMode",
+        "com.citelens.filterassist.domain.CountMode"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/filterassist/FilterAssistAndExp02IntegrationTest.java",
+        "backend/src/test/java/com/citelens/filterassist/domain/FilterAssistDomainUnitTest.java"
+      ],
+      "used_by": [
+        "CL-FLT-AOU-002",
+        "CL-FLT-DOM-005"
+      ]
+    },
+    "CL-FLT-DOM-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-FLT-DOM-001",
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-007"
+      ],
+      "depends_on": [
+        "CL-FLT-DOM-001",
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-007"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-DOM-003.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/domain/FilterPresetAst.java",
+      "id": "CL-FLT-DOM-003",
+      "imported_depends_on": [
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-007"
+      ],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 183,
+      "normalized_endpoints": [],
+      "pattern": "ValueObject",
+      "reqs": [
+        "FR-201",
+        "FR-202",
+        "NFR-04"
+      ],
+      "role": "화이트리스트 기반 필터 프리셋 AST 정제·불변식 검증 값 객체",
+      "sha256": "77ad57aa2c12f0e8bfcae694a19f4f4672bed4114da0750c612b84fa3c6a9d5b",
+      "symbols": [
+        "FilterPresetAst",
+        "com.citelens.filterassist.domain.FilterPresetAst"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/filterassist/FilterAssistAndExp02IntegrationTest.java",
+        "backend/src/test/java/com/citelens/filterassist/domain/FilterAssistDomainUnitTest.java"
+      ],
+      "used_by": [
+        "CL-FLT-AIN-001",
+        "CL-FLT-AOU-001",
+        "CL-FLT-AOU-002",
+        "CL-FLT-AOU-003",
+        "CL-FLT-APP-001",
+        "CL-FLT-DOM-005",
+        "CL-FLT-DOM-006",
+        "CL-FLT-DOM-007",
+        "CL-FLT-DOM-008",
+        "CL-FLT-POU-001",
+        "CL-FLT-POU-002",
+        "CL-FLT-POU-003"
+      ]
+    },
+    "CL-FLT-DOM-004": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-DOM-004.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/domain/RelaxationEvent.java",
+      "id": "CL-FLT-DOM-004",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 37,
+      "normalized_endpoints": [],
+      "pattern": "ValueObject",
+      "reqs": [
+        "FR-203"
+      ],
+      "role": "과소 결과 자동 완화 이력 단일 단계 이벤트 불변 record",
+      "sha256": "a0c5e33e778a111bb288ed8cfbdb4b6d872b634fd2b27bb959753f4ed288bf5a",
+      "symbols": [
+        "RelaxationEvent",
+        "com.citelens.filterassist.domain.RelaxationEvent"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/filterassist/domain/FilterAssistDomainUnitTest.java"
+      ],
+      "used_by": [
+        "CL-FLT-AIN-001",
+        "CL-FLT-DOM-005",
+        "CL-FLT-DOM-008"
+      ]
+    },
+    "CL-FLT-DOM-005": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-FLT-DOM-001",
+        "CL-FLT-DOM-002",
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-004",
+        "CL-PPR-DOM-010"
+      ],
+      "depends_on": [
+        "CL-FLT-DOM-001",
+        "CL-FLT-DOM-002",
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-004",
+        "CL-PPR-DOM-010"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-DOM-005.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/domain/FilterAssistPreview.java",
+      "id": "CL-FLT-DOM-005",
+      "imported_depends_on": [
+        "CL-PPR-DOM-010"
+      ],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 76,
+      "normalized_endpoints": [],
+      "pattern": "DomainAggregate",
+      "reqs": [
+        "FR-201",
+        "FR-202",
+        "FR-203"
+      ],
+      "role": "필터 추천 3종 프리셋 및 Dry-Run 미리보기 통합 도메인 결과 record",
+      "sha256": "f9e47c8690a506d7bb8f7782960afab8a472deaa93d86f1008499e4940075c12",
+      "symbols": [
+        "FilterAssistPreview",
+        "com.citelens.filterassist.domain.FilterAssistPreview"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/filterassist/FilterAssistAndExp02IntegrationTest.java",
+        "backend/src/test/java/com/citelens/filterassist/domain/FilterAssistDomainUnitTest.java"
+      ],
+      "used_by": [
+        "CL-FLT-AIN-001",
+        "CL-FLT-AOU-002",
+        "CL-FLT-AOU-003",
+        "CL-FLT-APP-001",
+        "CL-FLT-DOM-008",
+        "CL-FLT-PIN-001",
+        "CL-FLT-POU-002",
+        "CL-FLT-POU-003"
+      ]
+    },
+    "CL-FLT-DOM-006": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-PPR-DOM-012"
+      ],
+      "depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-PPR-DOM-012"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-DOM-006.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/domain/NormalizedFilterHash.java",
+      "id": "CL-FLT-DOM-006",
+      "imported_depends_on": [
+        "CL-PPR-DOM-012"
+      ],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 77,
+      "normalized_endpoints": [],
+      "pattern": "ValueObject",
+      "reqs": [
+        "FR-202",
+        "NFR-01"
+      ],
+      "role": "순서 불변 정규화 질문·필터 AST SHA-256 캐시 해시 생성기",
+      "sha256": "d64440eae21c2a763df2e843ed132941b405b137e7d3a9962ca290c70e6a766e",
+      "symbols": [
+        "NormalizedFilterHash",
+        "com.citelens.filterassist.domain.NormalizedFilterHash"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/filterassist/domain/FilterAssistDomainUnitTest.java"
+      ],
+      "used_by": [
+        "CL-FLT-APP-001"
+      ]
+    },
+    "CL-FLT-DOM-007": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-FLT-DOM-001",
+        "CL-FLT-DOM-003",
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-007"
+      ],
+      "depends_on": [
+        "CL-FLT-DOM-001",
+        "CL-FLT-DOM-003",
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-007"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-DOM-007.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/domain/RuleBasedPresetFallback.java",
+      "id": "CL-FLT-DOM-007",
+      "imported_depends_on": [
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-007"
+      ],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 117,
+      "normalized_endpoints": [],
+      "pattern": "DomainPolicy",
+      "reqs": [
+        "FR-201",
+        "NFR-05"
+      ],
+      "role": "LLM 장애·429·타임아웃 시 결정론적 3종 프리셋 규칙 기반 폴백 생성기",
+      "sha256": "e94177e4b527eb95c2b59a9787d7a16f634b5d1d5921786c740e3d740bfaaf0f",
+      "symbols": [
+        "RuleBasedPresetFallback",
+        "com.citelens.filterassist.domain.RuleBasedPresetFallback"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/filterassist/domain/FilterAssistDomainUnitTest.java"
+      ],
+      "used_by": [
+        "CL-FLT-APP-001",
+        "CL-FLT-CFG-001"
+      ]
+    },
+    "CL-FLT-DOM-008": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-004",
+        "CL-FLT-DOM-005",
+        "CL-PPR-DOM-004"
+      ],
+      "depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-004",
+        "CL-FLT-DOM-005",
+        "CL-PPR-DOM-004"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-DOM-008.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/domain/AutoRelaxationEngine.java",
+      "id": "CL-FLT-DOM-008",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 103,
+      "normalized_endpoints": [],
+      "pattern": "DomainPolicy",
+      "reqs": [
+        "FR-203",
+        "NFR-04"
+      ],
+      "role": "과소 결과(2건 미만) 방지 3단계 조건 자동 완화 상태 머신(철회 제외 불변)",
+      "sha256": "6a5540bf1102d0b5b97b235e795b3da60e1038d777d4c3981bc0ba9117d193f5",
+      "symbols": [
+        "AutoRelaxationEngine",
+        "com.citelens.filterassist.domain.AutoRelaxationEngine"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/filterassist/domain/FilterAssistDomainUnitTest.java"
+      ],
+      "used_by": [
+        "CL-FLT-APP-001",
+        "CL-FLT-CFG-001"
+      ]
+    },
+    "CL-FLT-HOK-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-FLT-API-001",
+        "CL-FLT-MDL-001",
+        "CL-PPR-MDL-001"
+      ],
+      "depends_on": [
+        "CL-FLT-API-001",
+        "CL-FLT-MDL-001",
+        "CL-PPR-MDL-001"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-HOK-001.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "frontend/src/features/filterassist/hooks/useFilterAssist.ts",
+      "id": "CL-FLT-HOK-001",
+      "imported_depends_on": [
+        "CL-FLT-API-001",
+        "CL-FLT-MDL-001",
+        "CL-PPR-MDL-001"
+      ],
+      "language": "ts",
+      "layer": "hooks",
+      "line_count": 58,
+      "normalized_endpoints": [],
+      "pattern": "DataHook",
+      "reqs": [
+        "FR-201",
+        "FR-202",
+        "FR-203"
+      ],
+      "role": "자연어 필터 추천 입력·실행·오류 상태 관리 React 훅",
+      "sha256": "0999752c75a5279ebb9f26e0d308e2319d5d5a5186933ce3a2ec84d4d889c320",
+      "symbols": [
+        "useFilterAssist"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-FLT-CMP-001"
+      ]
+    },
+    "CL-FLT-MDL-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-PPR-MDL-001"
+      ],
+      "depends_on": [
+        "CL-PPR-MDL-001"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-MDL-001.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "frontend/src/features/filterassist/model/filterAssistTypes.ts",
+      "id": "CL-FLT-MDL-001",
+      "imported_depends_on": [
+        "CL-PPR-MDL-001"
+      ],
+      "language": "ts",
+      "layer": "model",
+      "line_count": 67,
+      "normalized_endpoints": [],
+      "pattern": "Model",
+      "reqs": [
+        "FR-201",
+        "FR-202",
+        "FR-203"
+      ],
+      "role": "자연어 필터 추천 3종 프리셋·Dry-Run·자동 완화 이력 타입 정의",
+      "sha256": "3cbecd1cf7fa715c9ed85791dbedbeaf67262ee9ddc926450dc51740e95ec575",
+      "symbols": [
+        "CountMode",
+        "FilterAssistPreviewResponse",
+        "FilterAssistRequest",
+        "FilterPresetCriteria",
+        "FilterPresetPreview",
+        "PresetType",
+        "RelaxationEvent",
+        "YearlyCount",
+        "filterAssistTypes"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-FLT-API-001",
+        "CL-FLT-CMP-001",
+        "CL-FLT-HOK-001"
+      ]
+    },
+    "CL-FLT-PIN-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-FLT-DOM-005",
+        "CL-PPR-DOM-012"
+      ],
+      "depends_on": [
+        "CL-FLT-DOM-005",
+        "CL-PPR-DOM-012"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-PIN-001.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/application/port/in/PreviewFilterPresetsUseCase.java",
+      "id": "CL-FLT-PIN-001",
+      "imported_depends_on": [
+        "CL-FLT-DOM-005",
+        "CL-PPR-DOM-012"
+      ],
+      "language": "java",
+      "layer": "port-in",
+      "line_count": 20,
+      "normalized_endpoints": [],
+      "pattern": "InboundPort",
+      "reqs": [
+        "FR-201",
+        "FR-202",
+        "FR-203"
+      ],
+      "role": "자연어 필터 프리셋 추천·Dry-Run·자동 완화 유스케이스 인바운드 포트",
+      "sha256": "dd72866324105050af01a2cf182ee68ab65be06c18b4911cf51464068ccc029a",
+      "symbols": [
+        "PreviewFilterPresetsUseCase",
+        "com.citelens.filterassist.application.port.in.PreviewFilterPresetsUseCase"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-FLT-AIN-002",
+        "CL-FLT-APP-001"
+      ]
+    },
+    "CL-FLT-POU-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-PPR-DOM-012"
+      ],
+      "depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-PPR-DOM-012"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-POU-001.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/application/port/out/FilterPresetLlmPort.java",
+      "id": "CL-FLT-POU-001",
+      "imported_depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-PPR-DOM-012"
+      ],
+      "language": "java",
+      "layer": "port-out",
+      "line_count": 19,
+      "normalized_endpoints": [],
+      "pattern": "OutboundPort",
+      "reqs": [
+        "FR-201",
+        "NFR-03"
+      ],
+      "role": "외부 LLM(Gemini) 3종 필터 프리셋 AST 생성 포트",
+      "sha256": "747de8d4ed7f7c76c7827614b678e59db54dd3a8140a839d37c16aa52c29409c",
+      "symbols": [
+        "FilterPresetLlmPort",
+        "com.citelens.filterassist.application.port.out.FilterPresetLlmPort"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-FLT-AOU-001",
+        "CL-FLT-APP-001"
+      ]
+    },
+    "CL-FLT-POU-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-005",
+        "CL-PPR-DOM-012"
+      ],
+      "depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-005",
+        "CL-PPR-DOM-012"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-POU-002.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/application/port/out/FilterDryRunPort.java",
+      "id": "CL-FLT-POU-002",
+      "imported_depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-005",
+        "CL-PPR-DOM-012"
+      ],
+      "language": "java",
+      "layer": "port-out",
+      "line_count": 23,
+      "normalized_endpoints": [],
+      "pattern": "OutboundPort",
+      "reqs": [
+        "FR-202",
+        "NFR-01"
+      ],
+      "role": "PostgreSQL statement_timeout 가드 기반 고속 Dry-Run 집계 포트",
+      "sha256": "59a873ee0082e02a80ce9a5519b915ba9f040034d8c036bf71a1f7f55a298641",
+      "symbols": [
+        "FilterDryRunPort",
+        "com.citelens.filterassist.application.port.out.FilterDryRunPort"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/filterassist/FilterAssistAndExp02IntegrationTest.java"
+      ],
+      "used_by": [
+        "CL-FLT-AOU-002",
+        "CL-FLT-APP-001"
+      ]
+    },
+    "CL-FLT-POU-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-005"
+      ],
+      "depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-005"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-POU-003.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/application/port/out/FilterAssistCachePort.java",
+      "id": "CL-FLT-POU-003",
+      "imported_depends_on": [
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-005"
+      ],
+      "language": "java",
+      "layer": "port-out",
+      "line_count": 30,
+      "normalized_endpoints": [],
+      "pattern": "CachePort",
+      "reqs": [
+        "FR-201",
+        "FR-202",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "role": "정규화 질문·Dry-Run 해시 캐시 및 스탬피드 방지 락 포트",
+      "sha256": "6fe2929c6711eebd1a303b3beb1cca7c5c80f6eb9bc4efaa6604f619c8614cc5",
+      "symbols": [
+        "FilterAssistCachePort",
+        "com.citelens.filterassist.application.port.out.FilterAssistCachePort"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-FLT-AOU-003",
+        "CL-FLT-APP-001"
+      ]
+    },
     "CL-ING-AOU-001": {
       "cross_stack_links": [
+        {
+          "detail": "papers",
+          "id": "CL-FLT-AOU-002",
+          "reason": "shared_db_table"
+        },
         {
           "detail": "papers",
           "id": "CL-LNS-AOU-001",
@@ -3641,6 +5572,11 @@
       "cross_stack_links": [
         {
           "detail": "papers",
+          "id": "CL-FLT-AOU-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
           "id": "CL-ING-AOU-001",
           "reason": "shared_db_table"
         },
@@ -4640,6 +6576,11 @@
       "cross_stack_links": [
         {
           "detail": "papers",
+          "id": "CL-FLT-AOU-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
           "id": "CL-ING-AOU-001",
           "reason": "shared_db_table"
         },
@@ -5042,11 +6983,18 @@
       ],
       "tests": [
         "backend/src/test/java/com/citelens/dependencytree/domain/DependencyTreePrunerUnitTest.java",
+        "backend/src/test/java/com/citelens/filterassist/FilterAssistAndExp02IntegrationTest.java",
+        "backend/src/test/java/com/citelens/filterassist/domain/FilterAssistDomainUnitTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
       ],
       "used_by": [
+        "CL-FLT-AOU-001",
+        "CL-FLT-AOU-002",
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-007",
+        "CL-FLT-DOM-008",
         "CL-ING-AOU-004",
         "CL-PPR-AIN-002",
         "CL-PPR-AOU-001",
@@ -5159,9 +7107,15 @@
         "com.citelens.paper.domain.PaperSortBy"
       ],
       "tests": [
+        "backend/src/test/java/com/citelens/filterassist/FilterAssistAndExp02IntegrationTest.java",
+        "backend/src/test/java/com/citelens/filterassist/domain/FilterAssistDomainUnitTest.java",
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
       ],
       "used_by": [
+        "CL-FLT-AOU-001",
+        "CL-FLT-AOU-002",
+        "CL-FLT-DOM-003",
+        "CL-FLT-DOM-007",
         "CL-PPR-AIN-002",
         "CL-PPR-AOU-001",
         "CL-PPR-APP-001",
@@ -5293,6 +7247,9 @@
       ],
       "tests": [],
       "used_by": [
+        "CL-FLT-AIN-001",
+        "CL-FLT-AOU-002",
+        "CL-FLT-DOM-005",
         "CL-PPR-AIN-001",
         "CL-PPR-AOU-001",
         "CL-PPR-APP-001",
@@ -5378,11 +7335,21 @@
         "com.citelens.paper.domain.DomainProfile"
       ],
       "tests": [
+        "backend/src/test/java/com/citelens/filterassist/FilterAssistAndExp02IntegrationTest.java",
+        "backend/src/test/java/com/citelens/filterassist/domain/FilterAssistDomainUnitTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
       ],
       "used_by": [
+        "CL-FLT-AIN-002",
+        "CL-FLT-AOU-001",
+        "CL-FLT-AOU-002",
+        "CL-FLT-APP-001",
+        "CL-FLT-DOM-006",
+        "CL-FLT-PIN-001",
+        "CL-FLT-POU-001",
+        "CL-FLT-POU-002",
         "CL-ING-AOU-004",
         "CL-ING-AOU-006",
         "CL-ING-AOU-007",
@@ -5428,6 +7395,7 @@
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
       ],
       "used_by": [
+        "CL-FLT-AOU-002",
         "CL-PPR-AIN-002",
         "CL-PPR-AOU-001",
         "CL-PPR-DOM-009",
@@ -5476,6 +7444,7 @@
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
       ],
       "used_by": [
+        "CL-FLT-AOU-002",
         "CL-ING-AOU-004",
         "CL-LNS-AOU-001",
         "CL-LNS-DOM-005",
@@ -5699,9 +7668,14 @@
       ],
       "tests": [],
       "used_by": [
+        "CL-FLT-CMP-001",
+        "CL-FLT-HOK-001",
+        "CL-FLT-MDL-001",
         "CL-PPR-API-001",
         "CL-PPR-CMP-001",
         "CL-PPR-HOK-001",
+        "CL-TRE-CMP-001",
+        "CL-TRE-HOK-001",
         "CL-TRE-MDL-001"
       ]
     },
@@ -5790,6 +7764,11 @@
     "CL-PPR-SQL-001": {
       "cross_stack_links": [
         {
+          "detail": "papers",
+          "id": "CL-FLT-AOU-002",
+          "reason": "shared_db_table"
+        },
+        {
           "detail": "paper_external_ids",
           "id": "CL-ING-AOU-001",
           "reason": "shared_db_table"
@@ -5865,6 +7844,11 @@
     },
     "CL-PPR-SQL-002": {
       "cross_stack_links": [
+        {
+          "detail": "papers",
+          "id": "CL-FLT-AOU-002",
+          "reason": "shared_db_table"
+        },
         {
           "detail": "paper_external_ids",
           "id": "CL-ING-AOU-001",
@@ -6107,9 +8091,11 @@
         "frontend/src/shared/api/httpClient.test.ts"
       ],
       "used_by": [
+        "CL-FLT-API-001",
         "CL-LNS-API-001",
         "CL-PPR-API-001",
-        "CL-SHR-HOK-001"
+        "CL-SHR-HOK-001",
+        "CL-TRE-API-001"
       ]
     },
     "CL-SHR-CFG-001": {
@@ -6201,6 +8187,9 @@
         "backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java"
       ],
       "used_by": [
+        "CL-FLT-AOU-001",
+        "CL-FLT-AOU-002",
+        "CL-FLT-APP-001",
         "CL-ING-AOU-002",
         "CL-ING-AOU-003",
         "CL-ING-AOU-009",
@@ -6250,14 +8239,18 @@
       "cross_stack_links": [],
       "db_tables": [],
       "declared_depends_on": [
+        "CL-FLT-CMP-001",
         "CL-LNS-CMP-001",
         "CL-PPR-CMP-001",
-        "CL-SHR-HOK-001"
+        "CL-SHR-HOK-001",
+        "CL-TRE-CMP-001"
       ],
       "depends_on": [
+        "CL-FLT-CMP-001",
         "CL-LNS-CMP-001",
         "CL-PPR-CMP-001",
-        "CL-SHR-HOK-001"
+        "CL-SHR-HOK-001",
+        "CL-TRE-CMP-001"
       ],
       "doc": "docs/code-map/modules/shared/CL-SHR-CMP-001.md",
       "endpoints": [],
@@ -6265,22 +8258,26 @@
       "file": "frontend/src/App.tsx",
       "id": "CL-SHR-CMP-001",
       "imported_depends_on": [
+        "CL-FLT-CMP-001",
         "CL-LNS-CMP-001",
         "CL-PPR-CMP-001",
-        "CL-SHR-HOK-001"
+        "CL-SHR-HOK-001",
+        "CL-TRE-CMP-001"
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 53,
+      "line_count": 59,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
         "FR-101",
+        "FR-201",
+        "FR-301",
         "FR-401",
         "NFR-06"
       ],
-      "role": "CiteLens v1.0 통합 셸(런타임 메타 + 검색 패널 + 5축 관점 패널)",
-      "sha256": "fb094b69e0b3b6cd3f009d39bb333fe624e9058f39bdbf57bc720e75535b1197",
+      "role": "CiteLens v1.1 통합 셸(메타 + 필터 추천 + 검색 + 의존성 트리 + 5축 관점)",
+      "sha256": "32cfc6db559e2883fc243d4627917422f2abfa3b86b791aee548c04523975122",
       "symbols": [
         "App"
       ],
@@ -6321,6 +8318,7 @@
         "backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java"
       ],
       "used_by": [
+        "CL-FLT-AOU-002",
         "CL-LNS-AIN-003",
         "CL-LNS-AOU-001",
         "CL-LNS-APP-001",
@@ -6372,6 +8370,8 @@
         "backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java"
       ],
       "used_by": [
+        "CL-FLT-AOU-001",
+        "CL-FLT-APP-001",
         "CL-ING-AOU-002",
         "CL-ING-AOU-008",
         "CL-ING-DOM-002",
@@ -6419,6 +8419,8 @@
         "backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java"
       ],
       "used_by": [
+        "CL-FLT-AOU-001",
+        "CL-FLT-APP-001",
         "CL-ING-AOU-002",
         "CL-ING-AOU-008",
         "CL-ING-DOM-002",
@@ -6539,7 +8541,13 @@
       ]
     },
     "CL-TRE-AIN-002": {
-      "cross_stack_links": [],
+      "cross_stack_links": [
+        {
+          "detail": "GET /api/v1/papers/{param}/dependency-tree",
+          "id": "CL-TRE-API-001",
+          "reason": "shared_endpoint"
+        }
+      ],
       "db_tables": [],
       "declared_depends_on": [
         "CL-SHR-DOM-001",
@@ -6585,6 +8593,11 @@
     },
     "CL-TRE-AOU-001": {
       "cross_stack_links": [
+        {
+          "detail": "papers",
+          "id": "CL-FLT-AOU-002",
+          "reason": "shared_db_table"
+        },
         {
           "detail": "citation_edges",
           "id": "CL-ING-AOU-001",
@@ -6715,6 +8728,57 @@
       "tests": [],
       "used_by": []
     },
+    "CL-TRE-API-001": {
+      "cross_stack_links": [
+        {
+          "detail": "GET /api/v1/papers/{param}/dependency-tree",
+          "id": "CL-TRE-AIN-002",
+          "reason": "shared_endpoint"
+        }
+      ],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-API-001",
+        "CL-TRE-MDL-001"
+      ],
+      "depends_on": [
+        "CL-SHR-API-001",
+        "CL-TRE-MDL-001"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-API-001.md",
+      "endpoints": [
+        "GET /api/v1/papers/{paperId}/dependency-tree"
+      ],
+      "feature": "dependencytree",
+      "file": "frontend/src/features/dependencytree/api/treeApi.ts",
+      "id": "CL-TRE-API-001",
+      "imported_depends_on": [
+        "CL-SHR-API-001",
+        "CL-TRE-MDL-001"
+      ],
+      "language": "ts",
+      "layer": "api",
+      "line_count": 29,
+      "normalized_endpoints": [
+        "GET /api/v1/papers/{param}/dependency-tree"
+      ],
+      "pattern": "ApiClient",
+      "reqs": [
+        "FR-301",
+        "FR-302",
+        "NFR-02"
+      ],
+      "role": "선행 의존성 트리 DAG 및 오염 경고 조회 REST 클라이언트",
+      "sha256": "f89edc3c2c8fddaa3019de3d1699bde833619c8c24c2a1d43c1292b7effb9906",
+      "symbols": [
+        "fetchDependencyTree",
+        "treeApi"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-TRE-HOK-001"
+      ]
+    },
     "CL-TRE-APP-001": {
       "cross_stack_links": [],
       "db_tables": [],
@@ -6806,6 +8870,48 @@
       ],
       "tests": [],
       "used_by": []
+    },
+    "CL-TRE-CMP-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-PPR-MDL-001",
+        "CL-TRE-HOK-001"
+      ],
+      "depends_on": [
+        "CL-PPR-MDL-001",
+        "CL-TRE-HOK-001"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-CMP-001.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "frontend/src/features/dependencytree/components/DependencyTreePanel.tsx",
+      "id": "CL-TRE-CMP-001",
+      "imported_depends_on": [
+        "CL-PPR-MDL-001",
+        "CL-TRE-HOK-001"
+      ],
+      "language": "ts",
+      "layer": "components",
+      "line_count": 123,
+      "normalized_endpoints": [],
+      "pattern": "PresentationalComponent",
+      "reqs": [
+        "FR-301",
+        "FR-302"
+      ],
+      "role": "React Flow DAG·철회/우려 전파 경고 배너·추천 읽기 순서 패널",
+      "sha256": "a915c3a5bc24d2cb6eab877a0283d46a618dd80b735bd37f7747803d63fe4cab",
+      "symbols": [
+        "DependencyTreePanel",
+        "DependencyTreePanelProps"
+      ],
+      "tests": [
+        "frontend/src/features/dependencytree/components/DependencyTreePanel.test.tsx"
+      ],
+      "used_by": [
+        "CL-SHR-CMP-001"
+      ]
     },
     "CL-TRE-DOM-001": {
       "cross_stack_links": [],
@@ -7025,6 +9131,49 @@
         "CL-TRE-CFG-001"
       ]
     },
+    "CL-TRE-HOK-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-PPR-MDL-001",
+        "CL-TRE-API-001",
+        "CL-TRE-MDL-001"
+      ],
+      "depends_on": [
+        "CL-PPR-MDL-001",
+        "CL-TRE-API-001",
+        "CL-TRE-MDL-001"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-HOK-001.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "frontend/src/features/dependencytree/hooks/useDependencyTree.ts",
+      "id": "CL-TRE-HOK-001",
+      "imported_depends_on": [
+        "CL-PPR-MDL-001",
+        "CL-TRE-API-001",
+        "CL-TRE-MDL-001"
+      ],
+      "language": "ts",
+      "layer": "hooks",
+      "line_count": 133,
+      "normalized_endpoints": [],
+      "pattern": "DataHook",
+      "reqs": [
+        "FR-301",
+        "FR-302",
+        "NFR-02"
+      ],
+      "role": "의존성 트리 조회 및 Dagre 좌→우 레이아웃·React Flow 노드/간선 변환 훅",
+      "sha256": "5c4ca1098d4d962cb667f6c67438171da6f7fa95607827fcd4c63d8b5bce42e5",
+      "symbols": [
+        "useDependencyTree"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-TRE-CMP-001"
+      ]
+    },
     "CL-TRE-MDL-001": {
       "cross_stack_links": [],
       "db_tables": [],
@@ -7044,15 +9193,15 @@
       ],
       "language": "ts",
       "layer": "model",
-      "line_count": 49,
+      "line_count": 55,
       "normalized_endpoints": [],
       "pattern": "Model",
       "reqs": [
         "FR-301",
         "FR-302"
       ],
-      "role": "선행 의존성 트리 DAG 노드·간선·메타 타입 정의",
-      "sha256": "e3b09a80904f80fea0e77d906bc6f60741a11f3865abb8ccfa6996613332d42c",
+      "role": "선행 의존성 트리 DAG 노드·간선·오염 경고 메타 타입 정의",
+      "sha256": "b88f2a76bbce9402a81746c51b1fc6a21e851bfbb39b3028346850365aa30cc7",
       "symbols": [
         "DependencyTreeResponse",
         "TreeEdge",
@@ -7062,7 +9211,10 @@
         "treeTypes"
       ],
       "tests": [],
-      "used_by": []
+      "used_by": [
+        "CL-TRE-API-001",
+        "CL-TRE-HOK-001"
+      ]
     },
     "CL-TRE-PIN-001": {
       "cross_stack_links": [],
@@ -7241,36 +9393,37 @@
   "summary": {
     "by_feature": {
       "analysisjob": 1,
-      "dependencytree": 16,
+      "dependencytree": 19,
+      "filterassist": 23,
       "ingestion": 18,
       "lens": 22,
       "paper": 30,
       "shared": 14
     },
     "by_language": {
-      "java": 82,
+      "java": 101,
       "sql": 5,
-      "ts": 14
+      "ts": 21
     },
     "by_layer": {
-      "adapter-in": 10,
-      "adapter-out": 14,
-      "api": 3,
-      "application": 5,
-      "components": 3,
-      "config": 7,
-      "domain": 32,
-      "hooks": 3,
+      "adapter-in": 12,
+      "adapter-out": 17,
+      "api": 5,
+      "application": 6,
+      "components": 5,
+      "config": 8,
+      "domain": 40,
+      "hooks": 5,
       "migration": 5,
-      "model": 4,
-      "port-in": 5,
-      "port-out": 10
+      "model": 5,
+      "port-in": 6,
+      "port-out": 13
     },
-    "component_count": 101,
+    "component_count": 127,
     "db_table_count": 6,
-    "edge_count": 273,
-    "endpoint_count": 5,
-    "feature_count": 6,
-    "test_file_count": 18
+    "edge_count": 372,
+    "endpoint_count": 6,
+    "feature_count": 7,
+    "test_file_count": 22
   }
 }

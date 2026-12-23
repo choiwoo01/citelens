@@ -43,7 +43,7 @@ pattern: PresentationalComponent
 - [`CL-LNS-MDL-001`](CL-LNS-MDL-001.md) — 저자 관점 5축 및 원문 문장 근거 검증 응답 타입 정의 (`lens/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v1.0 통합 셸(런타임 메타 + 검색 패널 + 5축 관점 패널) (`shared/components`)
+- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v1.1 통합 셸(메타 + 필터 추천 + 검색 + 의존성 트리 + 5축 관점) (`shared/components`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

@@ -3,14 +3,14 @@ id: CL-SHR-CMP-001
 feature: shared
 layer: components
 file: frontend/src/App.tsx
-reqs: [NFR-06]
+reqs: [NFR-06, FR-101, FR-201, FR-301, FR-401]
 pattern: PresentationalComponent
 ---
 
 # CL-SHR-CMP-001 — `App.tsx`
 
 ## 1. 책임과 비책임 경계
-- **책임:** `v1.0` 초기 셸 및 백엔드 런타임 메타 연결 상태 표시.
+- **책임:** `v1.1` 통합 셸 — 백엔드 런타임 메타 + `FilterAssistPanel` + `PaperSearchPanel` + `PaperLensPanel` + `DependencyTreePanel` 조합 및 `selectedPaperId` 공유.
 - **비책임:** 직접 HTTP 호출(`fetch`/`axios` 금지).
 
 ## 2. 공개 계약 및 불변식
@@ -26,20 +26,23 @@ pattern: PresentationalComponent
 - `components/` 내부 직접 `fetch`/`axios` 호출은 `PreToolUse` 훅이 즉시 차단한다.
 
 ## 6. 변경 이력
+- `2026-12-23`: `v1.1` `FilterAssistPanel`·`DependencyTreePanel` 통합
 - `2026-12-23`: `v1.0` 스캐폴딩 최초 작성
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-SHR-CMP-001`
-- **소스 파일:** [`frontend/src/App.tsx`](../../../../frontend/src/App.tsx) (`53줄`, `ts`)
+- **소스 파일:** [`frontend/src/App.tsx`](../../../../frontend/src/App.tsx) (`59줄`, `ts`)
 - **Bounded Context / Layer:** `shared` / `components`
-- **요구사항:** `FR-101`, `FR-401`, `NFR-06`
+- **요구사항:** `FR-101`, `FR-201`, `FR-301`, `FR-401`, `NFR-06`
 
 ### 정방향 의존 문서 (`depends_on`)
+- [`CL-FLT-CMP-001`](../filterassist/CL-FLT-CMP-001.md) — 자연어 입력 3종 필터 프리셋 추천·Dry-Run·제외 통계·자동 완화 이력 패널 (`filterassist/components`, `code_import`)
 - [`CL-LNS-CMP-001`](../lens/CL-LNS-CMP-001.md) — 5축 저자 관점 카드 및 신뢰도 배지 표시 컴포넌트 (`lens/components`, `code_import`)
 - [`CL-PPR-CMP-001`](../paper/CL-PPR-CMP-001.md) — 분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지 목록 UI 패널 (`paper/components`, `code_import`)
 - [`CL-SHR-HOK-001`](CL-SHR-HOK-001.md) — 시스템 메타 정보 조회 상태(loading/data/error) 관리 React 훅 (`shared/hooks`, `code_import`)
+- [`CL-TRE-CMP-001`](../dependencytree/CL-TRE-CMP-001.md) — React Flow DAG·철회/우려 전파 경고 배너·추천 읽기 순서 패널 (`dependencytree/components`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-SHR-CFG-004`](CL-SHR-CFG-004.md) — React 18 애플리케이션 루트 마운트 진입점 (`shared/config`)
