@@ -12,11 +12,11 @@ build/
 bin/
 backend/bin/
 target/
-!gradle/wrapper/gradle-wrapper.jar
 *.class
 *.jar
 *.war
 *.hprof
+!**/gradle/wrapper/gradle-wrapper.jar
 
 # Frontend (Node / React / Vite)
 node_modules/
