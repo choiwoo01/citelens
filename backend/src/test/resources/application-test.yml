@@ -7,3 +7,8 @@ management:
 spring:
   flyway:
     clean-disabled: true
+
+citelens:
+  academic:
+    dblp:
+      enabled: false

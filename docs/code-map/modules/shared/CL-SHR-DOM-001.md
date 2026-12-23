@@ -52,6 +52,11 @@ pattern: ValueObject
 - [`CL-LNS-POU-002`](../lens/CL-LNS-POU-002.md) — 관점 추출용 논문 초록 스냅샷 조회 포트 (`lens/port-out`)
 - [`CL-PPR-AOU-001`](../paper/CL-PPR-AOU-001.md) — 동료심사 Partial Index·FWCI·Topics 및 Keyset 커서 기반 명시적 SQL 검색 어댑터 (`paper/adapter-out`)
 - [`CL-PPR-DOM-010`](../paper/CL-PPR-DOM-010.md) — 논문 검색 결과 요약 읽기 모델 불변 record (동료심사·FWCI·Topics 포함) (`paper/domain`)
+- [`CL-TRE-AIN-002`](../dependencytree/CL-TRE-AIN-002.md) — 선행 의존성 트리 DAG 및 오염 경고 조회 REST 컨트롤러 (`dependencytree/adapter-in`)
+- [`CL-TRE-AOU-001`](../dependencytree/CL-TRE-AOU-001.md) — PostgreSQL 16 WITH RECURSIVE ... CYCLE + LATERAL + 역방향 커버링 인덱스 조회 어댑터 (`dependencytree/adapter-out`)
+- [`CL-TRE-APP-001`](../dependencytree/CL-TRE-APP-001.md) — 캐시 조회·재귀 CTE 추출·2단계 가지치기·DAG 투영 유스케이스 핸들러 (`dependencytree/application`)
+- [`CL-TRE-PIN-001`](../dependencytree/CL-TRE-PIN-001.md) — 선행 의존성 트리 DAG 조회 유스케이스 인바운드 포트 (`dependencytree/port-in`)
+- [`CL-TRE-POU-001`](../dependencytree/CL-TRE-POU-001.md) — WITH RECURSIVE ... CYCLE 기반 후보 서브그래프·공통 인용 조회 포트 (`dependencytree/port-out`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

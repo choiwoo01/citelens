@@ -21,10 +21,10 @@
 
 | 지표 | 현재 값 | 비고 |
 | --- | --- | --- |
-| 아키텍처 상태 | `활성 컴포넌트 84개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
-| 등록 컴포넌트 / Feature | `84` / `6` | 목표 Bounded Context 7개 |
-| 정방향·크로스스택 엣지 | `213` | DB 테이블 `6` · 엔드포인트 `4` |
-| 자동 매칭 테스트 파일 | `15` | `backend/src/test`, `frontend/src/**/*.test.*` |
+| 아키텍처 상태 | `활성 컴포넌트 101개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
+| 등록 컴포넌트 / Feature | `101` / `6` | 목표 Bounded Context 7개 |
+| 정방향·크로스스택 엣지 | `273` | DB 테이블 `6` · 엔드포인트 `5` |
+| 자동 매칭 테스트 파일 | `18` | `backend/src/test`, `frontend/src/**/*.test.*` |
 <!-- AUTO-DASHBOARD-METRICS:END -->
 
 ---

@@ -49,6 +49,7 @@ pattern: SQL Migration
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - [`CL-ING-AOU-001`](../ingestion/CL-ING-AOU-001.md) — 공유 DB 테이블 `citation_edges` (`ingestion/adapter-out`)
+- [`CL-TRE-AOU-001`](CL-TRE-AOU-001.md) — 공유 DB 테이블 `citation_edges` (`dependencytree/adapter-out`)
 
 ### 연관 테스트 파일
 - 자동 매칭된 테스트 파일 없음

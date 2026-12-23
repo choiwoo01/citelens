@@ -80,3 +80,7 @@ citelens:
     arxiv:
       base-url: ${ARXIV_BASE_URL:https://export.arxiv.org}
       user-agent: ${ARXIV_USER_AGENT:CiteLens/0.1}
+    dblp:
+      enabled: ${DBLP_ENRICHMENT_ENABLED:true}
+      base-url: ${DBLP_BASE_URL:https://dblp.org}
+      min-interval-ms: ${DBLP_MIN_INTERVAL_MS:1500}

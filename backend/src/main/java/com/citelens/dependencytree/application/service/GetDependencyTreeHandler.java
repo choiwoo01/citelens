@@ -1,0 +1,65 @@
+/*
+ * @citelens-id: CL-TRE-APP-001
+ * @citelens-feature: dependencytree
+ * @citelens-layer: application
+ * @citelens-pattern: UseCaseHandler
+ * @citelens-role: 캐시 조회·재귀 CTE 추출·2단계 가지치기·DAG 투영 유스케이스 핸들러
+ * @citelens-reqs: FR-301, FR-302, NFR-02
+ * @citelens-doc: docs/code-map/modules/dependencytree/CL-TRE-APP-001.md
+ * @citelens-depends-on: CL-SHR-DOM-001, CL-SHR-DOM-002, CL-SHR-DOM-003, CL-TRE-DOM-004, CL-TRE-DOM-005, CL-TRE-PIN-001, CL-TRE-POU-001, CL-TRE-POU-002
+ */
+package com.citelens.dependencytree.application.service;
+
+import com.citelens.dependencytree.application.port.in.GetDependencyTreeUseCase;
+import com.citelens.dependencytree.application.port.out.CitationSubgraphQueryPort;
+import com.citelens.dependencytree.application.port.out.DependencyTreeCachePort;
+import com.citelens.dependencytree.domain.DependencyTreeGraph;
+import com.citelens.dependencytree.domain.DependencyTreePruner;
+import com.citelens.shared.domain.DomainException;
+import com.citelens.shared.domain.ErrorCode;
+import com.citelens.shared.domain.PaperId;
+import java.util.Optional;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class GetDependencyTreeHandler implements GetDependencyTreeUseCase {
+    private final CitationSubgraphQueryPort subgraphQueryPort;
+    private final DependencyTreeCachePort cachePort;
+    private final DependencyTreePruner pruner;
+
+    public GetDependencyTreeHandler(
+            CitationSubgraphQueryPort subgraphQueryPort,
+            DependencyTreeCachePort cachePort,
+            DependencyTreePruner pruner
+    ) {
+        this.subgraphQueryPort = subgraphQueryPort;
+        this.cachePort = cachePort;
+        this.pruner = pruner;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public DependencyTreeGraph execute(PaperId seedPaperId, int hops, int maxNodes) {
+        if (hops < 1 || hops > 3) {
+            throw new DomainException(ErrorCode.INVALID_REQUEST, "hops must be between 1 and 3");
+        }
+        if (maxNodes < 5 || maxNodes > 50) {
+            throw new DomainException(ErrorCode.INVALID_REQUEST, "maxNodes must be between 5 and 50");
+        }
+        Optional<DependencyTreeGraph> cached = cachePort.get(seedPaperId.value(), hops, maxNodes);
+        if (cached.isPresent()) {
+            return cached.get().withCacheHit(true);
+        }
+        CitationSubgraphQueryPort.CandidateSubgraph sub = subgraphQueryPort.fetchCandidateSubgraph(seedPaperId, hops)
+                .orElseThrow(() -> new DomainException(
+                        ErrorCode.PAPER_NOT_FOUND,
+                        "Seed paper not found for paperId=" + seedPaperId.value()
+                ));
+        DependencyTreeGraph graph = pruner.prune(
+                sub.seed(), sub.candidates(), sub.edges(), sub.coCitationCounts(), hops, maxNodes
+        );
+        cachePort.put(seedPaperId.value(), hops, maxNodes, graph);
+        return graph;
+    }
+}

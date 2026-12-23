@@ -3,14 +3,15 @@
  * @citelens-feature: ingestion
  * @citelens-layer: adapter-out
  * @citelens-pattern: AntiCorruptionAdapter
- * @citelens-role: OpenAlex 파이프 배치 조회 및 예산 가드 기반 정규화 어댑터
+ * @citelens-role: OpenAlex 파이프 배치 조회 및 중앙 Rate Limit·예산 가드 기반 정규화 어댑터
  * @citelens-reqs: FR-102, FR-501, NFR-03, NFR-07
  * @citelens-doc: docs/code-map/modules/ingestion/CL-ING-AOU-002.md
- * @citelens-depends-on: CL-ING-AOU-004, CL-ING-DOM-002, CL-ING-POU-001, CL-PPR-DOM-011, CL-SHR-CFG-003, CL-SHR-DOM-002, CL-SHR-DOM-003
+ * @citelens-depends-on: CL-ING-AOU-004, CL-ING-DOM-002, CL-ING-POU-001, CL-ING-POU-004, CL-PPR-DOM-011, CL-SHR-CFG-003, CL-SHR-DOM-002, CL-SHR-DOM-003
  */
 package com.citelens.ingestion.adapter.out.external;
 
 import com.citelens.ingestion.application.port.out.AcademicBatchSourcePort;
+import com.citelens.ingestion.application.port.out.ExternalRateLimiterPort;
 import com.citelens.ingestion.domain.DailyBudgetTracker;
 import com.citelens.paper.domain.NormalizedPaperDraft;
 import com.citelens.shared.config.CiteLensRuntimeProperties;
@@ -33,17 +34,20 @@ public class OpenAlexBatchAdapter implements AcademicBatchSourcePort {
     private final RestClient restClient;
     private final CiteLensRuntimeProperties properties;
     private final DailyBudgetTracker budgetTracker;
+    private final ExternalRateLimiterPort rateLimiter;
     private final OpenAlexWorkMapper workMapper;
 
     public OpenAlexBatchAdapter(
             RestClient academicRestClient,
             CiteLensRuntimeProperties properties,
             DailyBudgetTracker budgetTracker,
+            ExternalRateLimiterPort rateLimiter,
             OpenAlexWorkMapper workMapper
     ) {
         this.restClient = academicRestClient;
         this.properties = properties;
         this.budgetTracker = budgetTracker;
+        this.rateLimiter = rateLimiter;
         this.workMapper = workMapper;
     }
 
@@ -65,6 +69,7 @@ public class OpenAlexBatchAdapter implements AcademicBatchSourcePort {
     }
 
     private List<NormalizedPaperDraft> executeWorksFilter(String filterExpr) {
+        rateLimiter.acquireBlocking("openalex", 5, 200L, 5_000L);
         if (budgetTracker.consume(LIST_FILTER_COST_MICRO_USD)) {
             log.warn("OpenAlex daily budget crossed WARN threshold ({} micro-USD)", budgetTracker.currentSpentMicroUsd());
         }

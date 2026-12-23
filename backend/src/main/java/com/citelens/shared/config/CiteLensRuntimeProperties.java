@@ -42,7 +42,7 @@ public record CiteLensRuntimeProperties(
 
     public record DryRun(int statementTimeoutMs) {}
 
-    public record Academic(OpenAlex openalex, SemanticScholar s2, Arxiv arxiv) {}
+    public record Academic(OpenAlex openalex, SemanticScholar s2, Arxiv arxiv, Dblp dblp) {}
 
     public record OpenAlex(
             String baseUrl,
@@ -55,4 +55,6 @@ public record CiteLensRuntimeProperties(
     public record SemanticScholar(String baseUrl, String apiKey) {}
 
     public record Arxiv(String baseUrl, String userAgent) {}
+
+    public record Dblp(boolean enabled, String baseUrl, long minIntervalMs) {}
 }

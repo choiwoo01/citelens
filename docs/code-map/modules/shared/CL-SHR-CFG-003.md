@@ -32,7 +32,7 @@ pattern: ConfigPropertiesRecord
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-SHR-CFG-003`
-- **소스 파일:** [`backend/src/main/java/com/citelens/shared/config/CiteLensRuntimeProperties.java`](../../../../backend/src/main/java/com/citelens/shared/config/CiteLensRuntimeProperties.java) (`58줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/shared/config/CiteLensRuntimeProperties.java`](../../../../backend/src/main/java/com/citelens/shared/config/CiteLensRuntimeProperties.java) (`60줄`, `java`)
 - **Bounded Context / Layer:** `shared` / `config`
 - **요구사항:** `INFRA`, `NFR-03`, `NFR-06`
 
@@ -40,8 +40,9 @@ pattern: ConfigPropertiesRecord
 - 없음 (`none`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-ING-AOU-002`](../ingestion/CL-ING-AOU-002.md) — OpenAlex 파이프 배치 조회 및 예산 가드 기반 정규화 어댑터 (`ingestion/adapter-out`)
-- [`CL-ING-AOU-003`](../ingestion/CL-ING-AOU-003.md) — arXiv Atom XML 단건·소량 조회 어댑터(3.1초 간격 및 단일 동시성 준수) (`ingestion/adapter-out`)
+- [`CL-ING-AOU-002`](../ingestion/CL-ING-AOU-002.md) — OpenAlex 파이프 배치 조회 및 중앙 Rate Limit·예산 가드 기반 정규화 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-003`](../ingestion/CL-ING-AOU-003.md) — arXiv Atom XML 조회 어댑터(중앙 Lua Rate Limiter 3.1초 + Bulkhead 단일 동시성) (`ingestion/adapter-out`)
+- [`CL-ING-AOU-009`](../ingestion/CL-ING-AOU-009.md) — DBLP CS/AI Spoke 보강 어댑터(DOI 조회·DBLP 별칭·워크숍 분리·CircuitBreaker/Bulkhead) (`ingestion/adapter-out`)
 - [`CL-ING-CFG-001`](../ingestion/CL-ING-CFG-001.md) — 학술 API RestClient 타임아웃 설정 및 일일 예산 추적기 빈 등록 (`ingestion/config`)
 - [`CL-LNS-AOU-002`](../lens/CL-LNS-AOU-002.md) — Gemini generateContent(x-goog-api-key, responseJsonSchema, thinkingLevel) 어댑터 (`lens/adapter-out`)
 - [`CL-LNS-APP-002`](../lens/CL-LNS-APP-002.md) — 멱등 확인 및 외부 LLM 호출(트랜잭션 분리) 기반 초록 관점 추출 핸들러 (`lens/application`)

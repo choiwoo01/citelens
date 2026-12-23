@@ -59,7 +59,8 @@ class PaperIdUnitTest {
                         new CiteLensRuntimeProperties.OpenAlex(
                                 "https://api.openalex.org", "test@example.com", "", new BigDecimal("0.80"), new BigDecimal("0.95")),
                         new CiteLensRuntimeProperties.SemanticScholar("https://api.semanticscholar.org", ""),
-                        new CiteLensRuntimeProperties.Arxiv("https://export.arxiv.org", "CiteLens/0.1")
+                        new CiteLensRuntimeProperties.Arxiv("https://export.arxiv.org", "CiteLens/0.1"),
+                        new CiteLensRuntimeProperties.Dblp(false, "https://dblp.org", 1500L)
                 )
         );
 
