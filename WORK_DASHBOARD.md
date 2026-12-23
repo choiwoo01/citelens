@@ -89,13 +89,13 @@
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
 
-### [2026-12-24 (21차)] Track B 완료 — `README.md` 포트폴리오 최종 마감 (`182개` 컴포넌트 · 실데이터 333편 · UI 워크플로우)
-- **무엇을 왜 했는가:** 사용자가 정한 **A → D → B** 순서를 완결하기 위해 [`README.md`](README.md)의 오래된 지표(`166개`)를 최신 실측 수치(`182개`, Backend `84/84`, Frontend `18/18`, 실데이터 `333편`/`S2 218편`/`HYBRID_RRF`)와 핵심 UI 워크플로우·백필 재현 명령으로 마감함.
-- **적용한 OOP 패턴·설계 선택:** 문서 변경만 포함하며 코드·인프라 변경 없음(클라우드 배포 Track C는 사용자 결정에 따라 보류).
+### [2026-12-24 (21차)] Track B 완료 및 세션 종료 — `README.md` 마감 · 실행 서비스 정상 종료 (`citelens_pg_data` 보존)
+- **무엇을 왜 했는가:** 사용자가 정한 **A → D → B** 순서를 완결하기 위해 [`README.md`](README.md)의 오래된 지표(`166개`)를 최신 실측 수치(`182개`, Backend `84/84`, Frontend `18/18`, 실데이터 `333편`/`S2 218편`/`HYBRID_RRF`)와 핵심 UI 워크플로우·백필 재현 명령으로 마감하고, 세션 종료 요청에 따라 Vite(`5173`) 및 Docker Compose `app` 스택을 볼륨 보존 상태로 종료함.
+- **적용한 OOP 패턴·설계 선택:** 문서 변경만 포함하며 코드·인프라 변경 없음(클라우드 배포 Track C는 사용자 결정에 따라 보류). 종료 시 `-v` 플래그를 제외해 PostgreSQL 볼륨(`citelens_pg_data`)의 실데이터와 임베딩·관점 분석 결과를 그대로 보존함.
 - **변경 파일 및 코드 문서 링크:** [`README.md`](README.md), [개발 일지 08](docs/devlog/2026-12-24-08-track-b-readme-portfolio-finalization.md)
 - **연관 모듈 영향 범위:** 문서 전용.
-- **검증 결과:** 거버넌스 **`182/182`**, 시크릿 스캔 이상 없음.
-- **사용자 확인 포인트 및 다음 작업:** `http://localhost:5173`에서 333편 실데이터 · 의미 하이브리드(RRF) · 새로워진 디자인을 바로 체험 가능. 추후 공개 배포 시 Track C([`infra/cloudrun/README.md`](infra/cloudrun/README.md)) 진행.
+- **검증 결과:** 거버넌스 **`182/182`**, 시크릿 스캔 이상 없음, `docker ps` 실행 중 `0개`, `docker volume ls`에서 `citelens_pg_data` 유지 확인(`333편` / `1,256간선` / `S2 218편` / `embedding 333/333` / `paper_lenses 3건`).
+- **사용자 확인 포인트 및 다음 작업:** 다음 세션 재시작 시 아래 2줄 실행 후 `http://localhost:5173` 접속(`docker compose --profile app up -d --wait` → `npm --prefix frontend run dev -- --port 5173`). 추후 공개 배포 시 Track C([`infra/cloudrun/README.md`](infra/cloudrun/README.md)) 진행.
 
 ### [2026-12-24 (20차)] Track D 완료 — UI 디자인 시스템(`citelens.css`) 및 전 패널 레이아웃·배지·반응형 폴리싱
 - **무엇을 왜 했는가:** 인라인 스타일 중심 프로토타입 UI를 모던 학술 워크벤치 톤으로 통합 정리해 데모 시인성과 사용성을 높임(추가 CSS 프레임워크 없이 순수 CSS 변수 사용).

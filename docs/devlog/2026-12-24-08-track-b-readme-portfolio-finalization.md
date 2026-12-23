@@ -29,3 +29,18 @@
 
 ## 5. 다음 작업 (Next Step)
 - [ ] 추후 공개 데모 배포가 필요할 때 Track C([`infra/cloudrun/README.md`](../../infra/cloudrun/README.md) + 운영 CORS + 정적 프론트 호스팅) 진행
+
+---
+
+## 6. 세션 종료 및 재시작 가이드
+
+- **종료 완료 프로세스 / 컨테이너:**
+  - Vite 개발 서버(`5173`, `task-2087`) 정상 취소
+  - `docker compose --profile app down` 실행(`-v` 미사용)으로 `citelens-api`, `citelens-postgres`, `citelens-redis` 및 `citelens_default` 네트워크 정상 종료(`docker ps` 실행 중 컨테이너 `0개`)
+- **보존된 데이터 볼륨:** `citelens_pg_data` 유지 (`333편` / `1,256간선` / `S2 218편` / `embedding 333/333` / `paper_lenses 3건`)
+- **금일 커밋 체인 (`origin/main`):** `5a8f2bc → 2480e7b → 40ec8dc → b189dfd → 4c66ecd → 6a67780`
+- **다음 세션 재시작 명령 (2줄):**
+  ```bash
+  docker compose --profile app up -d --wait
+  npm --prefix frontend run dev -- --port 5173
+  ```
