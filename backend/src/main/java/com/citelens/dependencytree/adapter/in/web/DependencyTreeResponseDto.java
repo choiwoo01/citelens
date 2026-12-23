@@ -27,7 +27,7 @@ public record DependencyTreeResponseDto(
                 new TreeMetaDto(
                         m.requestedHops(), m.maxNodes(), m.totalNodes(), m.cycleRemovedCount(),
                         m.retractedAncestorCount(), m.concernAncestorCount(), m.preprintAncestorCount(),
-                        m.partialGraph(), m.cacheHit()
+                        m.partialGraph(), m.cacheHit(), m.direction().name()
                 ),
                 g.nodes().stream().map(TreeNodeDto::from).toList(),
                 g.edges().stream().map(TreeEdgeDto::from).toList()
@@ -43,7 +43,8 @@ public record DependencyTreeResponseDto(
             int concernAncestorCount,
             int preprintAncestorCount,
             boolean partialGraph,
-            boolean cacheHit
+            boolean cacheHit,
+            String direction
     ) {}
 
     public record TreeNodeDto(

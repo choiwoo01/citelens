@@ -35,16 +35,20 @@ pattern: PresentationalComponent
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-CMP-001`
-- **소스 파일:** [`frontend/src/features/dependencytree/components/DependencyTreePanel.tsx`](../../../../frontend/src/features/dependencytree/components/DependencyTreePanel.tsx) (`129줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/dependencytree/components/DependencyTreePanel.tsx`](../../../../frontend/src/features/dependencytree/components/DependencyTreePanel.tsx) (`215줄`, `ts`)
 - **Bounded Context / Layer:** `dependencytree` / `components`
 - **요구사항:** `FR-301`, `FR-302`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-PPR-MDL-001`](../paper/CL-PPR-MDL-001.md) — 논문 검색·요약 응답, 분야 프로파일, 동료심사 신뢰 등급 도메인 타입 정의 (`paper/model`, `code_import`)
-- [`CL-TRE-HOK-001`](CL-TRE-HOK-001.md) — 의존성 트리 조회 및 Dagre 좌→우 레이아웃·React Flow 노드/간선 변환 훅 (`dependencytree/hooks`, `code_import`)
+- [`CL-TRE-CMP-002`](CL-TRE-CMP-002.md) — 의존성 트리 방향 설명·시각 범례·접이식 사용 가이드 컴포넌트 (`dependencytree/components`, `code_import`)
+- [`CL-TRE-CMP-003`](CL-TRE-CMP-003.md) — 선택 노드 상세 인스펙터(메타·선행/후속 연결 목록·중심 탐색·관점/스크랩 액션) (`dependencytree/components`, `code_import`)
+- [`CL-TRE-HOK-001`](CL-TRE-HOK-001.md) — 선행/후속 의존성 트리 조회 및 Dagre 좌→우 레이아웃·포커스 강조 훅 (`dependencytree/hooks`, `code_import`)
+- [`CL-TRE-HOK-002`](CL-TRE-HOK-002.md) — 의존성 트리 브라우저형 이전/다음 탐색 스택 및 경로 브레드크럼 훅 (`dependencytree/hooks`, `code_import`)
+- [`CL-TRE-MDL-001`](CL-TRE-MDL-001.md) — 선행 의존성 트리 DAG 노드·간선·오염 경고 메타 타입 정의 (`dependencytree/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v1.1 통합 셸(메타 + 필터 추천 + 검색 + 의존성 트리 + 5축 관점) (`shared/components`)
+- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v2.0 통합 셸(메타 + 프리셋 적용 + 검색 + 트리 + 5축 관점 + 연구 노트) (`shared/components`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

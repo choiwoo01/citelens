@@ -44,7 +44,7 @@ pattern: Model
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-FLT-API-001`](CL-FLT-API-001.md) — 자연어 필터 프리셋 추천 및 Dry-Run 미리보기 POST API 클라이언트 (`filterassist/api`)
-- [`CL-FLT-CMP-001`](CL-FLT-CMP-001.md) — 자연어 입력 3종 필터 프리셋 추천·Dry-Run·제외 통계·자동 완화 이력 패널 (`filterassist/components`)
+- [`CL-FLT-CMP-001`](CL-FLT-CMP-001.md) — 자연어 입력 3종 필터 프리셋 추천·Dry-Run·FR-101 적용·자동 완화 이력 패널 (`filterassist/components`)
 - [`CL-FLT-HOK-001`](CL-FLT-HOK-001.md) — 자연어 필터 추천 입력·실행·오류 상태 관리 React 훅 (`filterassist/hooks`)
 
 ### 크로스스택 / 공유 리소스 연관 문서

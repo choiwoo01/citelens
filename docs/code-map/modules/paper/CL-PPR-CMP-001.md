@@ -34,16 +34,17 @@ pattern: PresentationalComponent
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-CMP-001`
-- **소스 파일:** [`frontend/src/features/paper/components/PaperSearchPanel.tsx`](../../../../frontend/src/features/paper/components/PaperSearchPanel.tsx) (`180줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/paper/components/PaperSearchPanel.tsx`](../../../../frontend/src/features/paper/components/PaperSearchPanel.tsx) (`153줄`, `ts`)
 - **Bounded Context / Layer:** `paper` / `components`
-- **요구사항:** `FR-101`
+- **요구사항:** `FR-101`, `FR-201`
 
 ### 정방향 의존 문서 (`depends_on`)
-- [`CL-PPR-HOK-001`](CL-PPR-HOK-001.md) — 분야 프로파일·동료심사 기본 ON 필터 및 Keyset 추가 로드 상태 관리 훅 (`paper/hooks`, `code_import`)
+- [`CL-PPR-CMP-002`](CL-PPR-CMP-002.md) — FR-101 고급 필터 입력 폼 및 적용된 프리셋 요약 배지 바 (`paper/components`, `code_import`)
+- [`CL-PPR-HOK-001`](CL-PPR-HOK-001.md) — 분야 프로파일·동료심사 기본 ON·프리셋 일괄 적용 및 Keyset 추가 로드 훅 (`paper/hooks`, `code_import`)
 - [`CL-PPR-MDL-001`](CL-PPR-MDL-001.md) — 논문 검색·요약 응답, 분야 프로파일, 동료심사 신뢰 등급 도메인 타입 정의 (`paper/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v1.1 통합 셸(메타 + 필터 추천 + 검색 + 의존성 트리 + 5축 관점) (`shared/components`)
+- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v2.0 통합 셸(메타 + 프리셋 적용 + 검색 + 트리 + 5축 관점 + 연구 노트) (`shared/components`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

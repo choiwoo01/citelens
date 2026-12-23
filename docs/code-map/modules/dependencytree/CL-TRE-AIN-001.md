@@ -32,7 +32,7 @@ pattern: ResponseDtoRecord
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-AIN-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/adapter/in/web/DependencyTreeResponseDto.java`](../../../../backend/src/main/java/com/citelens/dependencytree/adapter/in/web/DependencyTreeResponseDto.java) (`86줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/adapter/in/web/DependencyTreeResponseDto.java`](../../../../backend/src/main/java/com/citelens/dependencytree/adapter/in/web/DependencyTreeResponseDto.java) (`87줄`, `java`)
 - **Bounded Context / Layer:** `dependencytree` / `adapter-in`
 - **요구사항:** `FR-301`, `FR-302`
 

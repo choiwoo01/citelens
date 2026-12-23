@@ -3,24 +3,27 @@
  * @citelens-feature: paper
  * @citelens-layer: components
  * @citelens-pattern: PresentationalComponent
- * @citelens-role: 분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지 목록 UI 패널
- * @citelens-reqs: FR-101
+ * @citelens-role: 분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지·스크랩 목록 UI 패널
+ * @citelens-reqs: FR-101, FR-201
  * @citelens-doc: docs/code-map/modules/paper/CL-PPR-CMP-001.md
- * @citelens-depends-on: CL-PPR-HOK-001, CL-PPR-MDL-001
+ * @citelens-depends-on: CL-PPR-CMP-002, CL-PPR-HOK-001, CL-PPR-MDL-001
  */
-import type { FormEvent } from 'react';
+import { PaperSearchFilters } from '@/features/paper/components/PaperSearchFilters';
 import { usePaperSearch } from '@/features/paper/hooks/usePaperSearch';
 import type {
-  DocumentType,
-  DomainProfile,
-  PaperSortBy,
+  ActivePaperFilterSnapshot,
+  AppliedFilterPreset,
+  PaperSummary,
   ReviewStatus,
-  VenueTier,
 } from '@/features/paper/model/paperTypes';
 
 export interface PaperSearchPanelProps {
   readonly selectedPaperId: number | null;
   readonly onSelectPaper: (paperId: number) => void;
+  readonly appliedPreset?: AppliedFilterPreset | null;
+  readonly onSelectPaperSummary?: (paper: PaperSummary, ctx: ActivePaperFilterSnapshot) => void;
+  readonly isBookmarked?: (paperId: number) => boolean;
+  readonly onToggleBookmark?: (paper: PaperSummary, ctx: ActivePaperFilterSnapshot) => void;
 }
 
 const REVIEW_BADGE: Readonly<Record<ReviewStatus, { readonly label: string; readonly bg: string }>> = {
@@ -32,94 +35,48 @@ const REVIEW_BADGE: Readonly<Record<ReviewStatus, { readonly label: string; read
   EXCLUDED_NOISE: { label: '제외 문서', bg: '#eaeef2' },
 };
 
-export function PaperSearchPanel({ selectedPaperId, onSelectPaper }: PaperSearchPanelProps) {
-  const s = usePaperSearch();
-
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    void s.runSearch();
-  };
+export function PaperSearchPanel({
+  selectedPaperId,
+  onSelectPaper,
+  appliedPreset,
+  onSelectPaperSummary,
+  isBookmarked,
+  onToggleBookmark,
+}: PaperSearchPanelProps) {
+  const s = usePaperSearch(appliedPreset);
 
   return (
-    <section style={{ border: '1px solid #d0d7de', borderRadius: 8, padding: '1rem' }}>
+    <section id="paper-search-panel" style={{ border: '1px solid #d0d7de', borderRadius: 8, padding: '1rem' }}>
       <h2>논문 신뢰성 필터 검색 (`FR-101`)</h2>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
-        <select
-          aria-label="분야 프로파일"
-          value={s.domainProfile}
-          onChange={(e) => s.setDomainProfile(e.target.value as DomainProfile | '')}
-        >
-          <option value="CS_AI">CS / AI</option>
-          <option value="BIOMED_HEALTH">의학 / 바이오 (확장)</option>
-          <option value="">전 분야</option>
-        </select>
-        <input
-          type="text"
-          aria-label="키워드 검색"
-          placeholder="키워드 (예: retrieval, attention)"
-          value={s.query}
-          onChange={(e) => s.setQuery(e.target.value)}
-        />
-        <select
-          aria-label="문서 유형"
-          value={s.documentType}
-          onChange={(e) => s.setDocumentType(e.target.value as DocumentType | '')}
-        >
-          <option value="">전체 유형</option>
-          <option value="RESEARCH_ARTICLE">연구 논문</option>
-          <option value="CONFERENCE_MAIN">메인 학회</option>
-          <option value="SURVEY_REVIEW">서베이/리뷰</option>
-        </select>
-        <select
-          aria-label="학회 등급"
-          value={s.venueTier}
-          onChange={(e) => s.setVenueTier(e.target.value as VenueTier | '')}
-        >
-          <option value="">전체 등급</option>
-          <option value="TOP_CONF">TOP_CONF</option>
-          <option value="TOP_JOURNAL">TOP_JOURNAL</option>
-          <option value="OTHER_VENUE">OTHER_VENUE</option>
-          <option value="PREPRINT_ONLY">PREPRINT_ONLY</option>
-        </select>
-        <select
-          aria-label="정렬 기준"
-          value={s.sortBy}
-          onChange={(e) => s.setSortBy(e.target.value as PaperSortBy)}
-        >
-          <option value="FWCI">FWCI순 (분야 정규화)</option>
-          <option value="CITATION_ACCELERATION">가속도순</option>
-          <option value="CITATION_COUNT">총 인용순</option>
-          <option value="INFLUENTIAL_CITATIONS">영향력 인용순</option>
-          <option value="PUBLISHED_DATE">최신순</option>
-        </select>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-          <input
-            type="checkbox"
-            checked={s.peerReviewedOnly}
-            onChange={(e) => s.setPeerReviewedOnly(e.target.checked)}
-          />
-          동료심사 논문만 보기
-        </label>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-          <input
-            type="checkbox"
-            checked={s.hasCodeOnly}
-            onChange={(e) => s.setHasCodeOnly(e.target.checked)}
-          />
-          코드 공개만
-        </label>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-          <input
-            type="checkbox"
-            checked={s.hybrid}
-            onChange={(e) => s.setHybrid(e.target.checked)}
-          />
-          의미 하이브리드 (RRF)
-        </label>
-        <button type="submit" disabled={s.loading}>
-          {s.loading ? '검색 중...' : '검색'}
-        </button>
-      </form>
+      <PaperSearchFilters
+        domainProfile={s.domainProfile}
+        query={s.query}
+        documentType={s.documentType}
+        venueTiers={s.venueTiers}
+        yearFrom={s.yearFrom}
+        yearTo={s.yearTo}
+        minCitations={s.minCitations}
+        categories={s.categories}
+        sortBy={s.sortBy}
+        peerReviewedOnly={s.peerReviewedOnly}
+        hasCodeOnly={s.hasCodeOnly}
+        hybrid={s.hybrid}
+        activePresetLabel={s.activePresetLabel}
+        loading={s.loading}
+        onDomainProfile={s.setDomainProfile}
+        onQuery={s.setQuery}
+        onDocumentType={s.setDocumentType}
+        onVenueTier={s.setVenueTier}
+        onYearFrom={s.setYearFrom}
+        onYearTo={s.setYearTo}
+        onMinCitations={s.setMinCitations}
+        onSortBy={s.setSortBy}
+        onPeerReviewedOnly={s.setPeerReviewedOnly}
+        onHasCodeOnly={s.setHasCodeOnly}
+        onHybrid={s.setHybrid}
+        onClearPreset={s.clearPresetFilters}
+        onSubmit={() => void s.runSearch()}
+      />
 
       {s.searchMode && s.searchMode !== 'LEXICAL' && (
         <p style={{ margin: '0 0 8px', fontSize: 12 }}>
@@ -139,6 +96,7 @@ export function PaperSearchPanel({ selectedPaperId, onSelectPaper }: PaperSearch
       <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8 }}>
         {s.items.map((paper) => {
           const badge = REVIEW_BADGE[paper.reviewStatus];
+          const starred = isBookmarked ? isBookmarked(paper.paperId) : false;
           return (
             <li
               key={paper.paperId}
@@ -148,17 +106,32 @@ export function PaperSearchPanel({ selectedPaperId, onSelectPaper }: PaperSearch
                 padding: '0.6rem',
               }}
             >
-              <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
-                <button
-                  type="button"
-                  onClick={() => onSelectPaper(paper.paperId)}
-                  style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', cursor: 'pointer', fontWeight: 600 }}
-                >
-                  {paper.title}
-                </button>
-                <span style={{ fontSize: 11, padding: '1px 6px', borderRadius: 10, background: badge.bg }}>
-                  {badge.label}
-                </span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6, alignItems: 'flex-start' }}>
+                <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onSelectPaper(paper.paperId);
+                      onSelectPaperSummary?.(paper, s.filterSnapshot);
+                    }}
+                    style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', cursor: 'pointer', fontWeight: 600 }}
+                  >
+                    {paper.title}
+                  </button>
+                  <span style={{ fontSize: 11, padding: '1px 6px', borderRadius: 10, background: badge.bg }}>
+                    {badge.label}
+                  </span>
+                </div>
+                {onToggleBookmark && (
+                  <button
+                    type="button"
+                    aria-label={starred ? '스크랩 해제' : '노트에 스크랩'}
+                    onClick={() => onToggleBookmark(paper, s.filterSnapshot)}
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 16, padding: '0 4px', color: starred ? '#bf8700' : '#8c959f' }}
+                  >
+                    {starred ? '★' : '☆'}
+                  </button>
+                )}
               </div>
               <div style={{ fontSize: 12, color: '#57606a' }}>
                 {paper.publishedYear} · {paper.venueTier} · {paper.documentType}

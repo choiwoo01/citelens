@@ -157,6 +157,9 @@ paths:
         - name: maxNodes
           in: query
           schema: { type: integer, minimum: 5, maximum: 50, default: 30 }
+        - name: direction
+          in: query
+          schema: { type: string, enum: [BACKWARD, FORWARD], default: BACKWARD }
       responses:
         "200":
           description: 선행 의존성 DAG JSON
@@ -473,6 +476,7 @@ components:
         preprintAncestorCount: { type: integer, minimum: 0 }
         partialGraph: { type: boolean }
         cacheHit: { type: boolean }
+        direction: { type: string, enum: [BACKWARD, FORWARD] }
 
     TreeNode:
       type: object

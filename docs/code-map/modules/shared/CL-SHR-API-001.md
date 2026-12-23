@@ -47,7 +47,7 @@ pattern: ApiClient
 - [`CL-LNS-HOK-001`](../lens/CL-LNS-HOK-001.md) — 저자 관점 5축 조회·초록 동기 분석·본문 비동기 작업 폴링 상태 훅 (`lens/hooks`)
 - [`CL-PPR-API-001`](../paper/CL-PPR-API-001.md) — 고급 필터·분야 프로파일·동료심사·Keyset 페이징 논문 검색 REST 클라이언트 (`paper/api`)
 - [`CL-SHR-HOK-001`](CL-SHR-HOK-001.md) — 시스템 메타 정보 조회 상태(loading/data/error) 관리 React 훅 (`shared/hooks`)
-- [`CL-TRE-API-001`](../dependencytree/CL-TRE-API-001.md) — 선행 의존성 트리 DAG 및 오염 경고 조회 REST 클라이언트 (`dependencytree/api`)
+- [`CL-TRE-API-001`](../dependencytree/CL-TRE-API-001.md) — 선행/후속 의존성 트리 DAG 및 오염 경고 조회 REST 클라이언트 (`dependencytree/api`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - [`CL-SHR-AIN-002`](CL-SHR-AIN-002.md) — 공유 엔드포인트 `GET /api/v1/system/meta` (`shared/adapter-in`)

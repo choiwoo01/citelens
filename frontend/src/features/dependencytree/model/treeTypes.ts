@@ -12,6 +12,13 @@ import type { DocumentType, ReviewStatus, VenueTier } from '@/features/paper/mod
 
 export type TreeEdgeRole = 'PRIMARY' | 'CROSS_LINK';
 
+export type TreeDirection = 'BACKWARD' | 'FORWARD';
+
+export interface TreeHistoryEntry {
+  readonly paperId: number;
+  readonly title: string;
+}
+
 export interface TreeMeta {
   readonly requestedHops: number;
   readonly maxNodes: number;
@@ -22,6 +29,7 @@ export interface TreeMeta {
   readonly preprintAncestorCount: number;
   readonly partialGraph: boolean;
   readonly cacheHit: boolean;
+  readonly direction?: TreeDirection;
 }
 
 export interface TreeNode {

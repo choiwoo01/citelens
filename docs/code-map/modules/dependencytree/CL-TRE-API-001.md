@@ -35,7 +35,7 @@ pattern: ApiClient
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-API-001`
-- **소스 파일:** [`frontend/src/features/dependencytree/api/treeApi.ts`](../../../../frontend/src/features/dependencytree/api/treeApi.ts) (`29줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/dependencytree/api/treeApi.ts`](../../../../frontend/src/features/dependencytree/api/treeApi.ts) (`31줄`, `ts`)
 - **Bounded Context / Layer:** `dependencytree` / `api`
 - **요구사항:** `FR-301`, `FR-302`, `NFR-02`
 
@@ -44,7 +44,7 @@ pattern: ApiClient
 - [`CL-TRE-MDL-001`](CL-TRE-MDL-001.md) — 선행 의존성 트리 DAG 노드·간선·오염 경고 메타 타입 정의 (`dependencytree/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-TRE-HOK-001`](CL-TRE-HOK-001.md) — 의존성 트리 조회 및 Dagre 좌→우 레이아웃·React Flow 노드/간선 변환 훅 (`dependencytree/hooks`)
+- [`CL-TRE-HOK-001`](CL-TRE-HOK-001.md) — 선행/후속 의존성 트리 조회 및 Dagre 좌→우 레이아웃·포커스 강조 훅 (`dependencytree/hooks`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - [`CL-TRE-AIN-002`](CL-TRE-AIN-002.md) — 공유 엔드포인트 `GET /api/v1/papers/{param}/dependency-tree` (`dependencytree/adapter-in`)

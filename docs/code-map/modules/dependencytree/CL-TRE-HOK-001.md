@@ -35,17 +35,17 @@ pattern: DataHook
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-HOK-001`
-- **소스 파일:** [`frontend/src/features/dependencytree/hooks/useDependencyTree.ts`](../../../../frontend/src/features/dependencytree/hooks/useDependencyTree.ts) (`133줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/dependencytree/hooks/useDependencyTree.ts`](../../../../frontend/src/features/dependencytree/hooks/useDependencyTree.ts) (`161줄`, `ts`)
 - **Bounded Context / Layer:** `dependencytree` / `hooks`
 - **요구사항:** `FR-301`, `FR-302`, `NFR-02`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-PPR-MDL-001`](../paper/CL-PPR-MDL-001.md) — 논문 검색·요약 응답, 분야 프로파일, 동료심사 신뢰 등급 도메인 타입 정의 (`paper/model`, `code_import`)
-- [`CL-TRE-API-001`](CL-TRE-API-001.md) — 선행 의존성 트리 DAG 및 오염 경고 조회 REST 클라이언트 (`dependencytree/api`, `code_import`)
+- [`CL-TRE-API-001`](CL-TRE-API-001.md) — 선행/후속 의존성 트리 DAG 및 오염 경고 조회 REST 클라이언트 (`dependencytree/api`, `code_import`)
 - [`CL-TRE-MDL-001`](CL-TRE-MDL-001.md) — 선행 의존성 트리 DAG 노드·간선·오염 경고 메타 타입 정의 (`dependencytree/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-TRE-CMP-001`](CL-TRE-CMP-001.md) — React Flow DAG·철회/우려 전파 경고 배너·추천 읽기 순서 패널 (`dependencytree/components`)
+- [`CL-TRE-CMP-001`](CL-TRE-CMP-001.md) — React Flow DAG·가이드·노드 인스펙터·이전/다음 히스토리·선행/후속 전환 패널 (`dependencytree/components`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

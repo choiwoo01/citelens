@@ -6,7 +6,7 @@
  * @citelens-role: 시드 맥락 재가중치·전순서 사이클 제거·PRIMARY/CROSS_LINK 투영·오염 집계기
  * @citelens-reqs: FR-301, FR-302, NFR-02, NFR-04
  * @citelens-doc: docs/code-map/modules/dependencytree/CL-TRE-DOM-005.md
- * @citelens-depends-on: CL-PPR-DOM-014, CL-TRE-DOM-001, CL-TRE-DOM-002, CL-TRE-DOM-003, CL-TRE-DOM-004
+ * @citelens-depends-on: CL-PPR-DOM-014, CL-TRE-DOM-001, CL-TRE-DOM-002, CL-TRE-DOM-003, CL-TRE-DOM-004, CL-TRE-DOM-006
  */
 package com.citelens.dependencytree.domain;
 
@@ -37,6 +37,19 @@ public final class DependencyTreePruner {
             int requestedHops,
             int maxNodes
     ) {
+        return prune(seed, candidates, rawEdges, coCitationCounts, requestedHops, maxNodes, TreeDirection.BACKWARD);
+    }
+
+    public DependencyTreeGraph prune(
+            CandidateNode seed,
+            Map<Long, CandidateNode> candidates,
+            List<CandidateEdge> rawEdges,
+            Map<Long, Integer> coCitationCounts,
+            int requestedHops,
+            int maxNodes,
+            TreeDirection direction
+    ) {
+        TreeDirection dir = direction == null ? TreeDirection.BACKWARD : direction;
         Map<Long, CandidateNode> allNodes = new HashMap<>(candidates);
         allNodes.put(seed.paperId(), seed);
         Map<Long, Integer> orderRank = buildTotalOrderRank(allNodes);
@@ -55,13 +68,15 @@ public final class DependencyTreePruner {
             dagEdges.add(e);
         }
 
-        int hop1Count = Math.max(1, (int) dagEdges.stream().filter(e -> e.citingPaperId() == seed.paperId()).count());
+        int hop1Count = Math.max(1, (int) dagEdges.stream()
+                .filter(e -> (dir == TreeDirection.FORWARD ? e.citedPaperId() : e.citingPaperId()) == seed.paperId())
+                .count());
         int maxInfCit = allNodes.values().stream().mapToInt(CandidateNode::influentialCitations).max().orElse(1);
-        List<ScoredEdge> scored = scoreEdges(dagEdges, allNodes, coCitationCounts, hop1Count, Math.max(1, maxInfCit));
+        List<ScoredEdge> scored = scoreEdges(dagEdges, allNodes, coCitationCounts, hop1Count, Math.max(1, maxInfCit), dir);
 
-        Set<Long> keptIds = selectTopNodes(seed.paperId(), scored, allNodes, maxNodes);
-        List<DependencyTreeGraph.TreeEdge> treeEdges = classifyEdges(keptIds, scored);
-        List<DependencyTreeGraph.TreeNode> treeNodes = buildRankedNodes(seed.paperId(), keptIds, allNodes, orderRank);
+        Set<Long> keptIds = selectTopNodes(seed.paperId(), scored, allNodes, maxNodes, dir);
+        List<DependencyTreeGraph.TreeEdge> treeEdges = classifyEdges(keptIds, scored, dir);
+        List<DependencyTreeGraph.TreeNode> treeNodes = buildRankedNodes(seed.paperId(), keptIds, allNodes, orderRank, dir);
 
         int retracted = 0, concern = 0, preprint = 0;
         for (DependencyTreeGraph.TreeNode n : treeNodes) {
@@ -78,7 +93,7 @@ public final class DependencyTreePruner {
         }
         var meta = new DependencyTreeGraph.TreeMeta(
                 requestedHops, maxNodes, treeNodes.size(), cyclesRemoved,
-                retracted, concern, preprint, false, false
+                retracted, concern, preprint, false, false, dir
         );
         return new DependencyTreeGraph(seed.paperId(), meta, treeNodes, treeEdges);
     }
@@ -104,15 +119,16 @@ public final class DependencyTreePruner {
 
     private List<ScoredEdge> scoreEdges(
             List<CandidateEdge> edges, Map<Long, CandidateNode> nodes,
-            Map<Long, Integer> coCitations, int hop1Count, int maxInfCit
+            Map<Long, Integer> coCitations, int hop1Count, int maxInfCit, TreeDirection dir
     ) {
         double logMax = Math.log1p(maxInfCit);
         List<ScoredEdge> out = new ArrayList<>(edges.size());
         for (CandidateEdge e : edges) {
+            long target = childId(e, dir);
             double iInf = e.isInfluential() ? 1.0 : 0.2;
             double sIntent = intentScore(e.intentType());
-            double coCite = Math.min(1.0, coCitations.getOrDefault(e.citedPaperId(), 0) / (double) hop1Count);
-            double normCit = logMax > 0 ? Math.log1p(nodes.get(e.citedPaperId()).influentialCitations()) / logMax : 0.0;
+            double coCite = Math.min(1.0, coCitations.getOrDefault(target, 0) / (double) hop1Count);
+            double normCit = logMax > 0 ? Math.log1p(nodes.get(target).influentialCitations()) / logMax : 0.0;
             double w = round3(0.35 * iInf + 0.25 * sIntent + 0.25 * coCite + 0.15 * normCit);
             out.add(new ScoredEdge(e, w, reasonLabel(e.intentType(), coCite)));
         }
@@ -120,14 +136,13 @@ public final class DependencyTreePruner {
     }
 
     private Set<Long> selectTopNodes(
-            long seedId, List<ScoredEdge> edges, Map<Long, CandidateNode> allNodes, int maxNodes
+            long seedId, List<ScoredEdge> edges, Map<Long, CandidateNode> allNodes, int maxNodes, TreeDirection dir
     ) {
         Map<Long, Double> bestNodeScore = new HashMap<>();
         bestNodeScore.put(seedId, Double.MAX_VALUE);
         for (ScoredEdge se : edges) {
             double depthPenalty = Math.pow(0.85, Math.max(0, se.edge().depth() - 1));
-            double candidate = se.weight() * depthPenalty;
-            bestNodeScore.merge(se.edge().citedPaperId(), candidate, Math::max);
+            bestNodeScore.merge(childId(se.edge(), dir), se.weight() * depthPenalty, Math::max);
         }
         List<Long> ranked = bestNodeScore.entrySet().stream()
                 .sorted(Map.Entry.<Long, Double>comparingByValue().reversed()
@@ -138,11 +153,13 @@ public final class DependencyTreePruner {
         return new HashSet<>(ranked);
     }
 
-    private List<DependencyTreeGraph.TreeEdge> classifyEdges(Set<Long> keptIds, List<ScoredEdge> edges) {
+    private List<DependencyTreeGraph.TreeEdge> classifyEdges(
+            Set<Long> keptIds, List<ScoredEdge> edges, TreeDirection dir
+    ) {
         Map<Long, List<ScoredEdge>> byTarget = new HashMap<>();
         for (ScoredEdge se : edges) {
             if (keptIds.contains(se.edge().citingPaperId()) && keptIds.contains(se.edge().citedPaperId())) {
-                byTarget.computeIfAbsent(se.edge().citedPaperId(), k -> new ArrayList<>()).add(se);
+                byTarget.computeIfAbsent(childId(se.edge(), dir), k -> new ArrayList<>()).add(se);
             }
         }
         List<DependencyTreeGraph.TreeEdge> out = new ArrayList<>();
@@ -163,10 +180,12 @@ public final class DependencyTreePruner {
     }
 
     private List<DependencyTreeGraph.TreeNode> buildRankedNodes(
-            long seedId, Set<Long> keptIds, Map<Long, CandidateNode> allNodes, Map<Long, Integer> orderRank
+            long seedId, Set<Long> keptIds, Map<Long, CandidateNode> allNodes,
+            Map<Long, Integer> orderRank, TreeDirection dir
     ) {
+        int seedRank = dir == TreeDirection.FORWARD ? Integer.MIN_VALUE : Integer.MAX_VALUE;
         List<CandidateNode> kept = keptIds.stream().map(allNodes::get)
-                .sorted(Comparator.comparingInt(n -> n.paperId() == seedId ? Integer.MAX_VALUE : orderRank.get(n.paperId())))
+                .sorted(Comparator.comparingInt(n -> n.paperId() == seedId ? seedRank : orderRank.get(n.paperId())))
                 .toList();
         List<DependencyTreeGraph.TreeNode> out = new ArrayList<>(kept.size());
         for (int i = 0; i < kept.size(); i++) {
@@ -179,6 +198,10 @@ public final class DependencyTreePruner {
             ));
         }
         return out;
+    }
+
+    private long childId(CandidateEdge edge, TreeDirection dir) {
+        return dir == TreeDirection.FORWARD ? edge.citingPaperId() : edge.citedPaperId();
     }
 
     private double intentScore(String intent) {

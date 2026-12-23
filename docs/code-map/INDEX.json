@@ -102,12 +102,16 @@
       "CL-TRE-APP-001",
       "CL-TRE-CFG-001",
       "CL-TRE-CMP-001",
+      "CL-TRE-CMP-002",
+      "CL-TRE-CMP-003",
       "CL-TRE-DOM-001",
       "CL-TRE-DOM-002",
       "CL-TRE-DOM-003",
       "CL-TRE-DOM-004",
       "CL-TRE-DOM-005",
+      "CL-TRE-DOM-006",
       "CL-TRE-HOK-001",
+      "CL-TRE-HOK-002",
       "CL-TRE-MDL-001",
       "CL-TRE-PIN-001",
       "CL-TRE-POU-001",
@@ -210,6 +214,7 @@
       "CL-PPR-APP-001",
       "CL-PPR-CFG-001",
       "CL-PPR-CMP-001",
+      "CL-PPR-CMP-002",
       "CL-PPR-DOM-001",
       "CL-PPR-DOM-002",
       "CL-PPR-DOM-003",
@@ -250,11 +255,15 @@
       "CL-SHR-CFG-003",
       "CL-SHR-CFG-004",
       "CL-SHR-CMP-001",
+      "CL-SHR-CMP-002",
       "CL-SHR-DOM-001",
       "CL-SHR-DOM-002",
       "CL-SHR-DOM-003",
       "CL-SHR-HOK-001",
-      "CL-SHR-MDL-001"
+      "CL-SHR-HOK-002",
+      "CL-SHR-MDL-001",
+      "CL-SHR-MDL-002",
+      "CL-SHR-MDL-003"
     ]
   },
   "by_layer": {
@@ -329,8 +338,12 @@
       "CL-FLT-CMP-001",
       "CL-LNS-CMP-001",
       "CL-PPR-CMP-001",
+      "CL-PPR-CMP-002",
       "CL-SHR-CMP-001",
-      "CL-TRE-CMP-001"
+      "CL-SHR-CMP-002",
+      "CL-TRE-CMP-001",
+      "CL-TRE-CMP-002",
+      "CL-TRE-CMP-003"
     ],
     "config": [
       "CL-FLT-CFG-001",
@@ -396,14 +409,17 @@
       "CL-TRE-DOM-002",
       "CL-TRE-DOM-003",
       "CL-TRE-DOM-004",
-      "CL-TRE-DOM-005"
+      "CL-TRE-DOM-005",
+      "CL-TRE-DOM-006"
     ],
     "hooks": [
       "CL-FLT-HOK-001",
       "CL-LNS-HOK-001",
       "CL-PPR-HOK-001",
       "CL-SHR-HOK-001",
-      "CL-TRE-HOK-001"
+      "CL-SHR-HOK-002",
+      "CL-TRE-HOK-001",
+      "CL-TRE-HOK-002"
     ],
     "migration": [
       "CL-JOB-SQL-001",
@@ -418,6 +434,8 @@
       "CL-LNS-MDL-001",
       "CL-PPR-MDL-001",
       "CL-SHR-MDL-001",
+      "CL-SHR-MDL-002",
+      "CL-SHR-MDL-003",
       "CL-TRE-MDL-001"
     ],
     "port-in": [
@@ -465,6 +483,7 @@
       "CL-PPR-APP-001",
       "CL-PPR-CFG-001",
       "CL-PPR-CMP-001",
+      "CL-PPR-CMP-002",
       "CL-PPR-DOM-004",
       "CL-PPR-DOM-005",
       "CL-PPR-DOM-006",
@@ -488,7 +507,11 @@
       "CL-PPR-SQL-001",
       "CL-PPR-SQL-002",
       "CL-PPR-SQL-003",
-      "CL-SHR-CMP-001"
+      "CL-SHR-CMP-001",
+      "CL-SHR-CMP-002",
+      "CL-SHR-HOK-002",
+      "CL-SHR-MDL-002",
+      "CL-SHR-MDL-003"
     ],
     "FR-102": [
       "CL-ING-AIN-001",
@@ -547,7 +570,14 @@
       "CL-FLT-PIN-001",
       "CL-FLT-POU-001",
       "CL-FLT-POU-003",
-      "CL-SHR-CMP-001"
+      "CL-PPR-CMP-001",
+      "CL-PPR-CMP-002",
+      "CL-PPR-HOK-001",
+      "CL-SHR-CMP-001",
+      "CL-SHR-CMP-002",
+      "CL-SHR-HOK-002",
+      "CL-SHR-MDL-002",
+      "CL-SHR-MDL-003"
     ],
     "FR-202": [
       "CL-FLT-AIN-001",
@@ -584,6 +614,10 @@
     "FR-301": [
       "CL-ING-AOU-011",
       "CL-SHR-CMP-001",
+      "CL-SHR-CMP-002",
+      "CL-SHR-HOK-002",
+      "CL-SHR-MDL-002",
+      "CL-SHR-MDL-003",
       "CL-TRE-AIN-001",
       "CL-TRE-AIN-002",
       "CL-TRE-AOU-001",
@@ -592,12 +626,16 @@
       "CL-TRE-APP-001",
       "CL-TRE-CFG-001",
       "CL-TRE-CMP-001",
+      "CL-TRE-CMP-002",
+      "CL-TRE-CMP-003",
       "CL-TRE-DOM-001",
       "CL-TRE-DOM-002",
       "CL-TRE-DOM-003",
       "CL-TRE-DOM-004",
       "CL-TRE-DOM-005",
+      "CL-TRE-DOM-006",
       "CL-TRE-HOK-001",
+      "CL-TRE-HOK-002",
       "CL-TRE-MDL-001",
       "CL-TRE-PIN-001",
       "CL-TRE-POU-001",
@@ -615,11 +653,15 @@
       "CL-TRE-APP-001",
       "CL-TRE-CFG-001",
       "CL-TRE-CMP-001",
+      "CL-TRE-CMP-002",
+      "CL-TRE-CMP-003",
       "CL-TRE-DOM-001",
       "CL-TRE-DOM-003",
       "CL-TRE-DOM-004",
       "CL-TRE-DOM-005",
+      "CL-TRE-DOM-006",
       "CL-TRE-HOK-001",
+      "CL-TRE-HOK-002",
       "CL-TRE-MDL-001",
       "CL-TRE-PIN-001",
       "CL-TRE-POU-001",
@@ -651,7 +693,11 @@
       "CL-LNS-SQL-001",
       "CL-PPR-DOM-014",
       "CL-PPR-SQL-002",
-      "CL-SHR-CMP-001"
+      "CL-SHR-CMP-001",
+      "CL-SHR-CMP-002",
+      "CL-SHR-HOK-002",
+      "CL-SHR-MDL-002",
+      "CL-SHR-MDL-003"
     ],
     "FR-402": [
       "CL-LNS-AIN-001",
@@ -898,6 +944,9 @@
     "AcademicBatchSourcePort": [
       "CL-ING-POU-001"
     ],
+    "ActivePaperFilterSnapshot": [
+      "CL-PPR-MDL-001"
+    ],
     "AnalysisJob": [
       "CL-JOB-DOM-003"
     ],
@@ -924,6 +973,9 @@
     ],
     "App": [
       "CL-SHR-CMP-001"
+    ],
+    "AppliedFilterPreset": [
+      "CL-PPR-MDL-001"
     ],
     "ArxivId": [
       "CL-PPR-DOM-002"
@@ -979,6 +1031,12 @@
     ],
     "DependencyTreeGraph": [
       "CL-TRE-DOM-004"
+    ],
+    "DependencyTreeGuide": [
+      "CL-TRE-CMP-002"
+    ],
+    "DependencyTreeGuideProps": [
+      "CL-TRE-CMP-002"
     ],
     "DependencyTreePanel": [
       "CL-TRE-CMP-001"
@@ -1264,6 +1322,12 @@
     "PaperSearchController": [
       "CL-PPR-AIN-002"
     ],
+    "PaperSearchFilters": [
+      "CL-PPR-CMP-002"
+    ],
+    "PaperSearchFiltersProps": [
+      "CL-PPR-CMP-002"
+    ],
     "PaperSearchMode": [
       "CL-PPR-DOM-020",
       "CL-PPR-MDL-001"
@@ -1285,9 +1349,6 @@
     ],
     "PaperSearchResponseDto": [
       "CL-PPR-AIN-001"
-    ],
-    "PaperSearchState": [
-      "CL-PPR-HOK-001"
     ],
     "PaperSortBy": [
       "CL-PPR-DOM-007",
@@ -1333,6 +1394,18 @@
     "ReciprocalRankFusion": [
       "CL-PPR-DOM-018"
     ],
+    "RecordedLensAxisSummary": [
+      "CL-SHR-MDL-002"
+    ],
+    "RecordedLensSnapshot": [
+      "CL-SHR-MDL-002"
+    ],
+    "RecordedPaperNote": [
+      "CL-SHR-MDL-002"
+    ],
+    "RecordedReadingStep": [
+      "CL-SHR-MDL-002"
+    ],
     "RedisDependencyTreeCacheAdapter": [
       "CL-TRE-AOU-002"
     ],
@@ -1348,6 +1421,15 @@
     "RelaxationEvent": [
       "CL-FLT-DOM-004",
       "CL-FLT-MDL-001"
+    ],
+    "ResearchFilterContext": [
+      "CL-SHR-MDL-002"
+    ],
+    "ResearchNotebookPanel": [
+      "CL-SHR-CMP-002"
+    ],
+    "ResearchNotebookPanelProps": [
+      "CL-SHR-CMP-002"
     ],
     "RetractionWatchCatalogAdapter": [
       "CL-ING-AOU-006"
@@ -1404,6 +1486,10 @@
     "TextEmbeddingPort": [
       "CL-PPR-POU-002"
     ],
+    "TreeDirection": [
+      "CL-TRE-DOM-006",
+      "CL-TRE-MDL-001"
+    ],
     "TreeEdge": [
       "CL-TRE-MDL-001"
     ],
@@ -1411,11 +1497,20 @@
       "CL-TRE-DOM-001",
       "CL-TRE-MDL-001"
     ],
+    "TreeHistoryEntry": [
+      "CL-TRE-MDL-001"
+    ],
     "TreeMeta": [
       "CL-TRE-MDL-001"
     ],
     "TreeNode": [
       "CL-TRE-MDL-001"
+    ],
+    "TreeNodeInspector": [
+      "CL-TRE-CMP-003"
+    ],
+    "TreeNodeInspectorProps": [
+      "CL-TRE-CMP-003"
     ],
     "TrustSignals": [
       "CL-PPR-DOM-015"
@@ -1459,6 +1554,12 @@
     ],
     "apiPostJson": [
       "CL-SHR-API-001"
+    ],
+    "attachLensToNotes": [
+      "CL-SHR-MDL-002"
+    ],
+    "attachTreeToNotes": [
+      "CL-SHR-MDL-002"
     ],
     "citation_edges": [
       "CL-TRE-SQL-001"
@@ -1555,6 +1656,9 @@
     ],
     "com.citelens.dependencytree.domain.DependencyTreePruner": [
       "CL-TRE-DOM-005"
+    ],
+    "com.citelens.dependencytree.domain.TreeDirection": [
+      "CL-TRE-DOM-006"
     ],
     "com.citelens.dependencytree.domain.TreeEdgeRole": [
       "CL-TRE-DOM-001"
@@ -1892,6 +1996,9 @@
     "com.citelens.shared.domain.PaperId": [
       "CL-SHR-DOM-001"
     ],
+    "describeFilterSnapshot": [
+      "CL-SHR-MDL-002"
+    ],
     "fetchAnalysisJobStatus": [
       "CL-LNS-API-001"
     ],
@@ -1909,6 +2016,24 @@
     ],
     "filterAssistTypes": [
       "CL-FLT-MDL-001"
+    ],
+    "formatNotesAsBibtex": [
+      "CL-SHR-MDL-003"
+    ],
+    "formatNotesAsCsv": [
+      "CL-SHR-MDL-003"
+    ],
+    "formatNotesAsJson": [
+      "CL-SHR-MDL-003"
+    ],
+    "formatNotesAsMarkdown": [
+      "CL-SHR-MDL-003"
+    ],
+    "formatSingleNoteAsBibtex": [
+      "CL-SHR-MDL-003"
+    ],
+    "formatSingleNoteAsMarkdown": [
+      "CL-SHR-MDL-003"
     ],
     "httpClient": [
       "CL-SHR-API-001"
@@ -1949,6 +2074,12 @@
     "problemDetail": [
       "CL-SHR-MDL-001"
     ],
+    "researchNotebook": [
+      "CL-SHR-MDL-002"
+    ],
+    "researchNotebookExport": [
+      "CL-SHR-MDL-003"
+    ],
     "searchPapers": [
       "CL-PPR-API-001"
     ],
@@ -1964,6 +2095,12 @@
     "triggerFullTextLens": [
       "CL-LNS-API-001"
     ],
+    "upsertTreeNodeNote": [
+      "CL-SHR-MDL-002"
+    ],
+    "upsertViewedPaper": [
+      "CL-SHR-MDL-002"
+    ],
     "useDependencyTree": [
       "CL-TRE-HOK-001"
     ],
@@ -1976,8 +2113,14 @@
     "usePaperSearch": [
       "CL-PPR-HOK-001"
     ],
+    "useResearchNotebook": [
+      "CL-SHR-HOK-002"
+    ],
     "useSystemMeta": [
       "CL-SHR-HOK-001"
+    ],
+    "useTreeNavigationHistory": [
+      "CL-TRE-HOK-002"
     ]
   },
   "edges": [
@@ -4228,11 +4371,21 @@
     },
     {
       "from": "CL-PPR-CMP-001",
+      "to": "CL-PPR-CMP-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-CMP-001",
       "to": "CL-PPR-HOK-001",
       "type": "code_import"
     },
     {
       "from": "CL-PPR-CMP-001",
+      "to": "CL-PPR-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-CMP-002",
       "to": "CL-PPR-MDL-001",
       "type": "code_import"
     },
@@ -4498,7 +4651,22 @@
     },
     {
       "from": "CL-SHR-CMP-001",
+      "to": "CL-LNS-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-CMP-001",
       "to": "CL-PPR-CMP-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-CMP-001",
+      "to": "CL-PPR-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-CMP-001",
+      "to": "CL-SHR-CMP-002",
       "type": "code_import"
     },
     {
@@ -4508,7 +4676,32 @@
     },
     {
       "from": "CL-SHR-CMP-001",
+      "to": "CL-SHR-HOK-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-CMP-001",
+      "to": "CL-SHR-MDL-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-CMP-001",
       "to": "CL-TRE-CMP-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-CMP-001",
+      "to": "CL-TRE-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-CMP-002",
+      "to": "CL-SHR-MDL-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-CMP-002",
+      "to": "CL-SHR-MDL-003",
       "type": "code_import"
     },
     {
@@ -4524,6 +4717,46 @@
     {
       "from": "CL-SHR-HOK-001",
       "to": "CL-SHR-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-HOK-002",
+      "to": "CL-LNS-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-HOK-002",
+      "to": "CL-PPR-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-HOK-002",
+      "to": "CL-SHR-MDL-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-HOK-002",
+      "to": "CL-TRE-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-MDL-002",
+      "to": "CL-LNS-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-MDL-002",
+      "to": "CL-PPR-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-MDL-002",
+      "to": "CL-TRE-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-MDL-003",
+      "to": "CL-SHR-MDL-002",
       "type": "code_import"
     },
     {
@@ -4545,6 +4778,11 @@
       "from": "CL-TRE-AIN-002",
       "to": "CL-TRE-API-001",
       "type": "shared_endpoint"
+    },
+    {
+      "from": "CL-TRE-AIN-002",
+      "to": "CL-TRE-DOM-006",
+      "type": "code_import"
     },
     {
       "from": "CL-TRE-AIN-002",
@@ -4583,6 +4821,11 @@
     },
     {
       "from": "CL-TRE-AOU-001",
+      "to": "CL-TRE-DOM-006",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AOU-001",
       "to": "CL-TRE-POU-001",
       "type": "code_import"
     },
@@ -4594,6 +4837,11 @@
     {
       "from": "CL-TRE-AOU-002",
       "to": "CL-TRE-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AOU-002",
+      "to": "CL-TRE-DOM-006",
       "type": "code_import"
     },
     {
@@ -4638,6 +4886,11 @@
     },
     {
       "from": "CL-TRE-APP-001",
+      "to": "CL-TRE-DOM-006",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-APP-001",
       "to": "CL-TRE-PIN-001",
       "type": "code_import"
     },
@@ -4663,7 +4916,42 @@
     },
     {
       "from": "CL-TRE-CMP-001",
+      "to": "CL-TRE-CMP-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-CMP-001",
+      "to": "CL-TRE-CMP-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-CMP-001",
       "to": "CL-TRE-HOK-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-CMP-001",
+      "to": "CL-TRE-HOK-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-CMP-001",
+      "to": "CL-TRE-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-CMP-002",
+      "to": "CL-TRE-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-CMP-003",
+      "to": "CL-PPR-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-CMP-003",
+      "to": "CL-TRE-MDL-001",
       "type": "code_import"
     },
     {
@@ -4699,6 +4987,11 @@
     {
       "from": "CL-TRE-DOM-004",
       "to": "CL-TRE-DOM-001",
+      "type": "declared"
+    },
+    {
+      "from": "CL-TRE-DOM-004",
+      "to": "CL-TRE-DOM-006",
       "type": "declared"
     },
     {
@@ -4727,6 +5020,11 @@
       "type": "declared"
     },
     {
+      "from": "CL-TRE-DOM-005",
+      "to": "CL-TRE-DOM-006",
+      "type": "declared"
+    },
+    {
       "from": "CL-TRE-HOK-001",
       "to": "CL-PPR-MDL-001",
       "type": "code_import"
@@ -4738,6 +5036,11 @@
     },
     {
       "from": "CL-TRE-HOK-001",
+      "to": "CL-TRE-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-HOK-002",
       "to": "CL-TRE-MDL-001",
       "type": "code_import"
     },
@@ -4757,6 +5060,11 @@
       "type": "code_import"
     },
     {
+      "from": "CL-TRE-PIN-001",
+      "to": "CL-TRE-DOM-006",
+      "type": "code_import"
+    },
+    {
       "from": "CL-TRE-POU-001",
       "to": "CL-SHR-DOM-001",
       "type": "code_import"
@@ -4772,8 +5080,18 @@
       "type": "code_import"
     },
     {
+      "from": "CL-TRE-POU-001",
+      "to": "CL-TRE-DOM-006",
+      "type": "code_import"
+    },
+    {
       "from": "CL-TRE-POU-002",
       "to": "CL-TRE-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-POU-002",
+      "to": "CL-TRE-DOM-006",
       "type": "code_import"
     },
     {
@@ -4782,7 +5100,7 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-24T01:01:25+09:00",
+  "generated_at": "2026-12-24T04:29:44+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -5298,7 +5616,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 123,
+      "line_count": 167,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -5306,8 +5624,8 @@
         "FR-202",
         "FR-203"
       ],
-      "role": "자연어 입력 3종 필터 프리셋 추천·Dry-Run·제외 통계·자동 완화 이력 패널",
-      "sha256": "581a4429dd30565d0ad673bfc0114a1a1b758ffe0f419297cfe35e5e36949dc5",
+      "role": "자연어 입력 3종 필터 프리셋 추천·Dry-Run·FR-101 적용·자동 완화 이력 패널",
+      "sha256": "7d93237640fd9da17fdfca8ba1cadec690dbf66ebfb572dff48205b2aaedcf41",
       "symbols": [
         "FilterAssistPanel",
         "FilterAssistPanelProps"
@@ -8821,7 +9139,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 130,
+      "line_count": 157,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -8830,7 +9148,7 @@
         "FR-502"
       ],
       "role": "5축 저자 관점 카드·비동기 작업 상태·원문 문장 근거 검증/누락 배지 패널",
-      "sha256": "aaf54b5a70cd37a0195dfae5cb8667073a22a9ea727a29bc8897d2f4b0fa62d6",
+      "sha256": "1e5198dc9d6492ba6b1cf0ab7a89842d45b1a085da89032e95b50089134982af",
       "symbols": [
         "PaperLensPanel",
         "PaperLensPanelProps"
@@ -9309,7 +9627,10 @@
       "used_by": [
         "CL-LNS-API-001",
         "CL-LNS-CMP-001",
-        "CL-LNS-HOK-001"
+        "CL-LNS-HOK-001",
+        "CL-SHR-CMP-001",
+        "CL-SHR-HOK-002",
+        "CL-SHR-MDL-002"
       ]
     },
     "CL-LNS-PIN-001": {
@@ -10151,7 +10472,7 @@
       ],
       "language": "ts",
       "layer": "api",
-      "line_count": 74,
+      "line_count": 90,
       "normalized_endpoints": [
         "GET /api/v1/papers"
       ],
@@ -10160,7 +10481,7 @@
         "FR-101"
       ],
       "role": "고급 필터·분야 프로파일·동료심사·Keyset 페이징 논문 검색 REST 클라이언트",
-      "sha256": "925f9d1734c4fe4558d24566cefaea5dbce8637a908a43e616558ddac1eff89b",
+      "sha256": "2c732f9776aef9bbfb12a6c9690bcd2351163595568859f7541566d52773827b",
       "symbols": [
         "PaperSearchParams",
         "paperApi",
@@ -10288,10 +10609,12 @@
       "cross_stack_links": [],
       "db_tables": [],
       "declared_depends_on": [
+        "CL-PPR-CMP-002",
         "CL-PPR-HOK-001",
         "CL-PPR-MDL-001"
       ],
       "depends_on": [
+        "CL-PPR-CMP-002",
         "CL-PPR-HOK-001",
         "CL-PPR-MDL-001"
       ],
@@ -10301,19 +10624,21 @@
       "file": "frontend/src/features/paper/components/PaperSearchPanel.tsx",
       "id": "CL-PPR-CMP-001",
       "imported_depends_on": [
+        "CL-PPR-CMP-002",
         "CL-PPR-HOK-001",
         "CL-PPR-MDL-001"
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 180,
+      "line_count": 153,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
-        "FR-101"
+        "FR-101",
+        "FR-201"
       ],
-      "role": "분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지 목록 UI 패널",
-      "sha256": "7c37a4042186d0d41909ce4f6187ba54066adbd5ba79c2bc8fef5792b203332a",
+      "role": "분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지·스크랩 목록 UI 패널",
+      "sha256": "82bae57e8dce5547220515c21ddb1627fe3d47baaae02f4af3a6eb50f88b7e7f",
       "symbols": [
         "PaperSearchPanel",
         "PaperSearchPanelProps"
@@ -10323,6 +10648,43 @@
       ],
       "used_by": [
         "CL-SHR-CMP-001"
+      ]
+    },
+    "CL-PPR-CMP-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-PPR-MDL-001"
+      ],
+      "depends_on": [
+        "CL-PPR-MDL-001"
+      ],
+      "doc": "docs/code-map/modules/paper/CL-PPR-CMP-002.md",
+      "endpoints": [],
+      "feature": "paper",
+      "file": "frontend/src/features/paper/components/PaperSearchFilters.tsx",
+      "id": "CL-PPR-CMP-002",
+      "imported_depends_on": [
+        "CL-PPR-MDL-001"
+      ],
+      "language": "ts",
+      "layer": "components",
+      "line_count": 186,
+      "normalized_endpoints": [],
+      "pattern": "PresentationalComponent",
+      "reqs": [
+        "FR-101",
+        "FR-201"
+      ],
+      "role": "FR-101 고급 필터 입력 폼 및 적용된 프리셋 요약 배지 바",
+      "sha256": "75d7b0d55228d0e204b7abc7255aef99111f93a2f73b0bf9959a32f0b67f6877",
+      "symbols": [
+        "PaperSearchFilters",
+        "PaperSearchFiltersProps"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-PPR-CMP-001"
       ]
     },
     "CL-PPR-DOM-001": {
@@ -11244,16 +11606,16 @@
       ],
       "language": "ts",
       "layer": "hooks",
-      "line_count": 114,
+      "line_count": 200,
       "normalized_endpoints": [],
       "pattern": "DataHook",
       "reqs": [
-        "FR-101"
+        "FR-101",
+        "FR-201"
       ],
-      "role": "분야 프로파일·동료심사 기본 ON 필터 및 Keyset 추가 로드 상태 관리 훅",
-      "sha256": "ff1ee17babe6133bd8ed23b29d64eba375c0a1598f2ea985f1179be3a9922cfa",
+      "role": "분야 프로파일·동료심사 기본 ON·프리셋 일괄 적용 및 Keyset 추가 로드 훅",
+      "sha256": "64874550ded4c25c2a2eddc4c60da1740467cdef0972652db2958f080d1b7749",
       "symbols": [
-        "PaperSearchState",
         "usePaperSearch"
       ],
       "tests": [],
@@ -11274,15 +11636,17 @@
       "imported_depends_on": [],
       "language": "ts",
       "layer": "model",
-      "line_count": 67,
+      "line_count": 98,
       "normalized_endpoints": [],
       "pattern": "Model",
       "reqs": [
         "FR-101"
       ],
       "role": "논문 검색·요약 응답, 분야 프로파일, 동료심사 신뢰 등급 도메인 타입 정의",
-      "sha256": "dd07633a1383a17f026061648bab09e702f27880eec65e079af569f11c9c287b",
+      "sha256": "063df09ec8f3b13dfd2b237e446025265b0d39cbc40ac9ec8fee86847bb6d4c9",
       "symbols": [
+        "ActivePaperFilterSnapshot",
+        "AppliedFilterPreset",
         "DocumentType",
         "DomainProfile",
         "PaperSearchMode",
@@ -11293,15 +11657,22 @@
         "VenueTier",
         "paperTypes"
       ],
-      "tests": [],
+      "tests": [
+        "frontend/src/shared/model/researchNotebookExport.test.ts"
+      ],
       "used_by": [
         "CL-FLT-CMP-001",
         "CL-FLT-HOK-001",
         "CL-FLT-MDL-001",
         "CL-PPR-API-001",
         "CL-PPR-CMP-001",
+        "CL-PPR-CMP-002",
         "CL-PPR-HOK-001",
+        "CL-SHR-CMP-001",
+        "CL-SHR-HOK-002",
+        "CL-SHR-MDL-002",
         "CL-TRE-CMP-001",
+        "CL-TRE-CMP-003",
         "CL-TRE-HOK-001",
         "CL-TRE-MDL-001"
       ]
@@ -12106,16 +12477,28 @@
       "declared_depends_on": [
         "CL-FLT-CMP-001",
         "CL-LNS-CMP-001",
+        "CL-LNS-MDL-001",
         "CL-PPR-CMP-001",
+        "CL-PPR-MDL-001",
+        "CL-SHR-CMP-002",
         "CL-SHR-HOK-001",
-        "CL-TRE-CMP-001"
+        "CL-SHR-HOK-002",
+        "CL-SHR-MDL-003",
+        "CL-TRE-CMP-001",
+        "CL-TRE-MDL-001"
       ],
       "depends_on": [
         "CL-FLT-CMP-001",
         "CL-LNS-CMP-001",
+        "CL-LNS-MDL-001",
         "CL-PPR-CMP-001",
+        "CL-PPR-MDL-001",
+        "CL-SHR-CMP-002",
         "CL-SHR-HOK-001",
-        "CL-TRE-CMP-001"
+        "CL-SHR-HOK-002",
+        "CL-SHR-MDL-003",
+        "CL-TRE-CMP-001",
+        "CL-TRE-MDL-001"
       ],
       "doc": "docs/code-map/modules/shared/CL-SHR-CMP-001.md",
       "endpoints": [],
@@ -12125,13 +12508,19 @@
       "imported_depends_on": [
         "CL-FLT-CMP-001",
         "CL-LNS-CMP-001",
+        "CL-LNS-MDL-001",
         "CL-PPR-CMP-001",
+        "CL-PPR-MDL-001",
+        "CL-SHR-CMP-002",
         "CL-SHR-HOK-001",
-        "CL-TRE-CMP-001"
+        "CL-SHR-HOK-002",
+        "CL-SHR-MDL-003",
+        "CL-TRE-CMP-001",
+        "CL-TRE-MDL-001"
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 59,
+      "line_count": 159,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -12141,8 +12530,8 @@
         "FR-401",
         "NFR-06"
       ],
-      "role": "CiteLens v1.1 통합 셸(메타 + 필터 추천 + 검색 + 의존성 트리 + 5축 관점)",
-      "sha256": "c036d36efbb989f7efdc0b1934edbc3ac926930d8c706899f62e00e23cf8a951",
+      "role": "CiteLens v2.0 통합 셸(메타 + 프리셋 적용 + 검색 + 트리 + 5축 관점 + 연구 노트)",
+      "sha256": "5449ff888cbd1fedea0bea4ea8725bc09a59a1291961298a2fa8e892b36695af",
       "symbols": [
         "App"
       ],
@@ -12151,6 +12540,48 @@
       ],
       "used_by": [
         "CL-SHR-CFG-004"
+      ]
+    },
+    "CL-SHR-CMP-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-MDL-002",
+        "CL-SHR-MDL-003"
+      ],
+      "depends_on": [
+        "CL-SHR-MDL-002",
+        "CL-SHR-MDL-003"
+      ],
+      "doc": "docs/code-map/modules/shared/CL-SHR-CMP-002.md",
+      "endpoints": [],
+      "feature": "shared",
+      "file": "frontend/src/shared/components/ResearchNotebookPanel.tsx",
+      "id": "CL-SHR-CMP-002",
+      "imported_depends_on": [
+        "CL-SHR-MDL-002",
+        "CL-SHR-MDL-003"
+      ],
+      "language": "ts",
+      "layer": "components",
+      "line_count": 212,
+      "normalized_endpoints": [],
+      "pattern": "PresentationalComponent",
+      "reqs": [
+        "FR-101",
+        "FR-201",
+        "FR-301",
+        "FR-401"
+      ],
+      "role": "열람/스크랩 연구 노트 패널(필터 맥락·메모·Markdown/BibTeX 복사·MD/CSV/JSON 다운로드)",
+      "sha256": "f0f3b96e0f9fdc599bc3278cff97c416d79be3014e555983183d3cf557bed354",
+      "symbols": [
+        "ResearchNotebookPanel",
+        "ResearchNotebookPanelProps"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-SHR-CMP-001"
       ]
     },
     "CL-SHR-DOM-001": {
@@ -12358,6 +12789,53 @@
         "CL-SHR-CMP-001"
       ]
     },
+    "CL-SHR-HOK-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-LNS-MDL-001",
+        "CL-PPR-MDL-001",
+        "CL-SHR-MDL-002",
+        "CL-TRE-MDL-001"
+      ],
+      "depends_on": [
+        "CL-LNS-MDL-001",
+        "CL-PPR-MDL-001",
+        "CL-SHR-MDL-002",
+        "CL-TRE-MDL-001"
+      ],
+      "doc": "docs/code-map/modules/shared/CL-SHR-HOK-002.md",
+      "endpoints": [],
+      "feature": "shared",
+      "file": "frontend/src/shared/hooks/useResearchNotebook.ts",
+      "id": "CL-SHR-HOK-002",
+      "imported_depends_on": [
+        "CL-LNS-MDL-001",
+        "CL-PPR-MDL-001",
+        "CL-SHR-MDL-002",
+        "CL-TRE-MDL-001"
+      ],
+      "language": "ts",
+      "layer": "hooks",
+      "line_count": 148,
+      "normalized_endpoints": [],
+      "pattern": "DataHook",
+      "reqs": [
+        "FR-101",
+        "FR-201",
+        "FR-301",
+        "FR-401"
+      ],
+      "role": "localStorage 기반 열람 기록·스크랩·메모·관점/트리 자동 병합 상태 관리 훅",
+      "sha256": "106a18f8c637123c2a3df39b5a2e8fe4bd4cbe11719b581c41f05950fe2a8fb7",
+      "symbols": [
+        "useResearchNotebook"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-SHR-CMP-001"
+      ]
+    },
     "CL-SHR-MDL-001": {
       "cross_stack_links": [],
       "db_tables": [],
@@ -12391,6 +12869,111 @@
         "CL-SHR-HOK-001"
       ]
     },
+    "CL-SHR-MDL-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-LNS-MDL-001",
+        "CL-PPR-MDL-001",
+        "CL-TRE-MDL-001"
+      ],
+      "depends_on": [
+        "CL-LNS-MDL-001",
+        "CL-PPR-MDL-001",
+        "CL-TRE-MDL-001"
+      ],
+      "doc": "docs/code-map/modules/shared/CL-SHR-MDL-002.md",
+      "endpoints": [],
+      "feature": "shared",
+      "file": "frontend/src/shared/model/researchNotebook.ts",
+      "id": "CL-SHR-MDL-002",
+      "imported_depends_on": [
+        "CL-LNS-MDL-001",
+        "CL-PPR-MDL-001",
+        "CL-TRE-MDL-001"
+      ],
+      "language": "ts",
+      "layer": "model",
+      "line_count": 185,
+      "normalized_endpoints": [],
+      "pattern": "Model",
+      "reqs": [
+        "FR-101",
+        "FR-201",
+        "FR-301",
+        "FR-401"
+      ],
+      "role": "연구 노트 기록(필터 맥락·5축 관점·읽기 순서·메모·스크랩) 순수 타입 및 불변 병합기",
+      "sha256": "5b16151c6da86e91d8e4d6b1d8c6d64497999529f6a16f5e6e674f42f5fe49fc",
+      "symbols": [
+        "RecordedLensAxisSummary",
+        "RecordedLensSnapshot",
+        "RecordedPaperNote",
+        "RecordedReadingStep",
+        "ResearchFilterContext",
+        "attachLensToNotes",
+        "attachTreeToNotes",
+        "describeFilterSnapshot",
+        "researchNotebook",
+        "upsertTreeNodeNote",
+        "upsertViewedPaper"
+      ],
+      "tests": [
+        "frontend/src/shared/model/researchNotebookExport.test.ts"
+      ],
+      "used_by": [
+        "CL-SHR-CMP-002",
+        "CL-SHR-HOK-002",
+        "CL-SHR-MDL-003"
+      ]
+    },
+    "CL-SHR-MDL-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-MDL-002"
+      ],
+      "depends_on": [
+        "CL-SHR-MDL-002"
+      ],
+      "doc": "docs/code-map/modules/shared/CL-SHR-MDL-003.md",
+      "endpoints": [],
+      "feature": "shared",
+      "file": "frontend/src/shared/model/researchNotebookExport.ts",
+      "id": "CL-SHR-MDL-003",
+      "imported_depends_on": [
+        "CL-SHR-MDL-002"
+      ],
+      "language": "ts",
+      "layer": "model",
+      "line_count": 140,
+      "normalized_endpoints": [],
+      "pattern": "PureFormatter",
+      "reqs": [
+        "FR-101",
+        "FR-201",
+        "FR-301",
+        "FR-401"
+      ],
+      "role": "연구 노트 Markdown·BibTeX·CSV(UTF-8 BOM)·JSON 순수 직렬화 내보내기 유틸",
+      "sha256": "50e3e032a3a4ad47b08cb1aa145ca5d8102f8a6ddce843086d4e891bf2437c15",
+      "symbols": [
+        "formatNotesAsBibtex",
+        "formatNotesAsCsv",
+        "formatNotesAsJson",
+        "formatNotesAsMarkdown",
+        "formatSingleNoteAsBibtex",
+        "formatSingleNoteAsMarkdown",
+        "researchNotebookExport"
+      ],
+      "tests": [
+        "frontend/src/shared/model/researchNotebookExport.test.ts"
+      ],
+      "used_by": [
+        "CL-SHR-CMP-001",
+        "CL-SHR-CMP-002"
+      ]
+    },
     "CL-TRE-AIN-001": {
       "cross_stack_links": [],
       "db_tables": [],
@@ -12410,7 +12993,7 @@
       ],
       "language": "java",
       "layer": "adapter-in",
-      "line_count": 86,
+      "line_count": 87,
       "normalized_endpoints": [],
       "pattern": "ResponseDtoRecord",
       "reqs": [
@@ -12418,7 +13001,7 @@
         "FR-302"
       ],
       "role": "DependencyTreeResponse OpenAPI 1:1 매핑 응답 DTO 및 명시적 Mapper",
-      "sha256": "9e1a19f2110d056f8e3fd3f567787a153d0df33b1750a311aa6f703bd38be451",
+      "sha256": "e0d9a9d5f9a91aaaab664cfd5eea75c0718fa91e3a6ee3b990ef79d4f8e08dbf",
       "symbols": [
         "DependencyTreeResponseDto",
         "com.citelens.dependencytree.adapter.in.web.DependencyTreeResponseDto"
@@ -12440,11 +13023,13 @@
       "declared_depends_on": [
         "CL-SHR-DOM-001",
         "CL-TRE-AIN-001",
+        "CL-TRE-DOM-006",
         "CL-TRE-PIN-001"
       ],
       "depends_on": [
         "CL-SHR-DOM-001",
         "CL-TRE-AIN-001",
+        "CL-TRE-DOM-006",
         "CL-TRE-PIN-001"
       ],
       "doc": "docs/code-map/modules/dependencytree/CL-TRE-AIN-002.md",
@@ -12456,11 +13041,12 @@
       "id": "CL-TRE-AIN-002",
       "imported_depends_on": [
         "CL-SHR-DOM-001",
+        "CL-TRE-DOM-006",
         "CL-TRE-PIN-001"
       ],
       "language": "java",
       "layer": "adapter-in",
-      "line_count": 41,
+      "line_count": 43,
       "normalized_endpoints": [
         "GET /api/v1/papers/{param}/dependency-tree"
       ],
@@ -12471,7 +13057,7 @@
         "NFR-02"
       ],
       "role": "선행 의존성 트리 DAG 및 오염 경고 조회 REST 컨트롤러",
-      "sha256": "0b5959a7234d6dfbf9cd51f2b47dea6dea6a5a0675c82afd800242fff9951b3b",
+      "sha256": "41fd7a0a59751e6cdcb2468785ff0a927a9e639f9089e6aea708c394a25a5017",
       "symbols": [
         "DependencyTreeController",
         "com.citelens.dependencytree.adapter.in.web.DependencyTreeController"
@@ -12553,6 +13139,7 @@
         "CL-SHR-DOM-001",
         "CL-TRE-DOM-002",
         "CL-TRE-DOM-003",
+        "CL-TRE-DOM-006",
         "CL-TRE-POU-001"
       ],
       "depends_on": [
@@ -12562,6 +13149,7 @@
         "CL-SHR-DOM-001",
         "CL-TRE-DOM-002",
         "CL-TRE-DOM-003",
+        "CL-TRE-DOM-006",
         "CL-TRE-POU-001"
       ],
       "doc": "docs/code-map/modules/dependencytree/CL-TRE-AOU-001.md",
@@ -12576,11 +13164,12 @@
         "CL-SHR-DOM-001",
         "CL-TRE-DOM-002",
         "CL-TRE-DOM-003",
+        "CL-TRE-DOM-006",
         "CL-TRE-POU-001"
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 156,
+      "line_count": 188,
       "normalized_endpoints": [],
       "pattern": "JdbcRecursiveCteAdapter",
       "reqs": [
@@ -12589,7 +13178,7 @@
         "NFR-02"
       ],
       "role": "PostgreSQL 16 WITH RECURSIVE ... CYCLE + LATERAL + 역방향 커버링 인덱스 조회 어댑터",
-      "sha256": "030cbd90816ed797d873c2b4f19cae519aeb1b071e18b7dff6bf358602f1699a",
+      "sha256": "727ab39d61372709323d3fdc612b5c9f613aff3a309d9f58fde1be9f0f8f0b48",
       "symbols": [
         "JdbcCitationSubgraphAdapter",
         "com.citelens.dependencytree.adapter.out.persistence.JdbcCitationSubgraphAdapter"
@@ -12602,10 +13191,12 @@
       "db_tables": [],
       "declared_depends_on": [
         "CL-TRE-DOM-004",
+        "CL-TRE-DOM-006",
         "CL-TRE-POU-002"
       ],
       "depends_on": [
         "CL-TRE-DOM-004",
+        "CL-TRE-DOM-006",
         "CL-TRE-POU-002"
       ],
       "doc": "docs/code-map/modules/dependencytree/CL-TRE-AOU-002.md",
@@ -12615,11 +13206,12 @@
       "id": "CL-TRE-AOU-002",
       "imported_depends_on": [
         "CL-TRE-DOM-004",
+        "CL-TRE-DOM-006",
         "CL-TRE-POU-002"
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 63,
+      "line_count": 65,
       "normalized_endpoints": [],
       "pattern": "RedisCacheAdapter",
       "reqs": [
@@ -12628,7 +13220,7 @@
         "NFR-05"
       ],
       "role": "의존성 트리 서브그래프 Redis JSON 캐시 어댑터(장애 시 Bypass)",
-      "sha256": "d3d65bb8cb9eca80a49f1dca59c005b6f38874adaa57fe357177035010825a98",
+      "sha256": "8d1eb3a82ae4a89b8b45602a874b585d249f297add804bda8ed78f835e34e954",
       "symbols": [
         "RedisDependencyTreeCacheAdapter",
         "com.citelens.dependencytree.adapter.out.cache.RedisDependencyTreeCacheAdapter"
@@ -12666,7 +13258,7 @@
       ],
       "language": "ts",
       "layer": "api",
-      "line_count": 29,
+      "line_count": 31,
       "normalized_endpoints": [
         "GET /api/v1/papers/{param}/dependency-tree"
       ],
@@ -12676,8 +13268,8 @@
         "FR-302",
         "NFR-02"
       ],
-      "role": "선행 의존성 트리 DAG 및 오염 경고 조회 REST 클라이언트",
-      "sha256": "f89edc3c2c8fddaa3019de3d1699bde833619c8c24c2a1d43c1292b7effb9906",
+      "role": "선행/후속 의존성 트리 DAG 및 오염 경고 조회 REST 클라이언트",
+      "sha256": "caac506f3a6a1823c0f6f260405084778f83378ee1d82cbfc7d2037164921532",
       "symbols": [
         "fetchDependencyTree",
         "treeApi"
@@ -12696,6 +13288,7 @@
         "CL-SHR-DOM-003",
         "CL-TRE-DOM-004",
         "CL-TRE-DOM-005",
+        "CL-TRE-DOM-006",
         "CL-TRE-PIN-001",
         "CL-TRE-POU-001",
         "CL-TRE-POU-002"
@@ -12706,6 +13299,7 @@
         "CL-SHR-DOM-003",
         "CL-TRE-DOM-004",
         "CL-TRE-DOM-005",
+        "CL-TRE-DOM-006",
         "CL-TRE-PIN-001",
         "CL-TRE-POU-001",
         "CL-TRE-POU-002"
@@ -12721,13 +13315,14 @@
         "CL-SHR-DOM-003",
         "CL-TRE-DOM-004",
         "CL-TRE-DOM-005",
+        "CL-TRE-DOM-006",
         "CL-TRE-PIN-001",
         "CL-TRE-POU-001",
         "CL-TRE-POU-002"
       ],
       "language": "java",
       "layer": "application",
-      "line_count": 65,
+      "line_count": 67,
       "normalized_endpoints": [],
       "pattern": "UseCaseHandler",
       "reqs": [
@@ -12736,7 +13331,7 @@
         "NFR-02"
       ],
       "role": "캐시 조회·재귀 CTE 추출·2단계 가지치기·DAG 투영 유스케이스 핸들러",
-      "sha256": "97d9eaa91c9d298bb11b96464c9a8b3b74d84908d1dfb5932153400843781d42",
+      "sha256": "d737c3701393aff0e1553ea703baa7b843a41fa4e8b1b746c0ff7ec7626a9256",
       "symbols": [
         "GetDependencyTreeHandler",
         "com.citelens.dependencytree.application.service.GetDependencyTreeHandler"
@@ -12784,11 +13379,19 @@
       "db_tables": [],
       "declared_depends_on": [
         "CL-PPR-MDL-001",
-        "CL-TRE-HOK-001"
+        "CL-TRE-CMP-002",
+        "CL-TRE-CMP-003",
+        "CL-TRE-HOK-001",
+        "CL-TRE-HOK-002",
+        "CL-TRE-MDL-001"
       ],
       "depends_on": [
         "CL-PPR-MDL-001",
-        "CL-TRE-HOK-001"
+        "CL-TRE-CMP-002",
+        "CL-TRE-CMP-003",
+        "CL-TRE-HOK-001",
+        "CL-TRE-HOK-002",
+        "CL-TRE-MDL-001"
       ],
       "doc": "docs/code-map/modules/dependencytree/CL-TRE-CMP-001.md",
       "endpoints": [],
@@ -12797,19 +13400,23 @@
       "id": "CL-TRE-CMP-001",
       "imported_depends_on": [
         "CL-PPR-MDL-001",
-        "CL-TRE-HOK-001"
+        "CL-TRE-CMP-002",
+        "CL-TRE-CMP-003",
+        "CL-TRE-HOK-001",
+        "CL-TRE-HOK-002",
+        "CL-TRE-MDL-001"
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 129,
+      "line_count": 215,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
         "FR-301",
         "FR-302"
       ],
-      "role": "React Flow DAG·철회/우려 전파 경고 배너·추천 읽기 순서 패널",
-      "sha256": "ed29d644e778c50b3683f05efc08fddf1b7256f7c728761890d5cfd5a20a5db6",
+      "role": "React Flow DAG·가이드·노드 인스펙터·이전/다음 히스토리·선행/후속 전환 패널",
+      "sha256": "326fb9702286b3cb8680b9205ef4b43b982caba24455d7aaf9966d901feaad2c",
       "symbols": [
         "DependencyTreePanel",
         "DependencyTreePanelProps"
@@ -12819,6 +13426,83 @@
       ],
       "used_by": [
         "CL-SHR-CMP-001"
+      ]
+    },
+    "CL-TRE-CMP-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-TRE-MDL-001"
+      ],
+      "depends_on": [
+        "CL-TRE-MDL-001"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-CMP-002.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "frontend/src/features/dependencytree/components/DependencyTreeGuide.tsx",
+      "id": "CL-TRE-CMP-002",
+      "imported_depends_on": [
+        "CL-TRE-MDL-001"
+      ],
+      "language": "ts",
+      "layer": "components",
+      "line_count": 60,
+      "normalized_endpoints": [],
+      "pattern": "PresentationalComponent",
+      "reqs": [
+        "FR-301",
+        "FR-302"
+      ],
+      "role": "의존성 트리 방향 설명·시각 범례·접이식 사용 가이드 컴포넌트",
+      "sha256": "ad54b696f106793bd6b6f1659d73ad8cbddf940fa49a4b57d3bc54037cc21acc",
+      "symbols": [
+        "DependencyTreeGuide",
+        "DependencyTreeGuideProps"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-TRE-CMP-001"
+      ]
+    },
+    "CL-TRE-CMP-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-PPR-MDL-001",
+        "CL-TRE-MDL-001"
+      ],
+      "depends_on": [
+        "CL-PPR-MDL-001",
+        "CL-TRE-MDL-001"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-CMP-003.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "frontend/src/features/dependencytree/components/TreeNodeInspector.tsx",
+      "id": "CL-TRE-CMP-003",
+      "imported_depends_on": [
+        "CL-PPR-MDL-001",
+        "CL-TRE-MDL-001"
+      ],
+      "language": "ts",
+      "layer": "components",
+      "line_count": 140,
+      "normalized_endpoints": [],
+      "pattern": "PresentationalComponent",
+      "reqs": [
+        "FR-301",
+        "FR-302"
+      ],
+      "role": "선택 노드 상세 인스펙터(메타·선행/후속 연결 목록·중심 탐색·관점/스크랩 액션)",
+      "sha256": "0a18c92717e7ebda020f03e5e4bc253d2ea6e87dbd7988e4633eb5a4d47fd941",
+      "symbols": [
+        "TreeNodeInspector",
+        "TreeNodeInspectorProps"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-TRE-CMP-001"
       ]
     },
     "CL-TRE-DOM-001": {
@@ -12943,13 +13627,15 @@
         "CL-PPR-DOM-004",
         "CL-PPR-DOM-013",
         "CL-PPR-DOM-014",
-        "CL-TRE-DOM-001"
+        "CL-TRE-DOM-001",
+        "CL-TRE-DOM-006"
       ],
       "depends_on": [
         "CL-PPR-DOM-004",
         "CL-PPR-DOM-013",
         "CL-PPR-DOM-014",
-        "CL-TRE-DOM-001"
+        "CL-TRE-DOM-001",
+        "CL-TRE-DOM-006"
       ],
       "doc": "docs/code-map/modules/dependencytree/CL-TRE-DOM-004.md",
       "endpoints": [],
@@ -12963,7 +13649,7 @@
       ],
       "language": "java",
       "layer": "domain",
-      "line_count": 73,
+      "line_count": 78,
       "normalized_endpoints": [],
       "pattern": "DomainAggregate",
       "reqs": [
@@ -12972,7 +13658,7 @@
         "NFR-02"
       ],
       "role": "선행 의존성 트리 DAG 결과(조상 철회·우려·프리프린트 집계 포함) 불변 record",
-      "sha256": "693d74c2742b8a08d4563ad72993d5a9de5f81762de7c870c2ad9cc260f2f8ed",
+      "sha256": "a0aaad78d9563ffd24e54f13ced557bcb5d901d5a8f421e7084e42a497e69115",
       "symbols": [
         "DependencyTreeGraph",
         "com.citelens.dependencytree.domain.DependencyTreeGraph"
@@ -12997,14 +13683,16 @@
         "CL-TRE-DOM-001",
         "CL-TRE-DOM-002",
         "CL-TRE-DOM-003",
-        "CL-TRE-DOM-004"
+        "CL-TRE-DOM-004",
+        "CL-TRE-DOM-006"
       ],
       "depends_on": [
         "CL-PPR-DOM-014",
         "CL-TRE-DOM-001",
         "CL-TRE-DOM-002",
         "CL-TRE-DOM-003",
-        "CL-TRE-DOM-004"
+        "CL-TRE-DOM-004",
+        "CL-TRE-DOM-006"
       ],
       "doc": "docs/code-map/modules/dependencytree/CL-TRE-DOM-005.md",
       "endpoints": [],
@@ -13016,7 +13704,7 @@
       ],
       "language": "java",
       "layer": "domain",
-      "line_count": 208,
+      "line_count": 231,
       "normalized_endpoints": [],
       "pattern": "DomainPolicy",
       "reqs": [
@@ -13026,7 +13714,7 @@
         "NFR-04"
       ],
       "role": "시드 맥락 재가중치·전순서 사이클 제거·PRIMARY/CROSS_LINK 투영·오염 집계기",
-      "sha256": "f031e95f962316a39667739f344afd574cecefc2980b57a76b4a04f48d1769c4",
+      "sha256": "98ce65cd8dd000a407d5356c7c58028f94057e1f92d27f98e3fce997a95ec8ea",
       "symbols": [
         "DependencyTreePruner",
         "com.citelens.dependencytree.domain.DependencyTreePruner"
@@ -13037,6 +13725,45 @@
       "used_by": [
         "CL-TRE-APP-001",
         "CL-TRE-CFG-001"
+      ]
+    },
+    "CL-TRE-DOM-006": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-DOM-006.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/domain/TreeDirection.java",
+      "id": "CL-TRE-DOM-006",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 16,
+      "normalized_endpoints": [],
+      "pattern": "ValueEnum",
+      "reqs": [
+        "FR-301",
+        "FR-302"
+      ],
+      "role": "의존성 트리 탐색 방향(BACKWARD 선행 근거, FORWARD 후속 인용) 열거형",
+      "sha256": "6d986088d7533ccf6bd8387363c3ffcfb557f975190b9514178b2e825db9c8c0",
+      "symbols": [
+        "TreeDirection",
+        "com.citelens.dependencytree.domain.TreeDirection"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-TRE-AIN-002",
+        "CL-TRE-AOU-001",
+        "CL-TRE-AOU-002",
+        "CL-TRE-APP-001",
+        "CL-TRE-DOM-004",
+        "CL-TRE-DOM-005",
+        "CL-TRE-PIN-001",
+        "CL-TRE-POU-001",
+        "CL-TRE-POU-002"
       ]
     },
     "CL-TRE-HOK-001": {
@@ -13064,7 +13791,7 @@
       ],
       "language": "ts",
       "layer": "hooks",
-      "line_count": 133,
+      "line_count": 161,
       "normalized_endpoints": [],
       "pattern": "DataHook",
       "reqs": [
@@ -13072,12 +13799,50 @@
         "FR-302",
         "NFR-02"
       ],
-      "role": "의존성 트리 조회 및 Dagre 좌→우 레이아웃·React Flow 노드/간선 변환 훅",
-      "sha256": "5c4ca1098d4d962cb667f6c67438171da6f7fa95607827fcd4c63d8b5bce42e5",
+      "role": "선행/후속 의존성 트리 조회 및 Dagre 좌→우 레이아웃·포커스 강조 훅",
+      "sha256": "5275bc47585e3c6d0cc72e0cce7f198a9524f8691b3b90ba3c74103a62725670",
       "symbols": [
         "useDependencyTree"
       ],
       "tests": [],
+      "used_by": [
+        "CL-TRE-CMP-001"
+      ]
+    },
+    "CL-TRE-HOK-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-TRE-MDL-001"
+      ],
+      "depends_on": [
+        "CL-TRE-MDL-001"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-HOK-002.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "frontend/src/features/dependencytree/hooks/useTreeNavigationHistory.ts",
+      "id": "CL-TRE-HOK-002",
+      "imported_depends_on": [
+        "CL-TRE-MDL-001"
+      ],
+      "language": "ts",
+      "layer": "hooks",
+      "line_count": 109,
+      "normalized_endpoints": [],
+      "pattern": "DataHook",
+      "reqs": [
+        "FR-301",
+        "FR-302"
+      ],
+      "role": "의존성 트리 브라우저형 이전/다음 탐색 스택 및 경로 브레드크럼 훅",
+      "sha256": "c46164326dc568fd1e9bcf8804f3e8334f95d5706eb234d52deef54b4fdd05fd",
+      "symbols": [
+        "useTreeNavigationHistory"
+      ],
+      "tests": [
+        "frontend/src/features/dependencytree/hooks/useTreeNavigationHistory.test.ts"
+      ],
       "used_by": [
         "CL-TRE-CMP-001"
       ]
@@ -13101,7 +13866,7 @@
       ],
       "language": "ts",
       "layer": "model",
-      "line_count": 55,
+      "line_count": 63,
       "normalized_endpoints": [],
       "pattern": "Model",
       "reqs": [
@@ -13109,19 +13874,28 @@
         "FR-302"
       ],
       "role": "선행 의존성 트리 DAG 노드·간선·오염 경고 메타 타입 정의",
-      "sha256": "b88f2a76bbce9402a81746c51b1fc6a21e851bfbb39b3028346850365aa30cc7",
+      "sha256": "1360fa17bb5cb8d6efd6d3d87ae102144ba03dc82feca7eef6ca1f648dd6e18a",
       "symbols": [
         "DependencyTreeResponse",
+        "TreeDirection",
         "TreeEdge",
         "TreeEdgeRole",
+        "TreeHistoryEntry",
         "TreeMeta",
         "TreeNode",
         "treeTypes"
       ],
       "tests": [],
       "used_by": [
+        "CL-SHR-CMP-001",
+        "CL-SHR-HOK-002",
+        "CL-SHR-MDL-002",
         "CL-TRE-API-001",
-        "CL-TRE-HOK-001"
+        "CL-TRE-CMP-001",
+        "CL-TRE-CMP-002",
+        "CL-TRE-CMP-003",
+        "CL-TRE-HOK-001",
+        "CL-TRE-HOK-002"
       ]
     },
     "CL-TRE-PIN-001": {
@@ -13129,11 +13903,13 @@
       "db_tables": [],
       "declared_depends_on": [
         "CL-SHR-DOM-001",
-        "CL-TRE-DOM-004"
+        "CL-TRE-DOM-004",
+        "CL-TRE-DOM-006"
       ],
       "depends_on": [
         "CL-SHR-DOM-001",
-        "CL-TRE-DOM-004"
+        "CL-TRE-DOM-004",
+        "CL-TRE-DOM-006"
       ],
       "doc": "docs/code-map/modules/dependencytree/CL-TRE-PIN-001.md",
       "endpoints": [],
@@ -13142,11 +13918,12 @@
       "id": "CL-TRE-PIN-001",
       "imported_depends_on": [
         "CL-SHR-DOM-001",
-        "CL-TRE-DOM-004"
+        "CL-TRE-DOM-004",
+        "CL-TRE-DOM-006"
       ],
       "language": "java",
       "layer": "port-in",
-      "line_count": 18,
+      "line_count": 19,
       "normalized_endpoints": [],
       "pattern": "UseCasePort",
       "reqs": [
@@ -13155,7 +13932,7 @@
         "NFR-02"
       ],
       "role": "선행 의존성 트리 DAG 조회 유스케이스 인바운드 포트",
-      "sha256": "37e4301e04b845c86987df9f27f2b1ce38d0d0570f22a727c6e4d3c6129c4d61",
+      "sha256": "946b300b4dd67febab617f7bbf587a2695b4fee5136ef612cee1686d992851ca",
       "symbols": [
         "GetDependencyTreeUseCase",
         "com.citelens.dependencytree.application.port.in.GetDependencyTreeUseCase"
@@ -13172,12 +13949,14 @@
       "declared_depends_on": [
         "CL-SHR-DOM-001",
         "CL-TRE-DOM-002",
-        "CL-TRE-DOM-003"
+        "CL-TRE-DOM-003",
+        "CL-TRE-DOM-006"
       ],
       "depends_on": [
         "CL-SHR-DOM-001",
         "CL-TRE-DOM-002",
-        "CL-TRE-DOM-003"
+        "CL-TRE-DOM-003",
+        "CL-TRE-DOM-006"
       ],
       "doc": "docs/code-map/modules/dependencytree/CL-TRE-POU-001.md",
       "endpoints": [],
@@ -13187,11 +13966,12 @@
       "imported_depends_on": [
         "CL-SHR-DOM-001",
         "CL-TRE-DOM-002",
-        "CL-TRE-DOM-003"
+        "CL-TRE-DOM-003",
+        "CL-TRE-DOM-006"
       ],
       "language": "java",
       "layer": "port-out",
-      "line_count": 29,
+      "line_count": 30,
       "normalized_endpoints": [],
       "pattern": "OutboundPort",
       "reqs": [
@@ -13200,7 +13980,7 @@
         "NFR-02"
       ],
       "role": "WITH RECURSIVE ... CYCLE 기반 후보 서브그래프·공통 인용 조회 포트",
-      "sha256": "747c83e35353757f50e9e571f894489bd4dd1cac83a871090766011d2a4d7427",
+      "sha256": "5439e346dc83d48d9285cb4e0bda545d85943e1443ea63de08eed3d72b6821c2",
       "symbols": [
         "CitationSubgraphQueryPort",
         "com.citelens.dependencytree.application.port.out.CitationSubgraphQueryPort"
@@ -13215,10 +13995,12 @@
       "cross_stack_links": [],
       "db_tables": [],
       "declared_depends_on": [
-        "CL-TRE-DOM-004"
+        "CL-TRE-DOM-004",
+        "CL-TRE-DOM-006"
       ],
       "depends_on": [
-        "CL-TRE-DOM-004"
+        "CL-TRE-DOM-004",
+        "CL-TRE-DOM-006"
       ],
       "doc": "docs/code-map/modules/dependencytree/CL-TRE-POU-002.md",
       "endpoints": [],
@@ -13226,11 +14008,12 @@
       "file": "backend/src/main/java/com/citelens/dependencytree/application/port/out/DependencyTreeCachePort.java",
       "id": "CL-TRE-POU-002",
       "imported_depends_on": [
-        "CL-TRE-DOM-004"
+        "CL-TRE-DOM-004",
+        "CL-TRE-DOM-006"
       ],
       "language": "java",
       "layer": "port-out",
-      "line_count": 20,
+      "line_count": 21,
       "normalized_endpoints": [],
       "pattern": "CachePort",
       "reqs": [
@@ -13238,7 +14021,7 @@
         "NFR-02"
       ],
       "role": "의존성 트리 서브그래프 Redis 캐시 아웃바운드 포트",
-      "sha256": "40458b8a40691ab5aa0a864b84a922629e9b810a96f10cba53f63ad64a046053",
+      "sha256": "867e2a31ce251e02d74b861957ce29db539409e1771d92b5967bc35350300cf6",
       "symbols": [
         "DependencyTreeCachePort",
         "com.citelens.dependencytree.application.port.out.DependencyTreeCachePort"
@@ -13301,37 +14084,37 @@
   "summary": {
     "by_feature": {
       "analysisjob": 19,
-      "dependencytree": 19,
+      "dependencytree": 23,
       "filterassist": 23,
       "ingestion": 24,
       "lens": 32,
-      "paper": 39,
-      "shared": 14
+      "paper": 40,
+      "shared": 18
     },
     "by_language": {
-      "java": 143,
+      "java": 144,
       "sql": 6,
-      "ts": 21
+      "ts": 29
     },
     "by_layer": {
       "adapter-in": 18,
       "adapter-out": 26,
       "api": 5,
       "application": 10,
-      "components": 5,
+      "components": 9,
       "config": 10,
-      "domain": 52,
-      "hooks": 5,
+      "domain": 53,
+      "hooks": 7,
       "migration": 6,
-      "model": 5,
+      "model": 7,
       "port-in": 10,
       "port-out": 18
     },
-    "component_count": 170,
+    "component_count": 179,
     "db_table_count": 6,
-    "edge_count": 560,
+    "edge_count": 595,
     "endpoint_count": 8,
     "feature_count": 7,
-    "test_file_count": 30
+    "test_file_count": 32
   }
 }

@@ -65,3 +65,34 @@ export interface PaperSearchResponse {
   readonly hasNext: boolean;
   readonly searchMode?: PaperSearchMode;
 }
+
+export interface AppliedFilterPreset {
+  readonly applySeq: number;
+  readonly presetType: string;
+  readonly presetLabel: string;
+  readonly query: string;
+  readonly domainProfile: DomainProfile | '';
+  readonly peerReviewedOnly: boolean;
+  readonly venueTiers: readonly VenueTier[];
+  readonly yearFrom: number | null;
+  readonly yearTo: number | null;
+  readonly minCitations: number | null;
+  readonly categories: readonly string[];
+  readonly hasCodeOnly: boolean;
+  readonly sortBy: PaperSortBy;
+}
+
+export interface ActivePaperFilterSnapshot {
+  readonly source: 'SEARCH' | 'PRESET';
+  readonly label: string;
+  readonly query: string;
+  readonly domainProfile: DomainProfile | '';
+  readonly peerReviewedOnly: boolean;
+  readonly venueTiers: readonly VenueTier[];
+  readonly yearFrom: number | null;
+  readonly yearTo: number | null;
+  readonly minCitations: number | null;
+  readonly hasCodeOnly: boolean;
+  readonly sortBy: PaperSortBy;
+  readonly hybrid: boolean;
+}

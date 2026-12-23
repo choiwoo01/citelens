@@ -95,4 +95,49 @@ describe('PaperSearchPanel', () => {
     });
     expect(String(fetchSpy.mock.calls[0]?.[0] ?? '')).toContain('hybrid=true');
   });
+
+  it('auto-searches with full criteria when appliedPreset is provided and allows clearing', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(JSON.stringify({ items: [], nextCursor: null, hasNext: false }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    );
+
+    render(
+      <PaperSearchPanel
+        selectedPaperId={null}
+        onSelectPaper={vi.fn()}
+        appliedPreset={{
+          applySeq: 1,
+          presetType: 'FOUNDATIONAL_LINEAGE',
+          presetLabel: '기초 계보 (고인용 선행 연구)',
+          query: 'retrieval',
+          domainProfile: 'CS_AI',
+          peerReviewedOnly: true,
+          venueTiers: ['TOP_CONF', 'TOP_JOURNAL'],
+          yearFrom: 2019,
+          yearTo: 2024,
+          minCitations: 50,
+          categories: ['cs.IR'],
+          hasCodeOnly: true,
+          sortBy: 'CITATION_COUNT',
+        }}
+      />
+    );
+
+    await waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(1));
+    const url = String(fetchSpy.mock.calls[0]?.[0] ?? '');
+    expect(url).toContain('query=retrieval');
+    expect(url).toContain('venueTiers=TOP_CONF%2CTOP_JOURNAL');
+    expect(url).toContain('yearFrom=2019');
+    expect(url).toContain('yearTo=2024');
+    expect(url).toContain('minCitations=50');
+    expect(url).toContain('categories=cs.IR');
+    expect(url).toContain('hasCode=true');
+    expect(screen.getByText(/기초 계보 \(고인용 선행 연구\)/)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: '프리셋 해제' }));
+    expect(screen.queryByText(/적용된 프리셋:/)).toBeNull();
+  });
 });

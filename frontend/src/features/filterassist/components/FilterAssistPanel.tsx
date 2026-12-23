@@ -3,18 +3,20 @@
  * @citelens-feature: filterassist
  * @citelens-layer: components
  * @citelens-pattern: PresentationalComponent
- * @citelens-role: 자연어 입력 3종 필터 프리셋 추천·Dry-Run·제외 통계·자동 완화 이력 패널
+ * @citelens-role: 자연어 입력 3종 필터 프리셋 추천·Dry-Run·FR-101 적용·자동 완화 이력 패널
  * @citelens-reqs: FR-201, FR-202, FR-203
  * @citelens-doc: docs/code-map/modules/filterassist/CL-FLT-CMP-001.md
  * @citelens-depends-on: CL-FLT-HOK-001, CL-FLT-MDL-001, CL-PPR-MDL-001
  */
 import type { FormEvent } from 'react';
 import { useFilterAssist } from '@/features/filterassist/hooks/useFilterAssist';
-import type { PresetType } from '@/features/filterassist/model/filterAssistTypes';
-import type { DomainProfile } from '@/features/paper/model/paperTypes';
+import type { FilterPresetPreview, PresetType } from '@/features/filterassist/model/filterAssistTypes';
+import type { AppliedFilterPreset, DomainProfile, PaperSummary } from '@/features/paper/model/paperTypes';
 
 export interface FilterAssistPanelProps {
   readonly onSelectPaper: (paperId: number) => void;
+  readonly onApplyPreset?: (preset: AppliedFilterPreset) => void;
+  readonly onSelectPaperSummary?: (paper: PaperSummary, presetLabel: string) => void;
 }
 
 const PRESET_TITLE: Readonly<Record<PresetType, string>> = {
@@ -23,7 +25,37 @@ const PRESET_TITLE: Readonly<Record<PresetType, string>> = {
   PRACTICAL_IMPLEMENTATION: '실전 구현 (코드 공개 중심)',
 };
 
-export function FilterAssistPanel({ onSelectPaper }: FilterAssistPanelProps) {
+let presetApplyCounter = 1;
+
+function toAppliedPreset(
+  preset: FilterPresetPreview,
+  domainProfile: DomainProfile,
+  peerReviewedOnly: boolean
+): AppliedFilterPreset {
+  const c = preset.criteria;
+  presetApplyCounter += 1;
+  return {
+    applySeq: presetApplyCounter,
+    presetType: preset.presetType,
+    presetLabel: PRESET_TITLE[preset.presetType],
+    query: c.keywords.join(' '),
+    domainProfile: domainProfile === 'GENERAL' ? '' : domainProfile,
+    peerReviewedOnly,
+    venueTiers: c.venueTiers,
+    yearFrom: c.yearFrom,
+    yearTo: c.yearTo,
+    minCitations: c.minCitations > 0 ? c.minCitations : null,
+    categories: c.categories,
+    hasCodeOnly: c.hasCode === true,
+    sortBy: c.sortBy,
+  };
+}
+
+export function FilterAssistPanel({
+  onSelectPaper,
+  onApplyPreset,
+  onSelectPaperSummary,
+}: FilterAssistPanelProps) {
   const s = useFilterAssist();
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -74,7 +106,7 @@ export function FilterAssistPanel({ onSelectPaper }: FilterAssistPanelProps) {
               규칙 기반 폴백 모드(LLM 장애 격리 동작) · 프롬프트 {s.data.promptVersion}
             </div>
           )}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 12 }}>
             {s.data.presets.map((preset) => (
               <article key={preset.presetType} style={{ border: '1px solid #d8dee4', borderRadius: 6, padding: 10, display: 'grid', gap: 6 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4 }}>
@@ -100,12 +132,24 @@ export function FilterAssistPanel({ onSelectPaper }: FilterAssistPanelProps) {
                     연도 분포: {preset.yearlyDistribution.map((y) => `${y.year}(${y.count})`).join(' · ')}
                   </div>
                 )}
+                {onApplyPreset && (
+                  <button
+                    type="button"
+                    onClick={() => onApplyPreset(toAppliedPreset(preset, s.domainProfile, s.peerReviewedOnly))}
+                    style={{ padding: '4px 8px', fontSize: 12, cursor: 'pointer', background: '#0969da', color: '#fff', border: 'none', borderRadius: 4 }}
+                  >
+                    이 조건을 검색에 적용
+                  </button>
+                )}
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 4 }}>
                   {preset.samplePapers.map((paper) => (
                     <li key={paper.paperId}>
                       <button
                         type="button"
-                        onClick={() => onSelectPaper(paper.paperId)}
+                        onClick={() => {
+                          onSelectPaper(paper.paperId);
+                          onSelectPaperSummary?.(paper, PRESET_TITLE[preset.presetType]);
+                        }}
                         style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', cursor: 'pointer', fontSize: 12, color: '#0969da' }}
                       >
                         {paper.title} ({paper.publishedYear})

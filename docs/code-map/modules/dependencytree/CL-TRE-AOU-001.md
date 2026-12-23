@@ -32,7 +32,7 @@ pattern: JdbcRecursiveCteAdapter
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-AOU-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/adapter/out/persistence/JdbcCitationSubgraphAdapter.java`](../../../../backend/src/main/java/com/citelens/dependencytree/adapter/out/persistence/JdbcCitationSubgraphAdapter.java) (`156줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/adapter/out/persistence/JdbcCitationSubgraphAdapter.java`](../../../../backend/src/main/java/com/citelens/dependencytree/adapter/out/persistence/JdbcCitationSubgraphAdapter.java) (`188줄`, `java`)
 - **Bounded Context / Layer:** `dependencytree` / `adapter-out`
 - **요구사항:** `FR-301`, `FR-302`, `NFR-02`
 
@@ -43,6 +43,7 @@ pattern: JdbcRecursiveCteAdapter
 - [`CL-SHR-DOM-001`](../shared/CL-SHR-DOM-001.md) — 정규화 논문 식별자(양수 long) 불변 값 객체 (`shared/domain`, `code_import`)
 - [`CL-TRE-DOM-002`](CL-TRE-DOM-002.md) — DB 재귀 CTE 1차 추출 후보 인용 간선 불변 record (`dependencytree/domain`, `code_import`)
 - [`CL-TRE-DOM-003`](CL-TRE-DOM-003.md) — DB 재귀 CTE 후보 노드 메타데이터(동료심사 상태·FWCI 포함) 불변 record (`dependencytree/domain`, `code_import`)
+- [`CL-TRE-DOM-006`](CL-TRE-DOM-006.md) — 의존성 트리 탐색 방향(BACKWARD 선행 근거, FORWARD 후속 인용) 열거형 (`dependencytree/domain`, `code_import`)
 - [`CL-TRE-POU-001`](CL-TRE-POU-001.md) — WITH RECURSIVE ... CYCLE 기반 후보 서브그래프·공통 인용 조회 포트 (`dependencytree/port-out`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)

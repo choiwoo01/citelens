@@ -25,6 +25,10 @@ export interface PaperSearchParams {
   readonly excludeRetracted?: boolean;
   readonly documentTypes?: readonly DocumentType[];
   readonly venueTiers?: readonly VenueTier[];
+  readonly categories?: readonly string[];
+  readonly yearFrom?: number | null;
+  readonly yearTo?: number | null;
+  readonly minCitations?: number | null;
   readonly minFwci?: number;
   readonly hasCode?: boolean;
   readonly sortBy: PaperSortBy;
@@ -55,6 +59,18 @@ export function searchPapers(
   }
   if (params.venueTiers && params.venueTiers.length > 0) {
     qs.set('venueTiers', params.venueTiers.join(','));
+  }
+  if (params.categories && params.categories.length > 0) {
+    qs.set('categories', params.categories.join(','));
+  }
+  if (params.yearFrom !== undefined && params.yearFrom !== null) {
+    qs.set('yearFrom', String(params.yearFrom));
+  }
+  if (params.yearTo !== undefined && params.yearTo !== null) {
+    qs.set('yearTo', String(params.yearTo));
+  }
+  if (params.minCitations !== undefined && params.minCitations !== null && params.minCitations > 0) {
+    qs.set('minCitations', String(params.minCitations));
   }
   if (params.minFwci !== undefined) {
     qs.set('minFwci', String(params.minFwci));

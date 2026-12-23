@@ -6,12 +6,13 @@
  * @citelens-role: 의존성 트리 서브그래프 Redis JSON 캐시 어댑터(장애 시 Bypass)
  * @citelens-reqs: FR-301, NFR-02, NFR-05
  * @citelens-doc: docs/code-map/modules/dependencytree/CL-TRE-AOU-002.md
- * @citelens-depends-on: CL-TRE-DOM-004, CL-TRE-POU-002
+ * @citelens-depends-on: CL-TRE-DOM-004, CL-TRE-DOM-006, CL-TRE-POU-002
  */
 package com.citelens.dependencytree.adapter.out.cache;
 
 import com.citelens.dependencytree.application.port.out.DependencyTreeCachePort;
 import com.citelens.dependencytree.domain.DependencyTreeGraph;
+import com.citelens.dependencytree.domain.TreeDirection;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Duration;
 import java.util.Optional;
@@ -34,9 +35,9 @@ public class RedisDependencyTreeCacheAdapter implements DependencyTreeCachePort 
     }
 
     @Override
-    public Optional<DependencyTreeGraph> get(long seedPaperId, int hops, int maxNodes) {
+    public Optional<DependencyTreeGraph> get(long seedPaperId, int hops, int maxNodes, TreeDirection direction) {
         try {
-            String raw = redisTemplate.opsForValue().get(cacheKey(seedPaperId, hops, maxNodes));
+            String raw = redisTemplate.opsForValue().get(cacheKey(seedPaperId, hops, maxNodes, direction));
             if (raw == null || raw.isBlank()) {
                 return Optional.empty();
             }
@@ -48,16 +49,17 @@ public class RedisDependencyTreeCacheAdapter implements DependencyTreeCachePort 
     }
 
     @Override
-    public void put(long seedPaperId, int hops, int maxNodes, DependencyTreeGraph graph) {
+    public void put(long seedPaperId, int hops, int maxNodes, TreeDirection direction, DependencyTreeGraph graph) {
         try {
             String json = objectMapper.writeValueAsString(graph);
-            redisTemplate.opsForValue().set(cacheKey(seedPaperId, hops, maxNodes), json, CACHE_TTL);
+            redisTemplate.opsForValue().set(cacheKey(seedPaperId, hops, maxNodes, direction), json, CACHE_TTL);
         } catch (Exception ex) {
             log.warn("Dependency tree cache write bypassed for seed={}: {}", seedPaperId, ex.getClass().getSimpleName());
         }
     }
 
-    private String cacheKey(long seedPaperId, int hops, int maxNodes) {
-        return "citelens:tree:" + seedPaperId + ":" + hops + ":" + maxNodes;
+    private String cacheKey(long seedPaperId, int hops, int maxNodes, TreeDirection direction) {
+        TreeDirection dir = direction == null ? TreeDirection.BACKWARD : direction;
+        return "citelens:tree:v2:" + seedPaperId + ":" + dir.name() + ":" + hops + ":" + maxNodes;
     }
 }

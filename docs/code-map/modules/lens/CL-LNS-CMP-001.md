@@ -34,7 +34,7 @@ pattern: PresentationalComponent
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-CMP-001`
-- **소스 파일:** [`frontend/src/features/lens/components/PaperLensPanel.tsx`](../../../../frontend/src/features/lens/components/PaperLensPanel.tsx) (`130줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/lens/components/PaperLensPanel.tsx`](../../../../frontend/src/features/lens/components/PaperLensPanel.tsx) (`157줄`, `ts`)
 - **Bounded Context / Layer:** `lens` / `components`
 - **요구사항:** `FR-401`, `FR-402`, `FR-502`
 
@@ -43,7 +43,7 @@ pattern: PresentationalComponent
 - [`CL-LNS-MDL-001`](CL-LNS-MDL-001.md) — 저자 관점 5축, 원문 문장 근거 검증, 비동기 작업 상태 타입 정의 (`lens/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v1.1 통합 셸(메타 + 필터 추천 + 검색 + 의존성 트리 + 5축 관점) (`shared/components`)
+- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v2.0 통합 셸(메타 + 프리셋 적용 + 검색 + 트리 + 5축 관점 + 연구 노트) (`shared/components`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

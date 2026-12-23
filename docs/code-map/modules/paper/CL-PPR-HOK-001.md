@@ -34,16 +34,16 @@ pattern: DataHook
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-HOK-001`
-- **소스 파일:** [`frontend/src/features/paper/hooks/usePaperSearch.ts`](../../../../frontend/src/features/paper/hooks/usePaperSearch.ts) (`114줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/paper/hooks/usePaperSearch.ts`](../../../../frontend/src/features/paper/hooks/usePaperSearch.ts) (`200줄`, `ts`)
 - **Bounded Context / Layer:** `paper` / `hooks`
-- **요구사항:** `FR-101`
+- **요구사항:** `FR-101`, `FR-201`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-PPR-API-001`](CL-PPR-API-001.md) — 고급 필터·분야 프로파일·동료심사·Keyset 페이징 논문 검색 REST 클라이언트 (`paper/api`, `code_import`)
 - [`CL-PPR-MDL-001`](CL-PPR-MDL-001.md) — 논문 검색·요약 응답, 분야 프로파일, 동료심사 신뢰 등급 도메인 타입 정의 (`paper/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-PPR-CMP-001`](CL-PPR-CMP-001.md) — 분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지 목록 UI 패널 (`paper/components`)
+- [`CL-PPR-CMP-001`](CL-PPR-CMP-001.md) — 분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지·스크랩 목록 UI 패널 (`paper/components`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

@@ -34,7 +34,7 @@ pattern: ApiClient
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-API-001`
-- **소스 파일:** [`frontend/src/features/paper/api/paperApi.ts`](../../../../frontend/src/features/paper/api/paperApi.ts) (`74줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/paper/api/paperApi.ts`](../../../../frontend/src/features/paper/api/paperApi.ts) (`90줄`, `ts`)
 - **Bounded Context / Layer:** `paper` / `api`
 - **요구사항:** `FR-101`
 
@@ -43,7 +43,7 @@ pattern: ApiClient
 - [`CL-SHR-API-001`](../shared/CL-SHR-API-001.md) — RFC 7807 오류 파싱 포함 타입 안전 HTTP 클라이언트 및 시스템 메타 조회 (`shared/api`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-PPR-HOK-001`](CL-PPR-HOK-001.md) — 분야 프로파일·동료심사 기본 ON 필터 및 Keyset 추가 로드 상태 관리 훅 (`paper/hooks`)
+- [`CL-PPR-HOK-001`](CL-PPR-HOK-001.md) — 분야 프로파일·동료심사 기본 ON·프리셋 일괄 적용 및 Keyset 추가 로드 훅 (`paper/hooks`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - [`CL-PPR-AIN-002`](CL-PPR-AIN-002.md) — 공유 엔드포인트 `GET /api/v1/papers` (`paper/adapter-in`)

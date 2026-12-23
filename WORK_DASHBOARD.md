@@ -7,7 +7,7 @@
 ## 1. 프로젝트 스냅샷
 
 - **프로젝트:** CiteLens — 논문 의존성 트리 및 저자 관점 분석 플랫폼
-- **현재 마일스톤:** **`Stage D` (`v2.0`) 완료 + 수동 적재 + 로컬 UI 라이브 테스트 에러 5건 해결** (`170개` 컴포넌트, Backend **81/81** + `Vitest` **6 files / 13 tests**, `EXP-01`~`EXP-07` 전체 실측 완료)
+- **현재 마일스톤:** **`Stage D` (`v2.0`) 완료 + 수동 적재 + 프리셋 적용·연구 노트(복사/다운로드)·트리 가이드/양방향 탐색 고도화** (`179개` 컴포넌트, Backend **82/82** + `Vitest` **8 files / 16 tests**, 라이브 Gemini E2E 검증 완료)
 - **포트폴리오 포지셔닝:** 기존 졸업작품(`Capstone_AI_MoodSnapper` — WebSocket·파일 전송·Signed URL·스트리밍 ZIP)과 대비해 **대규모 복합 검색 · 인용 그래프 탐색 최적화 · LLM 비용/장애 제어 · 재현 가능한 쿼리/적재 튜닝**을 정량 증명
 - **목표 기술 스택:** `Java 21 + Spring Boot 3.3+`, `PostgreSQL 16` (`pg_trgm`/`tsvector`/`CYCLE`), `Redis 7`, `React 18 + TypeScript + React Flow`, `GROBID`, `Resilience4j`, `OpenTelemetry`, `Testcontainers`, `k6 + WireMock`
 - **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`)
@@ -21,10 +21,10 @@
 
 | 지표 | 현재 값 | 비고 |
 | --- | --- | --- |
-| 아키텍처 상태 | `활성 컴포넌트 170개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
-| 등록 컴포넌트 / Feature | `170` / `7` | 목표 Bounded Context 7개 |
-| 정방향·크로스스택 엣지 | `560` | DB 테이블 `6` · 엔드포인트 `8` |
-| 자동 매칭 테스트 파일 | `30` | `backend/src/test`, `frontend/src/**/*.test.*` |
+| 아키텍처 상태 | `활성 컴포넌트 179개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
+| 등록 컴포넌트 / Feature | `179` / `7` | 목표 Bounded Context 7개 |
+| 정방향·크로스스택 엣지 | `595` | DB 테이블 `6` · 엔드포인트 `8` |
+| 자동 매칭 테스트 파일 | `32` | `backend/src/test`, `frontend/src/**/*.test.*` |
 <!-- AUTO-DASHBOARD-METRICS:END -->
 
 ---
@@ -88,6 +88,19 @@
 ---
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
+
+### [2026-12-24 (17차)] 프리셋→검색 자동 적용 · 연구 노트(복사/다운로드) · 의존성 트리 가이드/인스펙터/양방향 탐색 · 라이브 Gemini E2E 실측
+- **무엇을 왜 했는가:** 사용자 요청 3가지(`FR-201` 프리셋 조건을 `FR-101` 검색창에 그대로 적용, 열람/스크랩 필터 맥락 기록 및 복사/다운로드, `FR-301`/`302` 직관 가이드·노드 인스펙터·이전/이후 이동)를 구현하고, 크레딧 충전이 끝난 라이브 Gemini API 환경에서 `http://localhost:5173` 프록시 E2E 성능을 실측 기록함.
+- **적용한 OOP 패턴·설계 선택:** 추가 DDL 없이 기존 `idx_citation_edges_reverse_covering` 인덱스로 `TreeDirection`(`BACKWARD`/`FORWARD`) 양방향 CTE 탐색을 확장(`v2` Redis 캐시 키 분리). `PaperSearchFilters` 분리로 220줄 상한 준수, `ResearchNotebook`은 `localStorage` + 순수 불변 모델/포맷터(Markdown·BibTeX·CSV BOM·JSON)로 모듈화. 트리 단일 클릭(인스펙터 포커스)과 더블클릭/버튼(중심 전환 + 히스토리 스택)을 분리.
+- **변경 파일 및 코드 문서 링크:** 신규 `CL-TRE-DOM-006`, `CL-TRE-HOK-002`, `CL-TRE-CMP-002`, `CL-TRE-CMP-003`, `CL-PPR-CMP-002`, `CL-SHR-MDL-002`, `CL-SHR-MDL-003`, `CL-SHR-HOK-002`, `CL-SHR-CMP-002` 및 연관 컴포넌트·`openapi.yaml` 갱신 · [벤치마크 리포트](docs/benchmarks/2026-12-24-02-live-ui-browser-and-perf-report.md) · [개발 일지 05](docs/devlog/2026-12-24-05-preset-apply-notebook-export-and-tree-ux.md)
+- **연관 모듈 영향 범위:** `dependencytree`(양방향 CTE·캐시 키·가이드·인스펙터·히스토리), `paper`·`filterassist`(프리셋→검색 적용), `lens`(관점 노트 병합·복사), `shared`(연구 노트 영속·내보내기·`App.tsx`).
+- **검증 결과:**
+  - 거버넌스·인덱스: `validate_code_rules.py --strict` · `--check` (**`179/179`**, 드리프트 `0건`)
+  - Frontend: `typecheck` · `lint` · `vitest` **`8 files / 16 tests` (`1.19s`)** · `vite build` (`434.00 kB / gzip 141.81 kB`)
+  - Backend: `clean bootJar test --no-daemon` **`82/82 통과`** (`32s`, `ArchUnit` `10/10`), `BACKWARD` CTE **`0.071 ms` (`shared hit=40`)**, `FORWARD` CTE **`0.118 ms` (`shared hit=50`)**
+  - 라이브 Gemini E2E (`http://localhost:5173`): `FilterAssist` Cold `2,405.59 ms` → Warm **`21.57 ms`** (**111.5×**, `degraded=false`), 프리셋 검색 **`7.34 ms`**, `TREE-FORWARD` Cold `5.34 ms` → Warm **`3.27 ms`**, `Lens` **`4,142.12 ms`** (`DONE`, `1,873`/`943` 토큰, **5축 전원 검증 `omitted=[]`**)
+  - 브라우저 서브에이전트: WSL2 Chrome `DevToolsActivePort` 부재로 `BLOCKED` (리포트에 사유·활성화 방법 명시)
+- **사용자 확인 포인트 및 다음 작업:** `http://localhost:5173`에서 프리셋 적용, 연구 노트 복사/다운로드, 트리 인스펙터·이전/이후·후속 인용 전환, 5축 관점 결과를 직접 확인 가능. 캡처가 필요하면 Chrome `chrome://inspect/#remote-debugging` 활성화 후 재요청.
 
 ### [2026-12-24 (16차)] 로컬 UI 라이브 테스트 에러 5건 분석·해결 (React Flow `#004` · Lens `404` UX · Gemini `402` 원인 진단/전파 · OTLP 스팸/기동 크래시 · DBLP HTML 내성)
 - **무엇을 왜 했는가:** 실제 AI 논문 10편 적재 후 `http://localhost:5173` UI 테스트 중 발생한 콘솔 오류(`lens 404`, `lens/jobs 502`, React Flow `#004`)와 라이브 로그 결함(Spring Boot 3.3.6 OTLP `endpoint: ""` 크래시·`Connection refused` 스팸, DBLP `text/html` `UnknownContentTypeException`) 5건을 일괄 분석·수정·재검증함.

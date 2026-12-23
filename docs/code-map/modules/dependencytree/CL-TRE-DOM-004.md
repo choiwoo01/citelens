@@ -32,7 +32,7 @@ pattern: DomainAggregate
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-DOM-004`
-- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/domain/DependencyTreeGraph.java`](../../../../backend/src/main/java/com/citelens/dependencytree/domain/DependencyTreeGraph.java) (`73줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/domain/DependencyTreeGraph.java`](../../../../backend/src/main/java/com/citelens/dependencytree/domain/DependencyTreeGraph.java) (`78줄`, `java`)
 - **Bounded Context / Layer:** `dependencytree` / `domain`
 - **요구사항:** `FR-301`, `FR-302`, `NFR-02`
 
@@ -41,6 +41,7 @@ pattern: DomainAggregate
 - [`CL-PPR-DOM-013`](../paper/CL-PPR-DOM-013.md) — 학술 문서 유형(연구 논문, 메인 학회, 서베이, 워크숍, 프리프린트, 노이즈) 열거형 (`paper/domain`, `code_import`)
 - [`CL-PPR-DOM-014`](../paper/CL-PPR-DOM-014.md) — 동료심사 및 사후 철회 신뢰성 등급 상태 열거형 (`paper/domain`, `code_import`)
 - [`CL-TRE-DOM-001`](CL-TRE-DOM-001.md) — 의존성 트리 간선 역할(PRIMARY 트리 골격, CROSS_LINK 보조 교차) 열거형 (`dependencytree/domain`, `declared`)
+- [`CL-TRE-DOM-006`](CL-TRE-DOM-006.md) — 의존성 트리 탐색 방향(BACKWARD 선행 근거, FORWARD 후속 인용) 열거형 (`dependencytree/domain`, `declared`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-TRE-AIN-001`](CL-TRE-AIN-001.md) — DependencyTreeResponse OpenAPI 1:1 매핑 응답 DTO 및 명시적 Mapper (`dependencytree/adapter-in`)

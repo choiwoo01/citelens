@@ -6,7 +6,7 @@
  * @citelens-role: 선행 의존성 트리 DAG 결과(조상 철회·우려·프리프린트 집계 포함) 불변 record
  * @citelens-reqs: FR-301, FR-302, NFR-02
  * @citelens-doc: docs/code-map/modules/dependencytree/CL-TRE-DOM-004.md
- * @citelens-depends-on: CL-PPR-DOM-004, CL-PPR-DOM-013, CL-PPR-DOM-014, CL-TRE-DOM-001
+ * @citelens-depends-on: CL-PPR-DOM-004, CL-PPR-DOM-013, CL-PPR-DOM-014, CL-TRE-DOM-001, CL-TRE-DOM-006
  */
 package com.citelens.dependencytree.domain;
 
@@ -31,7 +31,7 @@ public record DependencyTreeGraph(
         TreeMeta updated = new TreeMeta(
                 meta.requestedHops(), meta.maxNodes(), meta.totalNodes(), meta.cycleRemovedCount(),
                 meta.retractedAncestorCount(), meta.concernAncestorCount(), meta.preprintAncestorCount(),
-                meta.partialGraph(), hit
+                meta.partialGraph(), hit, meta.direction()
         );
         return new DependencyTreeGraph(seedPaperId, updated, nodes, edges);
     }
@@ -45,8 +45,13 @@ public record DependencyTreeGraph(
             int concernAncestorCount,
             int preprintAncestorCount,
             boolean partialGraph,
-            boolean cacheHit
-    ) {}
+            boolean cacheHit,
+            TreeDirection direction
+    ) {
+        public TreeMeta {
+            direction = direction == null ? TreeDirection.BACKWARD : direction;
+        }
+    }
 
     public record TreeNode(
             long paperId,

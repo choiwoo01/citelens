@@ -32,12 +32,13 @@ pattern: CachePort
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-POU-002`
-- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/application/port/out/DependencyTreeCachePort.java`](../../../../backend/src/main/java/com/citelens/dependencytree/application/port/out/DependencyTreeCachePort.java) (`20줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/application/port/out/DependencyTreeCachePort.java`](../../../../backend/src/main/java/com/citelens/dependencytree/application/port/out/DependencyTreeCachePort.java) (`21줄`, `java`)
 - **Bounded Context / Layer:** `dependencytree` / `port-out`
 - **요구사항:** `FR-301`, `NFR-02`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-TRE-DOM-004`](CL-TRE-DOM-004.md) — 선행 의존성 트리 DAG 결과(조상 철회·우려·프리프린트 집계 포함) 불변 record (`dependencytree/domain`, `code_import`)
+- [`CL-TRE-DOM-006`](CL-TRE-DOM-006.md) — 의존성 트리 탐색 방향(BACKWARD 선행 근거, FORWARD 후속 인용) 열거형 (`dependencytree/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-TRE-AOU-002`](CL-TRE-AOU-002.md) — 의존성 트리 서브그래프 Redis JSON 캐시 어댑터(장애 시 Bypass) (`dependencytree/adapter-out`)

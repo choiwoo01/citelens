@@ -6,7 +6,7 @@
  * @citelens-role: PostgreSQL 16 WITH RECURSIVE ... CYCLE + LATERAL + 역방향 커버링 인덱스 조회 어댑터
  * @citelens-reqs: FR-301, FR-302, NFR-02
  * @citelens-doc: docs/code-map/modules/dependencytree/CL-TRE-AOU-001.md
- * @citelens-depends-on: CL-PPR-DOM-004, CL-PPR-DOM-013, CL-PPR-DOM-014, CL-SHR-DOM-001, CL-TRE-DOM-002, CL-TRE-DOM-003, CL-TRE-POU-001
+ * @citelens-depends-on: CL-PPR-DOM-004, CL-PPR-DOM-013, CL-PPR-DOM-014, CL-SHR-DOM-001, CL-TRE-DOM-002, CL-TRE-DOM-003, CL-TRE-DOM-006, CL-TRE-POU-001
  * @citelens-db-tables: papers, citation_edges
  */
 package com.citelens.dependencytree.adapter.out.persistence;
@@ -14,6 +14,7 @@ package com.citelens.dependencytree.adapter.out.persistence;
 import com.citelens.dependencytree.application.port.out.CitationSubgraphQueryPort;
 import com.citelens.dependencytree.domain.CandidateEdge;
 import com.citelens.dependencytree.domain.CandidateNode;
+import com.citelens.dependencytree.domain.TreeDirection;
 import com.citelens.paper.domain.DocumentType;
 import com.citelens.paper.domain.ReviewStatus;
 import com.citelens.paper.domain.VenueTier;
@@ -60,6 +61,33 @@ public class JdbcCitationSubgraphAdapter implements CitationSubgraphQueryPort {
             WHERE NOT is_cycle
             """;
 
+    private static final String FORWARD_RECURSIVE_SQL = """
+            WITH RECURSIVE tree(citing_paper_id, cited_paper_id, depth, is_influential, intent_type, base_edge_score) AS (
+                SELECT e.citing_paper_id, e.cited_paper_id, 1 AS depth, e.is_influential, e.intent_type, e.base_edge_score
+                FROM LATERAL (
+                    SELECT citing_paper_id, cited_paper_id, is_influential, intent_type, base_edge_score
+                    FROM citation_edges
+                    WHERE cited_paper_id = ?
+                    ORDER BY base_edge_score DESC, citing_paper_id ASC
+                    LIMIT 25
+                ) e
+                UNION ALL
+                SELECT next_e.citing_paper_id, next_e.cited_paper_id, t.depth + 1, next_e.is_influential, next_e.intent_type, next_e.base_edge_score
+                FROM tree t
+                CROSS JOIN LATERAL (
+                    SELECT citing_paper_id, cited_paper_id, is_influential, intent_type, base_edge_score
+                    FROM citation_edges
+                    WHERE cited_paper_id = t.citing_paper_id
+                    ORDER BY base_edge_score DESC, citing_paper_id ASC
+                    LIMIT CASE WHEN t.depth = 1 THEN 6 ELSE 3 END
+                ) next_e
+                WHERE t.depth < ?
+            ) CYCLE citing_paper_id SET is_cycle USING path
+            SELECT citing_paper_id, cited_paper_id, depth, is_influential, intent_type, base_edge_score
+            FROM tree
+            WHERE NOT is_cycle
+            """;
+
     private static final String FETCH_NODES_SQL = """
             SELECT id, title, published_date, published_year, venue_tier,
                    review_status, document_type, fwci, has_code, influential_citation_count
@@ -81,10 +109,12 @@ public class JdbcCitationSubgraphAdapter implements CitationSubgraphQueryPort {
     }
 
     @Override
-    public Optional<CandidateSubgraph> fetchCandidateSubgraph(PaperId seedPaperId, int hops) {
+    public Optional<CandidateSubgraph> fetchCandidateSubgraph(PaperId seedPaperId, int hops, TreeDirection direction) {
+        TreeDirection dir = direction == null ? TreeDirection.BACKWARD : direction;
+        boolean forward = dir == TreeDirection.FORWARD;
         long seedId = seedPaperId.value();
         List<CandidateEdge> edges = jdbcTemplate.query(
-                RECURSIVE_SUBGRAPH_SQL,
+                forward ? FORWARD_RECURSIVE_SQL : RECURSIVE_SUBGRAPH_SQL,
                 (rs, rn) -> new CandidateEdge(
                         rs.getLong("citing_paper_id"), rs.getLong("cited_paper_id"),
                         rs.getInt("depth"), rs.getBoolean("is_influential"),
@@ -97,9 +127,11 @@ public class JdbcCitationSubgraphAdapter implements CitationSubgraphQueryPort {
         minDepth.put(seedId, 0);
         Set<Long> hop1Ids = new HashSet<>();
         for (CandidateEdge e : edges) {
-            minDepth.merge(e.citedPaperId(), e.depth(), Math::min);
-            if (e.depth() == 1 && e.citingPaperId() == seedId) {
-                hop1Ids.add(e.citedPaperId());
+            long child = forward ? e.citingPaperId() : e.citedPaperId();
+            long parent = forward ? e.citedPaperId() : e.citingPaperId();
+            minDepth.merge(child, e.depth(), Math::min);
+            if (e.depth() == 1 && parent == seedId) {
+                hop1Ids.add(child);
             }
         }
         Map<Long, CandidateNode> nodes = loadNodes(minDepth);
@@ -107,7 +139,7 @@ public class JdbcCitationSubgraphAdapter implements CitationSubgraphQueryPort {
         if (seed == null) {
             return Optional.empty();
         }
-        Map<Long, Integer> coCitations = hop1Ids.isEmpty()
+        Map<Long, Integer> coCitations = (forward || hop1Ids.isEmpty())
                 ? Map.of()
                 : loadCoCitations(nodes.keySet(), hop1Ids);
         return Optional.of(new CandidateSubgraph(seed, nodes, edges, coCitations));

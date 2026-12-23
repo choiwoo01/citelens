@@ -33,16 +33,22 @@ pattern: PresentationalComponent
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-SHR-CMP-001`
-- **소스 파일:** [`frontend/src/App.tsx`](../../../../frontend/src/App.tsx) (`59줄`, `ts`)
+- **소스 파일:** [`frontend/src/App.tsx`](../../../../frontend/src/App.tsx) (`159줄`, `ts`)
 - **Bounded Context / Layer:** `shared` / `components`
 - **요구사항:** `FR-101`, `FR-201`, `FR-301`, `FR-401`, `NFR-06`
 
 ### 정방향 의존 문서 (`depends_on`)
-- [`CL-FLT-CMP-001`](../filterassist/CL-FLT-CMP-001.md) — 자연어 입력 3종 필터 프리셋 추천·Dry-Run·제외 통계·자동 완화 이력 패널 (`filterassist/components`, `code_import`)
+- [`CL-FLT-CMP-001`](../filterassist/CL-FLT-CMP-001.md) — 자연어 입력 3종 필터 프리셋 추천·Dry-Run·FR-101 적용·자동 완화 이력 패널 (`filterassist/components`, `code_import`)
 - [`CL-LNS-CMP-001`](../lens/CL-LNS-CMP-001.md) — 5축 저자 관점 카드·비동기 작업 상태·원문 문장 근거 검증/누락 배지 패널 (`lens/components`, `code_import`)
-- [`CL-PPR-CMP-001`](../paper/CL-PPR-CMP-001.md) — 분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지 목록 UI 패널 (`paper/components`, `code_import`)
+- [`CL-LNS-MDL-001`](../lens/CL-LNS-MDL-001.md) — 저자 관점 5축, 원문 문장 근거 검증, 비동기 작업 상태 타입 정의 (`lens/model`, `code_import`)
+- [`CL-PPR-CMP-001`](../paper/CL-PPR-CMP-001.md) — 분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지·스크랩 목록 UI 패널 (`paper/components`, `code_import`)
+- [`CL-PPR-MDL-001`](../paper/CL-PPR-MDL-001.md) — 논문 검색·요약 응답, 분야 프로파일, 동료심사 신뢰 등급 도메인 타입 정의 (`paper/model`, `code_import`)
+- [`CL-SHR-CMP-002`](CL-SHR-CMP-002.md) — 열람/스크랩 연구 노트 패널(필터 맥락·메모·Markdown/BibTeX 복사·MD/CSV/JSON 다운로드) (`shared/components`, `code_import`)
 - [`CL-SHR-HOK-001`](CL-SHR-HOK-001.md) — 시스템 메타 정보 조회 상태(loading/data/error) 관리 React 훅 (`shared/hooks`, `code_import`)
-- [`CL-TRE-CMP-001`](../dependencytree/CL-TRE-CMP-001.md) — React Flow DAG·철회/우려 전파 경고 배너·추천 읽기 순서 패널 (`dependencytree/components`, `code_import`)
+- [`CL-SHR-HOK-002`](CL-SHR-HOK-002.md) — localStorage 기반 열람 기록·스크랩·메모·관점/트리 자동 병합 상태 관리 훅 (`shared/hooks`, `code_import`)
+- [`CL-SHR-MDL-003`](CL-SHR-MDL-003.md) — 연구 노트 Markdown·BibTeX·CSV(UTF-8 BOM)·JSON 순수 직렬화 내보내기 유틸 (`shared/model`, `code_import`)
+- [`CL-TRE-CMP-001`](../dependencytree/CL-TRE-CMP-001.md) — React Flow DAG·가이드·노드 인스펙터·이전/다음 히스토리·선행/후속 전환 패널 (`dependencytree/components`, `code_import`)
+- [`CL-TRE-MDL-001`](../dependencytree/CL-TRE-MDL-001.md) — 선행 의존성 트리 DAG 노드·간선·오염 경고 메타 타입 정의 (`dependencytree/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-SHR-CFG-004`](CL-SHR-CFG-004.md) — React 18 애플리케이션 루트 마운트 진입점 (`shared/config`)

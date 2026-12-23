@@ -8,8 +8,9 @@
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-CMP-001.md
  * @citelens-depends-on: CL-LNS-HOK-001, CL-LNS-MDL-001
  */
+import { useEffect } from 'react';
 import { usePaperLens } from '@/features/lens/hooks/usePaperLens';
-import type { LensAxisEntry } from '@/features/lens/model/lensTypes';
+import type { LensAxisEntry, PaperLensResponse } from '@/features/lens/model/lensTypes';
 
 const AXIS_LABELS: Readonly<Record<string, string>> = {
   FRAMING: '1. 문제 재정의 (FRAMING)',
@@ -35,9 +36,19 @@ function renderAxisBody(entry: LensAxisEntry): string {
 
 export interface PaperLensPanelProps {
   readonly paperId: number | null;
+  readonly onLensLoaded?: (lens: PaperLensResponse) => void;
+  readonly isBookmarked?: boolean;
+  readonly onToggleBookmark?: () => void;
+  readonly onCopyMarkdown?: () => void;
 }
 
-export function PaperLensPanel({ paperId }: PaperLensPanelProps) {
+export function PaperLensPanel({
+  paperId,
+  onLensLoaded,
+  isBookmarked,
+  onToggleBookmark,
+  onCopyMarkdown,
+}: PaperLensPanelProps) {
   const {
     lens,
     job,
@@ -48,6 +59,12 @@ export function PaperLensPanel({ paperId }: PaperLensPanelProps) {
     runAbstractAnalysis,
     runFullTextAnalysis,
   } = usePaperLens(paperId);
+
+  useEffect(() => {
+    if (lens && onLensLoaded) {
+      onLensLoaded(lens);
+    }
+  }, [lens, onLensLoaded]);
 
   return (
     <section style={{ border: '1px solid #d0d7de', borderRadius: 8, padding: '1rem' }}>
@@ -62,6 +79,16 @@ export function PaperLensPanel({ paperId }: PaperLensPanelProps) {
             <button type="button" onClick={() => void runAbstractAnalysis()} disabled={analyzing}>
               초록 빠른 분석
             </button>
+            {onToggleBookmark && (
+              <button type="button" onClick={onToggleBookmark}>
+                {isBookmarked ? '★ 스크랩 해제' : '☆ 스크랩'}
+              </button>
+            )}
+            {lens && onCopyMarkdown && (
+              <button type="button" onClick={onCopyMarkdown}>
+                관점 MD 복사
+              </button>
+            )}
             {job && (
               <span style={{ fontSize: 11, padding: '2px 8px', borderRadius: 12, background: '#fff8c5' }}>
                 작업 {job.status} (retry {job.retryCount})

@@ -3,16 +3,84 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DependencyTreePanel } from '@/features/dependencytree/components/DependencyTreePanel';
 
 vi.mock('@xyflow/react', () => ({
-  ReactFlow: ({ nodes }: { nodes: Array<{ id: string; data: { label: string } }> }) => (
+  MarkerType: { ArrowClosed: 'arrowclosed' },
+  ReactFlow: ({
+    nodes,
+    onNodeClick,
+  }: {
+    nodes: Array<{ id: string; data: { label: string } }>;
+    onNodeClick?: (_e: unknown, node: { id: string }) => void;
+  }) => (
     <div data-testid="mock-react-flow">
       {nodes.map((n) => (
-        <span key={n.id}>{n.data.label}</span>
+        <button key={n.id} type="button" onClick={() => onNodeClick?.({}, { id: n.id })}>
+          {n.data.label}
+        </button>
       ))}
     </div>
   ),
   Background: () => null,
   Controls: () => null,
 }));
+
+function buildTreeResponse(seedPaperId: number, direction: 'BACKWARD' | 'FORWARD' = 'BACKWARD') {
+  return new Response(
+    JSON.stringify({
+      seedPaperId,
+      meta: {
+        requestedHops: 3,
+        maxNodes: 30,
+        totalNodes: 2,
+        cycleRemovedCount: 1,
+        retractedAncestorCount: 1,
+        concernAncestorCount: 1,
+        preprintAncestorCount: 1,
+        partialGraph: false,
+        cacheHit: true,
+        direction,
+      },
+      nodes: [
+        {
+          paperId: 1,
+          title: 'Seed Paper',
+          publishedYear: 2025,
+          venueTier: 'TOP_CONF',
+          reviewStatus: 'VERIFIED_HIGH',
+          documentType: 'CONFERENCE_MAIN',
+          fwci: 4.5,
+          depth: seedPaperId === 1 ? 0 : 1,
+          readingOrderRank: 2,
+          hasCode: true,
+          influentialCitations: 50,
+        },
+        {
+          paperId: 2,
+          title: 'Retracted Foundation',
+          publishedYear: 2020,
+          venueTier: 'TOP_JOURNAL',
+          reviewStatus: 'RETRACTED',
+          documentType: 'RESEARCH_ARTICLE',
+          fwci: 1.2,
+          depth: seedPaperId === 2 ? 0 : 1,
+          readingOrderRank: 1,
+          hasCode: false,
+          influentialCitations: 20,
+        },
+      ],
+      edges: [
+        {
+          citingPaperId: 1,
+          citedPaperId: 2,
+          edgeRole: 'PRIMARY',
+          weight: 0.9,
+          dependencyReason: 'METHODOLOGY',
+          isInfluential: true,
+        },
+      ],
+    }),
+    { status: 200, headers: { 'Content-Type': 'application/json' } }
+  );
+}
 
 describe('DependencyTreePanel', () => {
   afterEach(() => {
@@ -27,77 +95,51 @@ describe('DependencyTreePanel', () => {
     expect(screen.getByText(/논문을 선택하면 선행 의존성 트리를 탐색합니다/)).toBeTruthy();
   });
 
-  it('renders integrity warning banners, DAG nodes, and reading order selection', async () => {
+  it('renders guide, inspector on focus, pivot history, reading steps, and FORWARD toggle', async () => {
     const onSelect = vi.fn();
-    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
-      new Response(
-        JSON.stringify({
-          seedPaperId: 1,
-          meta: {
-            requestedHops: 3,
-            maxNodes: 30,
-            totalNodes: 2,
-            cycleRemovedCount: 1,
-            retractedAncestorCount: 1,
-            concernAncestorCount: 1,
-            preprintAncestorCount: 1,
-            partialGraph: false,
-            cacheHit: true,
-          },
-          nodes: [
-            {
-              paperId: 1,
-              title: 'Seed Paper',
-              publishedYear: 2025,
-              venueTier: 'TOP_CONF',
-              reviewStatus: 'VERIFIED_HIGH',
-              documentType: 'CONFERENCE_MAIN',
-              fwci: 4.5,
-              depth: 0,
-              readingOrderRank: 2,
-              hasCode: true,
-              influentialCitations: 50,
-            },
-            {
-              paperId: 2,
-              title: 'Retracted Foundation',
-              publishedYear: 2020,
-              venueTier: 'TOP_JOURNAL',
-              reviewStatus: 'RETRACTED',
-              documentType: 'RESEARCH_ARTICLE',
-              fwci: 1.2,
-              depth: 1,
-              readingOrderRank: 1,
-              hasCode: false,
-              influentialCitations: 20,
-            },
-          ],
-          edges: [
-            {
-              citingPaperId: 1,
-              citedPaperId: 2,
-              edgeRole: 'PRIMARY',
-              weight: 0.9,
-              dependencyReason: 'METHODOLOGY',
-              isInfluential: true,
-            },
-          ],
-        }),
-        { status: 200, headers: { 'Content-Type': 'application/json' } }
-      )
-    );
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(buildTreeResponse(1, 'BACKWARD'))
+      .mockResolvedValueOnce(buildTreeResponse(1, 'FORWARD'))
+      .mockResolvedValueOnce(buildTreeResponse(2, 'FORWARD'));
 
-    render(<DependencyTreePanel paperId={1} onSelectPaper={onSelect} />);
+    const { rerender } = render(<DependencyTreePanel paperId={1} onSelectPaper={onSelect} />);
 
     await waitFor(() => {
+      expect(screen.getByText(/선행 근거 모드:/)).toBeTruthy();
       expect(screen.getByText(/근거 논문 중 철회된 논문 1편 감지/)).toBeTruthy();
       expect(screen.getByText(/근거 논문 중 우려 표명\(EoC\) 논문 1편 감지/)).toBeTruthy();
       expect(screen.getByText(/근거 경로에 미심사 프리프린트 1편 포함/)).toBeTruthy();
       expect(screen.getByText('Redis 캐시 HIT')).toBeTruthy();
-      expect(screen.getByTestId('mock-react-flow')).toBeTruthy();
     });
 
+    // Click reading order item -> focuses inspector WITHOUT calling onSelectPaper yet
     fireEvent.click(screen.getByRole('button', { name: 'Retracted Foundation' }));
+    expect(onSelect).not.toHaveBeenCalled();
+    expect(screen.getByLabelText('선택 노드 상세 인스펙터').textContent).toContain('Retracted Foundation');
+
+    // Reading order next step moves focus back to Seed Paper
+    fireEvent.click(screen.getByRole('button', { name: '▶ 다음 단계' }));
+    expect(screen.getByLabelText('선택 노드 상세 인스펙터').textContent).toContain('Seed Paper');
+
+    // Toggle FORWARD mode sends direction=FORWARD
+    fireEvent.click(screen.getByRole('button', { name: '▶ 후속 인용 (이후 연구)' }));
+    await waitFor(() => {
+      expect(screen.getByText(/후속 인용 모드:/)).toBeTruthy();
+    });
+    expect(String(fetchSpy.mock.calls[1]?.[0] ?? '')).toContain('direction=FORWARD');
+
+    // Focus Retracted Foundation and click Pivot -> updates parent & history
+    fireEvent.click(screen.getByRole('button', { name: 'Retracted Foundation' }));
+    fireEvent.click(screen.getByRole('button', { name: '이 논문 중심으로 트리 탐색' }));
     expect(onSelect).toHaveBeenCalledWith(2);
+
+    rerender(<DependencyTreePanel paperId={2} onSelectPaper={onSelect} />);
+    await waitFor(() => {
+      const backBtn = screen.getByRole('button', { name: '◀ 이전' }) as HTMLButtonElement;
+      expect(backBtn.disabled).toBe(false);
+    });
+    fireEvent.click(screen.getByRole('button', { name: '◀ 이전' }));
+    expect(onSelect).toHaveBeenLastCalledWith(1);
   });
 });

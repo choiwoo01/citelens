@@ -10,6 +10,7 @@ describe('FilterAssistPanel', () => {
 
   it('does not auto-fetch on mount and renders 3 presets, degraded banner, and relaxation badge', async () => {
     const onSelect = vi.fn();
+    const onApplyPreset = vi.fn();
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
       new Response(
         JSON.stringify({
@@ -118,7 +119,7 @@ describe('FilterAssistPanel', () => {
       )
     );
 
-    render(<FilterAssistPanel onSelectPaper={onSelect} />);
+    render(<FilterAssistPanel onSelectPaper={onSelect} onApplyPreset={onApplyPreset} />);
     expect(fetchSpy).toHaveBeenCalledTimes(0);
 
     fireEvent.change(screen.getByLabelText('연구 질문 입력'), { target: { value: 'RAG 검색 정확도' } });
@@ -133,6 +134,21 @@ describe('FilterAssistPanel', () => {
       expect(screen.getByText('철회 제외 3')).toBeTruthy();
       expect(screen.getByText(/자동 완화 1회 \(범위 확장\)/)).toBeTruthy();
     });
+
+    const applyButtons = screen.getAllByRole('button', { name: '이 조건을 검색에 적용' });
+    expect(applyButtons).toHaveLength(3);
+    fireEvent.click(applyButtons[0]!);
+    expect(onApplyPreset).toHaveBeenCalledWith(
+      expect.objectContaining({
+        presetType: 'FOUNDATIONAL_LINEAGE',
+        query: 'retrieval',
+        venueTiers: ['TOP_CONF', 'TOP_JOURNAL'],
+        minCitations: 20,
+        categories: ['cs.IR'],
+        peerReviewedOnly: true,
+        sortBy: 'CITATION_COUNT',
+      })
+    );
 
     fireEvent.click(screen.getByRole('button', { name: /Dense Passage Retrieval/ }));
     expect(onSelect).toHaveBeenCalledWith(77);
