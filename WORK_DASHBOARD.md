@@ -7,7 +7,7 @@
 ## 1. 프로젝트 스냅샷
 
 - **프로젝트:** CiteLens — 논문 의존성 트리 및 저자 관점 분석 플랫폼
-- **현재 마일스톤:** **`Stage C` (`v1.2`) 완료 + 클라우드 패키징 전 외부 API 11종 전수 조사·`S2_API_KEY` 연동·`User-Agent` 표준화 완료** (`157개` 컴포넌트, Backend **70/70** + `Vitest` **6 files / 11 tests**, `.env.example` 누락 `0건`)
+- **현재 마일스톤:** **`Stage D` (`v2.0`) 완료 — 전체 7/7 실험(`EXP-01`~`EXP-07`, `EXP-01B` 포함) 실측 완료 · `pgvector` Partial HNSW + RRF · `k6` 동시성/콜드스타트 · Cloud Run 패키징 · 최종 Zero-Trust 감사 통과** (`166개` 컴포넌트, Backend **75/75** + `Vitest` **6 files / 12 tests**)
 - **포트폴리오 포지셔닝:** 기존 졸업작품(`Capstone_AI_MoodSnapper` — WebSocket·파일 전송·Signed URL·스트리밍 ZIP)과 대비해 **대규모 복합 검색 · 인용 그래프 탐색 최적화 · LLM 비용/장애 제어 · 재현 가능한 쿼리/적재 튜닝**을 정량 증명
 - **목표 기술 스택:** `Java 21 + Spring Boot 3.3+`, `PostgreSQL 16` (`pg_trgm`/`tsvector`/`CYCLE`), `Redis 7`, `React 18 + TypeScript + React Flow`, `GROBID`, `Resilience4j`, `OpenTelemetry`, `Testcontainers`, `k6 + WireMock`
 - **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`)
@@ -54,7 +54,7 @@
 
 ---
 
-## 4. 포트폴리오 6대 정량 실험 현황판 (`EXP-01` ~ `EXP-06`)
+## 4. 포트폴리오 7대 정량 실험 현황판 (`EXP-01` ~ `EXP-07`, `EXP-01B` 포함 전체 완료)
 
 상세 규약 및 재현 패키지 구조: [EXPERIMENTS_MATRIX.md](docs/benchmarks/EXPERIMENTS_MATRIX.md)
 
@@ -64,14 +64,14 @@
 | `EXP-01B` | 동료심사 Partial Index | 전체 인덱스 → `WHERE review_status IN ('VERIFIED_HIGH','PEER_REVIEWED')` | `Stage A` | **실측 완료** (FTS `-53.6%`, B-Tree `-50.0%`, `shared hit 556→253`) |
 | `EXP-02` | 필터 프리셋 Dry-Run | 매 요청 정밀 `COUNT(*)` → Filter AST + 해시 캐시 + `statement_timeout` + 상한/근사 집계 | `v1.1` | **실측 완료** (`5.133→0.801ms`, GIN `0.567ms`, Redis `4.310ms`) |
 | `EXP-03` | 인용 의존성 트리 | 앱 재귀 N+1 → `WITH RECURSIVE ... CYCLE` + `LATERAL` + 양방향 커버링 인덱스 + Redis | `v1.1` | **실측 완료** (`124→1`쿼리, `17.56→1.03ms`, `hit=40`, `10.68KB`) |
-| `EXP-04` | 동시성·콜드스타트 | 기본 설정 → HikariCP · Cloud Run 동시성 튜닝 (`k6` Ramp-up/Spike) | `v2.0` | 설계 완료 |
+| `EXP-04` | 동시성·콜드스타트 | 기본 설정 → HikariCP · Cloud Run 동시성 튜닝 (`k6` Ramp-up/Spike) | `v2.0` | **`v2.0` 실측 완료** (`p95 10.15→5.20ms`, Hikari 대기 `41.20→17.37ms`, 콜드스타트 `5.392s`) |
 | `EXP-05` | AI 추천·저자 관점 | 동기 LLM 직결 → 질문 캐시 + JSON Schema + 폴백 + Outbox 배치 (`prompt_version`) | `v1.0`→`v1.2` | **실측 완료** (`265.49→12.62ms`, 중복 `0건`, DLQ/Lease 검증, 환각 `0건`) |
 | `EXP-06` | 대량 데이터 적재 | 동등 단건 `INSERT` → 다중 행 `INSERT ... RETURNING` + 멱등 Upsert | `v1.0`→`Stage A` | **실측 완료** (`721ms → 186ms`, **3.88×**, `replay_dupes=0`) |
-| `EXP-07` | 하이브리드 의미 검색 | `tsvector` 단독 → `pgvector`(`Gemini Embedding 2`) + `tsvector` RRF | `v2.0` | 설계 완료 |
+| `EXP-07` | 하이브리드 의미 검색 | `tsvector` 단독 → `pgvector`(`Gemini Embedding 2`) + `tsvector` RRF | `v2.0` | **`v2.0` 실측 완료** (`Recall/MRR 0.000→1.000`, HNSW `hit 4,629→534`, `0.331ms`) |
 
 ---
 
-## 5. 아키텍처 의사결정 기록 (`ADR-001` ~ `ADR-008`)
+## 5. 아키텍처 의사결정 기록 (`ADR-001` ~ `ADR-009`)
 
 | ADR | 제목 | 상태 | 전환 임계점 요약 |
 | --- | --- | --- | --- |
@@ -83,10 +83,22 @@
 | [ADR-006](docs/adr/006-filter-ast-and-dryrun-precision-tradeoff.md) | 화이트리스트 Filter AST 및 Dry-Run 정밀도 vs 지연 트레이드오프 | `Accepted` | 50만 편+ 패싯 집계 `p95 > 200ms` 시 MV/OpenSearch 검토 |
 | [ADR-007](docs/adr/007-hub-and-spoke-domain-enrichment-and-local-catalogs.md) | Hub-and-Spoke 분야별 보강 및 로컬 권위 사전 채택 | `Accepted` | 일 보강 5만 건+·배치 30분+ 시 `dblp.xml.gz`/S3 스냅샷 전환 |
 | [ADR-008](docs/adr/008-soft-classification-peer-review-and-partial-index.md) | 프리프린트 Soft Classification · 다중 신호 동료심사 · Partial Index | `Accepted` | 프리프린트 70%+ 쓰기 부하 시 상태별 파티셔닝 검토 |
+| [ADR-009](docs/adr/009-pgvector-rrf-hybrid-search-and-cloudrun-sizing.md) | 단일 PostgreSQL `pgvector` Partial HNSW + RRF · Cloud Run 사이징 | `Accepted` | 50만 편+·HNSW > 1.5 GiB·p95 > 200ms 시 전용 벡터 DB 분리 |
 
 ---
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
+
+### [2026-12-24 (14차)] `Stage D` (`v2.0`) 완료 — `pgvector` RRF(`EXP-07`) · `k6` 동시성/콜드스타트(`EXP-04`) · Cloud Run · 최종 감사
+- **무엇을 왜 했는가:** `CiteLens v2.0` 완성을 위해 Checkpoint 1(`827b651`: `V6` Partial HNSW, `EmbeddingVector`, `ReciprocalRankFusion`, `GeminiEmbeddingAdapter`, `PaperFilterSqlBuilder`, `EXP-07`, UI 토글)과 Checkpoint 2(Docker Compose `api`, Cloud Run `infra/cloudrun/`, `ADR-009`, `k6` 재현 패키지, `EXP-04` 실측, `README.md` 쇼케이스, 최종 Zero-Trust 감사)를 완료해 **전체 7/7 실험(8행 모두) 실측 완료**를 달성함.
+- **트러블슈팅 및 핵심 설계 선택:** `AbstractIntegrationTest`의 `random_page_cost=4.0 → 1.1` 정합화로 플래너 힌트 없이 Partial HNSW 자연 선택(`shared hit 4,629 → 534`, `3.304 → 0.331 ms`)을 증명했고, `SearchPapersQueryHandler`에서 `@Transactional`을 제거해 외부 임베딩 I/O 중 DB 커넥션 점유를 차단함. `EXP-04`는 전용 오버라이드로 API 키를 격리한 상태에서 실 컨테이너 `k6` 부하를 수행함.
+- **최종 검증 결과 (7대 Zero-Trust 감사 통과):**
+  - Backend: **`75/75` 통과** (`34s`, `ArchUnit` `10/10`, 경고 `0건`, 단일 `app.jar` `68,272,277 B`)
+  - Frontend: `typecheck` · `lint` · `vitest` **`6 files / 12 tests` (`1.21s`)** · `vite build` (`403.25 kB / gzip 132.18 kB`)
+  - `EXP-07`: `Recall@10` / `MRR@10` **`0.000 → 1.000` (`0/8 → 8/8`)**, `429` → `LEXICAL_FALLBACK`
+  - `EXP-04` (`Swap: 0B`): 콜드스타트 중앙값 **`5.392 s`**, `60 VU` Spike **`p95 10.15 → 5.20 ms` (-48.8%)**, Hikari 대기 **`41.20 → 17.37 ms` (-57.8%)**, **`507.48 req/s`**, 에러 **`0.00%`**
+  - 거버넌스·보안: `166/166` 컴포넌트(`validate_code_rules.py --strict`, `--check`), `.env.example` 누락 `0건`, 평문 시크릿/H2/TS `any` `0건`
+- **상세 문서:** [EXP-04/07 리포트](docs/benchmarks/2026-12-24-01-exp04-exp07-v2-hybrid-loadtest.md) · [ADR-009](docs/adr/009-pgvector-rrf-hybrid-search-and-cloudrun-sizing.md) · [개발 일지 02](docs/devlog/2026-12-24-02-stage-d-v2-pgvector-k6-cloudrun.md) · [Cloud Run 가이드](infra/cloudrun/README.md)
 
 ### [2026-12-24 (13차)] 클라우드 패키징 전 외부 API 11종 전수 조사 · `S2_API_KEY` 신규 연동 · `User-Agent` 표준화 · 가이드 갱신
 - **무엇을 왜 했는가:** `Stage D (v2.0)` Cloud Run 패키징 전에 늘어난 모든 외부 학술/LLM/파싱 소스 11종의 키 연결 상태를 전수 조사해 7건의 결함(`API-01`~`API-07`)을 수정함: 미연동이던 `S2_API_KEY`를 `SemanticScholarEnrichmentAdapter`(`CL-ING-AOU-011`)로 실제 연결하고, OpenAlex 빈 쿼리 파라미터 생략, 전 어댑터 공통 `User-Agent` 폴백 통일, `.env.example` 1:1 동기화(`OTEL` 포트 `4318/v1/traces` 수정 포함), `Gemini` 임베딩 설정 선제 반영을 완료함.

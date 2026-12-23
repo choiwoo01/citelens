@@ -1,0 +1,105 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: citelens-api
+  annotations:
+    run.googleapis.com/ingress: all
+    run.googleapis.com/launch-stage: GA
+spec:
+  template:
+    metadata:
+      annotations:
+        # EXP-04 cold-start tradeoff: minScale "0" minimizes idle cost ($0) with cold-start latency;
+        # set to "1" during active demos/traffic to eliminate JVM cold-start latency.
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "5"
+        run.googleapis.com/startup-cpu-boost: "true"
+        run.googleapis.com/execution-environment: gen2
+        # Uncomment when binding Cloud SQL instance via Auth Proxy:
+        # run.googleapis.com/cloudsql-instances: "<PROJECT_ID>:<REGION>:<CLOUD_SQL_INSTANCE>"
+    spec:
+      containerConcurrency: 40
+      timeoutSeconds: 60
+      containers:
+        - image: <REGION>-docker.pkg.dev/<PROJECT_ID>/citelens/citelens-api:v2.0.0
+          ports:
+            - name: http1
+              containerPort: 8080
+          resources:
+            limits:
+              cpu: "2"
+              memory: 1Gi
+          startupProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 15
+            timeoutSeconds: 3
+          env:
+            - name: JAVA_TOOL_OPTIONS
+              value: "-Xms256m -Xmx640m"
+            - name: SPRING_THREADS_VIRTUAL_ENABLED
+              value: "true"
+            - name: HIKARI_MAX_POOL_SIZE
+              value: "10"
+            - name: HIKARI_MIN_IDLE
+              value: "2"
+            - name: SPRING_DATASOURCE_URL
+              value: "jdbc:postgresql:///<DB_NAME>?cloudSqlInstance=<PROJECT_ID>:<REGION>:<CLOUD_SQL_INSTANCE>&socketFactory=com.google.cloud.sql.postgres.SocketFactory"
+            - name: SPRING_DATASOURCE_USERNAME
+              value: "citelens"
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: citelens-db-password
+                  key: latest
+            - name: REDIS_HOST
+              value: "<MEMORYSTORE_REDIS_IP>"
+            - name: REDIS_PORT
+              value: "6379"
+            - name: GEMINI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: citelens-gemini-api-key
+                  key: latest
+            - name: GEMINI_FILTER_MODEL
+              value: "gemini-3.5-flash-lite"
+            - name: GEMINI_LENS_MODEL
+              value: "gemini-helium"
+            - name: GEMINI_EMBEDDING_MODEL
+              value: "gemini-embedding-2"
+            - name: GEMINI_EMBEDDING_DIMENSIONS
+              value: "768"
+            - name: OPENALEX_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: citelens-openalex-api-key
+                  key: latest
+            - name: OPENALEX_MAILTO
+              value: "your-email@example.com"
+            - name: S2_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: citelens-s2-api-key
+                  key: latest
+            - name: S2_ENABLED
+              value: "true"
+            - name: ARXIV_USER_AGENT
+              value: "CiteLens/0.1 (mailto:your-email@example.com)"
+            - name: DBLP_ENRICHMENT_ENABLED
+              value: "true"
+            - name: EUROPE_PMC_ENABLED
+              value: "true"
+            - name: GROBID_ENABLED
+              value: "false"
+            - name: ANALYSIS_JOB_POLLER_ENABLED
+              value: "true"
+            - name: OTEL_EXPORT_ENABLED
+              value: "false"

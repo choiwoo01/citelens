@@ -3,7 +3,9 @@ spring:
     name: ${OTEL_SERVICE_NAME:citelens-api}
   threads:
     virtual:
-      enabled: true
+      enabled: ${SPRING_THREADS_VIRTUAL_ENABLED:true}
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
   mvc:
     problemdetails:
       enabled: true
@@ -30,6 +32,7 @@ spring:
 
 server:
   port: ${SERVER_PORT:8080}
+  shutdown: graceful
 
 management:
   endpoints:
@@ -39,6 +42,8 @@ management:
   endpoint:
     health:
       show-details: when-authorized
+      probes:
+        enabled: true
   tracing:
     sampling:
       probability: ${OTEL_TRACING_SAMPLING_PROBABILITY:1.0}
