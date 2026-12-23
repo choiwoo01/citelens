@@ -43,7 +43,7 @@ public class GeminiEmbeddingAdapter implements TextEmbeddingPort {
     ) {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(1_500);
-        factory.setReadTimeout(2_000);
+        factory.setReadTimeout(4_000);
         this.restClient = restClientBuilder.requestFactory(factory).build();
         this.properties = properties;
         this.circuitBreaker = CircuitBreaker.of("geminiEmbedding", CircuitBreakerConfig.custom()

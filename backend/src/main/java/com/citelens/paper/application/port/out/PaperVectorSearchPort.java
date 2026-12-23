@@ -20,4 +20,10 @@ public interface PaperVectorSearchPort {
     List<PaperSummaryView> searchByVector(PaperFilterCriteria criteria, EmbeddingVector queryVector, int topK);
 
     void saveEmbedding(PaperId paperId, EmbeddingVector vector, String modelName);
+
+    List<PaperEmbeddingTarget> findPapersMissingEmbedding(int limit);
+
+    int countMissingEmbeddings();
+
+    record PaperEmbeddingTarget(PaperId paperId, String title, String abstractText) {}
 }

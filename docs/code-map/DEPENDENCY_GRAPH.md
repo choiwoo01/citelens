@@ -146,12 +146,14 @@ flowchart LR
     CL_LNS_SQL_001["CL-LNS-SQL-001 (lens/migration)"]
     CL_PPR_AIN_001["CL-PPR-AIN-001 (paper/adapter-in)"]
     CL_PPR_AIN_002["CL-PPR-AIN-002 (paper/adapter-in)"]
+    CL_PPR_AIN_003["CL-PPR-AIN-003 (paper/adapter-in)"]
     CL_PPR_AOU_001["CL-PPR-AOU-001 (paper/adapter-out)"]
     CL_PPR_AOU_002["CL-PPR-AOU-002 (paper/adapter-out)"]
     CL_PPR_AOU_003["CL-PPR-AOU-003 (paper/adapter-out)"]
     CL_PPR_AOU_004["CL-PPR-AOU-004 (paper/adapter-out)"]
     CL_PPR_API_001["CL-PPR-API-001 (paper/api)"]
     CL_PPR_APP_001["CL-PPR-APP-001 (paper/application)"]
+    CL_PPR_APP_002["CL-PPR-APP-002 (paper/application)"]
     CL_PPR_CFG_001["CL-PPR-CFG-001 (paper/config)"]
     CL_PPR_CMP_001["CL-PPR-CMP-001 (paper/components)"]
     CL_PPR_CMP_002["CL-PPR-CMP-002 (paper/components)"]
@@ -178,6 +180,7 @@ flowchart LR
     CL_PPR_HOK_001["CL-PPR-HOK-001 (paper/hooks)"]
     CL_PPR_MDL_001["CL-PPR-MDL-001 (paper/model)"]
     CL_PPR_PIN_001["CL-PPR-PIN-001 (paper/port-in)"]
+    CL_PPR_PIN_002["CL-PPR-PIN-002 (paper/port-in)"]
     CL_PPR_POU_001["CL-PPR-POU-001 (paper/port-out)"]
     CL_PPR_POU_002["CL-PPR-POU-002 (paper/port-out)"]
     CL_PPR_POU_003["CL-PPR-POU-003 (paper/port-out)"]
@@ -619,6 +622,10 @@ flowchart LR
     CL_PPR_AIN_002 --> CL_PPR_DOM_012
     CL_PPR_AIN_002 --> CL_PPR_DOM_013
     CL_PPR_AIN_002 --> CL_PPR_PIN_001
+    CL_PPR_AIN_003 --> CL_PPR_PIN_002
+    CL_PPR_AIN_003 --> CL_SHR_CFG_003
+    CL_PPR_AIN_003 --> CL_SHR_DOM_002
+    CL_PPR_AIN_003 --> CL_SHR_DOM_003
     CL_PPR_AOU_001 -.->|"table"| CL_PPR_AOU_003
     CL_PPR_AOU_001 --> CL_PPR_AOU_004
     CL_PPR_AOU_001 -.->|"table"| CL_PPR_AOU_004
@@ -669,6 +676,13 @@ flowchart LR
     CL_PPR_APP_001 --> CL_PPR_POU_001
     CL_PPR_APP_001 --> CL_PPR_POU_002
     CL_PPR_APP_001 --> CL_PPR_POU_003
+    CL_PPR_APP_002 --> CL_PPR_DOM_019
+    CL_PPR_APP_002 --> CL_PPR_PIN_002
+    CL_PPR_APP_002 --> CL_PPR_POU_002
+    CL_PPR_APP_002 --> CL_PPR_POU_003
+    CL_PPR_APP_002 --> CL_SHR_CFG_003
+    CL_PPR_APP_002 --> CL_SHR_DOM_002
+    CL_PPR_APP_002 --> CL_SHR_DOM_003
     CL_PPR_CFG_001 --> CL_PPR_DOM_004
     CL_PPR_CFG_001 --> CL_PPR_DOM_005
     CL_PPR_CFG_001 --> CL_PPR_DOM_006
@@ -827,11 +841,11 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | `CL-SHR-DOM-001` | `shared/domain` | `27` | `0` | `5` |
 | `CL-PPR-DOM-012` | `paper/domain` | `22` | `0` | `8` |
-| `CL-SHR-CFG-003` | `shared/config` | `18` | `0` | `4` |
+| `CL-SHR-CFG-003` | `shared/config` | `20` | `0` | `4` |
 | `CL-PPR-DOM-004` | `paper/domain` | `17` | `0` | `9` |
+| `CL-SHR-DOM-002` | `shared/domain` | `17` | `0` | `5` |
+| `CL-SHR-DOM-003` | `shared/domain` | `17` | `0` | `5` |
 | `CL-PPR-DOM-014` | `paper/domain` | `16` | `0` | `8` |
-| `CL-SHR-DOM-002` | `shared/domain` | `15` | `0` | `5` |
-| `CL-SHR-DOM-003` | `shared/domain` | `15` | `0` | `5` |
 | `CL-PPR-MDL-001` | `paper/model` | `14` | `0` | `1` |
 | `CL-PPR-DOM-011` | `paper/domain` | `13` | `0` | `4` |
 | `CL-FLT-DOM-003` | `filterassist/domain` | `12` | `0` | `2` |

@@ -265,6 +265,27 @@ paths:
         "403":
           $ref: "#/components/responses/Forbidden"
 
+  /api/v1/admin/embeddings/backfill:
+    post:
+      tags: [Ingestion]
+      operationId: backfillPaperEmbeddings
+      summary: 임베딩 미생성 논문에 대해 Gemini Embedding 2 (768d) 벡터 배치 백필 실행
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/EmbeddingBackfillRequest" }
+      responses:
+        "200":
+          description: 임베딩 백필 결과 요약
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/EmbeddingBackfillResponse" }
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
 components:
   parameters:
     PaperId:
@@ -607,3 +628,19 @@ components:
         domainsUsed:
           type: array
           items: { type: string }
+
+    EmbeddingBackfillRequest:
+      type: object
+      properties:
+        limit: { type: integer, minimum: 1, maximum: 500, default: 50 }
+
+    EmbeddingBackfillResponse:
+      type: object
+      required: [scanned, embedded, failed, remainingWithoutEmbedding, modelName, elapsedMillis]
+      properties:
+        scanned: { type: integer }
+        embedded: { type: integer }
+        failed: { type: integer }
+        remainingWithoutEmbedding: { type: integer }
+        modelName: { type: string }
+        elapsedMillis: { type: integer, format: int64 }

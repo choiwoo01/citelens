@@ -65,4 +65,38 @@ public class JdbcPaperVectorSearchAdapter implements PaperVectorSearchPort {
                 .param("paperId", paperId.value())
                 .update();
     }
+
+    @Override
+    public List<PaperEmbeddingTarget> findPapersMissingEmbedding(int limit) {
+        return jdbcClient.sql("""
+                SELECT id, title, abstract_text
+                FROM papers
+                WHERE merged_into_id IS NULL
+                  AND embedding IS NULL
+                  AND review_status <> 'EXCLUDED_NOISE'
+                ORDER BY id ASC
+                LIMIT :limit
+                """)
+                .param("limit", limit)
+                .query((rs, rn) -> new PaperEmbeddingTarget(
+                        new PaperId(rs.getLong("id")),
+                        rs.getString("title"),
+                        rs.getString("abstract_text")
+                ))
+                .list();
+    }
+
+    @Override
+    public int countMissingEmbeddings() {
+        Integer count = jdbcClient.sql("""
+                SELECT COUNT(*)
+                FROM papers
+                WHERE merged_into_id IS NULL
+                  AND embedding IS NULL
+                  AND review_status <> 'EXCLUDED_NOISE'
+                """)
+                .query(Integer.class)
+                .single();
+        return count == null ? 0 : count;
+    }
 }

@@ -59,6 +59,9 @@
       "CL-SHR-AIN-002",
       "CL-SHR-API-001"
     ],
+    "POST /api/v1/admin/embeddings/backfill": [
+      "CL-PPR-AIN-003"
+    ],
     "POST /api/v1/admin/ingest/seed": [
       "CL-ING-AIN-002"
     ],
@@ -206,12 +209,14 @@
     "paper": [
       "CL-PPR-AIN-001",
       "CL-PPR-AIN-002",
+      "CL-PPR-AIN-003",
       "CL-PPR-AOU-001",
       "CL-PPR-AOU-002",
       "CL-PPR-AOU-003",
       "CL-PPR-AOU-004",
       "CL-PPR-API-001",
       "CL-PPR-APP-001",
+      "CL-PPR-APP-002",
       "CL-PPR-CFG-001",
       "CL-PPR-CMP-001",
       "CL-PPR-CMP-002",
@@ -238,6 +243,7 @@
       "CL-PPR-HOK-001",
       "CL-PPR-MDL-001",
       "CL-PPR-PIN-001",
+      "CL-PPR-PIN-002",
       "CL-PPR-POU-001",
       "CL-PPR-POU-002",
       "CL-PPR-POU-003",
@@ -281,6 +287,7 @@
       "CL-LNS-AIN-003",
       "CL-PPR-AIN-001",
       "CL-PPR-AIN-002",
+      "CL-PPR-AIN-003",
       "CL-SHR-AIN-001",
       "CL-SHR-AIN-002",
       "CL-SHR-AIN-003",
@@ -332,6 +339,7 @@
       "CL-LNS-APP-002",
       "CL-LNS-APP-003",
       "CL-PPR-APP-001",
+      "CL-PPR-APP-002",
       "CL-TRE-APP-001"
     ],
     "components": [
@@ -448,6 +456,7 @@
       "CL-LNS-PIN-002",
       "CL-LNS-PIN-003",
       "CL-PPR-PIN-001",
+      "CL-PPR-PIN-002",
       "CL-TRE-PIN-001"
     ],
     "port-out": [
@@ -475,12 +484,14 @@
     "FR-101": [
       "CL-PPR-AIN-001",
       "CL-PPR-AIN-002",
+      "CL-PPR-AIN-003",
       "CL-PPR-AOU-001",
       "CL-PPR-AOU-002",
       "CL-PPR-AOU-003",
       "CL-PPR-AOU-004",
       "CL-PPR-API-001",
       "CL-PPR-APP-001",
+      "CL-PPR-APP-002",
       "CL-PPR-CFG-001",
       "CL-PPR-CMP-001",
       "CL-PPR-CMP-002",
@@ -501,6 +512,7 @@
       "CL-PPR-HOK-001",
       "CL-PPR-MDL-001",
       "CL-PPR-PIN-001",
+      "CL-PPR-PIN-002",
       "CL-PPR-POU-001",
       "CL-PPR-POU-002",
       "CL-PPR-POU-003",
@@ -800,10 +812,12 @@
       "CL-PPR-AOU-003",
       "CL-PPR-AOU-004",
       "CL-PPR-APP-001",
+      "CL-PPR-APP-002",
       "CL-PPR-DOM-008",
       "CL-PPR-DOM-018",
       "CL-PPR-DOM-019",
       "CL-PPR-PIN-001",
+      "CL-PPR-PIN-002",
       "CL-PPR-POU-001",
       "CL-PPR-POU-003",
       "CL-PPR-SQL-001",
@@ -852,7 +866,10 @@
       "CL-LNS-AOU-002",
       "CL-LNS-APP-002",
       "CL-LNS-POU-003",
+      "CL-PPR-AIN-003",
       "CL-PPR-AOU-002",
+      "CL-PPR-APP-002",
+      "CL-PPR-PIN-002",
       "CL-SHR-CFG-003"
     ],
     "NFR-04": [
@@ -904,6 +921,7 @@
       "CL-LNS-APP-003",
       "CL-PPR-AOU-002",
       "CL-PPR-APP-001",
+      "CL-PPR-APP-002",
       "CL-PPR-DOM-020",
       "CL-PPR-POU-002",
       "CL-SHR-AIN-001",
@@ -985,6 +1003,12 @@
     ],
     "AutoRelaxationEngine": [
       "CL-FLT-DOM-008"
+    ],
+    "BackfillPaperEmbeddingsHandler": [
+      "CL-PPR-APP-002"
+    ],
+    "BackfillPaperEmbeddingsUseCase": [
+      "CL-PPR-PIN-002"
     ],
     "BulkPaperUpsertPort": [
       "CL-ING-POU-002"
@@ -1282,6 +1306,9 @@
     ],
     "PaperDomainConfig": [
       "CL-PPR-CFG-001"
+    ],
+    "PaperEmbeddingAdminController": [
+      "CL-PPR-AIN-003"
     ],
     "PaperEnrichmentPort": [
       "CL-ING-POU-003"
@@ -1876,6 +1903,9 @@
     "com.citelens.lens.domain.VerificationStatus": [
       "CL-LNS-DOM-002"
     ],
+    "com.citelens.paper.adapter.in.web.PaperEmbeddingAdminController": [
+      "CL-PPR-AIN-003"
+    ],
     "com.citelens.paper.adapter.in.web.PaperSearchController": [
       "CL-PPR-AIN-002"
     ],
@@ -1894,6 +1924,9 @@
     "com.citelens.paper.adapter.out.persistence.PaperFilterSqlBuilder": [
       "CL-PPR-AOU-004"
     ],
+    "com.citelens.paper.application.port.in.BackfillPaperEmbeddingsUseCase": [
+      "CL-PPR-PIN-002"
+    ],
     "com.citelens.paper.application.port.in.SearchPapersUseCase": [
       "CL-PPR-PIN-001"
     ],
@@ -1905,6 +1938,9 @@
     ],
     "com.citelens.paper.application.port.out.TextEmbeddingPort": [
       "CL-PPR-POU-002"
+    ],
+    "com.citelens.paper.application.service.BackfillPaperEmbeddingsHandler": [
+      "CL-PPR-APP-002"
     ],
     "com.citelens.paper.application.service.SearchPapersQueryHandler": [
       "CL-PPR-APP-001"
@@ -4101,6 +4137,26 @@
       "type": "code_import"
     },
     {
+      "from": "CL-PPR-AIN-003",
+      "to": "CL-PPR-PIN-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-AIN-003",
+      "to": "CL-SHR-CFG-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-AIN-003",
+      "to": "CL-SHR-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-AIN-003",
+      "to": "CL-SHR-DOM-003",
+      "type": "code_import"
+    },
+    {
       "from": "CL-PPR-AOU-001",
       "to": "CL-PPR-AOU-003",
       "type": "shared_db_table"
@@ -4348,6 +4404,41 @@
     {
       "from": "CL-PPR-APP-001",
       "to": "CL-PPR-POU-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-APP-002",
+      "to": "CL-PPR-DOM-019",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-APP-002",
+      "to": "CL-PPR-PIN-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-APP-002",
+      "to": "CL-PPR-POU-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-APP-002",
+      "to": "CL-PPR-POU-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-APP-002",
+      "to": "CL-SHR-CFG-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-APP-002",
+      "to": "CL-SHR-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-PPR-APP-002",
+      "to": "CL-SHR-DOM-003",
       "type": "code_import"
     },
     {
@@ -5101,7 +5192,7 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-24T04:48:53+09:00",
+  "generated_at": "2026-12-24T05:01:13+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -10088,6 +10179,54 @@
       "tests": [],
       "used_by": []
     },
+    "CL-PPR-AIN-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-PPR-PIN-002",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "depends_on": [
+        "CL-PPR-PIN-002",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "doc": "docs/code-map/modules/paper/CL-PPR-AIN-003.md",
+      "endpoints": [
+        "POST /api/v1/admin/embeddings/backfill"
+      ],
+      "feature": "paper",
+      "file": "backend/src/main/java/com/citelens/paper/adapter/in/web/PaperEmbeddingAdminController.java",
+      "id": "CL-PPR-AIN-003",
+      "imported_depends_on": [
+        "CL-PPR-PIN-002",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "language": "java",
+      "layer": "adapter-in",
+      "line_count": 51,
+      "normalized_endpoints": [
+        "POST /api/v1/admin/embeddings/backfill"
+      ],
+      "pattern": "RestController",
+      "reqs": [
+        "FR-101",
+        "NFR-03"
+      ],
+      "role": "미생성 논문 pgvector 임베딩 배치 백필 수동 트리거 REST 컨트롤러",
+      "sha256": "ee2a4d3dc3c8ef2341e6879eb36d90a41a04de56c78e033ed4f0b259fcd9299d",
+      "symbols": [
+        "PaperEmbeddingAdminController",
+        "com.citelens.paper.adapter.in.web.PaperEmbeddingAdminController"
+      ],
+      "tests": [],
+      "used_by": []
+    },
     "CL-PPR-AOU-001": {
       "cross_stack_links": [
         {
@@ -10224,7 +10363,7 @@
         "NFR-05"
       ],
       "role": "Gemini Embedding 2(embedContent·768d MRL·CircuitBreaker·폴백) 임베딩 어댑터",
-      "sha256": "697c258ca6e163941fd5f3968be08365be274a5b3e5dcc5e5ad911b17c00d0f0",
+      "sha256": "0bf0188f5af967e797c3d69ae4c0f930cc2d8fa3795cecedaea1e8d58b6e9742",
       "symbols": [
         "GeminiEmbeddingAdapter",
         "com.citelens.paper.adapter.out.external.GeminiEmbeddingAdapter"
@@ -10318,7 +10457,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 68,
+      "line_count": 102,
       "normalized_endpoints": [],
       "pattern": "JdbcQueryAdapter",
       "reqs": [
@@ -10326,7 +10465,7 @@
         "NFR-01"
       ],
       "role": "pgvector Partial HNSW 코사인 거리 기반 Top-K 검색 및 임베딩 저장 어댑터",
-      "sha256": "dc16a54226b5d9486a602cab77a202d3e1fc39b8ba1fbf26f29e65d8dffabb30",
+      "sha256": "319882bc64006f68a8aebbc01d57ff6ad4369f1c05a2c2d6779ea5f25988904e",
       "symbols": [
         "JdbcPaperVectorSearchAdapter",
         "com.citelens.paper.adapter.out.persistence.JdbcPaperVectorSearchAdapter"
@@ -10555,6 +10694,61 @@
       "symbols": [
         "SearchPapersQueryHandler",
         "com.citelens.paper.application.service.SearchPapersQueryHandler"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-PPR-APP-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-PPR-DOM-019",
+        "CL-PPR-PIN-002",
+        "CL-PPR-POU-002",
+        "CL-PPR-POU-003",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "depends_on": [
+        "CL-PPR-DOM-019",
+        "CL-PPR-PIN-002",
+        "CL-PPR-POU-002",
+        "CL-PPR-POU-003",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "doc": "docs/code-map/modules/paper/CL-PPR-APP-002.md",
+      "endpoints": [],
+      "feature": "paper",
+      "file": "backend/src/main/java/com/citelens/paper/application/service/BackfillPaperEmbeddingsHandler.java",
+      "id": "CL-PPR-APP-002",
+      "imported_depends_on": [
+        "CL-PPR-DOM-019",
+        "CL-PPR-PIN-002",
+        "CL-PPR-POU-002",
+        "CL-PPR-POU-003",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "language": "java",
+      "layer": "application",
+      "line_count": 84,
+      "normalized_endpoints": [],
+      "pattern": "UseCaseHandler",
+      "reqs": [
+        "FR-101",
+        "NFR-01",
+        "NFR-03",
+        "NFR-05"
+      ],
+      "role": "트랜잭션 외부에서 Gemini Embedding 2로 미생성 논문 벡터를 백필·저장하는 핸들러",
+      "sha256": "978931612a29b04f9b2ff80f5c989340a85aa0d516ef98848a826ebefbdbd21e",
+      "symbols": [
+        "BackfillPaperEmbeddingsHandler",
+        "com.citelens.paper.application.service.BackfillPaperEmbeddingsHandler"
       ],
       "tests": [],
       "used_by": []
@@ -11541,6 +11735,7 @@
         "com.citelens.paper.domain.EmbeddingVector"
       ],
       "tests": [
+        "backend/src/test/java/com/citelens/paper/PaperEmbeddingBackfillIntegrationTest.java",
         "backend/src/test/java/com/citelens/paper/PaperHybridSearchAndExp07IntegrationTest.java",
         "backend/src/test/java/com/citelens/paper/domain/HybridSearchDomainUnitTest.java"
       ],
@@ -11548,6 +11743,7 @@
         "CL-PPR-AOU-002",
         "CL-PPR-AOU-003",
         "CL-PPR-APP-001",
+        "CL-PPR-APP-002",
         "CL-PPR-POU-002",
         "CL-PPR-POU-003"
       ]
@@ -11722,6 +11918,39 @@
         "CL-PPR-APP-001"
       ]
     },
+    "CL-PPR-PIN-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/paper/CL-PPR-PIN-002.md",
+      "endpoints": [],
+      "feature": "paper",
+      "file": "backend/src/main/java/com/citelens/paper/application/port/in/BackfillPaperEmbeddingsUseCase.java",
+      "id": "CL-PPR-PIN-002",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "port-in",
+      "line_count": 24,
+      "normalized_endpoints": [],
+      "pattern": "InboundPort",
+      "reqs": [
+        "FR-101",
+        "NFR-01",
+        "NFR-03"
+      ],
+      "role": "미생성 논문 pgvector 임베딩 배치 백필 유스케이스 인바운드 포트",
+      "sha256": "8a3cf97612a5b69a8ecb0b541cdcc0a60f27216292118af55d59ff2e22b9dfa4",
+      "symbols": [
+        "BackfillPaperEmbeddingsUseCase",
+        "com.citelens.paper.application.port.in.BackfillPaperEmbeddingsUseCase"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-PPR-AIN-003",
+        "CL-PPR-APP-002"
+      ]
+    },
     "CL-PPR-POU-001": {
       "cross_stack_links": [],
       "db_tables": [],
@@ -11798,7 +12027,8 @@
       "tests": [],
       "used_by": [
         "CL-PPR-AOU-002",
-        "CL-PPR-APP-001"
+        "CL-PPR-APP-001",
+        "CL-PPR-APP-002"
       ]
     },
     "CL-PPR-POU-003": {
@@ -11829,7 +12059,7 @@
       ],
       "language": "java",
       "layer": "port-out",
-      "line_count": 23,
+      "line_count": 29,
       "normalized_endpoints": [],
       "pattern": "OutboundPort",
       "reqs": [
@@ -11837,7 +12067,7 @@
         "NFR-01"
       ],
       "role": "pgvector 코사인 유사도 Top-K 조회 및 임베딩 저장 아웃바운드 포트",
-      "sha256": "f4b7bbcdff24559b95d6a56311e0dc1088783dc1c2b8faeacffbf8fa405b1713",
+      "sha256": "1116f3302d0287efabbdb887844fbcf12dda143d928850e08aee10007bf20382",
       "symbols": [
         "PaperVectorSearchPort",
         "com.citelens.paper.application.port.out.PaperVectorSearchPort"
@@ -11845,7 +12075,8 @@
       "tests": [],
       "used_by": [
         "CL-PPR-AOU-003",
-        "CL-PPR-APP-001"
+        "CL-PPR-APP-001",
+        "CL-PPR-APP-002"
       ]
     },
     "CL-PPR-SQL-001": {
@@ -12433,7 +12664,9 @@
         "CL-LNS-AOU-003",
         "CL-LNS-AOU-004",
         "CL-LNS-APP-002",
+        "CL-PPR-AIN-003",
         "CL-PPR-AOU-002",
+        "CL-PPR-APP-002",
         "CL-SHR-AIN-002"
       ]
     },
@@ -12690,6 +12923,8 @@
         "CL-LNS-AOU-002",
         "CL-LNS-APP-002",
         "CL-LNS-APP-003",
+        "CL-PPR-AIN-003",
+        "CL-PPR-APP-002",
         "CL-SHR-AIN-001",
         "CL-SHR-DOM-003",
         "CL-TRE-APP-001"
@@ -12745,6 +12980,8 @@
         "CL-LNS-AOU-002",
         "CL-LNS-APP-002",
         "CL-LNS-APP-003",
+        "CL-PPR-AIN-003",
+        "CL-PPR-APP-002",
         "CL-SHR-AIN-001",
         "CL-TRE-APP-001"
       ]
@@ -14087,33 +14324,33 @@
       "filterassist": 23,
       "ingestion": 24,
       "lens": 32,
-      "paper": 40,
+      "paper": 43,
       "shared": 18
     },
     "by_language": {
-      "java": 144,
+      "java": 147,
       "sql": 6,
       "ts": 29
     },
     "by_layer": {
-      "adapter-in": 18,
+      "adapter-in": 19,
       "adapter-out": 26,
       "api": 5,
-      "application": 10,
+      "application": 11,
       "components": 9,
       "config": 10,
       "domain": 53,
       "hooks": 7,
       "migration": 6,
       "model": 7,
-      "port-in": 10,
+      "port-in": 11,
       "port-out": 18
     },
-    "component_count": 179,
+    "component_count": 182,
     "db_table_count": 6,
-    "edge_count": 594,
-    "endpoint_count": 8,
+    "edge_count": 605,
+    "endpoint_count": 9,
     "feature_count": 7,
-    "test_file_count": 32
+    "test_file_count": 33
   }
 }

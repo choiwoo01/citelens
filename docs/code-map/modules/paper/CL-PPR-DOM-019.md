@@ -45,6 +45,7 @@ pattern: ValueObject
 - [`CL-PPR-AOU-002`](CL-PPR-AOU-002.md) — Gemini Embedding 2(embedContent·768d MRL·CircuitBreaker·폴백) 임베딩 어댑터 (`paper/adapter-out`)
 - [`CL-PPR-AOU-003`](CL-PPR-AOU-003.md) — pgvector Partial HNSW 코사인 거리 기반 Top-K 검색 및 임베딩 저장 어댑터 (`paper/adapter-out`)
 - [`CL-PPR-APP-001`](CL-PPR-APP-001.md) — 어휘 Keyset 검색·pgvector+RRF 하이브리드 검색·장애 폴백 유스케이스 핸들러 (`paper/application`)
+- [`CL-PPR-APP-002`](CL-PPR-APP-002.md) — 트랜잭션 외부에서 Gemini Embedding 2로 미생성 논문 벡터를 백필·저장하는 핸들러 (`paper/application`)
 - [`CL-PPR-POU-002`](CL-PPR-POU-002.md) — 질의·문서 텍스트를 768차원 임베딩 벡터로 변환하는 아웃바운드 포트 (`paper/port-out`)
 - [`CL-PPR-POU-003`](CL-PPR-POU-003.md) — pgvector 코사인 유사도 Top-K 조회 및 임베딩 저장 아웃바운드 포트 (`paper/port-out`)
 
@@ -52,6 +53,7 @@ pattern: ValueObject
 - 없음
 
 ### 연관 테스트 파일
+- [`backend/src/test/java/com/citelens/paper/PaperEmbeddingBackfillIntegrationTest.java`](../../../../backend/src/test/java/com/citelens/paper/PaperEmbeddingBackfillIntegrationTest.java)
 - [`backend/src/test/java/com/citelens/paper/PaperHybridSearchAndExp07IntegrationTest.java`](../../../../backend/src/test/java/com/citelens/paper/PaperHybridSearchAndExp07IntegrationTest.java)
 - [`backend/src/test/java/com/citelens/paper/domain/HybridSearchDomainUnitTest.java`](../../../../backend/src/test/java/com/citelens/paper/domain/HybridSearchDomainUnitTest.java)
 <!-- AUTO-INDEX:END -->

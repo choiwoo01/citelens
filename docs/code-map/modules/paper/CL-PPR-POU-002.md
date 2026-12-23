@@ -42,6 +42,7 @@ pattern: OutboundPort
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-PPR-AOU-002`](CL-PPR-AOU-002.md) — Gemini Embedding 2(embedContent·768d MRL·CircuitBreaker·폴백) 임베딩 어댑터 (`paper/adapter-out`)
 - [`CL-PPR-APP-001`](CL-PPR-APP-001.md) — 어휘 Keyset 검색·pgvector+RRF 하이브리드 검색·장애 폴백 유스케이스 핸들러 (`paper/application`)
+- [`CL-PPR-APP-002`](CL-PPR-APP-002.md) — 트랜잭션 외부에서 Gemini Embedding 2로 미생성 논문 벡터를 백필·저장하는 핸들러 (`paper/application`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

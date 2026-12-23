@@ -32,7 +32,7 @@ pattern: OutboundPort
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-POU-003`
-- **소스 파일:** [`backend/src/main/java/com/citelens/paper/application/port/out/PaperVectorSearchPort.java`](../../../../backend/src/main/java/com/citelens/paper/application/port/out/PaperVectorSearchPort.java) (`23줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/paper/application/port/out/PaperVectorSearchPort.java`](../../../../backend/src/main/java/com/citelens/paper/application/port/out/PaperVectorSearchPort.java) (`29줄`, `java`)
 - **Bounded Context / Layer:** `paper` / `port-out`
 - **요구사항:** `FR-101`, `NFR-01`
 
@@ -45,6 +45,7 @@ pattern: OutboundPort
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-PPR-AOU-003`](CL-PPR-AOU-003.md) — pgvector Partial HNSW 코사인 거리 기반 Top-K 검색 및 임베딩 저장 어댑터 (`paper/adapter-out`)
 - [`CL-PPR-APP-001`](CL-PPR-APP-001.md) — 어휘 Keyset 검색·pgvector+RRF 하이브리드 검색·장애 폴백 유스케이스 핸들러 (`paper/application`)
+- [`CL-PPR-APP-002`](CL-PPR-APP-002.md) — 트랜잭션 외부에서 Gemini Embedding 2로 미생성 논문 벡터를 백필·저장하는 핸들러 (`paper/application`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

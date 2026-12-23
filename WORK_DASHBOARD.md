@@ -7,7 +7,7 @@
 ## 1. 프로젝트 스냅샷
 
 - **프로젝트:** CiteLens — 논문 의존성 트리 및 저자 관점 분석 플랫폼
-- **현재 마일스톤:** **`Stage D` (`v2.0`) 완료 + 수동 적재 + 프리셋 적용·연구 노트·트리 UX·Lens `204`/무한 루프 수정** (`179개` 컴포넌트, Backend **83/83** + `Vitest` **8 files / 18 tests**, 라이브 Gemini E2E 검증 완료)
+- **현재 마일스톤:** **`Stage D` (`v2.0`) + Track A 완료 (실데이터 333편 · 1,256간선 · S2 218편 · `pgvector` 333/333 백필)** (`182개` 컴포넌트, Backend **84/84** + `Vitest` **8 files / 18 tests**)
 - **포트폴리오 포지셔닝:** 기존 졸업작품(`Capstone_AI_MoodSnapper` — WebSocket·파일 전송·Signed URL·스트리밍 ZIP)과 대비해 **대규모 복합 검색 · 인용 그래프 탐색 최적화 · LLM 비용/장애 제어 · 재현 가능한 쿼리/적재 튜닝**을 정량 증명
 - **목표 기술 스택:** `Java 21 + Spring Boot 3.3+`, `PostgreSQL 16` (`pg_trgm`/`tsvector`/`CYCLE`), `Redis 7`, `React 18 + TypeScript + React Flow`, `GROBID`, `Resilience4j`, `OpenTelemetry`, `Testcontainers`, `k6 + WireMock`
 - **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`)
@@ -21,10 +21,10 @@
 
 | 지표 | 현재 값 | 비고 |
 | --- | --- | --- |
-| 아키텍처 상태 | `활성 컴포넌트 179개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
-| 등록 컴포넌트 / Feature | `179` / `7` | 목표 Bounded Context 7개 |
-| 정방향·크로스스택 엣지 | `594` | DB 테이블 `6` · 엔드포인트 `8` |
-| 자동 매칭 테스트 파일 | `32` | `backend/src/test`, `frontend/src/**/*.test.*` |
+| 아키텍처 상태 | `활성 컴포넌트 182개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
+| 등록 컴포넌트 / Feature | `182` / `7` | 목표 Bounded Context 7개 |
+| 정방향·크로스스택 엣지 | `605` | DB 테이블 `6` · 엔드포인트 `9` |
+| 자동 매칭 테스트 파일 | `33` | `backend/src/test`, `frontend/src/**/*.test.*` |
 <!-- AUTO-DASHBOARD-METRICS:END -->
 
 ---
@@ -88,6 +88,14 @@
 ---
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
+
+### [2026-12-24 (19차)] Track A 완료 — 60편+1홉 실데이터(333편·1,256간선) · `S2_API_KEY` 보강(218편) · `pgvector` 임베딩 백필(333/333)
+- **무엇을 왜 했는가:** 데모 및 실제 하이브리드 RRF 검색 시연을 위해 4개 분야 60편 시드 + 1홉(`max-refs=5`)을 전수 적재하고, `POST /api/v1/admin/embeddings/backfill` 유스케이스 및 배치 스크립트로 실제 논문 333편 전체의 `gemini-embedding-2` (768d) 벡터를 백필함.
+- **적용한 OOP 패턴·설계 선택:** `BackfillPaperEmbeddingsHandler`(`CL-PPR-APP-002`)는 외부 Gemini HTTP I/O 동안 `HikariCP` 커넥션을 점유하지 않도록 `@Transactional` 없이 구현하고, 컨트롤러(`CL-PPR-AIN-003`)는 `MANUAL_INGESTION_ENABLED` 토글로 운영 환경 오남용을 차단함.
+- **변경 파일 및 코드 문서 링크:** `CL-PPR-PIN-002`, `CL-PPR-APP-002`, `CL-PPR-AIN-003`, `CL-PPR-POU-003`, `CL-PPR-AOU-002/003`, [`scripts/backfill-embeddings.sh`](scripts/backfill-embeddings.sh), [`openapi.yaml`](docs/api/openapi.yaml), [리포트 03](docs/benchmarks/2026-12-24-03-real-corpus-s2-and-hybrid-backfill.md), [개발 일지 06](docs/devlog/2026-12-24-06-track-a-60paper-s2-and-embedding-backfill.md)
+- **연관 모듈 영향 범위:** `paper`(백필 포트·핸들러·어드민 컨트롤러·벡터 조회 어댑터), 운영 스크립트, OpenAPI 스펙.
+- **검증 결과:** 거버넌스 **`182/182`**, Backend **`84/84 passed` (`ArchUnit 10/10`)**, DB **`333편 / 1,256간선 / S2 218편 / 임베딩 333/333 (failed=0)`**, `LEXICAL → HYBRID_RRF`: `0→5건`, `1→5건`, `2→5건`.
+- **사용자 확인 포인트 및 다음 작업:** 이제 Track D(UI 디자인 폴리싱) → Track B(`README.md` 최종 마감) 순으로 진행.
 
 ### [2026-12-24 (18차)] 브라우저 테스트 피드백 수정 — `Maximum update depth` 무한 루프 차단 · Lens `allowEmpty=true`(`204`) · 미분석 분석 카드/자동 분석 토글
 - **무엇을 왜 했는가:** 사용자 브라우저 테스트에서 발견된 `PaperLensPanel` ↔ `App` 무한 재렌더링 경고(`Maximum update depth exceeded`)를 근본 수정하고, 미분석 논문의 콘솔 `404` 노이즈를 `204 No Content`로 제거하는 동시에 즉시 분석 실행 액션 카드·선택형 자동 초록 분석 토글을 추가함.
