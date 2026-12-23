@@ -84,6 +84,14 @@
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
 
+### [2026-12-23 (9차)] IDE(JDT) Null Analysis 비활성화
+- **무엇을 왜 했는가 (`NFR-06`):** VS Code Java 확장의 "null 분석 활성화" 알림에 대해, 자체 코드에 null 어노테이션이 0건이고 라이브러리(Spring `@Nullable`·JSpecify) 때문에 뜬 알림이라 활성화 시 경고 노이즈만 커진다고 판단해 비활성화함.
+- **설계 선택:** null 안전성은 불변 `record` 생성자 검증 + `sealed` 결과 타입으로 이미 보장. IDE 전용 설정이라 빌드·`ArchUnit`·규칙 검사기에는 영향 없음.
+- **변경 파일:** [.vscode/settings.json](.vscode/settings.json) (`java.compile.nullAnalysis.mode: disabled`) · [개발 일지 04](docs/devlog/2026-12-23-04-ide-null-analysis-disabled.md)
+- **영향 범위:** 없음 (프로덕션 코드·코드 맵 변경 없음).
+- **검증 결과:** 자체 null 어노테이션 import 검색 0건, `validate_code_rules.py --strict`·`index_codebase.py --check` 통과.
+- **확인 포인트 / 다음 작업:** Java 확장이 설정을 다시 읽도록 필요 시 `Java: Clean Java Language Server Workspace` 실행. 향후 JSpecify/NullAway 도입 시 ADR 작성 후 `automatic`으로 전환.
+
 ### [2026-12-23 (8차)] `v1.0` 핵심 기능 커밋·원격 푸시 및 상시 커밋·푸시 원칙 제정
 - **무엇을 왜 했는가:** 사용자 요청에 따라 Zero-Trust 감사를 통과한 `v1.0` 핵심 기능 변경분을 독립 커밋으로 롤백 가능하게 분리하고 원격(`origin/main`)에 푸시했으며, 이후 모든 마일스톤에 적용되도록 [GEMINI.md](GEMINI.md#L7)에 단계별 커밋·푸시 원칙을 영구 반영함.
 - **적용한 Git 위생·롤백 전략:** 기능 커밋(`2ffa540`)과 거버넌스 규칙 커밋(`5c8da73`)을 분리해 개별 `revert`가 가능하도록 구성함(`.env`·`backend/bin/`·`docs/chat-raw/` 제외 확인, `.githooks/pre-commit` 통과).
