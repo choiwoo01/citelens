@@ -1,0 +1,9 @@
+management:
+  otlp:
+    tracing:
+      export:
+        enabled: false
+
+spring:
+  flyway:
+    clean-disabled: true

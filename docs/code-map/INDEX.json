@@ -19,50 +19,117 @@
       "CL-PPR-SQL-001"
     ]
   },
-  "by_endpoint": {},
+  "by_endpoint": {
+    "GET /api/v1/system/meta": [
+      "CL-SHR-AIN-002",
+      "CL-SHR-API-001"
+    ]
+  },
   "by_feature": {
     "analysisjob": [
       "CL-JOB-SQL-001"
     ],
     "dependencytree": [
+      "CL-TRE-MDL-001",
       "CL-TRE-SQL-001"
     ],
     "lens": [
+      "CL-LNS-MDL-001",
       "CL-LNS-SQL-001"
     ],
     "paper": [
+      "CL-PPR-MDL-001",
       "CL-PPR-SQL-001"
+    ],
+    "shared": [
+      "CL-SHR-AIN-001",
+      "CL-SHR-AIN-002",
+      "CL-SHR-AIN-003",
+      "CL-SHR-API-001",
+      "CL-SHR-CFG-001",
+      "CL-SHR-CFG-002",
+      "CL-SHR-CFG-003",
+      "CL-SHR-CFG-004",
+      "CL-SHR-CMP-001",
+      "CL-SHR-DOM-001",
+      "CL-SHR-DOM-002",
+      "CL-SHR-DOM-003",
+      "CL-SHR-HOK-001",
+      "CL-SHR-MDL-001"
     ]
   },
   "by_layer": {
+    "adapter-in": [
+      "CL-SHR-AIN-001",
+      "CL-SHR-AIN-002",
+      "CL-SHR-AIN-003"
+    ],
+    "api": [
+      "CL-SHR-API-001"
+    ],
+    "components": [
+      "CL-SHR-CMP-001"
+    ],
+    "config": [
+      "CL-SHR-CFG-001",
+      "CL-SHR-CFG-002",
+      "CL-SHR-CFG-003",
+      "CL-SHR-CFG-004"
+    ],
+    "domain": [
+      "CL-SHR-DOM-001",
+      "CL-SHR-DOM-002",
+      "CL-SHR-DOM-003"
+    ],
+    "hooks": [
+      "CL-SHR-HOK-001"
+    ],
     "migration": [
       "CL-JOB-SQL-001",
       "CL-LNS-SQL-001",
       "CL-PPR-SQL-001",
       "CL-TRE-SQL-001"
+    ],
+    "model": [
+      "CL-LNS-MDL-001",
+      "CL-PPR-MDL-001",
+      "CL-SHR-MDL-001",
+      "CL-TRE-MDL-001"
     ]
   },
   "by_requirement": {
     "FR-101": [
+      "CL-PPR-MDL-001",
       "CL-PPR-SQL-001"
     ],
     "FR-102": [
       "CL-PPR-SQL-001"
     ],
     "FR-301": [
+      "CL-TRE-MDL-001",
       "CL-TRE-SQL-001"
     ],
     "FR-302": [
+      "CL-TRE-MDL-001",
       "CL-TRE-SQL-001"
     ],
     "FR-401": [
+      "CL-LNS-MDL-001",
       "CL-LNS-SQL-001"
     ],
     "FR-402": [
+      "CL-LNS-MDL-001",
       "CL-LNS-SQL-001"
     ],
     "FR-502": [
       "CL-JOB-SQL-001"
+    ],
+    "INFRA": [
+      "CL-SHR-AIN-001",
+      "CL-SHR-CFG-001",
+      "CL-SHR-CFG-002",
+      "CL-SHR-CFG-003",
+      "CL-SHR-CFG-004"
     ],
     "NFR-01": [
       "CL-PPR-SQL-001"
@@ -71,20 +138,119 @@
       "CL-TRE-SQL-001"
     ],
     "NFR-03": [
-      "CL-JOB-SQL-001"
+      "CL-JOB-SQL-001",
+      "CL-SHR-CFG-003"
     ],
     "NFR-04": [
       "CL-LNS-SQL-001"
     ],
     "NFR-05": [
-      "CL-JOB-SQL-001"
+      "CL-JOB-SQL-001",
+      "CL-SHR-AIN-001"
+    ],
+    "NFR-06": [
+      "CL-SHR-AIN-002",
+      "CL-SHR-AIN-003",
+      "CL-SHR-API-001",
+      "CL-SHR-CFG-003",
+      "CL-SHR-CMP-001",
+      "CL-SHR-HOK-001",
+      "CL-SHR-MDL-001"
     ],
     "NFR-07": [
       "CL-LNS-SQL-001",
       "CL-PPR-SQL-001"
+    ],
+    "SHARED": [
+      "CL-SHR-API-001",
+      "CL-SHR-DOM-001",
+      "CL-SHR-DOM-002",
+      "CL-SHR-DOM-003",
+      "CL-SHR-MDL-001"
     ]
   },
   "by_symbol": {
+    "ApiError": [
+      "CL-SHR-API-001"
+    ],
+    "App": [
+      "CL-SHR-CMP-001"
+    ],
+    "CiteLensApplication": [
+      "CL-SHR-CFG-001"
+    ],
+    "CiteLensRuntimeProperties": [
+      "CL-SHR-CFG-003"
+    ],
+    "ClockConfig": [
+      "CL-SHR-CFG-002"
+    ],
+    "DependencyTreeResponse": [
+      "CL-TRE-MDL-001"
+    ],
+    "DomainException": [
+      "CL-SHR-DOM-003"
+    ],
+    "ErrorCode": [
+      "CL-SHR-DOM-002"
+    ],
+    "EvidenceSnippet": [
+      "CL-LNS-MDL-001"
+    ],
+    "GlobalProblemExceptionHandler": [
+      "CL-SHR-AIN-001"
+    ],
+    "LensAxisEntry": [
+      "CL-LNS-MDL-001"
+    ],
+    "LensSourceMode": [
+      "CL-LNS-MDL-001"
+    ],
+    "LensVerificationStatus": [
+      "CL-LNS-MDL-001"
+    ],
+    "PaperId": [
+      "CL-SHR-DOM-001"
+    ],
+    "PaperLensResponse": [
+      "CL-LNS-MDL-001"
+    ],
+    "PaperSearchResponse": [
+      "CL-PPR-MDL-001"
+    ],
+    "PaperSortBy": [
+      "CL-PPR-MDL-001"
+    ],
+    "PaperSummary": [
+      "CL-PPR-MDL-001"
+    ],
+    "ProblemDetail": [
+      "CL-SHR-MDL-001"
+    ],
+    "SystemMeta": [
+      "CL-SHR-MDL-001"
+    ],
+    "SystemMetaController": [
+      "CL-SHR-AIN-002"
+    ],
+    "SystemMetaResponse": [
+      "CL-SHR-AIN-003"
+    ],
+    "SystemMetaState": [
+      "CL-SHR-HOK-001"
+    ],
+    "TreeEdge": [
+      "CL-TRE-MDL-001"
+    ],
+    "TreeEdgeRole": [
+      "CL-TRE-MDL-001"
+    ],
+    "TreeMeta": [
+      "CL-TRE-MDL-001"
+    ],
+    "TreeNode": [
+      "CL-TRE-MDL-001"
+    ],
     "V1__init_extensions_and_papers": [
       "CL-PPR-SQL-001"
     ],
@@ -97,14 +263,62 @@
     "V4__init_analysis_jobs_and_outbox": [
       "CL-JOB-SQL-001"
     ],
+    "VenueTier": [
+      "CL-PPR-MDL-001"
+    ],
     "analysis_jobs": [
       "CL-JOB-SQL-001"
+    ],
+    "apiGetJson": [
+      "CL-SHR-API-001"
     ],
     "citation_edges": [
       "CL-TRE-SQL-001"
     ],
+    "com.citelens.shared.adapter.in.web.GlobalProblemExceptionHandler": [
+      "CL-SHR-AIN-001"
+    ],
+    "com.citelens.shared.adapter.in.web.SystemMetaController": [
+      "CL-SHR-AIN-002"
+    ],
+    "com.citelens.shared.adapter.in.web.SystemMetaResponse": [
+      "CL-SHR-AIN-003"
+    ],
+    "com.citelens.shared.config.CiteLensApplication": [
+      "CL-SHR-CFG-001"
+    ],
+    "com.citelens.shared.config.CiteLensRuntimeProperties": [
+      "CL-SHR-CFG-003"
+    ],
+    "com.citelens.shared.config.ClockConfig": [
+      "CL-SHR-CFG-002"
+    ],
+    "com.citelens.shared.domain.DomainException": [
+      "CL-SHR-DOM-003"
+    ],
+    "com.citelens.shared.domain.ErrorCode": [
+      "CL-SHR-DOM-002"
+    ],
+    "com.citelens.shared.domain.PaperId": [
+      "CL-SHR-DOM-001"
+    ],
+    "fetchSystemMeta": [
+      "CL-SHR-API-001"
+    ],
+    "httpClient": [
+      "CL-SHR-API-001"
+    ],
+    "lensTypes": [
+      "CL-LNS-MDL-001"
+    ],
+    "main": [
+      "CL-SHR-CFG-004"
+    ],
     "outbox_events": [
       "CL-JOB-SQL-001"
+    ],
+    "paperTypes": [
+      "CL-PPR-MDL-001"
     ],
     "paper_external_ids": [
       "CL-PPR-SQL-001"
@@ -114,6 +328,15 @@
     ],
     "papers": [
       "CL-PPR-SQL-001"
+    ],
+    "problemDetail": [
+      "CL-SHR-MDL-001"
+    ],
+    "treeTypes": [
+      "CL-TRE-MDL-001"
+    ],
+    "useSystemMeta": [
+      "CL-SHR-HOK-001"
     ]
   },
   "edges": [
@@ -128,12 +351,72 @@
       "type": "declared"
     },
     {
+      "from": "CL-SHR-AIN-001",
+      "to": "CL-SHR-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-AIN-001",
+      "to": "CL-SHR-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-AIN-002",
+      "to": "CL-SHR-AIN-003",
+      "type": "declared"
+    },
+    {
+      "from": "CL-SHR-AIN-002",
+      "to": "CL-SHR-API-001",
+      "type": "shared_endpoint"
+    },
+    {
+      "from": "CL-SHR-AIN-002",
+      "to": "CL-SHR-CFG-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-API-001",
+      "to": "CL-SHR-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-CFG-004",
+      "to": "CL-SHR-CMP-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-CMP-001",
+      "to": "CL-SHR-HOK-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-DOM-003",
+      "to": "CL-SHR-DOM-002",
+      "type": "declared"
+    },
+    {
+      "from": "CL-SHR-HOK-001",
+      "to": "CL-SHR-API-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-HOK-001",
+      "to": "CL-SHR-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-MDL-001",
+      "to": "CL-PPR-MDL-001",
+      "type": "code_import"
+    },
+    {
       "from": "CL-TRE-SQL-001",
       "to": "CL-PPR-SQL-001",
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-23T17:14:09+09:00",
+  "generated_at": "2026-12-23T18:11:33+09:00",
   "nodes": {
     "CL-JOB-SQL-001": {
       "cross_stack_links": [],
@@ -169,6 +452,39 @@
         "V4__init_analysis_jobs_and_outbox",
         "analysis_jobs",
         "outbox_events"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-LNS-MDL-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/lens/CL-LNS-MDL-001.md",
+      "endpoints": [],
+      "feature": "lens",
+      "file": "frontend/src/features/lens/model/lensTypes.ts",
+      "id": "CL-LNS-MDL-001",
+      "imported_depends_on": [],
+      "language": "ts",
+      "layer": "model",
+      "line_count": 43,
+      "normalized_endpoints": [],
+      "pattern": "Model",
+      "reqs": [
+        "FR-401",
+        "FR-402"
+      ],
+      "role": "저자 관점 5축 및 원문 문장 근거 검증 응답 타입 정의",
+      "sha256": "1ac2b60d2d12899414eb3b71d5ad23550cafe1c912550d15e623891679a355e3",
+      "symbols": [
+        "EvidenceSnippet",
+        "LensAxisEntry",
+        "LensSourceMode",
+        "LensVerificationStatus",
+        "PaperLensResponse",
+        "lensTypes"
       ],
       "tests": [],
       "used_by": []
@@ -210,6 +526,39 @@
       "tests": [],
       "used_by": []
     },
+    "CL-PPR-MDL-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/paper/CL-PPR-MDL-001.md",
+      "endpoints": [],
+      "feature": "paper",
+      "file": "frontend/src/features/paper/model/paperTypes.ts",
+      "id": "CL-PPR-MDL-001",
+      "imported_depends_on": [],
+      "language": "ts",
+      "layer": "model",
+      "line_count": 38,
+      "normalized_endpoints": [],
+      "pattern": "Model",
+      "reqs": [
+        "FR-101"
+      ],
+      "role": "논문 검색·요약 응답 및 정렬/학회 등급 도메인 타입 정의",
+      "sha256": "4dd4567038b7052995fd7dd83981f54d1290b3cbb95cf05e923437360b8f2b61",
+      "symbols": [
+        "PaperSearchResponse",
+        "PaperSortBy",
+        "PaperSummary",
+        "VenueTier",
+        "paperTypes"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-TRE-MDL-001"
+      ]
+    },
     "CL-PPR-SQL-001": {
       "cross_stack_links": [],
       "db_tables": [
@@ -248,6 +597,549 @@
         "CL-LNS-SQL-001",
         "CL-TRE-SQL-001"
       ]
+    },
+    "CL-SHR-AIN-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "depends_on": [
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "doc": "docs/code-map/modules/shared/CL-SHR-AIN-001.md",
+      "endpoints": [],
+      "feature": "shared",
+      "file": "backend/src/main/java/com/citelens/shared/adapter/in/web/GlobalProblemExceptionHandler.java",
+      "id": "CL-SHR-AIN-001",
+      "imported_depends_on": [
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "language": "java",
+      "layer": "adapter-in",
+      "line_count": 68,
+      "normalized_endpoints": [],
+      "pattern": "ProblemDetailAdvice",
+      "reqs": [
+        "INFRA",
+        "NFR-05"
+      ],
+      "role": "RFC 7807 ProblemDetail 전역 예외 응답 변환기",
+      "sha256": "b8194aee9db922a4f224eac0073e974713896cdcf9baf46bbeb1411ac418061e",
+      "symbols": [
+        "GlobalProblemExceptionHandler",
+        "com.citelens.shared.adapter.in.web.GlobalProblemExceptionHandler"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-SHR-AIN-002": {
+      "cross_stack_links": [
+        {
+          "detail": "GET /api/v1/system/meta",
+          "id": "CL-SHR-API-001",
+          "reason": "shared_endpoint"
+        }
+      ],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-AIN-003",
+        "CL-SHR-CFG-003"
+      ],
+      "depends_on": [
+        "CL-SHR-AIN-003",
+        "CL-SHR-CFG-003"
+      ],
+      "doc": "docs/code-map/modules/shared/CL-SHR-AIN-002.md",
+      "endpoints": [
+        "GET /api/v1/system/meta"
+      ],
+      "feature": "shared",
+      "file": "backend/src/main/java/com/citelens/shared/adapter/in/web/SystemMetaController.java",
+      "id": "CL-SHR-AIN-002",
+      "imported_depends_on": [
+        "CL-SHR-CFG-003"
+      ],
+      "language": "java",
+      "layer": "adapter-in",
+      "line_count": 44,
+      "normalized_endpoints": [
+        "GET /api/v1/system/meta"
+      ],
+      "pattern": "RestController",
+      "reqs": [
+        "NFR-06"
+      ],
+      "role": "런타임 LLM·프롬프트 버전 메타 정보 조회 REST 컨트롤러",
+      "sha256": "5a6704b860e02c1a96a0b35faf65ac4f3576040dd9dbf2271a68ae6439e545f5",
+      "symbols": [
+        "SystemMetaController",
+        "com.citelens.shared.adapter.in.web.SystemMetaController"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java"
+      ],
+      "used_by": []
+    },
+    "CL-SHR-AIN-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/shared/CL-SHR-AIN-003.md",
+      "endpoints": [],
+      "feature": "shared",
+      "file": "backend/src/main/java/com/citelens/shared/adapter/in/web/SystemMetaResponse.java",
+      "id": "CL-SHR-AIN-003",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "adapter-in",
+      "line_count": 22,
+      "normalized_endpoints": [],
+      "pattern": "ResponseDtoRecord",
+      "reqs": [
+        "NFR-06"
+      ],
+      "role": "시스템 메타 정보 REST 응답 불변 record",
+      "sha256": "8d6860d3928bc733368b8faf233e21528f1c1cac65b50f2f27ea5e864664e705",
+      "symbols": [
+        "SystemMetaResponse",
+        "com.citelens.shared.adapter.in.web.SystemMetaResponse"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java"
+      ],
+      "used_by": [
+        "CL-SHR-AIN-002"
+      ]
+    },
+    "CL-SHR-API-001": {
+      "cross_stack_links": [
+        {
+          "detail": "GET /api/v1/system/meta",
+          "id": "CL-SHR-AIN-002",
+          "reason": "shared_endpoint"
+        }
+      ],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-MDL-001"
+      ],
+      "depends_on": [
+        "CL-SHR-MDL-001"
+      ],
+      "doc": "docs/code-map/modules/shared/CL-SHR-API-001.md",
+      "endpoints": [
+        "GET /api/v1/system/meta"
+      ],
+      "feature": "shared",
+      "file": "frontend/src/shared/api/httpClient.ts",
+      "id": "CL-SHR-API-001",
+      "imported_depends_on": [
+        "CL-SHR-MDL-001"
+      ],
+      "language": "ts",
+      "layer": "api",
+      "line_count": 63,
+      "normalized_endpoints": [
+        "GET /api/v1/system/meta"
+      ],
+      "pattern": "ApiClient",
+      "reqs": [
+        "NFR-06",
+        "SHARED"
+      ],
+      "role": "RFC 7807 오류 파싱 포함 타입 안전 HTTP 클라이언트 및 시스템 메타 조회",
+      "sha256": "d424c33ec36e33da8e34a54a1770b0aac4b9ad8a4bf26a0aff249a20a5b1ab5e",
+      "symbols": [
+        "ApiError",
+        "apiGetJson",
+        "fetchSystemMeta",
+        "httpClient"
+      ],
+      "tests": [
+        "frontend/src/shared/api/httpClient.test.ts"
+      ],
+      "used_by": [
+        "CL-SHR-HOK-001"
+      ]
+    },
+    "CL-SHR-CFG-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/shared/CL-SHR-CFG-001.md",
+      "endpoints": [],
+      "feature": "shared",
+      "file": "backend/src/main/java/com/citelens/shared/config/CiteLensApplication.java",
+      "id": "CL-SHR-CFG-001",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "config",
+      "line_count": 23,
+      "normalized_endpoints": [],
+      "pattern": "BootstrapConfig",
+      "reqs": [
+        "INFRA"
+      ],
+      "role": "CiteLens Spring Boot 3.3+ 애플리케이션 진입점",
+      "sha256": "9bdf2ac88286ee90d74c4374960099542cc152607610fb07cb791943a8376c83",
+      "symbols": [
+        "CiteLensApplication",
+        "com.citelens.shared.config.CiteLensApplication"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/support/AbstractIntegrationTest.java"
+      ],
+      "used_by": []
+    },
+    "CL-SHR-CFG-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/shared/CL-SHR-CFG-002.md",
+      "endpoints": [],
+      "feature": "shared",
+      "file": "backend/src/main/java/com/citelens/shared/config/ClockConfig.java",
+      "id": "CL-SHR-CFG-002",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "config",
+      "line_count": 23,
+      "normalized_endpoints": [],
+      "pattern": "BeanConfig",
+      "reqs": [
+        "INFRA"
+      ],
+      "role": "결정론적 테스트를 위한 UTC Clock 빈 등록",
+      "sha256": "fdd1e86492abdd8bfaa3743f98484cbe1fb773570747d4e4831340edecf59f3c",
+      "symbols": [
+        "ClockConfig",
+        "com.citelens.shared.config.ClockConfig"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-SHR-CFG-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/shared/CL-SHR-CFG-003.md",
+      "endpoints": [],
+      "feature": "shared",
+      "file": "backend/src/main/java/com/citelens/shared/config/CiteLensRuntimeProperties.java",
+      "id": "CL-SHR-CFG-003",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "config",
+      "line_count": 58,
+      "normalized_endpoints": [],
+      "pattern": "ConfigPropertiesRecord",
+      "reqs": [
+        "INFRA",
+        "NFR-03",
+        "NFR-06"
+      ],
+      "role": "Gemini, 프롬프트 버전, Dry-Run 및 학술 API 외부 설정 불변 record",
+      "sha256": "9e87344eae43002af78fea454aa335c9594756fd99bfab6f97d063ff89a5ea44",
+      "symbols": [
+        "CiteLensRuntimeProperties",
+        "com.citelens.shared.config.CiteLensRuntimeProperties"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java"
+      ],
+      "used_by": [
+        "CL-SHR-AIN-002"
+      ]
+    },
+    "CL-SHR-CFG-004": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-CMP-001"
+      ],
+      "depends_on": [
+        "CL-SHR-CMP-001"
+      ],
+      "doc": "docs/code-map/modules/shared/CL-SHR-CFG-004.md",
+      "endpoints": [],
+      "feature": "shared",
+      "file": "frontend/src/main.tsx",
+      "id": "CL-SHR-CFG-004",
+      "imported_depends_on": [
+        "CL-SHR-CMP-001"
+      ],
+      "language": "ts",
+      "layer": "config",
+      "line_count": 24,
+      "normalized_endpoints": [],
+      "pattern": "BootstrapEntry",
+      "reqs": [
+        "INFRA"
+      ],
+      "role": "React 18 애플리케이션 루트 마운트 진입점",
+      "sha256": "24305b9029a583840c7f6a7065953e75bfa8c2dd93cd9b140dbc67759b157d0e",
+      "symbols": [
+        "main"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-SHR-CMP-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-HOK-001"
+      ],
+      "depends_on": [
+        "CL-SHR-HOK-001"
+      ],
+      "doc": "docs/code-map/modules/shared/CL-SHR-CMP-001.md",
+      "endpoints": [],
+      "feature": "shared",
+      "file": "frontend/src/App.tsx",
+      "id": "CL-SHR-CMP-001",
+      "imported_depends_on": [
+        "CL-SHR-HOK-001"
+      ],
+      "language": "ts",
+      "layer": "components",
+      "line_count": 44,
+      "normalized_endpoints": [],
+      "pattern": "PresentationalComponent",
+      "reqs": [
+        "NFR-06"
+      ],
+      "role": "CiteLens v1.0 초기 셸 및 백엔드 런타임 메타 상태 표시 컴포넌트",
+      "sha256": "0ff158e1d18391cd98b160397fdc74d067e1488448a50e12ce2266d738b93864",
+      "symbols": [
+        "App"
+      ],
+      "tests": [
+        "frontend/src/App.test.tsx"
+      ],
+      "used_by": [
+        "CL-SHR-CFG-004"
+      ]
+    },
+    "CL-SHR-DOM-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/shared/CL-SHR-DOM-001.md",
+      "endpoints": [],
+      "feature": "shared",
+      "file": "backend/src/main/java/com/citelens/shared/domain/PaperId.java",
+      "id": "CL-SHR-DOM-001",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 19,
+      "normalized_endpoints": [],
+      "pattern": "ValueObject",
+      "reqs": [
+        "SHARED"
+      ],
+      "role": "정규화 논문 식별자(양수 long) 불변 값 객체",
+      "sha256": "5f1f2286d4ddfc18bbdc90f4d70b57000507fcd11ef2df881bd7410aca3e1f70",
+      "symbols": [
+        "PaperId",
+        "com.citelens.shared.domain.PaperId"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java"
+      ],
+      "used_by": []
+    },
+    "CL-SHR-DOM-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/shared/CL-SHR-DOM-002.md",
+      "endpoints": [],
+      "feature": "shared",
+      "file": "backend/src/main/java/com/citelens/shared/domain/ErrorCode.java",
+      "id": "CL-SHR-DOM-002",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 41,
+      "normalized_endpoints": [],
+      "pattern": "ErrorCatalog",
+      "reqs": [
+        "SHARED"
+      ],
+      "role": "도메인 공통 오류 코드 및 HTTP 상태 정수 매핑 열거형",
+      "sha256": "c88632e997e6861e413a69ba2a76b1c2a0bf295c88e0fbcbc653ca3fd9437680",
+      "symbols": [
+        "ErrorCode",
+        "com.citelens.shared.domain.ErrorCode"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/shared/adapter/in/web/SystemMetaAndErrorIntegrationTest.java",
+        "backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java"
+      ],
+      "used_by": [
+        "CL-SHR-AIN-001",
+        "CL-SHR-DOM-003"
+      ]
+    },
+    "CL-SHR-DOM-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-DOM-002"
+      ],
+      "depends_on": [
+        "CL-SHR-DOM-002"
+      ],
+      "doc": "docs/code-map/modules/shared/CL-SHR-DOM-003.md",
+      "endpoints": [],
+      "feature": "shared",
+      "file": "backend/src/main/java/com/citelens/shared/domain/DomainException.java",
+      "id": "CL-SHR-DOM-003",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 31,
+      "normalized_endpoints": [],
+      "pattern": "DomainException",
+      "reqs": [
+        "SHARED"
+      ],
+      "role": "ErrorCode를 보유하는 도메인 공통 런타임 예외",
+      "sha256": "cad69ba4f0550884bd9b7f1ea177cb00c3bc531c6c964c122b408b57abf545e4",
+      "symbols": [
+        "DomainException",
+        "com.citelens.shared.domain.DomainException"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/shared/adapter/in/web/SystemMetaAndErrorIntegrationTest.java",
+        "backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java"
+      ],
+      "used_by": [
+        "CL-SHR-AIN-001"
+      ]
+    },
+    "CL-SHR-HOK-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-API-001",
+        "CL-SHR-MDL-001"
+      ],
+      "depends_on": [
+        "CL-SHR-API-001",
+        "CL-SHR-MDL-001"
+      ],
+      "doc": "docs/code-map/modules/shared/CL-SHR-HOK-001.md",
+      "endpoints": [],
+      "feature": "shared",
+      "file": "frontend/src/shared/hooks/useSystemMeta.ts",
+      "id": "CL-SHR-HOK-001",
+      "imported_depends_on": [
+        "CL-SHR-API-001",
+        "CL-SHR-MDL-001"
+      ],
+      "language": "ts",
+      "layer": "hooks",
+      "line_count": 45,
+      "normalized_endpoints": [],
+      "pattern": "DataHook",
+      "reqs": [
+        "NFR-06"
+      ],
+      "role": "시스템 메타 정보 조회 상태(loading/data/error) 관리 React 훅",
+      "sha256": "26e6b364e159d726171ff088a9d02156e78169727585376873eb1fd6f44bca6d",
+      "symbols": [
+        "SystemMetaState",
+        "useSystemMeta"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-SHR-CMP-001"
+      ]
+    },
+    "CL-SHR-MDL-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/shared/CL-SHR-MDL-001.md",
+      "endpoints": [],
+      "feature": "shared",
+      "file": "frontend/src/shared/model/problemDetail.ts",
+      "id": "CL-SHR-MDL-001",
+      "imported_depends_on": [],
+      "language": "ts",
+      "layer": "model",
+      "line_count": 29,
+      "normalized_endpoints": [],
+      "pattern": "Model",
+      "reqs": [
+        "NFR-06",
+        "SHARED"
+      ],
+      "role": "RFC 7807 ProblemDetail 및 시스템 메타 공용 타입 정의",
+      "sha256": "e4b56e67bd16a8886f48de194cab726b3ed1be37e30eef18d5482c9764fa08e0",
+      "symbols": [
+        "ProblemDetail",
+        "SystemMeta",
+        "problemDetail"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-SHR-API-001",
+        "CL-SHR-HOK-001"
+      ]
+    },
+    "CL-TRE-MDL-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-PPR-MDL-001"
+      ],
+      "depends_on": [
+        "CL-PPR-MDL-001"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-MDL-001.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "frontend/src/features/dependencytree/model/treeTypes.ts",
+      "id": "CL-TRE-MDL-001",
+      "imported_depends_on": [
+        "CL-PPR-MDL-001"
+      ],
+      "language": "ts",
+      "layer": "model",
+      "line_count": 49,
+      "normalized_endpoints": [],
+      "pattern": "Model",
+      "reqs": [
+        "FR-301",
+        "FR-302"
+      ],
+      "role": "선행 의존성 트리 DAG 노드·간선·메타 타입 정의",
+      "sha256": "e3b09a80904f80fea0e77d906bc6f60741a11f3865abb8ccfa6996613332d42c",
+      "symbols": [
+        "DependencyTreeResponse",
+        "TreeEdge",
+        "TreeEdgeRole",
+        "TreeMeta",
+        "TreeNode",
+        "treeTypes"
+      ],
+      "tests": [],
+      "used_by": []
     },
     "CL-TRE-SQL-001": {
       "cross_stack_links": [],
@@ -290,21 +1182,31 @@
   "summary": {
     "by_feature": {
       "analysisjob": 1,
-      "dependencytree": 1,
-      "lens": 1,
-      "paper": 1
+      "dependencytree": 2,
+      "lens": 2,
+      "paper": 2,
+      "shared": 14
     },
     "by_language": {
-      "sql": 4
+      "java": 9,
+      "sql": 4,
+      "ts": 8
     },
     "by_layer": {
-      "migration": 4
+      "adapter-in": 3,
+      "api": 1,
+      "components": 1,
+      "config": 4,
+      "domain": 3,
+      "hooks": 1,
+      "migration": 4,
+      "model": 4
     },
-    "component_count": 4,
+    "component_count": 21,
     "db_table_count": 6,
-    "edge_count": 3,
-    "endpoint_count": 0,
-    "feature_count": 4,
-    "test_file_count": 0
+    "edge_count": 15,
+    "endpoint_count": 1,
+    "feature_count": 5,
+    "test_file_count": 7
   }
 }

@@ -1,0 +1,50 @@
+---
+id: CL-SHR-CFG-003
+feature: shared
+layer: config
+file: backend/src/main/java/com/citelens/shared/config/CiteLensRuntimeProperties.java
+reqs: [INFRA, NFR-03, NFR-06]
+pattern: ConfigPropertiesRecord
+---
+
+# CL-SHR-CFG-003 — `CiteLensRuntimeProperties`
+
+## 1. 책임과 비책임 경계
+- **책임:** `application.yml`의 `citelens.*`(Gemini 모델/`thinking_level`/월 예산, `prompt_version`, Dry-Run 타임아웃, OpenAlex/S2/arXiv 설정)를 불변 `record`로 바인딩한다.
+- **비책임:** 시크릿 검증·외부 HTTP 호출 로직.
+
+## 2. 공개 계약 및 불변식
+- `@ConfigurationProperties(prefix = "citelens")` — 가변 setter 없이 생성자 바인딩만 사용.
+
+## 3. 적용 OOP 패턴 및 선택 근거
+- 중첩 불변 `record` 구조로 Lombok `@Data`/`@Setter` 금지 규칙을 준수하고 설정 변경 부작용을 원천 차단한다.
+
+## 4. 연관 컴포넌트 상호작용
+- `CL-SHR-AIN-002`(`SystemMetaController`)가 런타임 메타 조회 시 사용한다.
+
+## 5. 수정 시 에이전트 주의사항
+- 필드 추가 시 `application.yml`과 `.env.example`을 동시에 갱신하며 API 키를 로그/응답에 절대 노출하지 않는다.
+
+## 6. 변경 이력
+- `2026-12-23`: `v1.0` 스캐폴딩 최초 작성
+
+<!-- AUTO-INDEX:START -->
+> 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
+
+- **Component ID:** `CL-SHR-CFG-003`
+- **소스 파일:** [`backend/src/main/java/com/citelens/shared/config/CiteLensRuntimeProperties.java`](../../../../backend/src/main/java/com/citelens/shared/config/CiteLensRuntimeProperties.java) (`58줄`, `java`)
+- **Bounded Context / Layer:** `shared` / `config`
+- **요구사항:** `INFRA`, `NFR-03`, `NFR-06`
+
+### 정방향 의존 문서 (`depends_on`)
+- 없음 (`none`)
+
+### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
+- [`CL-SHR-AIN-002`](CL-SHR-AIN-002.md) — 런타임 LLM·프롬프트 버전 메타 정보 조회 REST 컨트롤러 (`shared/adapter-in`)
+
+### 크로스스택 / 공유 리소스 연관 문서
+- 없음
+
+### 연관 테스트 파일
+- [`backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java`](../../../../backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java)
+<!-- AUTO-INDEX:END -->

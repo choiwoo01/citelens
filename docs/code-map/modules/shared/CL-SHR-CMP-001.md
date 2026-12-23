@@ -1,0 +1,50 @@
+---
+id: CL-SHR-CMP-001
+feature: shared
+layer: components
+file: frontend/src/App.tsx
+reqs: [NFR-06]
+pattern: PresentationalComponent
+---
+
+# CL-SHR-CMP-001 — `App.tsx`
+
+## 1. 책임과 비책임 경계
+- **책임:** `v1.0` 초기 셸 및 백엔드 런타임 메타 연결 상태 표시.
+- **비책임:** 직접 HTTP 호출(`fetch`/`axios` 금지).
+
+## 2. 공개 계약 및 불변식
+- `useSystemMeta()` 반환 상태(`loading`, `errorMessage`, `data`)에 따라 결정론적으로 UI를 렌더링한다.
+
+## 3. 적용 OOP 패턴 및 선택 근거
+- 순수 뷰 컴포넌트 분리로 에이전트가 UI 변경 시 API/네트워크 코드를 건드리지 않게 한다.
+
+## 4. 연관 컴포넌트 상호작용
+- `CL-SHR-HOK-001`을 소비하고 `CL-SHR-CFG-004`(`main.tsx`)가 마운트한다.
+
+## 5. 수정 시 에이전트 주의사항
+- `components/` 내부 직접 `fetch`/`axios` 호출은 `PreToolUse` 훅이 즉시 차단한다.
+
+## 6. 변경 이력
+- `2026-12-23`: `v1.0` 스캐폴딩 최초 작성
+
+<!-- AUTO-INDEX:START -->
+> 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
+
+- **Component ID:** `CL-SHR-CMP-001`
+- **소스 파일:** [`frontend/src/App.tsx`](../../../../frontend/src/App.tsx) (`44줄`, `ts`)
+- **Bounded Context / Layer:** `shared` / `components`
+- **요구사항:** `NFR-06`
+
+### 정방향 의존 문서 (`depends_on`)
+- [`CL-SHR-HOK-001`](CL-SHR-HOK-001.md) — 시스템 메타 정보 조회 상태(loading/data/error) 관리 React 훅 (`shared/hooks`, `code_import`)
+
+### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
+- [`CL-SHR-CFG-004`](CL-SHR-CFG-004.md) — React 18 애플리케이션 루트 마운트 진입점 (`shared/config`)
+
+### 크로스스택 / 공유 리소스 연관 문서
+- 없음
+
+### 연관 테스트 파일
+- [`frontend/src/App.test.tsx`](../../../../frontend/src/App.test.tsx)
+<!-- AUTO-INDEX:END -->

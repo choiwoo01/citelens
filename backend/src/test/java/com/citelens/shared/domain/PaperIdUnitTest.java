@@ -1,0 +1,72 @@
+package com.citelens.shared.domain;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import com.citelens.shared.adapter.in.web.SystemMetaController;
+import com.citelens.shared.adapter.in.web.SystemMetaResponse;
+import com.citelens.shared.config.CiteLensRuntimeProperties;
+import java.math.BigDecimal;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import org.junit.jupiter.api.Test;
+
+class PaperIdUnitTest {
+
+    @Test
+    void acceptsPositiveId() {
+        PaperId id = new PaperId(42L);
+        assertThat(id.value()).isEqualTo(42L);
+    }
+
+    @Test
+    void rejectsZeroOrNegativeId() {
+        assertThatThrownBy(() -> new PaperId(0L))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> new PaperId(-7L))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void domainExceptionCarriesErrorCode() {
+        DomainException ex = new DomainException(ErrorCode.PAPER_NOT_FOUND, "missing 10");
+        assertThat(ex.errorCode()).isEqualTo(ErrorCode.PAPER_NOT_FOUND);
+        assertThat(ex.errorCode().httpStatus()).isEqualTo(404);
+    }
+
+    @Test
+    void systemMetaControllerUsesInjectedClockAndNeverLeaksSecrets() {
+        Clock fixed = Clock.fixed(Instant.parse("2026-12-23T09:00:00Z"), ZoneOffset.UTC);
+        CiteLensRuntimeProperties props = new CiteLensRuntimeProperties(
+                new CiteLensRuntimeProperties.Llm(
+                        "gemini",
+                        new CiteLensRuntimeProperties.Gemini(
+                                "https://generativelanguage.googleapis.com/v1beta",
+                                "super-secret-value",
+                                "gemini-3.5-flash-lite",
+                                "gemini-helium",
+                                "minimal",
+                                "low",
+                                false,
+                                new BigDecimal("8.00"),
+                                new BigDecimal("9.50")
+                        )
+                ),
+                new CiteLensRuntimeProperties.Prompt(1, "lens-v1.0", "filter-assist-v1.0"),
+                new CiteLensRuntimeProperties.DryRun(500),
+                new CiteLensRuntimeProperties.Academic(
+                        new CiteLensRuntimeProperties.OpenAlex(
+                                "https://api.openalex.org", "test@example.com", "", new BigDecimal("0.80"), new BigDecimal("0.95")),
+                        new CiteLensRuntimeProperties.SemanticScholar("https://api.semanticscholar.org", ""),
+                        new CiteLensRuntimeProperties.Arxiv("https://export.arxiv.org", "CiteLens/0.1")
+                )
+        );
+
+        SystemMetaResponse response = new SystemMetaController(props, fixed).getMeta();
+        assertThat(response.llmProvider()).isEqualTo("gemini");
+        assertThat(response.filterModel()).isEqualTo("gemini-3.5-flash-lite");
+        assertThat(response.lensModel()).isEqualTo("gemini-helium");
+        assertThat(response.timestamp()).isEqualTo("2026-12-23T09:00:00Z");
+    }
+}

@@ -7,7 +7,7 @@
 ## 1. 프로젝트 스냅샷
 
 - **프로젝트:** CiteLens — 논문 의존성 트리 및 저자 관점 분석 플랫폼
-- **현재 마일스톤:** `Phase 0` **완료** (SRS `v0.3` · 에이전트 거버넌스 · 양방향 인덱싱 · `ADR-001~006` · `EXP-01~06` · `README`/`.env.example`/`docker-compose.yml` · Flyway `V1~V4` · `openapi.yaml` · 도메인 기준 데이터 동결)
+- **현재 마일스톤:** `v1.0` **스캐폴딩 · Zero-Trust 감사 통과** (`Phase 0` 커밋 `660e1aa` → Backend/Frontend/Benchmarks/CI 21개 컴포넌트, 결함 `F-01~F-08` 보완 완료, 클린 테스트 **20/20** + `Vitest` **4/4**)
 - **포트폴리오 포지셔닝:** 기존 졸업작품(`Capstone_AI_MoodSnapper` — WebSocket·파일 전송·Signed URL·스트리밍 ZIP)과 대비해 **대규모 복합 검색 · 인용 그래프 탐색 최적화 · LLM 비용/장애 제어 · 재현 가능한 쿼리/적재 튜닝**을 정량 증명
 - **목표 기술 스택:** `Java 21 + Spring Boot 3.3+`, `PostgreSQL 16` (`pg_trgm`/`tsvector`/`CYCLE`), `Redis 7`, `React 18 + TypeScript + React Flow`, `GROBID`, `Resilience4j`, `OpenTelemetry`, `Testcontainers`, `k6 + WireMock`
 - **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`)
@@ -21,10 +21,10 @@
 
 | 지표 | 현재 값 | 비고 |
 | --- | --- | --- |
-| 아키텍처 상태 | `활성 컴포넌트 4개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
-| 등록 컴포넌트 / Feature | `4` / `4` | 목표 Bounded Context 7개 |
-| 정방향·크로스스택 엣지 | `3` | DB 테이블 `6` · 엔드포인트 `0` |
-| 자동 매칭 테스트 파일 | `0` | `backend/src/test`, `frontend/src/**/*.test.*` |
+| 아키텍처 상태 | `활성 컴포넌트 21개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
+| 등록 컴포넌트 / Feature | `21` / `5` | 목표 Bounded Context 7개 |
+| 정방향·크로스스택 엣지 | `15` | DB 테이블 `6` · 엔드포인트 `1` |
+| 자동 매칭 테스트 파일 | `7` | `backend/src/test`, `frontend/src/**/*.test.*` |
 <!-- AUTO-DASHBOARD-METRICS:END -->
 
 ---
@@ -49,7 +49,7 @@
 | `NFR-03` | 비용·호출 안전성 (429 0건, 일 \$0.95 하드캡) | `v1.1` | 목표 정의 완료 | - | [프로젝트기획.md](docs/프로젝트기획.md) |
 | `NFR-04` | 정합성·환각 방어 (0건율 0%, 검증률 100%) | `v1.1~v1.2` | 목표 정의 완료 | - | [프로젝트기획.md](docs/프로젝트기획.md) |
 | `NFR-05` | 장애 격리·가용성 (20% 장애 시 99%+ 유지) | `v1.2` | 목표 정의 완료 | - | [프로젝트기획.md](docs/프로젝트기획.md) |
-| `NFR-06` | 관측성·진화 추적 (자동 기록 + 거버넌스 + 인덱싱) | `Phase 0~v2.0` | **기반 구축 완료** | 거버넌스 스크립트 5종 | [개발 일지 12-23](docs/devlog/2026-12-23-01-agent-coding-governance-and-indexing.md) |
+| `NFR-06` | 관측성·진화 추적 (자동 기록 + 거버넌스 + 인덱싱) | `Phase 0~v2.0` | **스캐폴딩·CI 완료** | `CL-SHR-CFG-003`, `CL-SHR-AIN-002`, `CL-SHR-API-001` | [ci.yml](.github/workflows/ci.yml) · [개발 일지 02](docs/devlog/2026-12-23-02-v1-scaffolding-and-verification.md) |
 | `NFR-07` | 저작권 컴플라이언스 (OA 전용·단문 스니펫) | `v1.0~v1.2` | 목표 정의 완료 | - | [프로젝트기획.md](docs/프로젝트기획.md) |
 
 ---
@@ -83,6 +83,31 @@
 ---
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
+
+### [2026-12-23 (6차)] `v1.0` 스캐폴딩 Zero-Trust 감사(`F-01~F-08` 보완) · 상시 규칙 신설 · 클린 재검증
+- **무엇을 왜 했는가:** 사용자 요청에 따라 주요 단계 전환마다 **Zero-Trust Stage-Gate Audit**을 상시 강제하는 규칙([zero-trust-stage-audit.md](.agents/rules/zero-trust-stage-audit.md))을 제정하고, `v1.0` 스캐폴딩 커밋 직전에 7대 체크리스트 기반 독립 감사를 수행해 결함 **8건(`F-01~F-08`)**을 선제 제거함.
+- **주요 보완:** 단일 `app.jar` 고정 + `backend/.dockerignore`(`F-01`), Gradle `8.11.1` 고정으로 경고 0건(`F-02`), 실DB `EXPLAIN` 2종 + Redis `PING` + `MockMvc` RFC 7807 비밀 비노출 통합 테스트 추가(`F-03`), `ArchUnit` 10개 규칙 확장(`F-04`), `openapi.yaml` `/api/v1/system/meta` 동기화(`F-05`), `.gitignore` `backend/bin/` 추가(`F-06`), `App.test.tsx` 추가(`F-07`), 영구 규칙 제정(`F-08`).
+- **최종 검증 결과:**
+  - Backend (`Gradle 8.11.1`, `clean bootJar test`): **20/20 통과 (`19s`, deprecation 경고 0건, 단일 `app.jar` 67,680,470 B)** — `ArchUnit` 10/10, `FlywayMigrationIntegrationTest` 3/3, `SystemMetaAndErrorIntegrationTest` 3/3, `PaperIdUnitTest` 4/4
+  - Frontend (`Node v26.15.1`): `typecheck` · `lint` · `vitest` **2 files / 4 tests (`583ms`)** · `vite build` (`145.93 kB`, `289ms`)
+  - 계약·보안·거버넌스: `openapi.yaml`(`7 paths, 22 schemas`), H2·시크릿 0건, 규칙 5개 `24,205 B`, `validate_code_rules.py --strict` · `--check` · `.githooks/pre-commit` **exit 0 통과**
+- **상세 기록:** [2026-12-23-02-v1-scaffolding-and-verification.md](docs/devlog/2026-12-23-02-v1-scaffolding-and-verification.md)
+
+### [2026-12-23 (5차)] `v1.0` 스캐폴딩(B 그룹) 구축 · `Testcontainers`(Docker 29) · `ArchUnit` · `Vitest` 전 항목 통과
+- **무엇을 왜 했는가:** `Phase 0` 기준선 커밋(`660e1aa`) 이후 `v1.0` 기능 구현에 즉시 진입할 수 있도록 Backend, Frontend, `benchmarks/`, CI 워크플로우를 구축하고 실DB 마이그레이션까지 검증함.
+- **적용한 설계·트러블슈팅:**
+  - `shared` 도메인(`PaperId`, `ErrorCode` 정수 HTTP 상태, `DomainException`)·설정(`CiteLensRuntimeProperties` 불변 `record`, `ClockConfig`)·RFC 7807 전역 핸들러·`GET /api/v1/system/meta`를 구축해 프론트엔드 `httpClient.ts`(`CL-SHR-API-001`)와 **크로스스택 자동 링크**를 검증함
+  - Docker Engine `29.10.2`(최소 API `1.44+`)와 Spring Boot `3.3.6` 기본 Testcontainers 불일치(400 오류)를 `testcontainers.version = "1.21.4"` 명시로 근본 해결해 실 PostgreSQL 16 + Redis 7 컨테이너에서 Flyway `V1~V4` 및 10개 인덱스 생성을 검증함
+  - Frontend `strict: true` + `noUncheckedIndexedAccess` + `@typescript-eslint/no-explicit-any: error` 설정으로 Node `v26.15.1` 호환성 통과 확인
+- **주요 추가 파일:** `backend/`(`build.gradle.kts`, `gradlew`, `Dockerfile`, `shared` Java 9개 + 문서 카드 10개, 테스트 4개), `frontend/`(Vite/React 18/TS/ESLint/Vitest, TS/TSX 8개 + 문서 카드 8개, 테스트 1개), [benchmarks/](benchmarks/README.md), [golden-20-papers-rubric.md](docs/benchmarks/golden-20-papers-rubric.md), [ci.yml](.github/workflows/ci.yml)
+- **상세 개발 일지:** [2026-12-23-02-v1-scaffolding-and-verification.md](docs/devlog/2026-12-23-02-v1-scaffolding-and-verification.md)
+- **검증 결과:**
+  - Backend: **12/12 통과** (`ArchitectureFitnessTest` 7/7, `FlywayMigrationIntegrationTest` 1/1 `23.859s`, `PaperIdUnitTest` 4/4)
+  - Frontend (`Node v26.15.1`): `typecheck` · `lint` · `vitest` **2/2** · `vite build` **145.93 kB (gzip 47.39 kB)** 통과
+  - 거버넌스: `validate_code_rules.py --strict` · `index_codebase.py --check` · `.githooks/pre-commit` **exit 0 통과** (`21개` 프로덕션 파일, 위반 `0건`)
+- **사용자 확인 포인트 / 다음 작업:**
+  - [ ] `v1.0` 스캐폴딩 변경분 커밋 여부 결정
+  - [ ] `v1.0` 핵심 기능 구현 착수 (`FR-102` OpenAlex+arXiv Snowball 적재, `FR-101` 고급 필터/Keyset 검색, `FR-401` 초록 기반 `gemini-helium` 5축 관점 Baseline)
 
 ### [2026-12-23 (4차)] Google Gemini 기본 LLM 전환(Google AI Pro 최대 활용) 및 `API_KEYS_GUIDE.md` 작성
 - **무엇을 왜 했는가:** 사용자가 구독 중인 **Google AI Pro** 요금제 혜택(월 \$10 Google Cloud/Gemini API 크레딧, 12개월 누적 이월)을 최대한 활용하기 위해 기본 LLM 설정을 Google Gemini로 전환하고, 프로젝트에 필요한 전체 API 키 발급·검증 가이드를 문서화함.
@@ -153,9 +178,10 @@
 | 프로젝트 소개 | [README.md](README.md) | 포트폴리오 포지셔닝, 아키텍처, 빠른 시작 |
 | 기획 / SRS | [docs/프로젝트기획.md](docs/프로젝트기획.md) | 요구사항(`FR`/`NFR`), 알고리즘, ERD, API 계약, 로드맵 (`v0.3`) |
 | API / 실행 환경 | [openapi.yaml](docs/api/openapi.yaml) · [API_KEYS_GUIDE.md](docs/API_KEYS_GUIDE.md) · [docker-compose.yml](docker-compose.yml) · [.env.example](.env.example) | REST 계약(`3.1.0`), API 키·Google AI Pro 가이드, `profiles`/리소스 상한 |
-| 상시 규칙 | [GEMINI.md](GEMINI.md) · [OOP 규칙](.agents/rules/agent-oop-architecture.md) · [문서·인덱싱 규칙](.agents/rules/code-doc-and-indexing.md) · [포트폴리오·성능 규칙](.agents/rules/portfolio-evidence-and-perf.md) | 에이전트가 매 턴 무조건 따르는 규칙 |
+| 상시 규칙 | [GEMINI.md](GEMINI.md) · [OOP](.agents/rules/agent-oop-architecture.md) · [문서·인덱싱](.agents/rules/code-doc-and-indexing.md) · [포트폴리오·성능](.agents/rules/portfolio-evidence-and-perf.md) · [Zero-Trust 감사](.agents/rules/zero-trust-stage-audit.md) | 에이전트가 매 턴 무조건 따르는 규칙 |
 | 코드 지도 | [INDEX.md](docs/code-map/INDEX.md) · [DEPENDENCY_GRAPH.md](docs/code-map/DEPENDENCY_GRAPH.md) · [INDEX.json](docs/code-map/INDEX.json) | 전체 모듈 탐색, 의존성 그래프, `FR/NFR` 추적 |
 | 개발 일지 | [docs/devlog/](docs/devlog/) | 세션별 가설·지표·실패/수정 기록 (포트폴리오 근거) |
 | 아키텍처 결정 | [docs/adr/](docs/adr/) | 주요 설계 결정 및 전환 임계점 기록 (`ADR-001~006` 확정) |
-| 성능·테스트 원문 | [EXPERIMENTS_MATRIX.md](docs/benchmarks/EXPERIMENTS_MATRIX.md) · [docs/benchmarks/](docs/benchmarks/) | `EXP-01~06`, `EXPLAIN ANALYZE`, `k6`, `WireMock` 측정 원문 |
+| 성능·테스트 원문 | [EXPERIMENTS_MATRIX.md](docs/benchmarks/EXPERIMENTS_MATRIX.md) · [benchmarks/](benchmarks/README.md) · [골든 검수표](docs/benchmarks/golden-20-papers-rubric.md) | `EXP-01~06`, `k6`, `EXPLAIN ANALYZE`, 검수표 |
+| CI 파이프라인 | [ci.yml](.github/workflows/ci.yml) | Governance · Backend(`Testcontainers`) · Frontend 자동 검증 |
 | 에이전트 스킬 | [agent-coding-workflow](.agents/skills/agent-coding-workflow/SKILL.md) · [log-session](.agents/skills/log-session/SKILL.md) | 표준 코딩·검증·기록 워크플로우 |

@@ -9,6 +9,8 @@ servers:
   - url: http://localhost:8080
     description: Local Spring Boot server
 tags:
+  - name: System
+    description: 런타임 메타 정보 및 헬스 확인
   - name: Papers
     description: 복합 고급 필터 검색 (FR-101)
   - name: FilterAssist
@@ -21,6 +23,18 @@ tags:
     description: 비동기 분석 작업 등록 및 상태 조회 (FR-502)
 
 paths:
+  /api/v1/system/meta:
+    get:
+      tags: [System]
+      operationId: getSystemMeta
+      summary: 런타임 LLM 공급자·모델명·프롬프트/스키마 버전 메타 조회
+      responses:
+        "200":
+          description: 시스템 메타 정보 (시크릿 미포함)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SystemMetaResponse" }
+
   /api/v1/papers:
     get:
       tags: [Papers]
@@ -208,6 +222,19 @@ components:
           schema: { $ref: "#/components/schemas/ProblemDetail" }
 
   schemas:
+    SystemMetaResponse:
+      type: object
+      required: [service, llmProvider, filterModel, lensModel, lensSchemaVersion, lensPromptVersion, filterPromptVersion, timestamp]
+      properties:
+        service: { type: string }
+        llmProvider: { type: string }
+        filterModel: { type: string }
+        lensModel: { type: string }
+        lensSchemaVersion: { type: integer }
+        lensPromptVersion: { type: string }
+        filterPromptVersion: { type: string }
+        timestamp: { type: string, format: date-time }
+
     ProblemDetail:
       type: object
       required: [type, title, status, detail, errorCode, traceId]

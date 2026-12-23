@@ -1,0 +1,51 @@
+---
+id: CL-SHR-DOM-003
+feature: shared
+layer: domain
+file: backend/src/main/java/com/citelens/shared/domain/DomainException.java
+reqs: [SHARED]
+pattern: DomainException
+---
+
+# CL-SHR-DOM-003 — `DomainException`
+
+## 1. 책임과 비책임 경계
+- **책임:** `ErrorCode`를 운반하는 도메인 공통 런타임 예외.
+- **비책임:** HTTP 응답 변환(`CL-SHR-AIN-001` 담당).
+
+## 2. 공개 계약 및 불변식
+- `errorCode`는 `Objects.requireNonNull`로 null 불가.
+
+## 3. 적용 OOP 패턴 및 선택 근거
+- 도메인 예외에 한해 `RuntimeException` 상속을 허용해 명시적 에러 코드 계약을 유지한다.
+
+## 4. 연관 컴포넌트 상호작용
+- `CL-SHR-DOM-002`를 참조하고 `CL-SHR-AIN-001`에서 RFC 7807 응답으로 매핑된다.
+
+## 5. 수정 시 에이전트 주의사항
+- 민감 정보(API 키, SQL 원문 등)를 예외 메시지에 포함하지 않는다.
+
+## 6. 변경 이력
+- `2026-12-23`: `v1.0` 스캐폴딩 최초 작성
+
+<!-- AUTO-INDEX:START -->
+> 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
+
+- **Component ID:** `CL-SHR-DOM-003`
+- **소스 파일:** [`backend/src/main/java/com/citelens/shared/domain/DomainException.java`](../../../../backend/src/main/java/com/citelens/shared/domain/DomainException.java) (`31줄`, `java`)
+- **Bounded Context / Layer:** `shared` / `domain`
+- **요구사항:** `SHARED`
+
+### 정방향 의존 문서 (`depends_on`)
+- [`CL-SHR-DOM-002`](CL-SHR-DOM-002.md) — 도메인 공통 오류 코드 및 HTTP 상태 정수 매핑 열거형 (`shared/domain`, `declared`)
+
+### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
+- [`CL-SHR-AIN-001`](CL-SHR-AIN-001.md) — RFC 7807 ProblemDetail 전역 예외 응답 변환기 (`shared/adapter-in`)
+
+### 크로스스택 / 공유 리소스 연관 문서
+- 없음
+
+### 연관 테스트 파일
+- [`backend/src/test/java/com/citelens/shared/adapter/in/web/SystemMetaAndErrorIntegrationTest.java`](../../../../backend/src/test/java/com/citelens/shared/adapter/in/web/SystemMetaAndErrorIntegrationTest.java)
+- [`backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java`](../../../../backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java)
+<!-- AUTO-INDEX:END -->

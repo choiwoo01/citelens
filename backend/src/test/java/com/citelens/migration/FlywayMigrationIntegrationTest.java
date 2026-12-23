@@ -1,0 +1,114 @@
+package com.citelens.migration;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.citelens.support.AbstractIntegrationTest;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.jdbc.core.simple.JdbcClient;
+
+class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
+
+    private final JdbcClient jdbcClient;
+    private final StringRedisTemplate redisTemplate;
+
+    @Autowired
+    FlywayMigrationIntegrationTest(JdbcClient jdbcClient, StringRedisTemplate redisTemplate) {
+        this.jdbcClient = jdbcClient;
+        this.redisTemplate = redisTemplate;
+    }
+
+    @Test
+    void appliesAllPhase0MigrationsAndRequiredIndexes() {
+        Integer pgTrgm = jdbcClient.sql("SELECT COUNT(*) FROM pg_extension WHERE extname = 'pg_trgm'")
+                .query(Integer.class)
+                .single();
+        assertThat(pgTrgm).isEqualTo(1);
+
+        List<String> tables = jdbcClient.sql(
+                        "SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename")
+                .query(String.class)
+                .list();
+        assertThat(tables).contains(
+                "papers",
+                "paper_external_ids",
+                "citation_edges",
+                "paper_lenses",
+                "analysis_jobs",
+                "outbox_events"
+        );
+
+        List<String> indexes = jdbcClient.sql(
+                        "SELECT indexname FROM pg_indexes WHERE schemaname = 'public' ORDER BY indexname")
+                .query(String.class)
+                .list();
+        assertThat(indexes).contains(
+                "idx_papers_search_vector",
+                "idx_papers_title_trgm",
+                "idx_papers_categories",
+                "idx_papers_active_tier_year_accel",
+                "idx_papers_active_has_code",
+                "idx_citation_edges_forward_top_m",
+                "idx_citation_edges_reverse_covering",
+                "idx_paper_lenses_upgrade_pending",
+                "idx_analysis_jobs_processing_lease",
+                "idx_outbox_events_ready"
+        );
+    }
+
+    @Test
+    void coreSearchAndRecursiveCycleQueriesPlanCleanlyOnPostgreSql16() {
+        List<String> searchPlan = jdbcClient.sql("""
+                EXPLAIN
+                SELECT id, title, published_year, citation_acceleration
+                FROM papers
+                WHERE search_vector @@ plainto_tsquery('english', 'retrieval')
+                  AND venue_tier = 'TOP_CONF'
+                  AND published_year >= 2020
+                  AND merged_into_id IS NULL
+                ORDER BY citation_acceleration DESC, id DESC
+                LIMIT 20
+                """).query(String.class).list();
+        assertThat(searchPlan).isNotEmpty();
+
+        List<String> treePlan = jdbcClient.sql("""
+                EXPLAIN
+                WITH RECURSIVE tree(citing_paper_id, cited_paper_id, depth, base_edge_score) AS (
+                    SELECT e.citing_paper_id, e.cited_paper_id, 1 AS depth, e.base_edge_score
+                    FROM LATERAL (
+                        SELECT citing_paper_id, cited_paper_id, base_edge_score
+                        FROM citation_edges
+                        WHERE citing_paper_id = 1
+                        ORDER BY base_edge_score DESC, cited_paper_id ASC
+                        LIMIT 25
+                    ) e
+                    UNION ALL
+                    SELECT next_e.citing_paper_id, next_e.cited_paper_id, t.depth + 1, next_e.base_edge_score
+                    FROM tree t
+                    CROSS JOIN LATERAL (
+                        SELECT citing_paper_id, cited_paper_id, base_edge_score
+                        FROM citation_edges
+                        WHERE citing_paper_id = t.cited_paper_id
+                        ORDER BY base_edge_score DESC, cited_paper_id ASC
+                        LIMIT CASE WHEN t.depth = 1 THEN 6 ELSE 3 END
+                    ) next_e
+                    WHERE t.depth < 3
+                ) CYCLE cited_paper_id SET is_cycle USING path
+                SELECT citing_paper_id, cited_paper_id, depth, base_edge_score
+                FROM tree
+                WHERE NOT is_cycle
+                """).query(String.class).list();
+        assertThat(treePlan).isNotEmpty();
+    }
+
+    @Test
+    void redis7ContainerRespondsToPingAndRoundTrip() {
+        String pong = redisTemplate.getConnectionFactory().getConnection().ping();
+        assertThat(pong).isEqualTo("PONG");
+        redisTemplate.opsForValue().set("citelens:smoke", "ok");
+        assertThat(redisTemplate.opsForValue().get("citelens:smoke")).isEqualTo("ok");
+        redisTemplate.delete("citelens:smoke");
+    }
+}

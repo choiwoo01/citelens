@@ -22,7 +22,7 @@
 - **사용자 확인용 루트 대시보드:** 작업·테스트가 포함된 모든 턴 종료 전에 프로젝트 루트의 [`WORK_DASHBOARD.md`](WORK_DASHBOARD.md)를 갱신해 사용자가 작업 과정·OOP 설계 의도·변경 영향 범위·검증 결과를 한눈에 이해할 수 있도록 관리한다.
 
 ## 4. 4중 물리 강제 메커니즘
-1. **Always-On 규칙:** `GEMINI.md` + `.agents/rules/*.md`
+1. **Always-On 규칙:** `GEMINI.md` + `.agents/rules/*.md` (OOP · 문서/인덱싱 · 포트폴리오 성능 · **Zero-Trust 단계 감사** [`.agents/rules/zero-trust-stage-audit.md`](.agents/rules/zero-trust-stage-audit.md))
 2. **표준 스킬:** `.agents/skills/agent-coding-workflow/SKILL.md` + `.agents/skills/log-session/SKILL.md`
 3. **Antigravity 라이프사이클 훅 (`.agents/hooks.json`):** `SessionStart`(규칙·인덱스 컨텍스트 주입), `PreToolUse`(`write_file`/`edit_file` 위반 즉시 `deny` 차단), `Stop`(원문 백업 + 코드 규칙/인덱스 드리프트/`WORK_DASHBOARD.md`/`docs/devlog/` 누락 시 자동 보완 강제)
 4. **Git 훅 (`.githooks/pre-commit`):** 커밋 시 `validate_code_rules.py --strict` 및 `index_codebase.py --check` 통과 필수

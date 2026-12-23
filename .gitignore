@@ -9,15 +9,19 @@ docs/chat-raw/
 # Java / Spring Boot / Gradle / Maven
 .gradle/
 build/
+bin/
+backend/bin/
 target/
 !gradle/wrapper/gradle-wrapper.jar
 *.class
 *.jar
 *.war
+*.hprof
 
 # Frontend (Node / React / Vite)
 node_modules/
 dist/
+coverage/
 *.local
 
 # IDE & OS & Python helpers
