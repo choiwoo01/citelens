@@ -1,6 +1,7 @@
 {
   "by_db_table": {
     "analysis_jobs": [
+      "CL-JOB-AOU-001",
       "CL-JOB-SQL-001",
       "CL-LNS-AOU-001"
     ],
@@ -10,10 +11,12 @@
       "CL-TRE-SQL-001"
     ],
     "outbox_events": [
+      "CL-JOB-AOU-001",
       "CL-JOB-SQL-001"
     ],
     "paper_external_ids": [
       "CL-ING-AOU-001",
+      "CL-LNS-AOU-001",
       "CL-PPR-SQL-001",
       "CL-PPR-SQL-002"
     ],
@@ -24,6 +27,7 @@
     "papers": [
       "CL-FLT-AOU-002",
       "CL-ING-AOU-001",
+      "CL-JOB-AOU-001",
       "CL-LNS-AOU-001",
       "CL-PPR-AOU-001",
       "CL-PPR-SQL-001",
@@ -32,6 +36,9 @@
     ]
   },
   "by_endpoint": {
+    "GET /api/v1/jobs/{param}": [
+      "CL-JOB-AIN-002"
+    ],
     "GET /api/v1/papers": [
       "CL-PPR-AIN-002",
       "CL-PPR-API-001"
@@ -59,6 +66,24 @@
   },
   "by_feature": {
     "analysisjob": [
+      "CL-JOB-AIN-001",
+      "CL-JOB-AIN-002",
+      "CL-JOB-AIN-003",
+      "CL-JOB-AOU-001",
+      "CL-JOB-AOU-002",
+      "CL-JOB-APP-001",
+      "CL-JOB-APP-002",
+      "CL-JOB-APP-003",
+      "CL-JOB-CFG-001",
+      "CL-JOB-DOM-001",
+      "CL-JOB-DOM-002",
+      "CL-JOB-DOM-003",
+      "CL-JOB-DOM-004",
+      "CL-JOB-PIN-001",
+      "CL-JOB-PIN-002",
+      "CL-JOB-PIN-003",
+      "CL-JOB-POU-001",
+      "CL-JOB-POU-002",
       "CL-JOB-SQL-001"
     ],
     "dependencytree": [
@@ -117,6 +142,7 @@
       "CL-ING-AOU-007",
       "CL-ING-AOU-008",
       "CL-ING-AOU-009",
+      "CL-ING-AOU-010",
       "CL-ING-APP-001",
       "CL-ING-CFG-001",
       "CL-ING-DOM-001",
@@ -133,22 +159,32 @@
       "CL-LNS-AIN-003",
       "CL-LNS-AOU-001",
       "CL-LNS-AOU-002",
+      "CL-LNS-AOU-003",
+      "CL-LNS-AOU-004",
       "CL-LNS-API-001",
       "CL-LNS-APP-001",
       "CL-LNS-APP-002",
+      "CL-LNS-APP-003",
+      "CL-LNS-CFG-001",
       "CL-LNS-CMP-001",
       "CL-LNS-DOM-001",
       "CL-LNS-DOM-002",
       "CL-LNS-DOM-003",
       "CL-LNS-DOM-004",
       "CL-LNS-DOM-005",
+      "CL-LNS-DOM-006",
+      "CL-LNS-DOM-007",
+      "CL-LNS-DOM-008",
+      "CL-LNS-DOM-009",
       "CL-LNS-HOK-001",
       "CL-LNS-MDL-001",
       "CL-LNS-PIN-001",
       "CL-LNS-PIN-002",
+      "CL-LNS-PIN-003",
       "CL-LNS-POU-001",
       "CL-LNS-POU-002",
       "CL-LNS-POU-003",
+      "CL-LNS-POU-004",
       "CL-LNS-SQL-001"
     ],
     "paper": [
@@ -204,6 +240,9 @@
     "adapter-in": [
       "CL-FLT-AIN-001",
       "CL-FLT-AIN-002",
+      "CL-JOB-AIN-001",
+      "CL-JOB-AIN-002",
+      "CL-JOB-AIN-003",
       "CL-LNS-AIN-001",
       "CL-LNS-AIN-002",
       "CL-LNS-AIN-003",
@@ -228,8 +267,13 @@
       "CL-ING-AOU-007",
       "CL-ING-AOU-008",
       "CL-ING-AOU-009",
+      "CL-ING-AOU-010",
+      "CL-JOB-AOU-001",
+      "CL-JOB-AOU-002",
       "CL-LNS-AOU-001",
       "CL-LNS-AOU-002",
+      "CL-LNS-AOU-003",
+      "CL-LNS-AOU-004",
       "CL-PPR-AOU-001",
       "CL-TRE-AOU-001",
       "CL-TRE-AOU-002"
@@ -244,8 +288,12 @@
     "application": [
       "CL-FLT-APP-001",
       "CL-ING-APP-001",
+      "CL-JOB-APP-001",
+      "CL-JOB-APP-002",
+      "CL-JOB-APP-003",
       "CL-LNS-APP-001",
       "CL-LNS-APP-002",
+      "CL-LNS-APP-003",
       "CL-PPR-APP-001",
       "CL-TRE-APP-001"
     ],
@@ -259,6 +307,8 @@
     "config": [
       "CL-FLT-CFG-001",
       "CL-ING-CFG-001",
+      "CL-JOB-CFG-001",
+      "CL-LNS-CFG-001",
       "CL-PPR-CFG-001",
       "CL-SHR-CFG-001",
       "CL-SHR-CFG-002",
@@ -277,11 +327,19 @@
       "CL-FLT-DOM-008",
       "CL-ING-DOM-001",
       "CL-ING-DOM-002",
+      "CL-JOB-DOM-001",
+      "CL-JOB-DOM-002",
+      "CL-JOB-DOM-003",
+      "CL-JOB-DOM-004",
       "CL-LNS-DOM-001",
       "CL-LNS-DOM-002",
       "CL-LNS-DOM-003",
       "CL-LNS-DOM-004",
       "CL-LNS-DOM-005",
+      "CL-LNS-DOM-006",
+      "CL-LNS-DOM-007",
+      "CL-LNS-DOM-008",
+      "CL-LNS-DOM-009",
       "CL-PPR-DOM-001",
       "CL-PPR-DOM-002",
       "CL-PPR-DOM-003",
@@ -332,8 +390,12 @@
     "port-in": [
       "CL-FLT-PIN-001",
       "CL-ING-PIN-001",
+      "CL-JOB-PIN-001",
+      "CL-JOB-PIN-002",
+      "CL-JOB-PIN-003",
       "CL-LNS-PIN-001",
       "CL-LNS-PIN-002",
+      "CL-LNS-PIN-003",
       "CL-PPR-PIN-001",
       "CL-TRE-PIN-001"
     ],
@@ -345,9 +407,12 @@
       "CL-ING-POU-002",
       "CL-ING-POU-003",
       "CL-ING-POU-004",
+      "CL-JOB-POU-001",
+      "CL-JOB-POU-002",
       "CL-LNS-POU-001",
       "CL-LNS-POU-002",
       "CL-LNS-POU-003",
+      "CL-LNS-POU-004",
       "CL-PPR-POU-001",
       "CL-TRE-POU-001",
       "CL-TRE-POU-002"
@@ -390,6 +455,7 @@
       "CL-ING-AOU-006",
       "CL-ING-AOU-007",
       "CL-ING-AOU-009",
+      "CL-ING-AOU-010",
       "CL-ING-APP-001",
       "CL-ING-DOM-001",
       "CL-ING-PIN-001",
@@ -516,6 +582,7 @@
       "CL-LNS-API-001",
       "CL-LNS-APP-001",
       "CL-LNS-APP-002",
+      "CL-LNS-APP-003",
       "CL-LNS-CMP-001",
       "CL-LNS-DOM-001",
       "CL-LNS-DOM-002",
@@ -526,6 +593,7 @@
       "CL-LNS-MDL-001",
       "CL-LNS-PIN-001",
       "CL-LNS-PIN-002",
+      "CL-LNS-PIN-003",
       "CL-LNS-POU-001",
       "CL-LNS-POU-002",
       "CL-LNS-POU-003",
@@ -537,14 +605,30 @@
     "FR-402": [
       "CL-LNS-AIN-001",
       "CL-LNS-AIN-003",
+      "CL-LNS-AOU-001",
+      "CL-LNS-AOU-002",
+      "CL-LNS-AOU-003",
+      "CL-LNS-AOU-004",
       "CL-LNS-API-001",
       "CL-LNS-APP-001",
+      "CL-LNS-APP-002",
+      "CL-LNS-APP-003",
+      "CL-LNS-CFG-001",
       "CL-LNS-CMP-001",
       "CL-LNS-DOM-002",
       "CL-LNS-DOM-004",
+      "CL-LNS-DOM-006",
+      "CL-LNS-DOM-007",
+      "CL-LNS-DOM-008",
+      "CL-LNS-DOM-009",
       "CL-LNS-HOK-001",
       "CL-LNS-MDL-001",
       "CL-LNS-PIN-001",
+      "CL-LNS-PIN-003",
+      "CL-LNS-POU-001",
+      "CL-LNS-POU-002",
+      "CL-LNS-POU-003",
+      "CL-LNS-POU-004",
       "CL-LNS-SQL-001"
     ],
     "FR-501": [
@@ -552,6 +636,7 @@
       "CL-ING-AOU-003",
       "CL-ING-AOU-008",
       "CL-ING-AOU-009",
+      "CL-ING-AOU-010",
       "CL-ING-APP-001",
       "CL-ING-CFG-001",
       "CL-ING-DOM-001",
@@ -562,6 +647,24 @@
       "CL-ING-POU-004"
     ],
     "FR-502": [
+      "CL-JOB-AIN-001",
+      "CL-JOB-AIN-002",
+      "CL-JOB-AIN-003",
+      "CL-JOB-AOU-001",
+      "CL-JOB-AOU-002",
+      "CL-JOB-APP-001",
+      "CL-JOB-APP-002",
+      "CL-JOB-APP-003",
+      "CL-JOB-CFG-001",
+      "CL-JOB-DOM-001",
+      "CL-JOB-DOM-002",
+      "CL-JOB-DOM-003",
+      "CL-JOB-DOM-004",
+      "CL-JOB-PIN-001",
+      "CL-JOB-PIN-002",
+      "CL-JOB-PIN-003",
+      "CL-JOB-POU-001",
+      "CL-JOB-POU-002",
       "CL-JOB-SQL-001",
       "CL-LNS-AIN-002",
       "CL-LNS-AIN-003",
@@ -619,10 +722,18 @@
       "CL-ING-AOU-007",
       "CL-ING-AOU-008",
       "CL-ING-AOU-009",
+      "CL-ING-AOU-010",
       "CL-ING-CFG-001",
       "CL-ING-DOM-002",
       "CL-ING-POU-002",
       "CL-ING-POU-004",
+      "CL-JOB-AOU-001",
+      "CL-JOB-APP-001",
+      "CL-JOB-APP-003",
+      "CL-JOB-DOM-003",
+      "CL-JOB-PIN-001",
+      "CL-JOB-POU-001",
+      "CL-JOB-POU-002",
       "CL-JOB-SQL-001",
       "CL-LNS-AOU-001",
       "CL-LNS-AOU-002",
@@ -638,9 +749,15 @@
       "CL-ING-AOU-004",
       "CL-ING-AOU-006",
       "CL-ING-AOU-007",
+      "CL-LNS-APP-002",
+      "CL-LNS-APP-003",
+      "CL-LNS-CFG-001",
       "CL-LNS-DOM-002",
       "CL-LNS-DOM-004",
       "CL-LNS-DOM-005",
+      "CL-LNS-DOM-006",
+      "CL-LNS-DOM-008",
+      "CL-LNS-PIN-003",
       "CL-LNS-SQL-001",
       "CL-PPR-DOM-014",
       "CL-PPR-DOM-015",
@@ -657,8 +774,19 @@
       "CL-FLT-POU-003",
       "CL-ING-AOU-008",
       "CL-ING-AOU-009",
+      "CL-ING-AOU-010",
+      "CL-JOB-AIN-003",
+      "CL-JOB-AOU-001",
+      "CL-JOB-AOU-002",
+      "CL-JOB-APP-003",
+      "CL-JOB-DOM-003",
+      "CL-JOB-PIN-003",
+      "CL-JOB-POU-001",
       "CL-JOB-SQL-001",
       "CL-LNS-AOU-002",
+      "CL-LNS-AOU-003",
+      "CL-LNS-AOU-004",
+      "CL-LNS-APP-003",
       "CL-SHR-AIN-001",
       "CL-TRE-AOU-002"
     ],
@@ -675,6 +803,13 @@
     "NFR-07": [
       "CL-ING-AOU-002",
       "CL-ING-AOU-004",
+      "CL-LNS-AOU-003",
+      "CL-LNS-AOU-004",
+      "CL-LNS-APP-003",
+      "CL-LNS-CFG-001",
+      "CL-LNS-DOM-007",
+      "CL-LNS-DOM-009",
+      "CL-LNS-POU-004",
       "CL-LNS-SQL-001",
       "CL-PPR-SQL-001"
     ],
@@ -690,8 +825,20 @@
     "AcademicBatchSourcePort": [
       "CL-ING-POU-001"
     ],
+    "AnalysisJob": [
+      "CL-JOB-DOM-003"
+    ],
+    "AnalysisJobConfig": [
+      "CL-JOB-CFG-001"
+    ],
+    "AnalysisJobController": [
+      "CL-JOB-AIN-002"
+    ],
     "AnalysisJobReceipt": [
       "CL-LNS-API-001"
+    ],
+    "AnalysisJobRepositoryPort": [
+      "CL-JOB-POU-001"
     ],
     "AnalysisJobResponseDto": [
       "CL-LNS-AIN-002"
@@ -789,11 +936,26 @@
       "CL-PPR-DOM-012",
       "CL-PPR-MDL-001"
     ],
+    "EnqueueLensAnalysisJobHandler": [
+      "CL-JOB-APP-001"
+    ],
+    "EnqueueLensAnalysisJobUseCase": [
+      "CL-JOB-PIN-001"
+    ],
     "ErrorCode": [
       "CL-SHR-DOM-002"
     ],
+    "EuropePmcEnrichmentAdapter": [
+      "CL-ING-AOU-010"
+    ],
+    "EuropePmcFullTextAdapter": [
+      "CL-LNS-AOU-004"
+    ],
     "EvidenceSnippet": [
       "CL-LNS-MDL-001"
+    ],
+    "EvidenceVerifier": [
+      "CL-LNS-DOM-008"
     ],
     "ExternalIdType": [
       "CL-PPR-DOM-003"
@@ -849,11 +1011,23 @@
     "FilterPresetPreview": [
       "CL-FLT-MDL-001"
     ],
+    "FullTextCandidate": [
+      "CL-LNS-DOM-009"
+    ],
+    "FullTextSourcePort": [
+      "CL-LNS-POU-004"
+    ],
     "GeminiFilterAssistAdapter": [
       "CL-FLT-AOU-001"
     ],
     "GeminiLensAdapter": [
       "CL-LNS-AOU-002"
+    ],
+    "GetAnalysisJobStatusHandler": [
+      "CL-JOB-APP-002"
+    ],
+    "GetAnalysisJobStatusUseCase": [
+      "CL-JOB-PIN-002"
     ],
     "GetDependencyTreeHandler": [
       "CL-TRE-APP-001"
@@ -870,6 +1044,12 @@
     "GlobalProblemExceptionHandler": [
       "CL-SHR-AIN-001"
     ],
+    "GrobidFullTextAdapter": [
+      "CL-LNS-AOU-003"
+    ],
+    "IndexedDocument": [
+      "CL-LNS-DOM-006"
+    ],
     "IngestSeedCorpusHandler": [
       "CL-ING-APP-001"
     ],
@@ -881,6 +1061,9 @@
     ],
     "IngestionSummary": [
       "CL-ING-DOM-001"
+    ],
+    "JdbcAnalysisJobOutboxAdapter": [
+      "CL-JOB-AOU-001"
     ],
     "JdbcBulkPaperUpsertAdapter": [
       "CL-ING-AOU-001"
@@ -897,6 +1080,15 @@
     "JdbcPaperSearchAdapter": [
       "CL-PPR-AOU-001"
     ],
+    "JobShortLockPort": [
+      "CL-JOB-POU-002"
+    ],
+    "JobStatus": [
+      "CL-JOB-DOM-001"
+    ],
+    "JobStatusResponseDto": [
+      "CL-JOB-AIN-001"
+    ],
     "KeysetCursor": [
       "CL-PPR-DOM-008"
     ],
@@ -905,6 +1097,9 @@
     ],
     "LensAxisType": [
       "CL-LNS-DOM-001"
+    ],
+    "LensDomainConfig": [
+      "CL-LNS-CFG-001"
     ],
     "LensLlmPort": [
       "CL-LNS-POU-003"
@@ -924,11 +1119,20 @@
     "NormalizedPaperDraft": [
       "CL-PPR-DOM-011"
     ],
+    "OaLicensePolicy": [
+      "CL-LNS-DOM-007"
+    ],
     "OpenAlexBatchAdapter": [
       "CL-ING-AOU-002"
     ],
     "OpenAlexWorkMapper": [
       "CL-ING-AOU-004"
+    ],
+    "OutboxEvent": [
+      "CL-JOB-DOM-004"
+    ],
+    "OutboxPollingScheduler": [
+      "CL-JOB-AIN-003"
     ],
     "PaperAbstractSnapshot": [
       "CL-LNS-DOM-005"
@@ -1025,6 +1229,12 @@
     "ProblemDetail": [
       "CL-SHR-MDL-001"
     ],
+    "ProcessOutboxBatchHandler": [
+      "CL-JOB-APP-003"
+    ],
+    "ProcessOutboxBatchUseCase": [
+      "CL-JOB-PIN-003"
+    ],
     "PromptVersion": [
       "CL-LNS-DOM-003"
     ],
@@ -1033,6 +1243,9 @@
     ],
     "RedisFilterAssistCacheAdapter": [
       "CL-FLT-AOU-003"
+    ],
+    "RedisJobShortLockAdapter": [
+      "CL-JOB-AOU-002"
     ],
     "RedisLuaRateLimiterAdapter": [
       "CL-ING-AOU-008"
@@ -1051,6 +1264,12 @@
     "RuleBasedPresetFallback": [
       "CL-FLT-DOM-007"
     ],
+    "RunFullTextLensHandler": [
+      "CL-LNS-APP-003"
+    ],
+    "RunFullTextLensUseCase": [
+      "CL-LNS-PIN-003"
+    ],
     "SearchPapersQueryHandler": [
       "CL-PPR-APP-001"
     ],
@@ -1068,6 +1287,9 @@
     ],
     "SystemMetaState": [
       "CL-SHR-HOK-001"
+    ],
+    "TargetMode": [
+      "CL-JOB-DOM-002"
     ],
     "TreeEdge": [
       "CL-TRE-MDL-001"
@@ -1124,6 +1346,60 @@
     ],
     "citation_edges": [
       "CL-TRE-SQL-001"
+    ],
+    "com.citelens.analysisjob.adapter.in.web.AnalysisJobController": [
+      "CL-JOB-AIN-002"
+    ],
+    "com.citelens.analysisjob.adapter.in.web.JobStatusResponseDto": [
+      "CL-JOB-AIN-001"
+    ],
+    "com.citelens.analysisjob.adapter.in.web.OutboxPollingScheduler": [
+      "CL-JOB-AIN-003"
+    ],
+    "com.citelens.analysisjob.adapter.out.cache.RedisJobShortLockAdapter": [
+      "CL-JOB-AOU-002"
+    ],
+    "com.citelens.analysisjob.adapter.out.persistence.JdbcAnalysisJobOutboxAdapter": [
+      "CL-JOB-AOU-001"
+    ],
+    "com.citelens.analysisjob.application.port.in.EnqueueLensAnalysisJobUseCase": [
+      "CL-JOB-PIN-001"
+    ],
+    "com.citelens.analysisjob.application.port.in.GetAnalysisJobStatusUseCase": [
+      "CL-JOB-PIN-002"
+    ],
+    "com.citelens.analysisjob.application.port.in.ProcessOutboxBatchUseCase": [
+      "CL-JOB-PIN-003"
+    ],
+    "com.citelens.analysisjob.application.port.out.AnalysisJobRepositoryPort": [
+      "CL-JOB-POU-001"
+    ],
+    "com.citelens.analysisjob.application.port.out.JobShortLockPort": [
+      "CL-JOB-POU-002"
+    ],
+    "com.citelens.analysisjob.application.service.EnqueueLensAnalysisJobHandler": [
+      "CL-JOB-APP-001"
+    ],
+    "com.citelens.analysisjob.application.service.GetAnalysisJobStatusHandler": [
+      "CL-JOB-APP-002"
+    ],
+    "com.citelens.analysisjob.application.service.ProcessOutboxBatchHandler": [
+      "CL-JOB-APP-003"
+    ],
+    "com.citelens.analysisjob.config.AnalysisJobConfig": [
+      "CL-JOB-CFG-001"
+    ],
+    "com.citelens.analysisjob.domain.AnalysisJob": [
+      "CL-JOB-DOM-003"
+    ],
+    "com.citelens.analysisjob.domain.JobStatus": [
+      "CL-JOB-DOM-001"
+    ],
+    "com.citelens.analysisjob.domain.OutboxEvent": [
+      "CL-JOB-DOM-004"
+    ],
+    "com.citelens.analysisjob.domain.TargetMode": [
+      "CL-JOB-DOM-002"
     ],
     "com.citelens.dependencytree.adapter.in.web.DependencyTreeController": [
       "CL-TRE-AIN-002"
@@ -1236,6 +1512,9 @@
     "com.citelens.ingestion.adapter.out.external.DoajCatalogAdapter": [
       "CL-ING-AOU-007"
     ],
+    "com.citelens.ingestion.adapter.out.external.EuropePmcEnrichmentAdapter": [
+      "CL-ING-AOU-010"
+    ],
     "com.citelens.ingestion.adapter.out.external.OpenAlexBatchAdapter": [
       "CL-ING-AOU-002"
     ],
@@ -1287,8 +1566,14 @@
     "com.citelens.lens.adapter.in.web.PaperLensResponseDto": [
       "CL-LNS-AIN-001"
     ],
+    "com.citelens.lens.adapter.out.external.EuropePmcFullTextAdapter": [
+      "CL-LNS-AOU-004"
+    ],
     "com.citelens.lens.adapter.out.external.GeminiLensAdapter": [
       "CL-LNS-AOU-002"
+    ],
+    "com.citelens.lens.adapter.out.external.GrobidFullTextAdapter": [
+      "CL-LNS-AOU-003"
     ],
     "com.citelens.lens.adapter.out.persistence.JdbcPaperLensAdapter": [
       "CL-LNS-AOU-001"
@@ -1298,6 +1583,12 @@
     ],
     "com.citelens.lens.application.port.in.GetPaperLensUseCase": [
       "CL-LNS-PIN-001"
+    ],
+    "com.citelens.lens.application.port.in.RunFullTextLensUseCase": [
+      "CL-LNS-PIN-003"
+    ],
+    "com.citelens.lens.application.port.out.FullTextSourcePort": [
+      "CL-LNS-POU-004"
     ],
     "com.citelens.lens.application.port.out.LensLlmPort": [
       "CL-LNS-POU-003"
@@ -1314,8 +1605,26 @@
     "com.citelens.lens.application.service.GetPaperLensHandler": [
       "CL-LNS-APP-001"
     ],
+    "com.citelens.lens.application.service.RunFullTextLensHandler": [
+      "CL-LNS-APP-003"
+    ],
+    "com.citelens.lens.config.LensDomainConfig": [
+      "CL-LNS-CFG-001"
+    ],
+    "com.citelens.lens.domain.EvidenceVerifier": [
+      "CL-LNS-DOM-008"
+    ],
+    "com.citelens.lens.domain.FullTextCandidate": [
+      "CL-LNS-DOM-009"
+    ],
+    "com.citelens.lens.domain.IndexedDocument": [
+      "CL-LNS-DOM-006"
+    ],
     "com.citelens.lens.domain.LensAxisType": [
       "CL-LNS-DOM-001"
+    ],
+    "com.citelens.lens.domain.OaLicensePolicy": [
+      "CL-LNS-DOM-007"
     ],
     "com.citelens.lens.domain.PaperAbstractSnapshot": [
       "CL-LNS-DOM-005"
@@ -1618,6 +1927,11 @@
     {
       "from": "CL-FLT-AOU-002",
       "to": "CL-ING-AOU-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-JOB-AOU-001",
       "type": "shared_db_table"
     },
     {
@@ -1967,6 +2281,11 @@
     },
     {
       "from": "CL-ING-AOU-001",
+      "to": "CL-JOB-AOU-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-ING-AOU-001",
       "to": "CL-LNS-AOU-001",
       "type": "shared_db_table"
     },
@@ -2256,6 +2575,51 @@
       "type": "code_import"
     },
     {
+      "from": "CL-ING-AOU-010",
+      "to": "CL-ING-POU-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-010",
+      "to": "CL-ING-POU-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-010",
+      "to": "CL-PPR-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-010",
+      "to": "CL-PPR-DOM-011",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-010",
+      "to": "CL-PPR-DOM-012",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-010",
+      "to": "CL-PPR-DOM-015",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-010",
+      "to": "CL-PPR-DOM-016",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-010",
+      "to": "CL-PPR-DOM-017",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-010",
+      "to": "CL-SHR-CFG-003",
+      "type": "code_import"
+    },
+    {
       "from": "CL-ING-APP-001",
       "to": "CL-ING-DOM-001",
       "type": "code_import"
@@ -2336,6 +2700,276 @@
       "type": "code_import"
     },
     {
+      "from": "CL-JOB-AIN-001",
+      "to": "CL-JOB-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-AIN-002",
+      "to": "CL-JOB-AIN-001",
+      "type": "declared"
+    },
+    {
+      "from": "CL-JOB-AIN-002",
+      "to": "CL-JOB-PIN-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-AIN-003",
+      "to": "CL-JOB-PIN-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
+      "to": "CL-JOB-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
+      "to": "CL-JOB-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
+      "to": "CL-JOB-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
+      "to": "CL-JOB-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
+      "to": "CL-JOB-POU-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
+      "to": "CL-JOB-SQL-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
+      "to": "CL-LNS-AOU-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
+      "to": "CL-PPR-AOU-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
+      "to": "CL-PPR-DOM-014",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
+      "to": "CL-PPR-SQL-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
+      "to": "CL-PPR-SQL-002",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
+      "to": "CL-TRE-AOU-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-JOB-AOU-002",
+      "to": "CL-JOB-POU-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-001",
+      "to": "CL-JOB-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-001",
+      "to": "CL-JOB-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-001",
+      "to": "CL-JOB-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-001",
+      "to": "CL-JOB-PIN-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-001",
+      "to": "CL-JOB-POU-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-001",
+      "to": "CL-JOB-POU-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-001",
+      "to": "CL-PPR-DOM-014",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-001",
+      "to": "CL-SHR-CFG-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-001",
+      "to": "CL-SHR-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-001",
+      "to": "CL-SHR-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-002",
+      "to": "CL-JOB-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-002",
+      "to": "CL-JOB-PIN-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-002",
+      "to": "CL-JOB-POU-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-002",
+      "to": "CL-SHR-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-002",
+      "to": "CL-SHR-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-003",
+      "to": "CL-JOB-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-003",
+      "to": "CL-JOB-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-003",
+      "to": "CL-JOB-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-003",
+      "to": "CL-JOB-PIN-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-003",
+      "to": "CL-JOB-POU-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-003",
+      "to": "CL-LNS-PIN-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-003",
+      "to": "CL-SHR-CFG-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-APP-003",
+      "to": "CL-SHR-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-DOM-003",
+      "to": "CL-JOB-DOM-001",
+      "type": "declared"
+    },
+    {
+      "from": "CL-JOB-DOM-003",
+      "to": "CL-JOB-DOM-002",
+      "type": "declared"
+    },
+    {
+      "from": "CL-JOB-DOM-003",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-PIN-001",
+      "to": "CL-JOB-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-PIN-001",
+      "to": "CL-JOB-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-PIN-001",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-PIN-002",
+      "to": "CL-JOB-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-POU-001",
+      "to": "CL-JOB-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-POU-001",
+      "to": "CL-JOB-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-POU-001",
+      "to": "CL-JOB-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-POU-001",
+      "to": "CL-JOB-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-POU-001",
+      "to": "CL-PPR-DOM-014",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-JOB-POU-001",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
       "from": "CL-JOB-SQL-001",
       "to": "CL-LNS-AOU-001",
       "type": "shared_db_table"
@@ -2357,7 +2991,22 @@
     },
     {
       "from": "CL-LNS-AIN-002",
+      "to": "CL-JOB-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-AIN-002",
       "to": "CL-LNS-PIN-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-AIN-003",
+      "to": "CL-JOB-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-AIN-003",
+      "to": "CL-JOB-PIN-001",
       "type": "code_import"
     },
     {
@@ -2417,6 +3066,11 @@
     },
     {
       "from": "CL-LNS-AOU-001",
+      "to": "CL-LNS-DOM-009",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-AOU-001",
       "to": "CL-LNS-PIN-002",
       "type": "declared"
     },
@@ -2439,6 +3093,11 @@
       "from": "CL-LNS-AOU-001",
       "to": "CL-PPR-AOU-001",
       "type": "shared_db_table"
+    },
+    {
+      "from": "CL-LNS-AOU-001",
+      "to": "CL-PPR-DOM-012",
+      "type": "code_import"
     },
     {
       "from": "CL-LNS-AOU-001",
@@ -2487,6 +3146,11 @@
     },
     {
       "from": "CL-LNS-AOU-002",
+      "to": "CL-LNS-DOM-006",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-AOU-002",
       "to": "CL-LNS-POU-003",
       "type": "code_import"
     },
@@ -2503,6 +3167,46 @@
     {
       "from": "CL-LNS-AOU-002",
       "to": "CL-SHR-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-AOU-003",
+      "to": "CL-LNS-DOM-006",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-AOU-003",
+      "to": "CL-LNS-DOM-009",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-AOU-003",
+      "to": "CL-LNS-POU-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-AOU-003",
+      "to": "CL-SHR-CFG-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-AOU-004",
+      "to": "CL-LNS-DOM-006",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-AOU-004",
+      "to": "CL-LNS-DOM-009",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-AOU-004",
+      "to": "CL-LNS-POU-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-AOU-004",
+      "to": "CL-SHR-CFG-003",
       "type": "code_import"
     },
     {
@@ -2547,12 +3251,32 @@
     },
     {
       "from": "CL-LNS-APP-002",
+      "to": "CL-LNS-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-APP-002",
+      "to": "CL-LNS-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-APP-002",
       "to": "CL-LNS-DOM-004",
       "type": "code_import"
     },
     {
       "from": "CL-LNS-APP-002",
       "to": "CL-LNS-DOM-005",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-APP-002",
+      "to": "CL-LNS-DOM-006",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-APP-002",
+      "to": "CL-LNS-DOM-008",
       "type": "code_import"
     },
     {
@@ -2596,6 +3320,86 @@
       "type": "code_import"
     },
     {
+      "from": "CL-LNS-APP-003",
+      "to": "CL-LNS-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-APP-003",
+      "to": "CL-LNS-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-APP-003",
+      "to": "CL-LNS-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-APP-003",
+      "to": "CL-LNS-DOM-006",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-APP-003",
+      "to": "CL-LNS-DOM-007",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-APP-003",
+      "to": "CL-LNS-DOM-008",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-APP-003",
+      "to": "CL-LNS-DOM-009",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-APP-003",
+      "to": "CL-LNS-PIN-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-APP-003",
+      "to": "CL-LNS-POU-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-APP-003",
+      "to": "CL-LNS-POU-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-APP-003",
+      "to": "CL-LNS-POU-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-APP-003",
+      "to": "CL-LNS-POU-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-APP-003",
+      "to": "CL-SHR-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-APP-003",
+      "to": "CL-SHR-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-CFG-001",
+      "to": "CL-LNS-DOM-007",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-CFG-001",
+      "to": "CL-LNS-DOM-008",
+      "type": "code_import"
+    },
+    {
       "from": "CL-LNS-CMP-001",
       "to": "CL-LNS-HOK-001",
       "type": "code_import"
@@ -2631,6 +3435,46 @@
       "type": "code_import"
     },
     {
+      "from": "CL-LNS-DOM-006",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-DOM-008",
+      "to": "CL-LNS-DOM-001",
+      "type": "declared"
+    },
+    {
+      "from": "CL-LNS-DOM-008",
+      "to": "CL-LNS-DOM-002",
+      "type": "declared"
+    },
+    {
+      "from": "CL-LNS-DOM-008",
+      "to": "CL-LNS-DOM-004",
+      "type": "declared"
+    },
+    {
+      "from": "CL-LNS-DOM-008",
+      "to": "CL-LNS-DOM-006",
+      "type": "declared"
+    },
+    {
+      "from": "CL-LNS-DOM-009",
+      "to": "CL-PPR-DOM-012",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-DOM-009",
+      "to": "CL-PPR-DOM-014",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-DOM-009",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
       "from": "CL-LNS-HOK-001",
       "to": "CL-LNS-API-001",
       "type": "code_import"
@@ -2656,6 +3500,16 @@
       "type": "code_import"
     },
     {
+      "from": "CL-LNS-PIN-003",
+      "to": "CL-LNS-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-PIN-003",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
       "from": "CL-LNS-POU-001",
       "to": "CL-LNS-DOM-004",
       "type": "code_import"
@@ -2677,7 +3531,17 @@
     },
     {
       "from": "CL-LNS-POU-002",
+      "to": "CL-LNS-DOM-009",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-POU-002",
       "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-POU-003",
+      "to": "CL-LNS-DOM-001",
       "type": "code_import"
     },
     {
@@ -2688,6 +3552,21 @@
     {
       "from": "CL-LNS-POU-003",
       "to": "CL-LNS-DOM-005",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-POU-003",
+      "to": "CL-LNS-DOM-006",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-POU-004",
+      "to": "CL-LNS-DOM-006",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-POU-004",
+      "to": "CL-LNS-DOM-009",
       "type": "code_import"
     },
     {
@@ -3371,7 +4250,7 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-23T23:15:34+09:00",
+  "generated_at": "2026-12-23T23:48:58+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -3538,6 +4417,11 @@
         {
           "detail": "papers",
           "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-JOB-AOU-001",
           "reason": "shared_db_table"
         },
         {
@@ -4508,6 +5392,16 @@
         },
         {
           "detail": "papers",
+          "id": "CL-JOB-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "paper_external_ids",
+          "id": "CL-LNS-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
           "id": "CL-LNS-AOU-001",
           "reason": "shared_db_table"
         },
@@ -5022,6 +5916,69 @@
       ],
       "used_by": []
     },
+    "CL-ING-AOU-010": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-ING-POU-003",
+        "CL-ING-POU-004",
+        "CL-PPR-DOM-003",
+        "CL-PPR-DOM-011",
+        "CL-PPR-DOM-012",
+        "CL-PPR-DOM-015",
+        "CL-PPR-DOM-016",
+        "CL-PPR-DOM-017",
+        "CL-SHR-CFG-003"
+      ],
+      "depends_on": [
+        "CL-ING-POU-003",
+        "CL-ING-POU-004",
+        "CL-PPR-DOM-003",
+        "CL-PPR-DOM-011",
+        "CL-PPR-DOM-012",
+        "CL-PPR-DOM-015",
+        "CL-PPR-DOM-016",
+        "CL-PPR-DOM-017",
+        "CL-SHR-CFG-003"
+      ],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-AOU-010.md",
+      "endpoints": [],
+      "feature": "ingestion",
+      "file": "backend/src/main/java/com/citelens/ingestion/adapter/out/external/EuropePmcEnrichmentAdapter.java",
+      "id": "CL-ING-AOU-010",
+      "imported_depends_on": [
+        "CL-ING-POU-003",
+        "CL-ING-POU-004",
+        "CL-PPR-DOM-003",
+        "CL-PPR-DOM-011",
+        "CL-PPR-DOM-012",
+        "CL-PPR-DOM-015",
+        "CL-PPR-DOM-016",
+        "CL-PPR-DOM-017",
+        "CL-SHR-CFG-003"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 170,
+      "normalized_endpoints": [],
+      "pattern": "StrategyEnricherAdapter",
+      "reqs": [
+        "FR-102",
+        "FR-501",
+        "NFR-03",
+        "NFR-05"
+      ],
+      "role": "Europe PMC BIOMED_HEALTH Spoke 플러그인(PMID/PMCID·MeSH·출판유형·OA JATS 보강)",
+      "sha256": "96e49ad56fcc828f79b5b38312464d918276ecfb88dc07ca1c8bb6cbaed527dd",
+      "symbols": [
+        "EuropePmcEnrichmentAdapter",
+        "com.citelens.ingestion.adapter.out.external.EuropePmcEnrichmentAdapter"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java"
+      ],
+      "used_by": []
+    },
     "CL-ING-APP-001": {
       "cross_stack_links": [],
       "db_tables": [],
@@ -5343,6 +6300,7 @@
         "CL-ING-AOU-006",
         "CL-ING-AOU-007",
         "CL-ING-AOU-009",
+        "CL-ING-AOU-010",
         "CL-ING-APP-001"
       ]
     },
@@ -5379,11 +6337,828 @@
         "CL-ING-AOU-002",
         "CL-ING-AOU-003",
         "CL-ING-AOU-008",
-        "CL-ING-AOU-009"
+        "CL-ING-AOU-009",
+        "CL-ING-AOU-010"
+      ]
+    },
+    "CL-JOB-AIN-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-JOB-DOM-003"
+      ],
+      "depends_on": [
+        "CL-JOB-DOM-003"
+      ],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-AIN-001.md",
+      "endpoints": [],
+      "feature": "analysisjob",
+      "file": "backend/src/main/java/com/citelens/analysisjob/adapter/in/web/JobStatusResponseDto.java",
+      "id": "CL-JOB-AIN-001",
+      "imported_depends_on": [
+        "CL-JOB-DOM-003"
+      ],
+      "language": "java",
+      "layer": "adapter-in",
+      "line_count": 43,
+      "normalized_endpoints": [],
+      "pattern": "ResponseDtoRecord",
+      "reqs": [
+        "FR-502"
+      ],
+      "role": "AnalysisJobResponse OpenAPI 1:1 매핑 응답 DTO",
+      "sha256": "04d5890977255b74dbe805d7a8a35d80567a730f0e679e1f80cf347d937e2964",
+      "symbols": [
+        "JobStatusResponseDto",
+        "com.citelens.analysisjob.adapter.in.web.JobStatusResponseDto"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-JOB-AIN-002"
+      ]
+    },
+    "CL-JOB-AIN-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-JOB-AIN-001",
+        "CL-JOB-PIN-002"
+      ],
+      "depends_on": [
+        "CL-JOB-AIN-001",
+        "CL-JOB-PIN-002"
+      ],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-AIN-002.md",
+      "endpoints": [
+        "GET /api/v1/jobs/{jobId}"
+      ],
+      "feature": "analysisjob",
+      "file": "backend/src/main/java/com/citelens/analysisjob/adapter/in/web/AnalysisJobController.java",
+      "id": "CL-JOB-AIN-002",
+      "imported_depends_on": [
+        "CL-JOB-PIN-002"
+      ],
+      "language": "java",
+      "layer": "adapter-in",
+      "line_count": 34,
+      "normalized_endpoints": [
+        "GET /api/v1/jobs/{param}"
+      ],
+      "pattern": "RestController",
+      "reqs": [
+        "FR-502"
+      ],
+      "role": "비동기 분석 작업 진행 상태 단건 조회 REST 컨트롤러",
+      "sha256": "f4dd4e94f7524da8f23e9a4916510239c796bfc111c958f765b06d40ae738157",
+      "symbols": [
+        "AnalysisJobController",
+        "com.citelens.analysisjob.adapter.in.web.AnalysisJobController"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-JOB-AIN-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-JOB-PIN-003"
+      ],
+      "depends_on": [
+        "CL-JOB-PIN-003"
+      ],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-AIN-003.md",
+      "endpoints": [],
+      "feature": "analysisjob",
+      "file": "backend/src/main/java/com/citelens/analysisjob/adapter/in/web/OutboxPollingScheduler.java",
+      "id": "CL-JOB-AIN-003",
+      "imported_depends_on": [
+        "CL-JOB-PIN-003"
+      ],
+      "language": "java",
+      "layer": "adapter-in",
+      "line_count": 31,
+      "normalized_endpoints": [],
+      "pattern": "SchedulerAdapter",
+      "reqs": [
+        "FR-502",
+        "NFR-05"
+      ],
+      "role": "Outbox READY 이벤트 주기 폴링 스케줄러(테스트 프로필 비활성)",
+      "sha256": "af905e8036348715da7ad7b5b36a61ad28a4a99b6da2dcddc5402f53bde1af43",
+      "symbols": [
+        "OutboxPollingScheduler",
+        "com.citelens.analysisjob.adapter.in.web.OutboxPollingScheduler"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-JOB-AOU-001": {
+      "cross_stack_links": [
+        {
+          "detail": "papers",
+          "id": "CL-FLT-AOU-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "analysis_jobs",
+          "id": "CL-JOB-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "outbox_events",
+          "id": "CL-JOB-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "analysis_jobs",
+          "id": "CL-LNS-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-LNS-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        }
+      ],
+      "db_tables": [
+        "analysis_jobs",
+        "outbox_events",
+        "papers"
+      ],
+      "declared_depends_on": [
+        "CL-JOB-DOM-001",
+        "CL-JOB-DOM-002",
+        "CL-JOB-DOM-003",
+        "CL-JOB-DOM-004",
+        "CL-JOB-POU-001",
+        "CL-PPR-DOM-014",
+        "CL-SHR-DOM-001"
+      ],
+      "depends_on": [
+        "CL-JOB-DOM-001",
+        "CL-JOB-DOM-002",
+        "CL-JOB-DOM-003",
+        "CL-JOB-DOM-004",
+        "CL-JOB-POU-001",
+        "CL-PPR-DOM-014",
+        "CL-SHR-DOM-001"
+      ],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-AOU-001.md",
+      "endpoints": [],
+      "feature": "analysisjob",
+      "file": "backend/src/main/java/com/citelens/analysisjob/adapter/out/persistence/JdbcAnalysisJobOutboxAdapter.java",
+      "id": "CL-JOB-AOU-001",
+      "imported_depends_on": [
+        "CL-JOB-DOM-001",
+        "CL-JOB-DOM-002",
+        "CL-JOB-DOM-003",
+        "CL-JOB-DOM-004",
+        "CL-JOB-POU-001",
+        "CL-PPR-DOM-014",
+        "CL-SHR-DOM-001"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 221,
+      "normalized_endpoints": [],
+      "pattern": "JdbcRepositoryAdapter",
+      "reqs": [
+        "FR-502",
+        "NFR-03",
+        "NFR-05"
+      ],
+      "role": "analysis_jobs·outbox_events 원자 등록·SKIP LOCKED·Lease 회수·Fencing 어댑터",
+      "sha256": "d926f3d4fc1bcd0708c42eb137ebe15a7896c291258a538198be02715d4e0192",
+      "symbols": [
+        "JdbcAnalysisJobOutboxAdapter",
+        "com.citelens.analysisjob.adapter.out.persistence.JdbcAnalysisJobOutboxAdapter"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-JOB-AOU-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-JOB-POU-002"
+      ],
+      "depends_on": [
+        "CL-JOB-POU-002"
+      ],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-AOU-002.md",
+      "endpoints": [],
+      "feature": "analysisjob",
+      "file": "backend/src/main/java/com/citelens/analysisjob/adapter/out/cache/RedisJobShortLockAdapter.java",
+      "id": "CL-JOB-AOU-002",
+      "imported_depends_on": [
+        "CL-JOB-POU-002"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 48,
+      "normalized_endpoints": [],
+      "pattern": "RedisLockAdapter",
+      "reqs": [
+        "FR-502",
+        "NFR-05"
+      ],
+      "role": "Redis SET NX EX 기반 짧은 등록 선점 락(장애 시 DB Unique 폴백)",
+      "sha256": "2f38d6c0eec047e9c4ca068e916d4dd7b4b88d91a0026b3a7571c787fde730e7",
+      "symbols": [
+        "RedisJobShortLockAdapter",
+        "com.citelens.analysisjob.adapter.out.cache.RedisJobShortLockAdapter"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-JOB-APP-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-JOB-DOM-001",
+        "CL-JOB-DOM-002",
+        "CL-JOB-DOM-003",
+        "CL-JOB-PIN-001",
+        "CL-JOB-POU-001",
+        "CL-JOB-POU-002",
+        "CL-PPR-DOM-014",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "depends_on": [
+        "CL-JOB-DOM-001",
+        "CL-JOB-DOM-002",
+        "CL-JOB-DOM-003",
+        "CL-JOB-PIN-001",
+        "CL-JOB-POU-001",
+        "CL-JOB-POU-002",
+        "CL-PPR-DOM-014",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-APP-001.md",
+      "endpoints": [],
+      "feature": "analysisjob",
+      "file": "backend/src/main/java/com/citelens/analysisjob/application/service/EnqueueLensAnalysisJobHandler.java",
+      "id": "CL-JOB-APP-001",
+      "imported_depends_on": [
+        "CL-JOB-DOM-001",
+        "CL-JOB-DOM-002",
+        "CL-JOB-DOM-003",
+        "CL-JOB-PIN-001",
+        "CL-JOB-POU-001",
+        "CL-JOB-POU-002",
+        "CL-PPR-DOM-014",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "language": "java",
+      "layer": "application",
+      "line_count": 82,
+      "normalized_endpoints": [],
+      "pattern": "UseCaseHandler",
+      "reqs": [
+        "FR-502",
+        "NFR-03"
+      ],
+      "role": "동료심사 검증·Short-Lock·DB Unique·Transactional Outbox 원자 등록 핸들러",
+      "sha256": "ebdec74408d505c3e6bfb871f74942a592941d204b9547a1ceffb61b4257b568",
+      "symbols": [
+        "EnqueueLensAnalysisJobHandler",
+        "com.citelens.analysisjob.application.service.EnqueueLensAnalysisJobHandler"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-JOB-APP-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-JOB-DOM-003",
+        "CL-JOB-PIN-002",
+        "CL-JOB-POU-001",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "depends_on": [
+        "CL-JOB-DOM-003",
+        "CL-JOB-PIN-002",
+        "CL-JOB-POU-001",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-APP-002.md",
+      "endpoints": [],
+      "feature": "analysisjob",
+      "file": "backend/src/main/java/com/citelens/analysisjob/application/service/GetAnalysisJobStatusHandler.java",
+      "id": "CL-JOB-APP-002",
+      "imported_depends_on": [
+        "CL-JOB-DOM-003",
+        "CL-JOB-PIN-002",
+        "CL-JOB-POU-001",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "language": "java",
+      "layer": "application",
+      "line_count": 34,
+      "normalized_endpoints": [],
+      "pattern": "UseCaseHandler",
+      "reqs": [
+        "FR-502"
+      ],
+      "role": "비동기 분석 작업 상태 단건 조회 핸들러",
+      "sha256": "9c5c10e0fe27c9b2f94e1a5701e1915ba8ed769dc52285cb70fff7ee689ce764",
+      "symbols": [
+        "GetAnalysisJobStatusHandler",
+        "com.citelens.analysisjob.application.service.GetAnalysisJobStatusHandler"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-JOB-APP-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-JOB-DOM-001",
+        "CL-JOB-DOM-003",
+        "CL-JOB-DOM-004",
+        "CL-JOB-PIN-003",
+        "CL-JOB-POU-001",
+        "CL-LNS-PIN-003",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-003"
+      ],
+      "depends_on": [
+        "CL-JOB-DOM-001",
+        "CL-JOB-DOM-003",
+        "CL-JOB-DOM-004",
+        "CL-JOB-PIN-003",
+        "CL-JOB-POU-001",
+        "CL-LNS-PIN-003",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-003"
+      ],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-APP-003.md",
+      "endpoints": [],
+      "feature": "analysisjob",
+      "file": "backend/src/main/java/com/citelens/analysisjob/application/service/ProcessOutboxBatchHandler.java",
+      "id": "CL-JOB-APP-003",
+      "imported_depends_on": [
+        "CL-JOB-DOM-001",
+        "CL-JOB-DOM-003",
+        "CL-JOB-DOM-004",
+        "CL-JOB-PIN-003",
+        "CL-JOB-POU-001",
+        "CL-LNS-PIN-003",
+        "CL-SHR-CFG-003",
+        "CL-SHR-DOM-003"
+      ],
+      "language": "java",
+      "layer": "application",
+      "line_count": 109,
+      "normalized_endpoints": [],
+      "pattern": "UseCaseHandler",
+      "reqs": [
+        "FR-502",
+        "NFR-03",
+        "NFR-05"
+      ],
+      "role": "Lease 회수·SKIP LOCKED 소비·트랜잭션 외 본문 분석 실행·Fencing 확정 핸들러",
+      "sha256": "5da838ec90e486b55f5d5c358f17014bb2a0e7c4fb5056392c0865cd647e28aa",
+      "symbols": [
+        "ProcessOutboxBatchHandler",
+        "com.citelens.analysisjob.application.service.ProcessOutboxBatchHandler"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-JOB-CFG-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-CFG-001.md",
+      "endpoints": [],
+      "feature": "analysisjob",
+      "file": "backend/src/main/java/com/citelens/analysisjob/config/AnalysisJobConfig.java",
+      "id": "CL-JOB-CFG-001",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "config",
+      "line_count": 18,
+      "normalized_endpoints": [],
+      "pattern": "BeanConfig",
+      "reqs": [
+        "FR-502"
+      ],
+      "role": "Outbox 스케줄링 활성화 설정",
+      "sha256": "1b8f9481be044edcf5e0d032e3670df75170987734a8e42c66da966d04fcd298",
+      "symbols": [
+        "AnalysisJobConfig",
+        "com.citelens.analysisjob.config.AnalysisJobConfig"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-JOB-DOM-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-DOM-001.md",
+      "endpoints": [],
+      "feature": "analysisjob",
+      "file": "backend/src/main/java/com/citelens/analysisjob/domain/JobStatus.java",
+      "id": "CL-JOB-DOM-001",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 20,
+      "normalized_endpoints": [],
+      "pattern": "ValueEnum",
+      "reqs": [
+        "FR-502"
+      ],
+      "role": "비동기 저자 관점 분석 작업 상태 열거형(DLQ 포함)",
+      "sha256": "f91a409b78ec7a375490dfbc1e555d1381201a82bd66d1a513b0e9dcf340d415",
+      "symbols": [
+        "JobStatus",
+        "com.citelens.analysisjob.domain.JobStatus"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/analysisjob/domain/AnalysisJobDomainUnitTest.java"
+      ],
+      "used_by": [
+        "CL-JOB-AOU-001",
+        "CL-JOB-APP-001",
+        "CL-JOB-APP-003",
+        "CL-JOB-DOM-003",
+        "CL-JOB-POU-001"
+      ]
+    },
+    "CL-JOB-DOM-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-DOM-002.md",
+      "endpoints": [],
+      "feature": "analysisjob",
+      "file": "backend/src/main/java/com/citelens/analysisjob/domain/TargetMode.java",
+      "id": "CL-JOB-DOM-002",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 16,
+      "normalized_endpoints": [],
+      "pattern": "ValueEnum",
+      "reqs": [
+        "FR-502"
+      ],
+      "role": "저자 관점 분석 대상 모드(FULL_TEXT, ABSTRACT_FALLBACK) 열거형",
+      "sha256": "c49f0985b4e92e38ec99473229deabc7cdf7468cf2e183b11c4fe678554ff485",
+      "symbols": [
+        "TargetMode",
+        "com.citelens.analysisjob.domain.TargetMode"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/analysisjob/domain/AnalysisJobDomainUnitTest.java"
+      ],
+      "used_by": [
+        "CL-JOB-AOU-001",
+        "CL-JOB-APP-001",
+        "CL-JOB-DOM-003",
+        "CL-JOB-PIN-001",
+        "CL-JOB-POU-001",
+        "CL-LNS-AIN-003"
+      ]
+    },
+    "CL-JOB-DOM-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-JOB-DOM-001",
+        "CL-JOB-DOM-002",
+        "CL-SHR-DOM-001"
+      ],
+      "depends_on": [
+        "CL-JOB-DOM-001",
+        "CL-JOB-DOM-002",
+        "CL-SHR-DOM-001"
+      ],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-DOM-003.md",
+      "endpoints": [],
+      "feature": "analysisjob",
+      "file": "backend/src/main/java/com/citelens/analysisjob/domain/AnalysisJob.java",
+      "id": "CL-JOB-DOM-003",
+      "imported_depends_on": [
+        "CL-SHR-DOM-001"
+      ],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 73,
+      "normalized_endpoints": [],
+      "pattern": "DomainAggregate",
+      "reqs": [
+        "FR-502",
+        "NFR-03",
+        "NFR-05"
+      ],
+      "role": "Short-Lock/Lease 분석 작업 상태 머신 및 지수 백오프(10s→30s→90s)·DLQ 전이 모델",
+      "sha256": "2505225d79bad49fb63f12af7b0ddf27d43688739946f0325e2344e8ae7dcc6d",
+      "symbols": [
+        "AnalysisJob",
+        "com.citelens.analysisjob.domain.AnalysisJob"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/analysisjob/domain/AnalysisJobDomainUnitTest.java"
+      ],
+      "used_by": [
+        "CL-JOB-AIN-001",
+        "CL-JOB-AOU-001",
+        "CL-JOB-APP-001",
+        "CL-JOB-APP-002",
+        "CL-JOB-APP-003",
+        "CL-JOB-PIN-001",
+        "CL-JOB-PIN-002",
+        "CL-JOB-POU-001",
+        "CL-LNS-AIN-002"
+      ]
+    },
+    "CL-JOB-DOM-004": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-DOM-004.md",
+      "endpoints": [],
+      "feature": "analysisjob",
+      "file": "backend/src/main/java/com/citelens/analysisjob/domain/OutboxEvent.java",
+      "id": "CL-JOB-DOM-004",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 24,
+      "normalized_endpoints": [],
+      "pattern": "ValueObject",
+      "reqs": [
+        "FR-502"
+      ],
+      "role": "Transactional Outbox 이벤트 불변 record",
+      "sha256": "86ddc85966e3c513654d30dd23a07b6b6c4c94aeae2e79888a75a5f453e41383",
+      "symbols": [
+        "OutboxEvent",
+        "com.citelens.analysisjob.domain.OutboxEvent"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-JOB-AOU-001",
+        "CL-JOB-APP-003",
+        "CL-JOB-POU-001"
+      ]
+    },
+    "CL-JOB-PIN-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-JOB-DOM-002",
+        "CL-JOB-DOM-003",
+        "CL-SHR-DOM-001"
+      ],
+      "depends_on": [
+        "CL-JOB-DOM-002",
+        "CL-JOB-DOM-003",
+        "CL-SHR-DOM-001"
+      ],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-PIN-001.md",
+      "endpoints": [],
+      "feature": "analysisjob",
+      "file": "backend/src/main/java/com/citelens/analysisjob/application/port/in/EnqueueLensAnalysisJobUseCase.java",
+      "id": "CL-JOB-PIN-001",
+      "imported_depends_on": [
+        "CL-JOB-DOM-002",
+        "CL-JOB-DOM-003",
+        "CL-SHR-DOM-001"
+      ],
+      "language": "java",
+      "layer": "port-in",
+      "line_count": 23,
+      "normalized_endpoints": [],
+      "pattern": "InboundPort",
+      "reqs": [
+        "FR-502",
+        "NFR-03"
+      ],
+      "role": "저자 관점 비동기 분석 작업 멱등 등록(Outbox) 인바운드 포트",
+      "sha256": "57225faab0eb27c25b56947cb3300665a8925d454075d63b8565d02aeddebab1",
+      "symbols": [
+        "EnqueueLensAnalysisJobUseCase",
+        "com.citelens.analysisjob.application.port.in.EnqueueLensAnalysisJobUseCase"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-JOB-APP-001",
+        "CL-LNS-AIN-003"
+      ]
+    },
+    "CL-JOB-PIN-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-JOB-DOM-003"
+      ],
+      "depends_on": [
+        "CL-JOB-DOM-003"
+      ],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-PIN-002.md",
+      "endpoints": [],
+      "feature": "analysisjob",
+      "file": "backend/src/main/java/com/citelens/analysisjob/application/port/in/GetAnalysisJobStatusUseCase.java",
+      "id": "CL-JOB-PIN-002",
+      "imported_depends_on": [
+        "CL-JOB-DOM-003"
+      ],
+      "language": "java",
+      "layer": "port-in",
+      "line_count": 18,
+      "normalized_endpoints": [],
+      "pattern": "InboundPort",
+      "reqs": [
+        "FR-502"
+      ],
+      "role": "비동기 분석 작업 상태 단건 조회 인바운드 포트",
+      "sha256": "9ed02153a42da8fcbd4c1061e8dcd2194a0043907921af393626fb8e19bfc703",
+      "symbols": [
+        "GetAnalysisJobStatusUseCase",
+        "com.citelens.analysisjob.application.port.in.GetAnalysisJobStatusUseCase"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-JOB-AIN-002",
+        "CL-JOB-APP-002"
+      ]
+    },
+    "CL-JOB-PIN-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-PIN-003.md",
+      "endpoints": [],
+      "feature": "analysisjob",
+      "file": "backend/src/main/java/com/citelens/analysisjob/application/port/in/ProcessOutboxBatchUseCase.java",
+      "id": "CL-JOB-PIN-003",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "port-in",
+      "line_count": 17,
+      "normalized_endpoints": [],
+      "pattern": "InboundPort",
+      "reqs": [
+        "FR-502",
+        "NFR-05"
+      ],
+      "role": "Outbox SKIP LOCKED 배치 소비 및 Lease 만료 회수 인바운드 포트",
+      "sha256": "63487da665aaddad07e7598f5a7dbfa7d7f95db5fc3f6d12e176411d72ad70e9",
+      "symbols": [
+        "ProcessOutboxBatchUseCase",
+        "com.citelens.analysisjob.application.port.in.ProcessOutboxBatchUseCase"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-JOB-AIN-003",
+        "CL-JOB-APP-003"
+      ]
+    },
+    "CL-JOB-POU-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-JOB-DOM-001",
+        "CL-JOB-DOM-002",
+        "CL-JOB-DOM-003",
+        "CL-JOB-DOM-004",
+        "CL-PPR-DOM-014",
+        "CL-SHR-DOM-001"
+      ],
+      "depends_on": [
+        "CL-JOB-DOM-001",
+        "CL-JOB-DOM-002",
+        "CL-JOB-DOM-003",
+        "CL-JOB-DOM-004",
+        "CL-PPR-DOM-014",
+        "CL-SHR-DOM-001"
+      ],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-POU-001.md",
+      "endpoints": [],
+      "feature": "analysisjob",
+      "file": "backend/src/main/java/com/citelens/analysisjob/application/port/out/AnalysisJobRepositoryPort.java",
+      "id": "CL-JOB-POU-001",
+      "imported_depends_on": [
+        "CL-JOB-DOM-001",
+        "CL-JOB-DOM-002",
+        "CL-JOB-DOM-003",
+        "CL-JOB-DOM-004",
+        "CL-PPR-DOM-014",
+        "CL-SHR-DOM-001"
+      ],
+      "language": "java",
+      "layer": "port-out",
+      "line_count": 47,
+      "normalized_endpoints": [],
+      "pattern": "OutboundPort",
+      "reqs": [
+        "FR-502",
+        "NFR-03",
+        "NFR-05"
+      ],
+      "role": "analysis_jobs 및 outbox_events 원자 등록·Lease·Fencing 영속 포트",
+      "sha256": "740f3d501a2e837e7a6fabf0d62f0a0914de589b9ab8fb2c7b72e781761ee295",
+      "symbols": [
+        "AnalysisJobRepositoryPort",
+        "com.citelens.analysisjob.application.port.out.AnalysisJobRepositoryPort"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-JOB-AOU-001",
+        "CL-JOB-APP-001",
+        "CL-JOB-APP-002",
+        "CL-JOB-APP-003"
+      ]
+    },
+    "CL-JOB-POU-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/analysisjob/CL-JOB-POU-002.md",
+      "endpoints": [],
+      "feature": "analysisjob",
+      "file": "backend/src/main/java/com/citelens/analysisjob/application/port/out/JobShortLockPort.java",
+      "id": "CL-JOB-POU-002",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "port-out",
+      "line_count": 19,
+      "normalized_endpoints": [],
+      "pattern": "LockPort",
+      "reqs": [
+        "FR-502",
+        "NFR-03"
+      ],
+      "role": "중복 분석 등록 완화용 짧은 Redis 선점 락(Short-Lock) 포트",
+      "sha256": "545fe62d8da704887c95132f468af519945fe10eb4791c36f594b76ea6fb5871",
+      "symbols": [
+        "JobShortLockPort",
+        "com.citelens.analysisjob.application.port.out.JobShortLockPort"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-JOB-AOU-002",
+        "CL-JOB-APP-001"
       ]
     },
     "CL-JOB-SQL-001": {
       "cross_stack_links": [
+        {
+          "detail": "analysis_jobs",
+          "id": "CL-JOB-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "outbox_events",
+          "id": "CL-JOB-AOU-001",
+          "reason": "shared_db_table"
+        },
         {
           "detail": "analysis_jobs",
           "id": "CL-LNS-AOU-001",
@@ -5470,9 +7245,11 @@
       "cross_stack_links": [],
       "db_tables": [],
       "declared_depends_on": [
+        "CL-JOB-DOM-003",
         "CL-LNS-PIN-002"
       ],
       "depends_on": [
+        "CL-JOB-DOM-003",
         "CL-LNS-PIN-002"
       ],
       "doc": "docs/code-map/modules/lens/CL-LNS-AIN-002.md",
@@ -5481,18 +7258,19 @@
       "file": "backend/src/main/java/com/citelens/lens/adapter/in/web/AnalysisJobResponseDto.java",
       "id": "CL-LNS-AIN-002",
       "imported_depends_on": [
+        "CL-JOB-DOM-003",
         "CL-LNS-PIN-002"
       ],
       "language": "java",
       "layer": "adapter-in",
-      "line_count": 43,
+      "line_count": 44,
       "normalized_endpoints": [],
       "pattern": "ResponseDtoRecord",
       "reqs": [
         "FR-502"
       ],
       "role": "AnalysisJobResponse OpenAPI 1:1 매핑 응답 DTO",
-      "sha256": "7567e2f80d183361ada46532b8dd253014e4e3a73abbded5129c460baef4e433",
+      "sha256": "e07f7c1f2c702b4d62c20990e11dc0a192845ad3dfd1f2dba2f3ddcff41331be",
       "symbols": [
         "AnalysisJobResponseDto",
         "com.citelens.lens.adapter.in.web.AnalysisJobResponseDto"
@@ -5517,6 +7295,8 @@
       ],
       "db_tables": [],
       "declared_depends_on": [
+        "CL-JOB-DOM-002",
+        "CL-JOB-PIN-001",
         "CL-LNS-AIN-001",
         "CL-LNS-AIN-002",
         "CL-LNS-DOM-004",
@@ -5525,6 +7305,8 @@
         "CL-SHR-DOM-001"
       ],
       "depends_on": [
+        "CL-JOB-DOM-002",
+        "CL-JOB-PIN-001",
         "CL-LNS-AIN-001",
         "CL-LNS-AIN-002",
         "CL-LNS-DOM-004",
@@ -5541,6 +7323,8 @@
       "file": "backend/src/main/java/com/citelens/lens/adapter/in/web/PaperLensController.java",
       "id": "CL-LNS-AIN-003",
       "imported_depends_on": [
+        "CL-JOB-DOM-002",
+        "CL-JOB-PIN-001",
         "CL-LNS-DOM-004",
         "CL-LNS-PIN-001",
         "CL-LNS-PIN-002",
@@ -5548,7 +7332,7 @@
       ],
       "language": "java",
       "layer": "adapter-in",
-      "line_count": 63,
+      "line_count": 76,
       "normalized_endpoints": [
         "GET /api/v1/papers/{param}/lens",
         "POST /api/v1/papers/{param}/lens/jobs"
@@ -5559,8 +7343,8 @@
         "FR-402",
         "FR-502"
       ],
-      "role": "저자 관점 5축 조회 및 초록 기반 분석 실행(v1.0 Baseline) REST 컨트롤러",
-      "sha256": "572c9fcac6a9fe4ced5eff10a5366fc14942d6b1409d246aa0c77cf9e35a3030",
+      "role": "저자 관점 5축 조회·본문 비동기 Outbox 등록(202)·초록 동기 분석(200) 컨트롤러",
+      "sha256": "d5a5bd1ddc89f14a8ab93f4eaa0df9d3cd42ece948db7840eaf4b9ce18b452f7",
       "symbols": [
         "PaperLensController",
         "com.citelens.lens.adapter.in.web.PaperLensController"
@@ -5576,8 +7360,23 @@
           "reason": "shared_db_table"
         },
         {
+          "detail": "paper_external_ids",
+          "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
           "detail": "papers",
           "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "analysis_jobs",
+          "id": "CL-JOB-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-JOB-AOU-001",
           "reason": "shared_db_table"
         },
         {
@@ -5596,8 +7395,18 @@
           "reason": "shared_db_table"
         },
         {
+          "detail": "paper_external_ids",
+          "id": "CL-PPR-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
           "detail": "papers",
           "id": "CL-PPR-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "paper_external_ids",
+          "id": "CL-PPR-SQL-002",
           "reason": "shared_db_table"
         },
         {
@@ -5613,6 +7422,7 @@
       ],
       "db_tables": [
         "analysis_jobs",
+        "paper_external_ids",
         "paper_lenses",
         "papers"
       ],
@@ -5621,9 +7431,11 @@
         "CL-LNS-DOM-003",
         "CL-LNS-DOM-004",
         "CL-LNS-DOM-005",
+        "CL-LNS-DOM-009",
         "CL-LNS-PIN-002",
         "CL-LNS-POU-001",
         "CL-LNS-POU-002",
+        "CL-PPR-DOM-012",
         "CL-PPR-DOM-014",
         "CL-SHR-DOM-001"
       ],
@@ -5632,9 +7444,11 @@
         "CL-LNS-DOM-003",
         "CL-LNS-DOM-004",
         "CL-LNS-DOM-005",
+        "CL-LNS-DOM-009",
         "CL-LNS-PIN-002",
         "CL-LNS-POU-001",
         "CL-LNS-POU-002",
+        "CL-PPR-DOM-012",
         "CL-PPR-DOM-014",
         "CL-SHR-DOM-001"
       ],
@@ -5648,23 +7462,26 @@
         "CL-LNS-DOM-003",
         "CL-LNS-DOM-004",
         "CL-LNS-DOM-005",
+        "CL-LNS-DOM-009",
         "CL-LNS-POU-001",
         "CL-LNS-POU-002",
+        "CL-PPR-DOM-012",
         "CL-PPR-DOM-014",
         "CL-SHR-DOM-001"
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 206,
+      "line_count": 219,
       "normalized_endpoints": [],
       "pattern": "JdbcRepositoryAdapter",
       "reqs": [
         "FR-401",
+        "FR-402",
         "FR-502",
         "NFR-03"
       ],
-      "role": "paper_lenses JSONB 및 analysis_jobs 완료 레코드 영속·조회 어댑터",
-      "sha256": "99923c94210c33a8f56b40b8b7b3b61aae1079e73eb9aa6d7066be0f7a3d8b81",
+      "role": "paper_lenses JSONB(검증·누락 축 복원), 본문 후보 조회 및 완료 작업 영속 어댑터",
+      "sha256": "4a5df8a8f0e20ce02f72281cbc4fabc4cb2b862a4537960c58ea6f02e94ec0f6",
       "symbols": [
         "JdbcPaperLensAdapter",
         "com.citelens.lens.adapter.out.persistence.JdbcPaperLensAdapter"
@@ -5680,6 +7497,7 @@
         "CL-LNS-DOM-003",
         "CL-LNS-DOM-004",
         "CL-LNS-DOM-005",
+        "CL-LNS-DOM-006",
         "CL-LNS-POU-003",
         "CL-SHR-CFG-003",
         "CL-SHR-DOM-002",
@@ -5690,6 +7508,7 @@
         "CL-LNS-DOM-003",
         "CL-LNS-DOM-004",
         "CL-LNS-DOM-005",
+        "CL-LNS-DOM-006",
         "CL-LNS-POU-003",
         "CL-SHR-CFG-003",
         "CL-SHR-DOM-002",
@@ -5705,6 +7524,7 @@
         "CL-LNS-DOM-003",
         "CL-LNS-DOM-004",
         "CL-LNS-DOM-005",
+        "CL-LNS-DOM-006",
         "CL-LNS-POU-003",
         "CL-SHR-CFG-003",
         "CL-SHR-DOM-002",
@@ -5712,19 +7532,110 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 174,
+      "line_count": 210,
       "normalized_endpoints": [],
       "pattern": "ExternalLlmAdapter",
       "reqs": [
         "FR-401",
+        "FR-402",
         "NFR-03",
         "NFR-05"
       ],
-      "role": "Gemini generateContent(x-goog-api-key, responseJsonSchema, thinkingLevel) 어댑터",
-      "sha256": "9cdc8238c78e36b320a4ed1eba33b0274e4bc171bf29fff09baa2c82014b37a8",
+      "role": "Gemini generateContent(x-goog-api-key, responseJsonSchema, 단일 축 재시도) 어댑터",
+      "sha256": "9d920f0294e660ee43e44ab14612540785f0d97e176db159c903b3ba336a0e36",
       "symbols": [
         "GeminiLensAdapter",
         "com.citelens.lens.adapter.out.external.GeminiLensAdapter"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-LNS-AOU-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-LNS-DOM-006",
+        "CL-LNS-DOM-009",
+        "CL-LNS-POU-004",
+        "CL-SHR-CFG-003"
+      ],
+      "depends_on": [
+        "CL-LNS-DOM-006",
+        "CL-LNS-DOM-009",
+        "CL-LNS-POU-004",
+        "CL-SHR-CFG-003"
+      ],
+      "doc": "docs/code-map/modules/lens/CL-LNS-AOU-003.md",
+      "endpoints": [],
+      "feature": "lens",
+      "file": "backend/src/main/java/com/citelens/lens/adapter/out/external/GrobidFullTextAdapter.java",
+      "id": "CL-LNS-AOU-003",
+      "imported_depends_on": [
+        "CL-LNS-DOM-006",
+        "CL-LNS-DOM-009",
+        "CL-LNS-POU-004",
+        "CL-SHR-CFG-003"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 169,
+      "normalized_endpoints": [],
+      "pattern": "ExternalParserAdapter",
+      "reqs": [
+        "FR-402",
+        "NFR-05",
+        "NFR-07"
+      ],
+      "role": "OA PDF 인메모리 조회·GROBID TEI XML 파싱(XXE 방어·CircuitBreaker·Bulkhead) 어댑터",
+      "sha256": "6a2ca4a9d86014cc3a6e0ea97a399443dd80fe0176dfd94a0e97d942dd00e8f9",
+      "symbols": [
+        "GrobidFullTextAdapter",
+        "com.citelens.lens.adapter.out.external.GrobidFullTextAdapter"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-LNS-AOU-004": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-LNS-DOM-006",
+        "CL-LNS-DOM-009",
+        "CL-LNS-POU-004",
+        "CL-SHR-CFG-003"
+      ],
+      "depends_on": [
+        "CL-LNS-DOM-006",
+        "CL-LNS-DOM-009",
+        "CL-LNS-POU-004",
+        "CL-SHR-CFG-003"
+      ],
+      "doc": "docs/code-map/modules/lens/CL-LNS-AOU-004.md",
+      "endpoints": [],
+      "feature": "lens",
+      "file": "backend/src/main/java/com/citelens/lens/adapter/out/external/EuropePmcFullTextAdapter.java",
+      "id": "CL-LNS-AOU-004",
+      "imported_depends_on": [
+        "CL-LNS-DOM-006",
+        "CL-LNS-DOM-009",
+        "CL-LNS-POU-004",
+        "CL-SHR-CFG-003"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 135,
+      "normalized_endpoints": [],
+      "pattern": "ExternalParserAdapter",
+      "reqs": [
+        "FR-402",
+        "NFR-05",
+        "NFR-07"
+      ],
+      "role": "Europe PMC OA JATS Full-Text XML 파싱(XXE 방어·CircuitBreaker) 어댑터",
+      "sha256": "dac31a257152f185e7c8bac5b32d833bcf4816cd2cb2071884a955bd89dd0a55",
+      "symbols": [
+        "EuropePmcFullTextAdapter",
+        "com.citelens.lens.adapter.out.external.EuropePmcFullTextAdapter"
       ],
       "tests": [],
       "used_by": []
@@ -5842,8 +7753,12 @@
       "cross_stack_links": [],
       "db_tables": [],
       "declared_depends_on": [
+        "CL-LNS-DOM-001",
+        "CL-LNS-DOM-002",
         "CL-LNS-DOM-004",
         "CL-LNS-DOM-005",
+        "CL-LNS-DOM-006",
+        "CL-LNS-DOM-008",
         "CL-LNS-PIN-002",
         "CL-LNS-POU-001",
         "CL-LNS-POU-002",
@@ -5854,8 +7769,12 @@
         "CL-SHR-DOM-003"
       ],
       "depends_on": [
+        "CL-LNS-DOM-001",
+        "CL-LNS-DOM-002",
         "CL-LNS-DOM-004",
         "CL-LNS-DOM-005",
+        "CL-LNS-DOM-006",
+        "CL-LNS-DOM-008",
         "CL-LNS-PIN-002",
         "CL-LNS-POU-001",
         "CL-LNS-POU-002",
@@ -5871,8 +7790,12 @@
       "file": "backend/src/main/java/com/citelens/lens/application/service/ExtractAbstractLensHandler.java",
       "id": "CL-LNS-APP-002",
       "imported_depends_on": [
+        "CL-LNS-DOM-001",
+        "CL-LNS-DOM-002",
         "CL-LNS-DOM-004",
         "CL-LNS-DOM-005",
+        "CL-LNS-DOM-006",
+        "CL-LNS-DOM-008",
         "CL-LNS-PIN-002",
         "CL-LNS-POU-001",
         "CL-LNS-POU-002",
@@ -5884,19 +7807,137 @@
       ],
       "language": "java",
       "layer": "application",
-      "line_count": 79,
+      "line_count": 108,
       "normalized_endpoints": [],
       "pattern": "UseCaseHandler",
       "reqs": [
         "FR-401",
+        "FR-402",
         "FR-502",
-        "NFR-03"
+        "NFR-03",
+        "NFR-04"
       ],
-      "role": "멱등 확인 및 외부 LLM 호출(트랜잭션 분리) 기반 초록 관점 추출 핸들러",
-      "sha256": "cd64ad7ed83912b7a7593ea9a5c4a6360fa2568b6ba9c46d32e5ef24b61db742",
+      "role": "멱등 확인·외부 LLM 호출·원문 검증(트랜잭션 분리) 기반 초록 관점 추출 핸들러",
+      "sha256": "0428004a2f58de0088e94421fd6b08cb4c183f739e03ea3f515ee0626fce2f46",
       "symbols": [
         "ExtractAbstractLensHandler",
         "com.citelens.lens.application.service.ExtractAbstractLensHandler"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-LNS-APP-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-LNS-DOM-001",
+        "CL-LNS-DOM-002",
+        "CL-LNS-DOM-004",
+        "CL-LNS-DOM-006",
+        "CL-LNS-DOM-007",
+        "CL-LNS-DOM-008",
+        "CL-LNS-DOM-009",
+        "CL-LNS-PIN-003",
+        "CL-LNS-POU-001",
+        "CL-LNS-POU-002",
+        "CL-LNS-POU-003",
+        "CL-LNS-POU-004",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "depends_on": [
+        "CL-LNS-DOM-001",
+        "CL-LNS-DOM-002",
+        "CL-LNS-DOM-004",
+        "CL-LNS-DOM-006",
+        "CL-LNS-DOM-007",
+        "CL-LNS-DOM-008",
+        "CL-LNS-DOM-009",
+        "CL-LNS-PIN-003",
+        "CL-LNS-POU-001",
+        "CL-LNS-POU-002",
+        "CL-LNS-POU-003",
+        "CL-LNS-POU-004",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "doc": "docs/code-map/modules/lens/CL-LNS-APP-003.md",
+      "endpoints": [],
+      "feature": "lens",
+      "file": "backend/src/main/java/com/citelens/lens/application/service/RunFullTextLensHandler.java",
+      "id": "CL-LNS-APP-003",
+      "imported_depends_on": [
+        "CL-LNS-DOM-001",
+        "CL-LNS-DOM-002",
+        "CL-LNS-DOM-004",
+        "CL-LNS-DOM-006",
+        "CL-LNS-DOM-007",
+        "CL-LNS-DOM-008",
+        "CL-LNS-DOM-009",
+        "CL-LNS-PIN-003",
+        "CL-LNS-POU-001",
+        "CL-LNS-POU-002",
+        "CL-LNS-POU-003",
+        "CL-LNS-POU-004",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "language": "java",
+      "layer": "application",
+      "line_count": 147,
+      "normalized_endpoints": [],
+      "pattern": "UseCaseHandler",
+      "reqs": [
+        "FR-401",
+        "FR-402",
+        "NFR-04",
+        "NFR-05",
+        "NFR-07"
+      ],
+      "role": "OA 정책 판정·본문 파싱(JATS/GROBID)·원문 검증(>=0.90)·단일 축 1회 재시도 핸들러",
+      "sha256": "fe5d727e835d33b2df6e86564f86f9fcad32403aad207085e28e4f7bc21d85e6",
+      "symbols": [
+        "RunFullTextLensHandler",
+        "com.citelens.lens.application.service.RunFullTextLensHandler"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-LNS-CFG-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-LNS-DOM-007",
+        "CL-LNS-DOM-008"
+      ],
+      "depends_on": [
+        "CL-LNS-DOM-007",
+        "CL-LNS-DOM-008"
+      ],
+      "doc": "docs/code-map/modules/lens/CL-LNS-CFG-001.md",
+      "endpoints": [],
+      "feature": "lens",
+      "file": "backend/src/main/java/com/citelens/lens/config/LensDomainConfig.java",
+      "id": "CL-LNS-CFG-001",
+      "imported_depends_on": [
+        "CL-LNS-DOM-007",
+        "CL-LNS-DOM-008"
+      ],
+      "language": "java",
+      "layer": "config",
+      "line_count": 29,
+      "normalized_endpoints": [],
+      "pattern": "BeanConfig",
+      "reqs": [
+        "FR-402",
+        "NFR-04",
+        "NFR-07"
+      ],
+      "role": "OA 라이선스 정책 및 원문 근거 검증기 도메인 스프링 빈 조립",
+      "sha256": "7e8fbbcc4571e3c770cab21f648133ceb49e8a0435ae30e8fbbc318cc590f4ce",
+      "symbols": [
+        "LensDomainConfig",
+        "com.citelens.lens.config.LensDomainConfig"
       ],
       "tests": [],
       "used_by": []
@@ -5969,13 +8010,18 @@
         "com.citelens.lens.domain.LensAxisType"
       ],
       "tests": [
+        "backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java",
         "backend/src/test/java/com/citelens/lens/domain/PaperLensUnitTest.java"
       ],
       "used_by": [
         "CL-LNS-AIN-001",
         "CL-LNS-AOU-001",
         "CL-LNS-AOU-002",
-        "CL-LNS-DOM-004"
+        "CL-LNS-APP-002",
+        "CL-LNS-APP-003",
+        "CL-LNS-DOM-004",
+        "CL-LNS-DOM-008",
+        "CL-LNS-POU-003"
       ]
     },
     "CL-LNS-DOM-002": {
@@ -6006,9 +8052,14 @@
         "com.citelens.lens.domain.VerificationStatus"
       ],
       "tests": [
+        "backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java",
         "backend/src/test/java/com/citelens/lens/domain/PaperLensUnitTest.java"
       ],
-      "used_by": []
+      "used_by": [
+        "CL-LNS-APP-002",
+        "CL-LNS-APP-003",
+        "CL-LNS-DOM-008"
+      ]
     },
     "CL-LNS-DOM-003": {
       "cross_stack_links": [],
@@ -6083,6 +8134,7 @@
         "com.citelens.lens.domain.PaperLens"
       ],
       "tests": [
+        "backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java",
         "backend/src/test/java/com/citelens/lens/domain/PaperLensUnitTest.java"
       ],
       "used_by": [
@@ -6092,7 +8144,10 @@
         "CL-LNS-AOU-002",
         "CL-LNS-APP-001",
         "CL-LNS-APP-002",
+        "CL-LNS-APP-003",
+        "CL-LNS-DOM-008",
         "CL-LNS-PIN-001",
+        "CL-LNS-PIN-003",
         "CL-LNS-POU-001",
         "CL-LNS-POU-003"
       ]
@@ -6141,6 +8196,179 @@
         "CL-LNS-APP-002",
         "CL-LNS-POU-002",
         "CL-LNS-POU-003"
+      ]
+    },
+    "CL-LNS-DOM-006": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-DOM-001"
+      ],
+      "depends_on": [
+        "CL-SHR-DOM-001"
+      ],
+      "doc": "docs/code-map/modules/lens/CL-LNS-DOM-006.md",
+      "endpoints": [],
+      "feature": "lens",
+      "file": "backend/src/main/java/com/citelens/lens/domain/IndexedDocument.java",
+      "id": "CL-LNS-DOM-006",
+      "imported_depends_on": [
+        "CL-SHR-DOM-001"
+      ],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 107,
+      "normalized_endpoints": [],
+      "pattern": "ValueObject",
+      "reqs": [
+        "FR-402",
+        "NFR-04"
+      ],
+      "role": "문장 ID(sec{N}_s{M}) 앵커링된 원문 문서 및 초록 분할 불변 모델",
+      "sha256": "4e5dcb4f7073ce001966d47eddabb50565119242795ae0142e07e909d3516638",
+      "symbols": [
+        "IndexedDocument",
+        "com.citelens.lens.domain.IndexedDocument"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java"
+      ],
+      "used_by": [
+        "CL-LNS-AOU-002",
+        "CL-LNS-AOU-003",
+        "CL-LNS-AOU-004",
+        "CL-LNS-APP-002",
+        "CL-LNS-APP-003",
+        "CL-LNS-DOM-008",
+        "CL-LNS-POU-003",
+        "CL-LNS-POU-004"
+      ]
+    },
+    "CL-LNS-DOM-007": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/lens/CL-LNS-DOM-007.md",
+      "endpoints": [],
+      "feature": "lens",
+      "file": "backend/src/main/java/com/citelens/lens/domain/OaLicensePolicy.java",
+      "id": "CL-LNS-DOM-007",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 33,
+      "normalized_endpoints": [],
+      "pattern": "DomainPolicy",
+      "reqs": [
+        "FR-402",
+        "NFR-07"
+      ],
+      "role": "Open Access 라이선스 화이트리스트 기반 본문 임시 파싱 허용 정책",
+      "sha256": "7996237f88cb180e07f3de68b048a59b9352c87897277402aba94665bea47db2",
+      "symbols": [
+        "OaLicensePolicy",
+        "com.citelens.lens.domain.OaLicensePolicy"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java"
+      ],
+      "used_by": [
+        "CL-LNS-APP-003",
+        "CL-LNS-CFG-001"
+      ]
+    },
+    "CL-LNS-DOM-008": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-LNS-DOM-001",
+        "CL-LNS-DOM-002",
+        "CL-LNS-DOM-004",
+        "CL-LNS-DOM-006"
+      ],
+      "depends_on": [
+        "CL-LNS-DOM-001",
+        "CL-LNS-DOM-002",
+        "CL-LNS-DOM-004",
+        "CL-LNS-DOM-006"
+      ],
+      "doc": "docs/code-map/modules/lens/CL-LNS-DOM-008.md",
+      "endpoints": [],
+      "feature": "lens",
+      "file": "backend/src/main/java/com/citelens/lens/domain/EvidenceVerifier.java",
+      "id": "CL-LNS-DOM-008",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 170,
+      "normalized_endpoints": [],
+      "pattern": "DomainPolicy",
+      "reqs": [
+        "FR-402",
+        "NFR-04"
+      ],
+      "role": "NFKC·합자·하이픈·인용괄호 정규화 기반 문장 ID 원문 근거 검증기(>=0.90 치환)",
+      "sha256": "70409bfd650fe1a0a8ea743cc74b6d78ae2da68a4838c0c26f856717321e93ed",
+      "symbols": [
+        "EvidenceVerifier",
+        "com.citelens.lens.domain.EvidenceVerifier"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java"
+      ],
+      "used_by": [
+        "CL-LNS-APP-002",
+        "CL-LNS-APP-003",
+        "CL-LNS-CFG-001"
+      ]
+    },
+    "CL-LNS-DOM-009": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-PPR-DOM-012",
+        "CL-PPR-DOM-014",
+        "CL-SHR-DOM-001"
+      ],
+      "depends_on": [
+        "CL-PPR-DOM-012",
+        "CL-PPR-DOM-014",
+        "CL-SHR-DOM-001"
+      ],
+      "doc": "docs/code-map/modules/lens/CL-LNS-DOM-009.md",
+      "endpoints": [],
+      "feature": "lens",
+      "file": "backend/src/main/java/com/citelens/lens/domain/FullTextCandidate.java",
+      "id": "CL-LNS-DOM-009",
+      "imported_depends_on": [
+        "CL-PPR-DOM-012",
+        "CL-PPR-DOM-014",
+        "CL-SHR-DOM-001"
+      ],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 37,
+      "normalized_endpoints": [],
+      "pattern": "ValueObject",
+      "reqs": [
+        "FR-402",
+        "NFR-07"
+      ],
+      "role": "본문 근거 검증 분석 대상 논문 메타 스냅샷(OA 라이선스·PMCID·분야 포함)",
+      "sha256": "297006041283a6bf43475f817f5daa822d94ff2959ef190df9587dbfb91ee072",
+      "symbols": [
+        "FullTextCandidate",
+        "com.citelens.lens.domain.FullTextCandidate"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-LNS-AOU-001",
+        "CL-LNS-AOU-003",
+        "CL-LNS-AOU-004",
+        "CL-LNS-APP-003",
+        "CL-LNS-POU-002",
+        "CL-LNS-POU-004"
       ]
     },
     "CL-LNS-HOK-001": {
@@ -6302,6 +8530,48 @@
         "CL-LNS-POU-001"
       ]
     },
+    "CL-LNS-PIN-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-LNS-DOM-004",
+        "CL-SHR-DOM-001"
+      ],
+      "depends_on": [
+        "CL-LNS-DOM-004",
+        "CL-SHR-DOM-001"
+      ],
+      "doc": "docs/code-map/modules/lens/CL-LNS-PIN-003.md",
+      "endpoints": [],
+      "feature": "lens",
+      "file": "backend/src/main/java/com/citelens/lens/application/port/in/RunFullTextLensUseCase.java",
+      "id": "CL-LNS-PIN-003",
+      "imported_depends_on": [
+        "CL-LNS-DOM-004",
+        "CL-SHR-DOM-001"
+      ],
+      "language": "java",
+      "layer": "port-in",
+      "line_count": 22,
+      "normalized_endpoints": [],
+      "pattern": "InboundPort",
+      "reqs": [
+        "FR-401",
+        "FR-402",
+        "NFR-04"
+      ],
+      "role": "본문 파싱·원문 근거 검증(>=0.90)·1회 축 재시도 기반 저자 관점 실행 포트",
+      "sha256": "74966787770181e0651056f7d39fec9fd27eaa4347213e4d17d09d5df58d7fc2",
+      "symbols": [
+        "RunFullTextLensUseCase",
+        "com.citelens.lens.application.port.in.RunFullTextLensUseCase"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-JOB-APP-003",
+        "CL-LNS-APP-003"
+      ]
+    },
     "CL-LNS-POU-001": {
       "cross_stack_links": [],
       "db_tables": [],
@@ -6327,15 +8597,16 @@
       ],
       "language": "java",
       "layer": "port-out",
-      "line_count": 36,
+      "line_count": 38,
       "normalized_endpoints": [],
       "pattern": "OutboundPort",
       "reqs": [
         "FR-401",
+        "FR-402",
         "FR-502"
       ],
       "role": "저자 관점 및 완료 작업 레코드 영속화 포트",
-      "sha256": "342543844240b5545d859408ff86653182861e4aeea2407644eb9510d2cb202f",
+      "sha256": "88ee541af4625c23fcdfbcb8bc2619d2b89022c9338c37574f8326e5d67e0cda",
       "symbols": [
         "PaperLensRepositoryPort",
         "com.citelens.lens.application.port.out.PaperLensRepositoryPort"
@@ -6344,7 +8615,8 @@
       "used_by": [
         "CL-LNS-AOU-001",
         "CL-LNS-APP-001",
-        "CL-LNS-APP-002"
+        "CL-LNS-APP-002",
+        "CL-LNS-APP-003"
       ]
     },
     "CL-LNS-POU-002": {
@@ -6352,10 +8624,12 @@
       "db_tables": [],
       "declared_depends_on": [
         "CL-LNS-DOM-005",
+        "CL-LNS-DOM-009",
         "CL-SHR-DOM-001"
       ],
       "depends_on": [
         "CL-LNS-DOM-005",
+        "CL-LNS-DOM-009",
         "CL-SHR-DOM-001"
       ],
       "doc": "docs/code-map/modules/lens/CL-LNS-POU-002.md",
@@ -6365,18 +8639,20 @@
       "id": "CL-LNS-POU-002",
       "imported_depends_on": [
         "CL-LNS-DOM-005",
+        "CL-LNS-DOM-009",
         "CL-SHR-DOM-001"
       ],
       "language": "java",
       "layer": "port-out",
-      "line_count": 19,
+      "line_count": 22,
       "normalized_endpoints": [],
       "pattern": "OutboundPort",
       "reqs": [
-        "FR-401"
+        "FR-401",
+        "FR-402"
       ],
-      "role": "관점 추출용 논문 초록 스냅샷 조회 포트",
-      "sha256": "df8867565fa6903663c5218752ab13fe09ffe812646501cde663d33460bc6e21",
+      "role": "관점 추출용 논문 초록 및 본문 후보 메타 스냅샷 조회 포트",
+      "sha256": "2c8359c8f3660994c505b7de5ef112c849b8ae694570bff0fde4c2b7647c43eb",
       "symbols": [
         "LensPaperSourcePort",
         "com.citelens.lens.application.port.out.LensPaperSourcePort"
@@ -6384,19 +8660,24 @@
       "tests": [],
       "used_by": [
         "CL-LNS-AOU-001",
-        "CL-LNS-APP-002"
+        "CL-LNS-APP-002",
+        "CL-LNS-APP-003"
       ]
     },
     "CL-LNS-POU-003": {
       "cross_stack_links": [],
       "db_tables": [],
       "declared_depends_on": [
+        "CL-LNS-DOM-001",
         "CL-LNS-DOM-004",
-        "CL-LNS-DOM-005"
+        "CL-LNS-DOM-005",
+        "CL-LNS-DOM-006"
       ],
       "depends_on": [
+        "CL-LNS-DOM-001",
         "CL-LNS-DOM-004",
-        "CL-LNS-DOM-005"
+        "CL-LNS-DOM-005",
+        "CL-LNS-DOM-006"
       ],
       "doc": "docs/code-map/modules/lens/CL-LNS-POU-003.md",
       "endpoints": [],
@@ -6404,20 +8685,23 @@
       "file": "backend/src/main/java/com/citelens/lens/application/port/out/LensLlmPort.java",
       "id": "CL-LNS-POU-003",
       "imported_depends_on": [
+        "CL-LNS-DOM-001",
         "CL-LNS-DOM-004",
-        "CL-LNS-DOM-005"
+        "CL-LNS-DOM-005",
+        "CL-LNS-DOM-006"
       ],
       "language": "java",
       "layer": "port-out",
-      "line_count": 18,
+      "line_count": 30,
       "normalized_endpoints": [],
       "pattern": "OutboundPort",
       "reqs": [
         "FR-401",
+        "FR-402",
         "NFR-03"
       ],
-      "role": "외부 LLM(Gemini) 5축 저자 관점 추출 포트",
-      "sha256": "46009bb8fca2c135ee4be938bcd8345528c428caf85212a0a1b9d7f6f6f16cb4",
+      "role": "외부 LLM(Gemini) 5축 저자 관점 추출 및 단일 축 재시도 포트",
+      "sha256": "e022eb6d4250e74a5fddd5771a1e70b741fbf602a9f8d076261fc30800659c5f",
       "symbols": [
         "LensLlmPort",
         "com.citelens.lens.application.port.out.LensLlmPort"
@@ -6425,7 +8709,50 @@
       "tests": [],
       "used_by": [
         "CL-LNS-AOU-002",
-        "CL-LNS-APP-002"
+        "CL-LNS-APP-002",
+        "CL-LNS-APP-003"
+      ]
+    },
+    "CL-LNS-POU-004": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-LNS-DOM-006",
+        "CL-LNS-DOM-009"
+      ],
+      "depends_on": [
+        "CL-LNS-DOM-006",
+        "CL-LNS-DOM-009"
+      ],
+      "doc": "docs/code-map/modules/lens/CL-LNS-POU-004.md",
+      "endpoints": [],
+      "feature": "lens",
+      "file": "backend/src/main/java/com/citelens/lens/application/port/out/FullTextSourcePort.java",
+      "id": "CL-LNS-POU-004",
+      "imported_depends_on": [
+        "CL-LNS-DOM-006",
+        "CL-LNS-DOM-009"
+      ],
+      "language": "java",
+      "layer": "port-out",
+      "line_count": 23,
+      "normalized_endpoints": [],
+      "pattern": "StrategyPort",
+      "reqs": [
+        "FR-402",
+        "NFR-07"
+      ],
+      "role": "OA 본문 파서 전략 포트(Europe PMC JATS XML, GROBID TEI XML)",
+      "sha256": "23752ab0afc5400c340362ac53fa9bcc66c838cbb2e6a8ab528b1eb24b779e2c",
+      "symbols": [
+        "FullTextSourcePort",
+        "com.citelens.lens.application.port.out.FullTextSourcePort"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-LNS-AOU-003",
+        "CL-LNS-AOU-004",
+        "CL-LNS-APP-003"
       ]
     },
     "CL-LNS-SQL-001": {
@@ -6582,6 +8909,11 @@
         {
           "detail": "papers",
           "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-JOB-AOU-001",
           "reason": "shared_db_table"
         },
         {
@@ -6943,6 +9275,7 @@
         "com.citelens.paper.domain.ExternalIdType"
       ],
       "tests": [
+        "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java"
       ],
@@ -6951,6 +9284,7 @@
         "CL-ING-AOU-004",
         "CL-ING-AOU-006",
         "CL-ING-AOU-009",
+        "CL-ING-AOU-010",
         "CL-ING-APP-001",
         "CL-PPR-DOM-011"
       ]
@@ -6985,6 +9319,7 @@
         "backend/src/test/java/com/citelens/dependencytree/domain/DependencyTreePrunerUnitTest.java",
         "backend/src/test/java/com/citelens/filterassist/FilterAssistAndExp02IntegrationTest.java",
         "backend/src/test/java/com/citelens/filterassist/domain/FilterAssistDomainUnitTest.java",
+        "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
@@ -7291,6 +9626,7 @@
         "com.citelens.paper.domain.NormalizedPaperDraft"
       ],
       "tests": [
+        "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java"
       ],
@@ -7302,6 +9638,7 @@
         "CL-ING-AOU-006",
         "CL-ING-AOU-007",
         "CL-ING-AOU-009",
+        "CL-ING-AOU-010",
         "CL-ING-APP-001",
         "CL-ING-POU-001",
         "CL-ING-POU-002",
@@ -7337,6 +9674,7 @@
       "tests": [
         "backend/src/test/java/com/citelens/filterassist/FilterAssistAndExp02IntegrationTest.java",
         "backend/src/test/java/com/citelens/filterassist/domain/FilterAssistDomainUnitTest.java",
+        "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
@@ -7354,7 +9692,10 @@
         "CL-ING-AOU-006",
         "CL-ING-AOU-007",
         "CL-ING-AOU-009",
+        "CL-ING-AOU-010",
         "CL-ING-POU-003",
+        "CL-LNS-AOU-001",
+        "CL-LNS-DOM-009",
         "CL-PPR-AIN-002",
         "CL-PPR-AOU-001",
         "CL-PPR-DOM-009",
@@ -7390,6 +9731,7 @@
       ],
       "tests": [
         "backend/src/test/java/com/citelens/dependencytree/domain/DependencyTreePrunerUnitTest.java",
+        "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
@@ -7438,6 +9780,7 @@
       ],
       "tests": [
         "backend/src/test/java/com/citelens/dependencytree/domain/DependencyTreePrunerUnitTest.java",
+        "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
         "backend/src/test/java/com/citelens/lens/domain/PaperLensUnitTest.java",
@@ -7446,8 +9789,12 @@
       "used_by": [
         "CL-FLT-AOU-002",
         "CL-ING-AOU-004",
+        "CL-JOB-AOU-001",
+        "CL-JOB-APP-001",
+        "CL-JOB-POU-001",
         "CL-LNS-AOU-001",
         "CL-LNS-DOM-005",
+        "CL-LNS-DOM-009",
         "CL-PPR-AOU-001",
         "CL-PPR-DOM-010",
         "CL-PPR-DOM-016",
@@ -7485,6 +9832,7 @@
         "com.citelens.paper.domain.TrustSignals"
       ],
       "tests": [
+        "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
@@ -7494,6 +9842,7 @@
         "CL-ING-AOU-006",
         "CL-ING-AOU-007",
         "CL-ING-AOU-009",
+        "CL-ING-AOU-010",
         "CL-PPR-DOM-016",
         "CL-PPR-DOM-017"
       ]
@@ -7536,6 +9885,7 @@
         "com.citelens.paper.domain.PaperIntegrityMetadata"
       ],
       "tests": [
+        "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java"
       ],
@@ -7545,6 +9895,7 @@
         "CL-ING-AOU-006",
         "CL-ING-AOU-007",
         "CL-ING-AOU-009",
+        "CL-ING-AOU-010",
         "CL-PPR-DOM-011"
       ]
     },
@@ -7593,6 +9944,7 @@
         "CL-ING-AOU-006",
         "CL-ING-AOU-007",
         "CL-ING-AOU-009",
+        "CL-ING-AOU-010",
         "CL-PPR-CFG-001"
       ]
     },
@@ -7780,6 +10132,16 @@
         },
         {
           "detail": "papers",
+          "id": "CL-JOB-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "paper_external_ids",
+          "id": "CL-LNS-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
           "id": "CL-LNS-AOU-001",
           "reason": "shared_db_table"
         },
@@ -7857,6 +10219,16 @@
         {
           "detail": "papers",
           "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-JOB-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "paper_external_ids",
+          "id": "CL-LNS-AOU-001",
           "reason": "shared_db_table"
         },
         {
@@ -8169,7 +10541,7 @@
       "imported_depends_on": [],
       "language": "java",
       "layer": "config",
-      "line_count": 60,
+      "line_count": 74,
       "normalized_endpoints": [],
       "pattern": "ConfigPropertiesRecord",
       "reqs": [
@@ -8177,8 +10549,8 @@
         "NFR-03",
         "NFR-06"
       ],
-      "role": "Gemini, 프롬프트 버전, Dry-Run 및 학술 API 외부 설정 불변 record",
-      "sha256": "59496a87b692e4c752d138a2fcdb873b68795fc4a17aa7725ca5d79296811803",
+      "role": "Gemini, 프롬프트 버전, Dry-Run, 학술 API, GROBID, 비동기 작업 설정 불변 record",
+      "sha256": "59821de0df0be2996f4ee704c11bc0f9c665238af3951da518c7874999e44986",
       "symbols": [
         "CiteLensRuntimeProperties",
         "com.citelens.shared.config.CiteLensRuntimeProperties"
@@ -8193,8 +10565,13 @@
         "CL-ING-AOU-002",
         "CL-ING-AOU-003",
         "CL-ING-AOU-009",
+        "CL-ING-AOU-010",
         "CL-ING-CFG-001",
+        "CL-JOB-APP-001",
+        "CL-JOB-APP-003",
         "CL-LNS-AOU-002",
+        "CL-LNS-AOU-003",
+        "CL-LNS-AOU-004",
         "CL-LNS-APP-002",
         "CL-SHR-AIN-002"
       ]
@@ -8314,19 +10691,28 @@
         "com.citelens.shared.domain.PaperId"
       ],
       "tests": [
+        "backend/src/test/java/com/citelens/analysisjob/domain/AnalysisJobDomainUnitTest.java",
+        "backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java",
         "backend/src/test/java/com/citelens/lens/domain/PaperLensUnitTest.java",
         "backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java"
       ],
       "used_by": [
         "CL-FLT-AOU-002",
+        "CL-JOB-AOU-001",
+        "CL-JOB-DOM-003",
+        "CL-JOB-PIN-001",
+        "CL-JOB-POU-001",
         "CL-LNS-AIN-003",
         "CL-LNS-AOU-001",
         "CL-LNS-APP-001",
         "CL-LNS-APP-002",
         "CL-LNS-DOM-004",
         "CL-LNS-DOM-005",
+        "CL-LNS-DOM-006",
+        "CL-LNS-DOM-009",
         "CL-LNS-PIN-001",
         "CL-LNS-PIN-002",
+        "CL-LNS-PIN-003",
         "CL-LNS-POU-001",
         "CL-LNS-POU-002",
         "CL-PPR-AOU-001",
@@ -8375,9 +10761,12 @@
         "CL-ING-AOU-002",
         "CL-ING-AOU-008",
         "CL-ING-DOM-002",
+        "CL-JOB-APP-001",
+        "CL-JOB-APP-002",
         "CL-LNS-AOU-002",
         "CL-LNS-APP-001",
         "CL-LNS-APP-002",
+        "CL-LNS-APP-003",
         "CL-SHR-AIN-001",
         "CL-SHR-DOM-003",
         "CL-TRE-APP-001"
@@ -8424,9 +10813,13 @@
         "CL-ING-AOU-002",
         "CL-ING-AOU-008",
         "CL-ING-DOM-002",
+        "CL-JOB-APP-001",
+        "CL-JOB-APP-002",
+        "CL-JOB-APP-003",
         "CL-LNS-AOU-002",
         "CL-LNS-APP-001",
         "CL-LNS-APP-002",
+        "CL-LNS-APP-003",
         "CL-SHR-AIN-001",
         "CL-TRE-APP-001"
       ]
@@ -8606,6 +10999,11 @@
         {
           "detail": "papers",
           "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-JOB-AOU-001",
           "reason": "shared_db_table"
         },
         {
@@ -9392,38 +11790,38 @@
   "schema_version": 1,
   "summary": {
     "by_feature": {
-      "analysisjob": 1,
+      "analysisjob": 19,
       "dependencytree": 19,
       "filterassist": 23,
-      "ingestion": 18,
-      "lens": 22,
+      "ingestion": 19,
+      "lens": 32,
       "paper": 30,
       "shared": 14
     },
     "by_language": {
-      "java": 101,
+      "java": 130,
       "sql": 5,
       "ts": 21
     },
     "by_layer": {
-      "adapter-in": 12,
-      "adapter-out": 17,
+      "adapter-in": 15,
+      "adapter-out": 22,
       "api": 5,
-      "application": 6,
+      "application": 10,
       "components": 5,
-      "config": 8,
-      "domain": 40,
+      "config": 10,
+      "domain": 48,
       "hooks": 5,
       "migration": 5,
       "model": 5,
-      "port-in": 6,
-      "port-out": 13
+      "port-in": 10,
+      "port-out": 16
     },
-    "component_count": 127,
+    "component_count": 156,
     "db_table_count": 6,
-    "edge_count": 372,
-    "endpoint_count": 6,
+    "edge_count": 486,
+    "endpoint_count": 7,
     "feature_count": 7,
-    "test_file_count": 22
+    "test_file_count": 25
   }
 }

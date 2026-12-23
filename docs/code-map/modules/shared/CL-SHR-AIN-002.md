@@ -38,7 +38,7 @@ pattern: RestController
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-SHR-AIN-003`](CL-SHR-AIN-003.md) — 시스템 메타 정보 REST 응답 불변 record (`shared/adapter-in`, `declared`)
-- [`CL-SHR-CFG-003`](CL-SHR-CFG-003.md) — Gemini, 프롬프트 버전, Dry-Run 및 학술 API 외부 설정 불변 record (`shared/config`, `code_import`)
+- [`CL-SHR-CFG-003`](CL-SHR-CFG-003.md) — Gemini, 프롬프트 버전, Dry-Run, 학술 API, GROBID, 비동기 작업 설정 불변 record (`shared/config`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - 없음 (진입점 또는 리프 컴포넌트)

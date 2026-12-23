@@ -3,21 +3,23 @@
  * @citelens-feature: lens
  * @citelens-layer: adapter-out
  * @citelens-pattern: JdbcRepositoryAdapter
- * @citelens-role: paper_lenses JSONB 및 analysis_jobs 완료 레코드 영속·조회 어댑터
- * @citelens-reqs: FR-401, FR-502, NFR-03
+ * @citelens-role: paper_lenses JSONB(검증·누락 축 복원), 본문 후보 조회 및 완료 작업 영속 어댑터
+ * @citelens-reqs: FR-401, FR-402, FR-502, NFR-03
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-AOU-001.md
- * @citelens-depends-on: CL-LNS-DOM-001, CL-LNS-DOM-003, CL-LNS-DOM-004, CL-LNS-DOM-005, CL-LNS-PIN-002, CL-LNS-POU-001, CL-LNS-POU-002, CL-PPR-DOM-014, CL-SHR-DOM-001
- * @citelens-db-tables: paper_lenses, papers, analysis_jobs
+ * @citelens-depends-on: CL-LNS-DOM-001, CL-LNS-DOM-003, CL-LNS-DOM-004, CL-LNS-DOM-005, CL-LNS-DOM-009, CL-LNS-PIN-002, CL-LNS-POU-001, CL-LNS-POU-002, CL-PPR-DOM-012, CL-PPR-DOM-014, CL-SHR-DOM-001
+ * @citelens-db-tables: paper_lenses, papers, paper_external_ids, analysis_jobs
  */
 package com.citelens.lens.adapter.out.persistence;
 
 import com.citelens.lens.application.port.in.ExtractAbstractLensUseCase.JobReceipt;
 import com.citelens.lens.application.port.out.LensPaperSourcePort;
 import com.citelens.lens.application.port.out.PaperLensRepositoryPort;
+import com.citelens.lens.domain.FullTextCandidate;
 import com.citelens.lens.domain.LensAxisType;
 import com.citelens.lens.domain.PaperAbstractSnapshot;
 import com.citelens.lens.domain.PaperLens;
 import com.citelens.lens.domain.PromptVersion;
+import com.citelens.paper.domain.DomainProfile;
 import com.citelens.paper.domain.ReviewStatus;
 import com.citelens.shared.domain.PaperId;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -26,6 +28,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -54,34 +57,79 @@ public class JdbcPaperLensAdapter implements PaperLensRepositoryPort, LensPaperS
                 """)
                 .param("paperId", paperId.value())
                 .query((rs, rn) -> new PaperAbstractSnapshot(
-                        new PaperId(rs.getLong("id")),
-                        rs.getString("title"),
-                        rs.getString("abstract_text"),
-                        ReviewStatus.valueOf(rs.getString("review_status"))
-                ))
-                .optional();
+                        new PaperId(rs.getLong("id")), rs.getString("title"),
+                        rs.getString("abstract_text"), ReviewStatus.valueOf(rs.getString("review_status"))
+                )).optional();
+    }
+
+    @Override
+    public Optional<FullTextCandidate> findFullTextCandidate(PaperId paperId) {
+        return jdbcClient.sql("""
+                SELECT p.id, p.title, p.abstract_text, p.review_status, p.domain_profile,
+                       p.is_open_access, p.oa_pdf_url, p.oa_license, e.id_value AS pmcid
+                FROM papers p
+                LEFT JOIN paper_external_ids e ON e.paper_id = p.id AND e.id_type = 'PMCID'
+                WHERE p.id = :paperId AND p.merged_into_id IS NULL
+                LIMIT 1
+                """)
+                .param("paperId", paperId.value())
+                .query((rs, rn) -> new FullTextCandidate(
+                        new PaperId(rs.getLong("id")), rs.getString("title"), rs.getString("abstract_text"),
+                        ReviewStatus.valueOf(rs.getString("review_status")),
+                        DomainProfile.valueOf(rs.getString("domain_profile")),
+                        rs.getBoolean("is_open_access"), rs.getString("oa_pdf_url"),
+                        rs.getString("oa_license"), rs.getString("pmcid")
+                )).optional();
     }
 
     @Override
     public Optional<PaperLens> findLatest(PaperId paperId, String promptVersionOrNull) {
-        String sql = promptVersionOrNull != null && !promptVersionOrNull.isBlank()
-                ? """
-                    SELECT paper_id, source_mode, schema_version, prompt_version, model_name,
-                           axes_payload::text AS axes_json, prompt_tokens, completion_tokens, created_at
-                    FROM paper_lenses WHERE paper_id = :paperId AND prompt_version = :pv
-                    ORDER BY created_at DESC LIMIT 1
-                    """
-                : """
-                    SELECT paper_id, source_mode, schema_version, prompt_version, model_name,
-                           axes_payload::text AS axes_json, prompt_tokens, completion_tokens, created_at
-                    FROM paper_lenses WHERE paper_id = :paperId
-                    ORDER BY created_at DESC LIMIT 1
-                    """;
+        boolean hasPv = promptVersionOrNull != null && !promptVersionOrNull.isBlank();
+        String sql = "SELECT paper_id, source_mode, schema_version, prompt_version, model_name, "
+                + "axes_payload::text AS axes_json, prompt_tokens, completion_tokens, created_at "
+                + "FROM paper_lenses WHERE paper_id = :paperId"
+                + (hasPv ? " AND prompt_version = :pv" : "")
+                + " ORDER BY created_at DESC LIMIT 1";
         JdbcClient.StatementSpec spec = jdbcClient.sql(sql).param("paperId", paperId.value());
-        if (promptVersionOrNull != null && !promptVersionOrNull.isBlank()) {
+        if (hasPv) {
             spec = spec.param("pv", promptVersionOrNull.trim());
         }
         return spec.query(this::mapLens).optional();
+    }
+
+    @Override
+    @Transactional
+    public void saveLens(PaperLens lens) {
+        int verifiedCount = (int) lens.axes().values().stream()
+                .filter(a -> "VERIFIED".equals(a.status())).count();
+        jdbcClient.sql("""
+                INSERT INTO paper_lenses (
+                    paper_id, source_mode, schema_version, prompt_version, axes_payload,
+                    verified_axis_count, upgrade_pending, model_name, prompt_tokens, completion_tokens, created_at
+                ) VALUES (
+                    :paperId, :sourceMode, :schemaVer, :promptVer, CAST(:axesJson AS jsonb),
+                    :verifiedCount, :upgradePending, :modelName, :promptTokens, :completionTokens, :ts
+                ) ON CONFLICT (paper_id, source_mode, schema_version, prompt_version)
+                DO UPDATE SET axes_payload = EXCLUDED.axes_payload,
+                              verified_axis_count = EXCLUDED.verified_axis_count,
+                              upgrade_pending = EXCLUDED.upgrade_pending,
+                              model_name = EXCLUDED.model_name,
+                              prompt_tokens = EXCLUDED.prompt_tokens,
+                              completion_tokens = EXCLUDED.completion_tokens,
+                              created_at = EXCLUDED.created_at
+                """)
+                .param("paperId", lens.paperId().value())
+                .param("sourceMode", lens.sourceMode())
+                .param("schemaVer", lens.schemaVersion())
+                .param("promptVer", lens.promptVersion().value())
+                .param("axesJson", writeJson(lens.axes()))
+                .param("verifiedCount", verifiedCount)
+                .param("upgradePending", "ABSTRACT_ONLY".equals(lens.sourceMode()))
+                .param("modelName", lens.modelName())
+                .param("promptTokens", lens.promptTokens())
+                .param("completionTokens", lens.completionTokens())
+                .param("ts", Timestamp.from(lens.createdAt()))
+                .update();
     }
 
     @Override
@@ -95,41 +143,16 @@ public class JdbcPaperLensAdapter implements PaperLensRepositoryPort, LensPaperS
                 WHERE paper_id = :paperId AND target_mode = :mode
                   AND schema_version = :sv AND prompt_version = :pv AND status = 'DONE'
                 """)
-                .param("paperId", paperId.value())
-                .param("mode", targetMode)
-                .param("sv", schemaVersion)
-                .param("pv", promptVersion)
-                .query(this::mapJob)
-                .optional();
+                .param("paperId", paperId.value()).param("mode", targetMode)
+                .param("sv", schemaVersion).param("pv", promptVersion)
+                .query(this::mapJob).optional();
     }
 
     @Override
     @Transactional
     public JobReceipt saveLensAndCompletedJob(PaperLens lens, UUID jobId, String targetMode, Instant now) {
-        String axesJson = writeJson(lens.axes());
+        saveLens(lens);
         Timestamp ts = Timestamp.from(now);
-        jdbcClient.sql("""
-                INSERT INTO paper_lenses (
-                    paper_id, source_mode, schema_version, prompt_version, axes_payload,
-                    verified_axis_count, upgrade_pending, model_name, prompt_tokens, completion_tokens, created_at
-                ) VALUES (
-                    :paperId, :sourceMode, :schemaVer, :promptVer, CAST(:axesJson AS jsonb),
-                    :verifiedCount, :upgradePending, :modelName, :promptTokens, :completionTokens, :ts
-                ) ON CONFLICT (paper_id, source_mode, schema_version, prompt_version) DO NOTHING
-                """)
-                .param("paperId", lens.paperId().value())
-                .param("sourceMode", lens.sourceMode())
-                .param("schemaVer", lens.schemaVersion())
-                .param("promptVer", lens.promptVersion().value())
-                .param("axesJson", axesJson)
-                .param("verifiedCount", lens.axes().size())
-                .param("upgradePending", "ABSTRACT_ONLY".equals(lens.sourceMode()))
-                .param("modelName", lens.modelName())
-                .param("promptTokens", lens.promptTokens())
-                .param("completionTokens", lens.completionTokens())
-                .param("ts", ts)
-                .update();
-
         jdbcClient.sql("""
                 INSERT INTO analysis_jobs (
                     job_id, paper_id, target_mode, schema_version, prompt_version,
@@ -140,14 +163,10 @@ public class JdbcPaperLensAdapter implements PaperLensRepositoryPort, LensPaperS
                 ) ON CONFLICT (paper_id, target_mode, schema_version, prompt_version)
                 DO UPDATE SET status = 'DONE', updated_at = :ts
                 """)
-                .param("jobId", jobId)
-                .param("paperId", lens.paperId().value())
-                .param("targetMode", targetMode)
-                .param("schemaVer", lens.schemaVersion())
-                .param("promptVer", lens.promptVersion().value())
-                .param("ts", ts)
+                .param("jobId", jobId).param("paperId", lens.paperId().value())
+                .param("targetMode", targetMode).param("schemaVer", lens.schemaVersion())
+                .param("promptVer", lens.promptVersion().value()).param("ts", ts)
                 .update();
-
         return findCompletedJob(lens.paperId(), targetMode, lens.schemaVersion(), lens.promptVersion().value())
                 .orElse(new JobReceipt(jobId, lens.paperId().value(), targetMode, lens.schemaVersion(),
                         lens.promptVersion().value(), "DONE", 0, null, now, now));
@@ -156,35 +175,29 @@ public class JdbcPaperLensAdapter implements PaperLensRepositoryPort, LensPaperS
     private PaperLens mapLens(ResultSet rs, int rowNum) throws SQLException {
         Map<String, PaperLens.AxisContent> raw = readAxes(rs.getString("axes_json"));
         Map<LensAxisType, PaperLens.AxisContent> typed = new EnumMap<>(LensAxisType.class);
+        List<String> omitted = new ArrayList<>();
         for (Map.Entry<String, PaperLens.AxisContent> e : raw.entrySet()) {
             typed.put(LensAxisType.valueOf(e.getKey()), e.getValue());
+            if ("OMITTED_UNVERIFIED".equals(e.getValue().status())) {
+                omitted.add(e.getKey());
+            }
         }
         return new PaperLens(
-                new PaperId(rs.getLong("paper_id")),
-                rs.getString("source_mode"),
-                rs.getInt("schema_version"),
-                new PromptVersion(rs.getString("prompt_version")),
-                rs.getString("model_name"),
-                typed,
-                List.of(),
-                rs.getInt("prompt_tokens"),
-                rs.getInt("completion_tokens"),
+                new PaperId(rs.getLong("paper_id")), rs.getString("source_mode"),
+                rs.getInt("schema_version"), new PromptVersion(rs.getString("prompt_version")),
+                rs.getString("model_name"), typed, omitted,
+                rs.getInt("prompt_tokens"), rs.getInt("completion_tokens"),
                 rs.getTimestamp("created_at").toInstant()
         );
     }
 
     private JobReceipt mapJob(ResultSet rs, int rowNum) throws SQLException {
         return new JobReceipt(
-                rs.getObject("job_id", UUID.class),
-                rs.getLong("paper_id"),
-                rs.getString("target_mode"),
-                rs.getInt("schema_version"),
-                rs.getString("prompt_version"),
-                rs.getString("status"),
-                rs.getInt("retry_count"),
-                rs.getString("last_error_code"),
-                rs.getTimestamp("created_at").toInstant(),
-                rs.getTimestamp("updated_at").toInstant()
+                rs.getObject("job_id", UUID.class), rs.getLong("paper_id"),
+                rs.getString("target_mode"), rs.getInt("schema_version"),
+                rs.getString("prompt_version"), rs.getString("status"),
+                rs.getInt("retry_count"), rs.getString("last_error_code"),
+                rs.getTimestamp("created_at").toInstant(), rs.getTimestamp("updated_at").toInstant()
         );
     }
 

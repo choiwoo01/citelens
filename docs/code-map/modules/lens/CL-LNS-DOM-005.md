@@ -43,11 +43,11 @@ pattern: ValueObject
 - [`CL-SHR-DOM-001`](../shared/CL-SHR-DOM-001.md) — 정규화 논문 식별자(양수 long) 불변 값 객체 (`shared/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-LNS-AOU-001`](CL-LNS-AOU-001.md) — paper_lenses JSONB 및 analysis_jobs 완료 레코드 영속·조회 어댑터 (`lens/adapter-out`)
-- [`CL-LNS-AOU-002`](CL-LNS-AOU-002.md) — Gemini generateContent(x-goog-api-key, responseJsonSchema, thinkingLevel) 어댑터 (`lens/adapter-out`)
-- [`CL-LNS-APP-002`](CL-LNS-APP-002.md) — 멱등 확인 및 외부 LLM 호출(트랜잭션 분리) 기반 초록 관점 추출 핸들러 (`lens/application`)
-- [`CL-LNS-POU-002`](CL-LNS-POU-002.md) — 관점 추출용 논문 초록 스냅샷 조회 포트 (`lens/port-out`)
-- [`CL-LNS-POU-003`](CL-LNS-POU-003.md) — 외부 LLM(Gemini) 5축 저자 관점 추출 포트 (`lens/port-out`)
+- [`CL-LNS-AOU-001`](CL-LNS-AOU-001.md) — paper_lenses JSONB(검증·누락 축 복원), 본문 후보 조회 및 완료 작업 영속 어댑터 (`lens/adapter-out`)
+- [`CL-LNS-AOU-002`](CL-LNS-AOU-002.md) — Gemini generateContent(x-goog-api-key, responseJsonSchema, 단일 축 재시도) 어댑터 (`lens/adapter-out`)
+- [`CL-LNS-APP-002`](CL-LNS-APP-002.md) — 멱등 확인·외부 LLM 호출·원문 검증(트랜잭션 분리) 기반 초록 관점 추출 핸들러 (`lens/application`)
+- [`CL-LNS-POU-002`](CL-LNS-POU-002.md) — 관점 추출용 논문 초록 및 본문 후보 메타 스냅샷 조회 포트 (`lens/port-out`)
+- [`CL-LNS-POU-003`](CL-LNS-POU-003.md) — 외부 LLM(Gemini) 5축 저자 관점 추출 및 단일 축 재시도 포트 (`lens/port-out`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

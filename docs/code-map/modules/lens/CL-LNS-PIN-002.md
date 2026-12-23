@@ -43,9 +43,9 @@ pattern: InboundPort
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-LNS-AIN-002`](CL-LNS-AIN-002.md) — AnalysisJobResponse OpenAPI 1:1 매핑 응답 DTO (`lens/adapter-in`)
-- [`CL-LNS-AIN-003`](CL-LNS-AIN-003.md) — 저자 관점 5축 조회 및 초록 기반 분석 실행(v1.0 Baseline) REST 컨트롤러 (`lens/adapter-in`)
-- [`CL-LNS-AOU-001`](CL-LNS-AOU-001.md) — paper_lenses JSONB 및 analysis_jobs 완료 레코드 영속·조회 어댑터 (`lens/adapter-out`)
-- [`CL-LNS-APP-002`](CL-LNS-APP-002.md) — 멱등 확인 및 외부 LLM 호출(트랜잭션 분리) 기반 초록 관점 추출 핸들러 (`lens/application`)
+- [`CL-LNS-AIN-003`](CL-LNS-AIN-003.md) — 저자 관점 5축 조회·본문 비동기 Outbox 등록(202)·초록 동기 분석(200) 컨트롤러 (`lens/adapter-in`)
+- [`CL-LNS-AOU-001`](CL-LNS-AOU-001.md) — paper_lenses JSONB(검증·누락 축 복원), 본문 후보 조회 및 완료 작업 영속 어댑터 (`lens/adapter-out`)
+- [`CL-LNS-APP-002`](CL-LNS-APP-002.md) — 멱등 확인·외부 LLM 호출·원문 검증(트랜잭션 분리) 기반 초록 관점 추출 핸들러 (`lens/application`)
 - [`CL-LNS-POU-001`](CL-LNS-POU-001.md) — 저자 관점 및 완료 작업 레코드 영속화 포트 (`lens/port-out`)
 
 ### 크로스스택 / 공유 리소스 연관 문서

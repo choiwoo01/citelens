@@ -42,8 +42,8 @@ pattern: ValueObject
 - 없음 (`none`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-LNS-AOU-001`](CL-LNS-AOU-001.md) — paper_lenses JSONB 및 analysis_jobs 완료 레코드 영속·조회 어댑터 (`lens/adapter-out`)
-- [`CL-LNS-AOU-002`](CL-LNS-AOU-002.md) — Gemini generateContent(x-goog-api-key, responseJsonSchema, thinkingLevel) 어댑터 (`lens/adapter-out`)
+- [`CL-LNS-AOU-001`](CL-LNS-AOU-001.md) — paper_lenses JSONB(검증·누락 축 복원), 본문 후보 조회 및 완료 작업 영속 어댑터 (`lens/adapter-out`)
+- [`CL-LNS-AOU-002`](CL-LNS-AOU-002.md) — Gemini generateContent(x-goog-api-key, responseJsonSchema, 단일 축 재시도) 어댑터 (`lens/adapter-out`)
 - [`CL-LNS-DOM-004`](CL-LNS-DOM-004.md) — 5축 저자 관점 분석 결과 불변 도메인 모델 (`lens/domain`)
 
 ### 크로스스택 / 공유 리소스 연관 문서

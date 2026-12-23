@@ -34,9 +34,9 @@ pattern: OutboundPort
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-POU-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/application/port/out/PaperLensRepositoryPort.java`](../../../../backend/src/main/java/com/citelens/lens/application/port/out/PaperLensRepositoryPort.java) (`36줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/application/port/out/PaperLensRepositoryPort.java`](../../../../backend/src/main/java/com/citelens/lens/application/port/out/PaperLensRepositoryPort.java) (`38줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `port-out`
-- **요구사항:** `FR-401`, `FR-502`
+- **요구사항:** `FR-401`, `FR-402`, `FR-502`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-LNS-DOM-004`](CL-LNS-DOM-004.md) — 5축 저자 관점 분석 결과 불변 도메인 모델 (`lens/domain`, `code_import`)
@@ -44,9 +44,10 @@ pattern: OutboundPort
 - [`CL-SHR-DOM-001`](../shared/CL-SHR-DOM-001.md) — 정규화 논문 식별자(양수 long) 불변 값 객체 (`shared/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-LNS-AOU-001`](CL-LNS-AOU-001.md) — paper_lenses JSONB 및 analysis_jobs 완료 레코드 영속·조회 어댑터 (`lens/adapter-out`)
+- [`CL-LNS-AOU-001`](CL-LNS-AOU-001.md) — paper_lenses JSONB(검증·누락 축 복원), 본문 후보 조회 및 완료 작업 영속 어댑터 (`lens/adapter-out`)
 - [`CL-LNS-APP-001`](CL-LNS-APP-001.md) — 저장된 저자 관점 조회 유스케이스 핸들러 (`lens/application`)
-- [`CL-LNS-APP-002`](CL-LNS-APP-002.md) — 멱등 확인 및 외부 LLM 호출(트랜잭션 분리) 기반 초록 관점 추출 핸들러 (`lens/application`)
+- [`CL-LNS-APP-002`](CL-LNS-APP-002.md) — 멱등 확인·외부 LLM 호출·원문 검증(트랜잭션 분리) 기반 초록 관점 추출 핸들러 (`lens/application`)
+- [`CL-LNS-APP-003`](CL-LNS-APP-003.md) — OA 정책 판정·본문 파싱(JATS/GROBID)·원문 검증(>=0.90)·단일 축 1회 재시도 핸들러 (`lens/application`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

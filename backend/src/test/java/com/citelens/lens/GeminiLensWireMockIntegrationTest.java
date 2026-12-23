@@ -140,7 +140,9 @@ class GeminiLensWireMockIntegrationTest extends AbstractIntegrationTest {
     void handles429AndMalformedJsonWithoutLeakingApiKey() throws Exception {
         WIREMOCK.stubFor(WireMock.post(urlPathEqualTo("/models/gemini-helium:generateContent"))
                 .willReturn(aResponse().withStatus(429).withBody("rate limited")));
-        MvcResult r429 = mockMvc.perform(post("/api/v1/papers/" + paperId + "/lens/jobs"))
+        MvcResult r429 = mockMvc.perform(post("/api/v1/papers/" + paperId + "/lens/jobs")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"targetMode\":\"ABSTRACT_FALLBACK\"}"))
                 .andExpect(status().isBadGateway())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.errorCode").value("EXTERNAL_LLM_ERROR"))
@@ -150,7 +152,9 @@ class GeminiLensWireMockIntegrationTest extends AbstractIntegrationTest {
         WIREMOCK.stubFor(WireMock.post(urlPathEqualTo("/models/gemini-helium:generateContent"))
                 .willReturn(aResponse().withStatus(200).withHeader("Content-Type", "application/json")
                         .withBody("{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"not-json\"}]}}]}")));
-        mockMvc.perform(post("/api/v1/papers/" + paperId + "/lens/jobs"))
+        mockMvc.perform(post("/api/v1/papers/" + paperId + "/lens/jobs")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"targetMode\":\"ABSTRACT_FALLBACK\"}"))
                 .andExpect(status().isBadGateway())
                 .andExpect(jsonPath("$.errorCode").value("EXTERNAL_LLM_ERROR"));
     }

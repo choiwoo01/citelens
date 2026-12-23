@@ -34,15 +34,16 @@ pattern: ResponseDtoRecord
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-AIN-002`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/adapter/in/web/AnalysisJobResponseDto.java`](../../../../backend/src/main/java/com/citelens/lens/adapter/in/web/AnalysisJobResponseDto.java) (`43줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/adapter/in/web/AnalysisJobResponseDto.java`](../../../../backend/src/main/java/com/citelens/lens/adapter/in/web/AnalysisJobResponseDto.java) (`44줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `adapter-in`
 - **요구사항:** `FR-502`
 
 ### 정방향 의존 문서 (`depends_on`)
+- [`CL-JOB-DOM-003`](../analysisjob/CL-JOB-DOM-003.md) — Short-Lock/Lease 분석 작업 상태 머신 및 지수 백오프(10s→30s→90s)·DLQ 전이 모델 (`analysisjob/domain`, `code_import`)
 - [`CL-LNS-PIN-002`](CL-LNS-PIN-002.md) — 초록 기반 5축 저자 관점 추출 작업 실행(v1.0 동기 Baseline) 유스케이스 포트 (`lens/port-in`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-LNS-AIN-003`](CL-LNS-AIN-003.md) — 저자 관점 5축 조회 및 초록 기반 분석 실행(v1.0 Baseline) REST 컨트롤러 (`lens/adapter-in`)
+- [`CL-LNS-AIN-003`](CL-LNS-AIN-003.md) — 저자 관점 5축 조회·본문 비동기 Outbox 등록(202)·초록 동기 분석(200) 컨트롤러 (`lens/adapter-in`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

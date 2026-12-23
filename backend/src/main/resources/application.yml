@@ -84,3 +84,16 @@ citelens:
       enabled: ${DBLP_ENRICHMENT_ENABLED:true}
       base-url: ${DBLP_BASE_URL:https://dblp.org}
       min-interval-ms: ${DBLP_MIN_INTERVAL_MS:1500}
+    europe-pmc:
+      enabled: ${EUROPE_PMC_ENABLED:true}
+      base-url: ${EUROPE_PMC_BASE_URL:https://www.ebi.ac.uk/europepmc/webservices/rest}
+      min-interval-ms: ${EUROPE_PMC_MIN_INTERVAL_MS:200}
+  grobid:
+    enabled: ${GROBID_ENABLED:true}
+    base-url: ${GROBID_BASE_URL:http://localhost:8070}
+    timeout-ms: ${GROBID_TIMEOUT_MS:15000}
+  jobs:
+    poller-enabled: ${ANALYSIS_JOB_POLLER_ENABLED:true}
+    poll-interval-ms: ${ANALYSIS_JOB_POLL_INTERVAL_MS:2000}
+    lease-seconds: ${ANALYSIS_JOB_LEASE_SECONDS:90}
+    max-retries: ${ANALYSIS_JOB_MAX_RETRIES:3}

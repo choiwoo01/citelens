@@ -43,7 +43,7 @@ pattern: ResponseDtoRecord
 - [`CL-LNS-DOM-004`](CL-LNS-DOM-004.md) — 5축 저자 관점 분석 결과 불변 도메인 모델 (`lens/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-LNS-AIN-003`](CL-LNS-AIN-003.md) — 저자 관점 5축 조회 및 초록 기반 분석 실행(v1.0 Baseline) REST 컨트롤러 (`lens/adapter-in`)
+- [`CL-LNS-AIN-003`](CL-LNS-AIN-003.md) — 저자 관점 5축 조회·본문 비동기 Outbox 등록(202)·초록 동기 분석(200) 컨트롤러 (`lens/adapter-in`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

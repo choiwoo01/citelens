@@ -12,3 +12,9 @@ citelens:
   academic:
     dblp:
       enabled: false
+    europe-pmc:
+      enabled: false
+  grobid:
+    enabled: false
+  jobs:
+    poller-enabled: false

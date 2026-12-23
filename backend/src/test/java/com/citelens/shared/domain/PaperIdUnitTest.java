@@ -60,8 +60,11 @@ class PaperIdUnitTest {
                                 "https://api.openalex.org", "test@example.com", "", new BigDecimal("0.80"), new BigDecimal("0.95")),
                         new CiteLensRuntimeProperties.SemanticScholar("https://api.semanticscholar.org", ""),
                         new CiteLensRuntimeProperties.Arxiv("https://export.arxiv.org", "CiteLens/0.1"),
-                        new CiteLensRuntimeProperties.Dblp(false, "https://dblp.org", 1500L)
-                )
+                        new CiteLensRuntimeProperties.Dblp(false, "https://dblp.org", 1500L),
+                        new CiteLensRuntimeProperties.EuropePmc(false, "https://www.ebi.ac.uk/europepmc/webservices/rest", 200L)
+                ),
+                new CiteLensRuntimeProperties.Grobid(false, "http://localhost:8070", 15000),
+                new CiteLensRuntimeProperties.Jobs(false, 2000L, 90, 3)
         );
 
         SystemMetaResponse response = new SystemMetaController(props, fixed).getMeta();

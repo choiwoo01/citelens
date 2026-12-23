@@ -4,7 +4,7 @@
  * @citelens-layer: port-out
  * @citelens-pattern: OutboundPort
  * @citelens-role: 저자 관점 및 완료 작업 레코드 영속화 포트
- * @citelens-reqs: FR-401, FR-502
+ * @citelens-reqs: FR-401, FR-402, FR-502
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-POU-001.md
  * @citelens-depends-on: CL-LNS-DOM-004, CL-LNS-PIN-002, CL-SHR-DOM-001
  */
@@ -19,6 +19,8 @@ import java.util.UUID;
 
 public interface PaperLensRepositoryPort {
     Optional<PaperLens> findLatest(PaperId paperId, String promptVersionOrNull);
+
+    void saveLens(PaperLens lens);
 
     Optional<ExtractAbstractLensUseCase.JobReceipt> findCompletedJob(
             PaperId paperId,

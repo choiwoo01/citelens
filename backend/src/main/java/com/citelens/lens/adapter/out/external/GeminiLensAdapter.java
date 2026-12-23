@@ -3,14 +3,15 @@
  * @citelens-feature: lens
  * @citelens-layer: adapter-out
  * @citelens-pattern: ExternalLlmAdapter
- * @citelens-role: Gemini generateContent(x-goog-api-key, responseJsonSchema, thinkingLevel) 어댑터
- * @citelens-reqs: FR-401, NFR-03, NFR-05
+ * @citelens-role: Gemini generateContent(x-goog-api-key, responseJsonSchema, 단일 축 재시도) 어댑터
+ * @citelens-reqs: FR-401, FR-402, NFR-03, NFR-05
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-AOU-002.md
- * @citelens-depends-on: CL-LNS-DOM-001, CL-LNS-DOM-003, CL-LNS-DOM-004, CL-LNS-DOM-005, CL-LNS-POU-003, CL-SHR-CFG-003, CL-SHR-DOM-002, CL-SHR-DOM-003
+ * @citelens-depends-on: CL-LNS-DOM-001, CL-LNS-DOM-003, CL-LNS-DOM-004, CL-LNS-DOM-005, CL-LNS-DOM-006, CL-LNS-POU-003, CL-SHR-CFG-003, CL-SHR-DOM-002, CL-SHR-DOM-003
  */
 package com.citelens.lens.adapter.out.external;
 
 import com.citelens.lens.application.port.out.LensLlmPort;
+import com.citelens.lens.domain.IndexedDocument;
 import com.citelens.lens.domain.LensAxisType;
 import com.citelens.lens.domain.PaperAbstractSnapshot;
 import com.citelens.lens.domain.PaperLens;
@@ -23,6 +24,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.InputStream;
 import java.time.Clock;
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -55,7 +57,6 @@ public class GeminiLensAdapter implements LensLlmPort {
         this.objectMapper = objectMapper;
         this.properties = properties;
         this.clock = clock;
-
         try (InputStream is = new ClassPathResource("prompts/lens-v1.0.json").getInputStream()) {
             JsonNode spec = objectMapper.readTree(is);
             this.systemPrompt = spec.path("systemPrompt").asText();
@@ -65,34 +66,73 @@ public class GeminiLensAdapter implements LensLlmPort {
 
     @Override
     public PaperLens extractAbstractLens(PaperAbstractSnapshot snapshot, int schemaVersion, String promptVersion) {
+        return extractDocumentLens(
+                IndexedDocument.fromAbstract(snapshot.paperId(), snapshot.title(), snapshot.abstractText()),
+                schemaVersion, promptVersion
+        );
+    }
+
+    @Override
+    public PaperLens extractDocumentLens(IndexedDocument doc, int schemaVersion, String promptVersion) {
+        var gemini = requireGeminiConfig();
+        Map<String, Object> payload = buildPayload(doc.toPromptText(), gemini.lensThinkingLevel(), responseSchema);
+        JsonNode response = invokeGemini(gemini, payload);
+        return parseLensResponse(doc, schemaVersion, promptVersion, gemini.lensModel(), response);
+    }
+
+    @Override
+    public PaperLens.AxisContent retryAxis(
+            IndexedDocument doc, LensAxisType axis, String failureReason, int schemaVersion, String promptVersion
+    ) {
+        var gemini = requireGeminiConfig();
+        String userText = "Previous quote verification failed for axis " + axis.name()
+                + " (" + failureReason + "). Re-extract ONLY axis " + axis.name()
+                + " as JSON with exact verbatim sentence quote and valid sentence_id.\n\n"
+                + doc.toPromptText();
+        Map<String, Object> payload = buildPayload(userText, gemini.lensThinkingLevel(), null);
+        JsonNode response = invokeGemini(gemini, payload);
+        String textJson = extractTextJson(response);
+        try {
+            JsonNode root = objectMapper.readTree(textJson);
+            JsonNode axisNode = root.has(axis.name()) ? root.path(axis.name()) : root;
+            return mapAxis(axisNode);
+        } catch (Exception ex) {
+            throw new DomainException(ErrorCode.EXTERNAL_LLM_ERROR, "Malformed retry JSON for axis " + axis.name());
+        }
+    }
+
+    private CiteLensRuntimeProperties.Gemini requireGeminiConfig() {
         var gemini = properties.llm().gemini();
         if (gemini.apiKey() == null || gemini.apiKey().isBlank()) {
             throw new DomainException(ErrorCode.EXTERNAL_LLM_ERROR, "GEMINI_API_KEY is not configured");
         }
+        return gemini;
+    }
 
-        Map<String, Object> payload = buildRequestPayload(snapshot, gemini.lensThinkingLevel());
+    private JsonNode invokeGemini(CiteLensRuntimeProperties.Gemini gemini, Map<String, Object> payload) {
         String endpoint = gemini.baseUrl() + "/models/" + gemini.lensModel() + ":generateContent";
         try {
-            JsonNode response = restClient.post()
+            return restClient.post()
                     .uri(endpoint)
                     .header("x-goog-api-key", gemini.apiKey())
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(payload)
                     .retrieve()
                     .body(JsonNode.class);
-            return parseLensResponse(snapshot, schemaVersion, promptVersion, gemini.lensModel(), response);
         } catch (RestClientException ex) {
             throw new DomainException(ErrorCode.EXTERNAL_LLM_ERROR, "Gemini API invocation failed");
         }
     }
 
-    private Map<String, Object> buildRequestPayload(PaperAbstractSnapshot snapshot, String thinkingLevel) {
-        String userText = "Title: " + snapshot.title() + "\nAbstract (sec0_s01): " + snapshot.abstractText();
-        Map<String, Object> genConfig = Map.of(
-                "responseMimeType", "application/json",
-                "responseJsonSchema", responseSchema,
-                "thinkingConfig", Map.of("thinkingLevel", thinkingLevel != null ? thinkingLevel : "low")
-        );
+    private Map<String, Object> buildPayload(String userText, String thinkingLevel, JsonNode schemaOrNull) {
+        Map<String, Object> genConfig = schemaOrNull != null
+                ? Map.of(
+                        "responseMimeType", "application/json",
+                        "responseJsonSchema", schemaOrNull,
+                        "thinkingConfig", Map.of("thinkingLevel", thinkingLevel != null ? thinkingLevel : "low"))
+                : Map.of(
+                        "responseMimeType", "application/json",
+                        "thinkingConfig", Map.of("thinkingLevel", thinkingLevel != null ? thinkingLevel : "low"));
         return Map.of(
                 "systemInstruction", Map.of("parts", List.of(Map.of("text", systemPrompt))),
                 "contents", List.of(Map.of("role", "user", "parts", List.of(Map.of("text", userText)))),
@@ -100,13 +140,7 @@ public class GeminiLensAdapter implements LensLlmPort {
         );
     }
 
-    private PaperLens parseLensResponse(
-            PaperAbstractSnapshot snapshot,
-            int schemaVersion,
-            String promptVersion,
-            String modelName,
-            JsonNode response
-    ) {
+    private String extractTextJson(JsonNode response) {
         if (response == null) {
             throw new DomainException(ErrorCode.EXTERNAL_LLM_ERROR, "Empty response from Gemini API");
         }
@@ -114,6 +148,13 @@ public class GeminiLensAdapter implements LensLlmPort {
         if (textJson.isBlank()) {
             throw new DomainException(ErrorCode.EXTERNAL_LLM_ERROR, "Gemini response missing text JSON payload");
         }
+        return textJson;
+    }
+
+    private PaperLens parseLensResponse(
+            IndexedDocument doc, int schemaVersion, String promptVersion, String modelName, JsonNode response
+    ) {
+        String textJson = extractTextJson(response);
         try {
             JsonNode parsed = objectMapper.readTree(textJson);
             Map<LensAxisType, PaperLens.AxisContent> axes = new EnumMap<>(LensAxisType.class);
@@ -126,13 +167,8 @@ public class GeminiLensAdapter implements LensLlmPort {
             }
             JsonNode usage = response.path("usageMetadata");
             return new PaperLens(
-                    snapshot.paperId(),
-                    "ABSTRACT_ONLY",
-                    schemaVersion,
-                    new PromptVersion(promptVersion),
-                    modelName,
-                    axes,
-                    List.of(),
+                    doc.paperId(), doc.sourceMode(), schemaVersion, new PromptVersion(promptVersion),
+                    modelName, axes, List.of(),
                     usage.path("promptTokenCount").asInt(0),
                     usage.path("candidatesTokenCount").asInt(0),
                     clock.instant()
@@ -145,10 +181,10 @@ public class GeminiLensAdapter implements LensLlmPort {
     }
 
     private PaperLens.AxisContent mapAxis(JsonNode node) {
-        List<PaperLens.Evidence> evidence = new java.util.ArrayList<>();
+        List<PaperLens.Evidence> evidence = new ArrayList<>();
         for (JsonNode ev : node.path("evidence")) {
             evidence.add(new PaperLens.Evidence(
-                    "Abstract",
+                    "Body",
                     ev.path("sentence_id").asText("sec0_s01"),
                     ev.path("quote").asText(""),
                     1.0

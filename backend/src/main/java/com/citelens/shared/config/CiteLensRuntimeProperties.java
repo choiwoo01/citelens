@@ -3,7 +3,7 @@
  * @citelens-feature: shared
  * @citelens-layer: config
  * @citelens-pattern: ConfigPropertiesRecord
- * @citelens-role: Gemini, 프롬프트 버전, Dry-Run 및 학술 API 외부 설정 불변 record
+ * @citelens-role: Gemini, 프롬프트 버전, Dry-Run, 학술 API, GROBID, 비동기 작업 설정 불변 record
  * @citelens-reqs: INFRA, NFR-03, NFR-06
  * @citelens-doc: docs/code-map/modules/shared/CL-SHR-CFG-003.md
  * @citelens-depends-on: none
@@ -18,7 +18,9 @@ public record CiteLensRuntimeProperties(
         Llm llm,
         Prompt prompt,
         DryRun dryRun,
-        Academic academic
+        Academic academic,
+        Grobid grobid,
+        Jobs jobs
 ) {
     public record Llm(String provider, Gemini gemini) {}
 
@@ -42,7 +44,13 @@ public record CiteLensRuntimeProperties(
 
     public record DryRun(int statementTimeoutMs) {}
 
-    public record Academic(OpenAlex openalex, SemanticScholar s2, Arxiv arxiv, Dblp dblp) {}
+    public record Academic(
+            OpenAlex openalex,
+            SemanticScholar s2,
+            Arxiv arxiv,
+            Dblp dblp,
+            EuropePmc europePmc
+    ) {}
 
     public record OpenAlex(
             String baseUrl,
@@ -57,4 +65,10 @@ public record CiteLensRuntimeProperties(
     public record Arxiv(String baseUrl, String userAgent) {}
 
     public record Dblp(boolean enabled, String baseUrl, long minIntervalMs) {}
+
+    public record EuropePmc(boolean enabled, String baseUrl, long minIntervalMs) {}
+
+    public record Grobid(boolean enabled, String baseUrl, int timeoutMs) {}
+
+    public record Jobs(boolean pollerEnabled, long pollIntervalMs, int leaseSeconds, int maxRetries) {}
 }

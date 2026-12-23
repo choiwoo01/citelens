@@ -47,6 +47,8 @@ pattern: SQL Migration
 - 없음 (진입점 또는 리프 컴포넌트)
 
 ### 크로스스택 / 공유 리소스 연관 문서
+- [`CL-JOB-AOU-001`](CL-JOB-AOU-001.md) — 공유 DB 테이블 `analysis_jobs` (`analysisjob/adapter-out`)
+- [`CL-JOB-AOU-001`](CL-JOB-AOU-001.md) — 공유 DB 테이블 `outbox_events` (`analysisjob/adapter-out`)
 - [`CL-LNS-AOU-001`](../lens/CL-LNS-AOU-001.md) — 공유 DB 테이블 `analysis_jobs` (`lens/adapter-out`)
 
 ### 연관 테스트 파일

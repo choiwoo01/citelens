@@ -34,11 +34,13 @@ pattern: RestController
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-AIN-003`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/adapter/in/web/PaperLensController.java`](../../../../backend/src/main/java/com/citelens/lens/adapter/in/web/PaperLensController.java) (`63줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/adapter/in/web/PaperLensController.java`](../../../../backend/src/main/java/com/citelens/lens/adapter/in/web/PaperLensController.java) (`76줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `adapter-in`
 - **요구사항:** `FR-401`, `FR-402`, `FR-502`
 
 ### 정방향 의존 문서 (`depends_on`)
+- [`CL-JOB-DOM-002`](../analysisjob/CL-JOB-DOM-002.md) — 저자 관점 분석 대상 모드(FULL_TEXT, ABSTRACT_FALLBACK) 열거형 (`analysisjob/domain`, `code_import`)
+- [`CL-JOB-PIN-001`](../analysisjob/CL-JOB-PIN-001.md) — 저자 관점 비동기 분석 작업 멱등 등록(Outbox) 인바운드 포트 (`analysisjob/port-in`, `code_import`)
 - [`CL-LNS-AIN-001`](CL-LNS-AIN-001.md) — PaperLensResponse OpenAPI 1:1 매핑 응답 DTO (`lens/adapter-in`, `declared`)
 - [`CL-LNS-AIN-002`](CL-LNS-AIN-002.md) — AnalysisJobResponse OpenAPI 1:1 매핑 응답 DTO (`lens/adapter-in`, `declared`)
 - [`CL-LNS-DOM-004`](CL-LNS-DOM-004.md) — 5축 저자 관점 분석 결과 불변 도메인 모델 (`lens/domain`, `code_import`)
