@@ -8,7 +8,7 @@
 | --- | --- |
 | 등록 컴포넌트 수 | `170` |
 | 활성 Feature (Bounded Context) 수 | `7` |
-| 정방향/크로스스택 의존 엣지 수 | `559` |
+| 정방향/크로스스택 의존 엣지 수 | `560` |
 | 공유 DB 테이블 / REST 엔드포인트 | `6` / `8` |
 | 감지된 테스트 파일 수 | `30` |
 
@@ -207,7 +207,7 @@
 | `CL-SHR-AIN-001` | `adapter-in` | `ProblemDetailAdvice` | RFC 7807 ProblemDetail 전역 예외 응답 변환기 | [`GlobalProblemExceptionHandler.java`](../../backend/src/main/java/com/citelens/shared/adapter/in/web/GlobalProblemExceptionHandler.java) | [문서](modules/shared/CL-SHR-AIN-001.md) | `0` |
 | `CL-SHR-AIN-002` | `adapter-in` | `RestController` | 런타임 LLM·프롬프트 버전 메타 정보 조회 REST 컨트롤러 | [`SystemMetaController.java`](../../backend/src/main/java/com/citelens/shared/adapter/in/web/SystemMetaController.java) | [문서](modules/shared/CL-SHR-AIN-002.md) | `0` |
 | `CL-SHR-AIN-003` | `adapter-in` | `ResponseDtoRecord` | 시스템 메타 정보 REST 응답 불변 record | [`SystemMetaResponse.java`](../../backend/src/main/java/com/citelens/shared/adapter/in/web/SystemMetaResponse.java) | [문서](modules/shared/CL-SHR-AIN-003.md) | `1` |
-| `CL-SHR-API-001` | `api` | `ApiClient` | RFC 7807 오류 파싱 포함 타입 안전 HTTP 클라이언트 및 시스템 메타 조회 | [`httpClient.ts`](../../frontend/src/shared/api/httpClient.ts) | [문서](modules/shared/CL-SHR-API-001.md) | `5` |
+| `CL-SHR-API-001` | `api` | `ApiClient` | RFC 7807 오류 파싱 포함 타입 안전 HTTP 클라이언트 및 시스템 메타 조회 | [`httpClient.ts`](../../frontend/src/shared/api/httpClient.ts) | [문서](modules/shared/CL-SHR-API-001.md) | `6` |
 | `CL-SHR-CFG-001` | `config` | `BootstrapConfig` | CiteLens Spring Boot 3.3+ 애플리케이션 진입점 | [`CiteLensApplication.java`](../../backend/src/main/java/com/citelens/shared/config/CiteLensApplication.java) | [문서](modules/shared/CL-SHR-CFG-001.md) | `0` |
 | `CL-SHR-CFG-002` | `config` | `BeanConfig` | 결정론적 테스트를 위한 UTC Clock 빈 등록 | [`ClockConfig.java`](../../backend/src/main/java/com/citelens/shared/config/ClockConfig.java) | [문서](modules/shared/CL-SHR-CFG-002.md) | `0` |
 | `CL-SHR-CFG-003` | `config` | `ConfigPropertiesRecord` | Gemini, 프롬프트 버전, Dry-Run, 학술 API, GROBID, 비동기 작업 설정 불변 record | [`CiteLensRuntimeProperties.java`](../../backend/src/main/java/com/citelens/shared/config/CiteLensRuntimeProperties.java) | [문서](modules/shared/CL-SHR-CFG-003.md) | `18` |

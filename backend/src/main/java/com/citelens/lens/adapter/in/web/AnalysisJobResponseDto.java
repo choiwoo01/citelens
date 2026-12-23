@@ -24,13 +24,14 @@ public record AnalysisJobResponseDto(
         String status,
         int retryCount,
         String lastErrorCode,
+        String lastErrorDetail,
         Instant createdAt,
         Instant updatedAt
 ) {
     public static AnalysisJobResponseDto from(ExtractAbstractLensUseCase.JobReceipt r) {
         return new AnalysisJobResponseDto(
                 r.jobId(), r.paperId(), r.targetMode(), r.schemaVersion(), r.promptVersion(),
-                r.status(), r.retryCount(), r.lastErrorCode(), r.createdAt(), r.updatedAt()
+                r.status(), r.retryCount(), r.lastErrorCode(), null, r.createdAt(), r.updatedAt()
         );
     }
 
@@ -38,7 +39,7 @@ public record AnalysisJobResponseDto(
         return new AnalysisJobResponseDto(
                 j.jobId(), j.paperId().value(), j.targetMode().name(), j.schemaVersion(),
                 j.promptVersion(), j.status().name(), j.retryCount(), j.lastErrorCode(),
-                j.createdAt(), j.updatedAt()
+                j.lastErrorDetail(), j.createdAt(), j.updatedAt()
         );
     }
 }

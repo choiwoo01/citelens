@@ -568,6 +568,7 @@ components:
         status: { type: string, enum: [PENDING, PROCESSING, DONE, PARTIAL, FAILED, DLQ] }
         retryCount: { type: integer, minimum: 0 }
         lastErrorCode: { type: ["string", "null"] }
+        lastErrorDetail: { type: ["string", "null"] }
         createdAt: { type: string, format: date-time }
         updatedAt: { type: string, format: date-time }
 

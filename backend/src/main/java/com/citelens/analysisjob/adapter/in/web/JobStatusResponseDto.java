@@ -23,6 +23,7 @@ public record JobStatusResponseDto(
         String status,
         int retryCount,
         String lastErrorCode,
+        String lastErrorDetail,
         Instant createdAt,
         Instant updatedAt
 ) {
@@ -36,6 +37,7 @@ public record JobStatusResponseDto(
                 job.status().name(),
                 job.retryCount(),
                 job.lastErrorCode(),
+                job.lastErrorDetail(),
                 job.createdAt(),
                 job.updatedAt()
         );

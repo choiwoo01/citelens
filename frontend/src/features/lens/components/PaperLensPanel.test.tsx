@@ -78,4 +78,48 @@ describe('PaperLensPanel', () => {
       expect(screen.getByText('OMITTED_UNVERIFIED')).toBeTruthy();
     });
   });
+
+  it('shows neutral prompt on initial 404 and displays lastErrorDetail on failed job', async () => {
+    vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ errorCode: 'PAPER_NOT_FOUND', title: 'Not found', status: 404, detail: 'missing', type: 'about:blank', traceId: 't1' }),
+          { status: 404, headers: { 'Content-Type': 'application/problem+json' } }
+        )
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ jobId: 'job-2', paperId: 4, targetMode: 'FULL_TEXT', schemaVersion: 1, promptVersion: 'lens-v1.0', status: 'PENDING', retryCount: 0, lastErrorCode: null, lastErrorDetail: null }),
+          { status: 202, headers: { 'Content-Type': 'application/json' } }
+        )
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            jobId: 'job-2',
+            paperId: 4,
+            targetMode: 'FULL_TEXT',
+            schemaVersion: 1,
+            promptVersion: 'lens-v1.0',
+            status: 'FAILED',
+            retryCount: 1,
+            lastErrorCode: 'EXTERNAL_LLM_ERROR',
+            lastErrorDetail: 'Gemini API 402 Payment Required (gemini-helium)',
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        )
+      );
+
+    render(<PaperLensPanel paperId={4} />);
+    await waitFor(() => {
+      expect(screen.getByText(/아직 추출된 관점이 없습니다/)).toBeTruthy();
+    });
+    expect(screen.queryByRole('alert')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: '본문 근거 검증 분석 (비동기)' }));
+    await waitFor(() => {
+      const alert = screen.getByRole('alert');
+      expect(alert.textContent).toContain('402 Payment Required');
+    });
+  });
 });

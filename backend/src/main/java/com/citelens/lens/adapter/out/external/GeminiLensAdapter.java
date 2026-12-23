@@ -28,15 +28,19 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestClientResponseException;
 
 @Component
 public class GeminiLensAdapter implements LensLlmPort {
+    private static final Logger log = LoggerFactory.getLogger(GeminiLensAdapter.class);
     private final RestClient restClient;
     private final ObjectMapper objectMapper;
     private final CiteLensRuntimeProperties properties;
@@ -119,9 +123,24 @@ public class GeminiLensAdapter implements LensLlmPort {
                     .body(payload)
                     .retrieve()
                     .body(JsonNode.class);
+        } catch (RestClientResponseException ex) {
+            int status = ex.getStatusCode().value();
+            log.warn("Gemini Lens API failed: model={}, status={}", gemini.lensModel(), status);
+            throw new DomainException(ErrorCode.EXTERNAL_LLM_ERROR, formatGeminiHttpError(status, gemini.lensModel()));
         } catch (RestClientException ex) {
+            log.warn("Gemini Lens API transport failure: model={}, err={}", gemini.lensModel(), ex.getClass().getSimpleName());
             throw new DomainException(ErrorCode.EXTERNAL_LLM_ERROR, "Gemini API invocation failed");
         }
+    }
+
+    private String formatGeminiHttpError(int status, String model) {
+        return switch (status) {
+            case 402 -> "Gemini API 402 Payment Required (" + model
+                    + "): AI Studio 선불 크레딧 소진 또는 결제 미연결 상태입니다. AI Studio Billing에서 크레딧을 확인하세요.";
+            case 401, 403 -> "Gemini API 인증/권한 오류 (HTTP " + status + ", " + model + "): GEMINI_API_KEY 설정을 확인하세요.";
+            case 429 -> "Gemini API 호출 한도 초과 (HTTP 429, " + model + "): 잠시 후 재시도하세요.";
+            default -> "Gemini API 호출 실패 (HTTP " + status + ", " + model + ")";
+        };
     }
 
     private Map<String, Object> buildPayload(String userText, String thinkingLevel, JsonNode schemaOrNull) {

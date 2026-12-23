@@ -23,6 +23,7 @@ export interface AnalysisJobResponse {
   readonly status: AnalysisJobStatus;
   readonly retryCount: number;
   readonly lastErrorCode: string | null;
+  readonly lastErrorDetail?: string | null;
   readonly createdAt?: string;
   readonly updatedAt?: string;
 }

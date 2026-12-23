@@ -35,7 +35,7 @@ pattern: ExternalLlmAdapter
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-FLT-AOU-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/filterassist/adapter/out/external/GeminiFilterAssistAdapter.java`](../../../../backend/src/main/java/com/citelens/filterassist/adapter/out/external/GeminiFilterAssistAdapter.java) (`186줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/filterassist/adapter/out/external/GeminiFilterAssistAdapter.java`](../../../../backend/src/main/java/com/citelens/filterassist/adapter/out/external/GeminiFilterAssistAdapter.java) (`194줄`, `java`)
 - **Bounded Context / Layer:** `filterassist` / `adapter-out`
 - **요구사항:** `FR-201`, `NFR-01`, `NFR-03`, `NFR-05`
 

@@ -38,8 +38,16 @@ export interface PaperLensPanelProps {
 }
 
 export function PaperLensPanel({ paperId }: PaperLensPanelProps) {
-  const { lens, job, loading, analyzing, errorMessage, runAbstractAnalysis, runFullTextAnalysis } =
-    usePaperLens(paperId);
+  const {
+    lens,
+    job,
+    loading,
+    analyzing,
+    notYetAnalyzed,
+    errorMessage,
+    runAbstractAnalysis,
+    runFullTextAnalysis,
+  } = usePaperLens(paperId);
 
   return (
     <section style={{ border: '1px solid #d0d7de', borderRadius: 8, padding: '1rem' }}>
@@ -73,6 +81,11 @@ export function PaperLensPanel({ paperId }: PaperLensPanelProps) {
             )}
           </div>
           {loading && <p>관점 결과를 조회 중입니다...</p>}
+          {!loading && !analyzing && !lens && notYetAnalyzed && !errorMessage && (
+            <p style={{ color: '#57606a', fontSize: 13 }}>
+              아직 추출된 관점이 없습니다. 위 버튼으로 초록 빠른 분석 또는 본문 근거 검증 분석을 시작하세요.
+            </p>
+          )}
           {errorMessage && <p role="alert">{errorMessage}</p>}
           {lens && (
             <div style={{ display: 'grid', gap: 8 }}>

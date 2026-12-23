@@ -158,4 +158,21 @@ class GeminiLensWireMockIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(status().isBadGateway())
                 .andExpect(jsonPath("$.errorCode").value("EXTERNAL_LLM_ERROR"));
     }
+
+    @Test
+    void handles402PaymentRequiredWithActionableDetailWithoutLeakingApiKey() throws Exception {
+        WIREMOCK.stubFor(WireMock.post(urlPathEqualTo("/models/gemini-helium:generateContent"))
+                .willReturn(aResponse().withStatus(402).withBody("prepayment credits depleted")));
+
+        MvcResult r402 = mockMvc.perform(post("/api/v1/papers/" + paperId + "/lens/jobs")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"targetMode\":\"ABSTRACT_FALLBACK\"}"))
+                .andExpect(status().isBadGateway())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.errorCode").value("EXTERNAL_LLM_ERROR"))
+                .andReturn();
+        String body = r402.getResponse().getContentAsString();
+        assertThat(body).contains("402 Payment Required");
+        assertThat(body).doesNotContain("wiremock-dummy-gemini-key");
+    }
 }

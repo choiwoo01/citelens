@@ -103,5 +103,5 @@ spec:
               value: "true"
             - name: MANUAL_INGESTION_ENABLED
               value: "false"
-            - name: OTEL_EXPORT_ENABLED
+            - name: OTEL_TRACING_ENDPOINT
               value: "false"

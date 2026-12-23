@@ -143,6 +143,14 @@ class RateLimiterAndDblpIntegrationTest extends AbstractIntegrationTest {
         List<NormalizedPaperDraft> fallbackResult = dblpAdapter.enrichBatch(List.of(fallbackTarget));
         assertThat(fallbackResult).hasSize(1);
         assertThat(fallbackResult.get(0).title()).isEqualTo("Rate Limited");
+
+        WIREMOCK.stubFor(get(urlPathEqualTo("/search/publ/api"))
+                .willReturn(aResponse().withStatus(200)
+                        .withHeader("Content-Type", "text/html; charset=utf-8")
+                        .withBody("<html><body>temporary maintenance</body></html>")));
+        List<NormalizedPaperDraft> htmlResult = dblpAdapter.enrichBatch(List.of(fallbackTarget));
+        assertThat(htmlResult).hasSize(1);
+        assertThat(htmlResult.get(0).title()).isEqualTo("Rate Limited");
     }
 
     private NormalizedPaperDraft draft(String title, String doi, VenueTier tier) {

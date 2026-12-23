@@ -79,22 +79,28 @@ export function DependencyTreePanel({ paperId, onSelectPaper }: DependencyTreePa
             </div>
           )}
 
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 12 }}>
-            <div style={{ height: 360, border: '1px solid #d8dee4', borderRadius: 6 }}>
-              <ReactFlow
-                nodes={flowNodes}
-                edges={flowEdges}
-                fitView
-                onNodeClick={(_event, node) => {
-                  const id = Number(node.id);
-                  if (Number.isFinite(id) && id > 0) {
-                    onSelectPaper(id);
-                  }
-                }}
-              >
-                <Background />
-                <Controls />
-              </ReactFlow>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr)', gap: 12 }}>
+            <div style={{ width: '100%', height: 360, minWidth: 0, position: 'relative', border: '1px solid #d8dee4', borderRadius: 6 }}>
+              {flowNodes.length > 0 ? (
+                <ReactFlow
+                  nodes={flowNodes}
+                  edges={flowEdges}
+                  fitView
+                  onNodeClick={(_event, node) => {
+                    const id = Number(node.id);
+                    if (Number.isFinite(id) && id > 0) {
+                      onSelectPaper(id);
+                    }
+                  }}
+                >
+                  <Background />
+                  <Controls />
+                </ReactFlow>
+              ) : (
+                <p style={{ padding: 16, margin: 0, color: '#57606a', fontSize: 13 }}>
+                  선행 인용 간선이 아직 적재되지 않은 논문입니다.
+                </p>
+              )}
             </div>
             <div style={{ border: '1px solid #d8dee4', borderRadius: 6, padding: 10, maxHeight: 360, overflowY: 'auto' }}>
               <h3 style={{ margin: '0 0 8px 0', fontSize: 14 }}>추천 읽기 순서 (DAG 위상 정렬)</h3>

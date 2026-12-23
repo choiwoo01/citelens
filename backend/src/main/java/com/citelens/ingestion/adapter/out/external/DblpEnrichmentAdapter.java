@@ -20,6 +20,7 @@ import com.citelens.paper.domain.PeerReviewStatusClassifier;
 import com.citelens.paper.domain.TrustSignals;
 import com.citelens.shared.config.CiteLensRuntimeProperties;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.resilience4j.bulkhead.Bulkhead;
 import io.github.resilience4j.bulkhead.BulkheadConfig;
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
@@ -42,6 +43,7 @@ public class DblpEnrichmentAdapter implements PaperEnrichmentPort {
     private final CiteLensRuntimeProperties properties;
     private final ExternalRateLimiterPort rateLimiter;
     private final PeerReviewStatusClassifier statusClassifier;
+    private final ObjectMapper objectMapper;
     private final CircuitBreaker circuitBreaker;
     private final Bulkhead bulkhead;
 
@@ -49,12 +51,14 @@ public class DblpEnrichmentAdapter implements PaperEnrichmentPort {
             RestClient academicRestClient,
             CiteLensRuntimeProperties properties,
             ExternalRateLimiterPort rateLimiter,
-            PeerReviewStatusClassifier statusClassifier
+            PeerReviewStatusClassifier statusClassifier,
+            ObjectMapper objectMapper
     ) {
         this.restClient = academicRestClient;
         this.properties = properties;
         this.rateLimiter = rateLimiter;
         this.statusClassifier = statusClassifier;
+        this.objectMapper = objectMapper;
         this.circuitBreaker = CircuitBreaker.of("dblp", CircuitBreakerConfig.custom()
                 .slidingWindowSize(10)
                 .failureRateThreshold(50.0f)
@@ -94,11 +98,23 @@ public class DblpEnrichmentAdapter implements PaperEnrichmentPort {
         try {
             return bulkhead.executeSupplier(() -> circuitBreaker.executeSupplier(() -> {
                 rateLimiter.acquireBlocking("dblp", 1, Math.max(cfg.minIntervalMs(), 100L), 5_000L);
-                JsonNode root = restClient.get()
+                String raw = restClient.get()
                         .uri(cfg.baseUrl() + "/search/publ/api?q={doi}&format=json&h=3", doi)
+                        .header("Accept", "application/json")
                         .header("User-Agent", properties.academic().resolvePoliteUserAgent())
                         .retrieve()
-                        .body(JsonNode.class);
+                        .body(String.class);
+                if (raw == null || !raw.trim().startsWith("{")) {
+                    log.debug("DBLP returned non-JSON body for doi={} — skipping", doi);
+                    return draft;
+                }
+                JsonNode root;
+                try {
+                    root = objectMapper.readTree(raw);
+                } catch (Exception parseEx) {
+                    log.warn("DBLP JSON parse skipped for doi={}", doi);
+                    return draft;
+                }
                 return applyDblpMatch(draft, doi, root);
             }));
         } catch (RuntimeException ex) {

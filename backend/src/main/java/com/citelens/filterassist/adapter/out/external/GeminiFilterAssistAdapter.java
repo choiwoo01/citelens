@@ -32,15 +32,19 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestClientResponseException;
 
 @Component
 public class GeminiFilterAssistAdapter implements FilterPresetLlmPort {
+    private static final Logger log = LoggerFactory.getLogger(GeminiFilterAssistAdapter.class);
     private final RestClient restClient;
     private final ObjectMapper objectMapper;
     private final CiteLensRuntimeProperties properties;
@@ -88,7 +92,11 @@ public class GeminiFilterAssistAdapter implements FilterPresetLlmPort {
             return circuitBreaker.executeSupplier(() -> callAndParse(endpoint, gemini.apiKey(), payload));
         } catch (CallNotPermittedException ex) {
             throw new DomainException(ErrorCode.EXTERNAL_LLM_ERROR, "Filter assist circuit breaker is open");
+        } catch (RestClientResponseException ex) {
+            log.warn("Gemini FilterAssist API failed: model={}, status={}", gemini.filterModel(), ex.getStatusCode().value());
+            throw new DomainException(ErrorCode.EXTERNAL_LLM_ERROR, "Gemini filter assist HTTP " + ex.getStatusCode().value());
         } catch (RestClientException ex) {
+            log.warn("Gemini FilterAssist API transport failure: model={}, err={}", gemini.filterModel(), ex.getClass().getSimpleName());
             throw new DomainException(ErrorCode.EXTERNAL_LLM_ERROR, "Gemini filter assist request failed");
         }
     }

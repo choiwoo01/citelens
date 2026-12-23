@@ -7,7 +7,7 @@
 ## 1. 프로젝트 스냅샷
 
 - **프로젝트:** CiteLens — 논문 의존성 트리 및 저자 관점 분석 플랫폼
-- **현재 마일스톤:** **`Stage D` (`v2.0`) 완료 + 실제 AI 논문 60편 수동 적재 엔드포인트/CLI/스크립트 추가** (`170개` 컴포넌트, Backend **80/80** + `Vitest` **6 files / 12 tests**, `EXP-01`~`EXP-07` 전체 실측 완료)
+- **현재 마일스톤:** **`Stage D` (`v2.0`) 완료 + 수동 적재 + 로컬 UI 라이브 테스트 에러 5건 해결** (`170개` 컴포넌트, Backend **81/81** + `Vitest` **6 files / 13 tests**, `EXP-01`~`EXP-07` 전체 실측 완료)
 - **포트폴리오 포지셔닝:** 기존 졸업작품(`Capstone_AI_MoodSnapper` — WebSocket·파일 전송·Signed URL·스트리밍 ZIP)과 대비해 **대규모 복합 검색 · 인용 그래프 탐색 최적화 · LLM 비용/장애 제어 · 재현 가능한 쿼리/적재 튜닝**을 정량 증명
 - **목표 기술 스택:** `Java 21 + Spring Boot 3.3+`, `PostgreSQL 16` (`pg_trgm`/`tsvector`/`CYCLE`), `Redis 7`, `React 18 + TypeScript + React Flow`, `GROBID`, `Resilience4j`, `OpenTelemetry`, `Testcontainers`, `k6 + WireMock`
 - **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`)
@@ -23,7 +23,7 @@
 | --- | --- | --- |
 | 아키텍처 상태 | `활성 컴포넌트 170개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
 | 등록 컴포넌트 / Feature | `170` / `7` | 목표 Bounded Context 7개 |
-| 정방향·크로스스택 엣지 | `559` | DB 테이블 `6` · 엔드포인트 `8` |
+| 정방향·크로스스택 엣지 | `560` | DB 테이블 `6` · 엔드포인트 `8` |
 | 자동 매칭 테스트 파일 | `30` | `backend/src/test`, `frontend/src/**/*.test.*` |
 <!-- AUTO-DASHBOARD-METRICS:END -->
 
@@ -88,6 +88,18 @@
 ---
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
+
+### [2026-12-24 (16차)] 로컬 UI 라이브 테스트 에러 5건 분석·해결 (React Flow `#004` · Lens `404` UX · Gemini `402` 원인 진단/전파 · OTLP 스팸/기동 크래시 · DBLP HTML 내성)
+- **무엇을 왜 했는가:** 실제 AI 논문 10편 적재 후 `http://localhost:5173` UI 테스트 중 발생한 콘솔 오류(`lens 404`, `lens/jobs 502`, React Flow `#004`)와 라이브 로그 결함(Spring Boot 3.3.6 OTLP `endpoint: ""` 크래시·`Connection refused` 스팸, DBLP `text/html` `UnknownContentTypeException`) 5건을 일괄 분석·수정·재검증함.
+- **적용한 OOP 패턴·설계 선택:** `Gemini*Adapter`는 `RestClientResponseException` HTTP 상태(`402`/`401`/`403`/`429`)를 키 비노출 로그와 조치 안내 메시지로 정제해 `lastErrorDetail`까지 전파(`ADR-005` 환각 금지 준수). Spring Boot 3.3.6 바이트코드(`OnPropertyCondition$Spec.isMatch`) 확인 결과 `endpoint: ""`가 조건을 통과하므로 기본값을 `false`로 변경해 OTLP Exporter만 차단(인프로세스 `traceId` 유지). `DblpEnrichmentAdapter`는 `String` 수신 + `{` 접두어 확인으로 HTML 응답을 무중단 스킵.
+- **변경 파일 및 코드 문서 링크:** `CL-LNS-AOU-002`, `CL-FLT-AOU-001`, `CL-PPR-AOU-002`, `CL-JOB-APP-002`, `CL-JOB-AIN-001`, `CL-LNS-AIN-002`, `CL-ING-AOU-009`, `CL-TRE-CMP-001`, `CL-LNS-MDL-001`, `CL-LNS-HOK-001`, `CL-LNS-CMP-001`, `application.yml`, `application-test.yml`, `.env.example`, `infra/cloudrun/service.yaml`, [`openapi.yaml`](docs/api/openapi.yaml), [`API_KEYS_GUIDE.md`](docs/API_KEYS_GUIDE.md), [개발 일지 04](docs/devlog/2026-12-24-04-live-test-fixes-reactflow-gemini402-otlp-dblp.md)
+- **연관 모듈 영향 범위:** `lens`(DTO·어댑터·훅·뷰), `analysisjob`(Outbox 로그·DTO), `filterassist`·`paper`(Gemini 로그), `ingestion`(DBLP 파싱), `dependencytree`(React Flow 레이아웃), `shared`·인프라(`OTEL_TRACING_ENDPOINT=false`).
+- **검증 결과:**
+  - 거버넌스·인덱스: `validate_code_rules.py --strict` · `--check` (**`170/170`**, 드리프트 `0건`), `.env.example` 누락 **`0건`**
+  - Frontend: `typecheck` · `lint` · `vitest` **`6 files / 13 tests` (`1.07s`)** · `vite build` (`403.92 kB / gzip 132.41 kB`)
+  - Backend: `clean bootJar test --no-daemon` **`81/81 통과`** (`30s`, `ArchUnit` `10/10`)
+  - 라이브 E2E: `citelens-api` **`Healthy` (`5.8s`, OTLP 크래시/스팸 `0건`)**, `readiness` `UP`, `lens 404` + 유효 `traceId`, `lens/jobs 502` (`402` 상세·키 비노출), `dependency-tree 200`, `filter-assist/preview` `degradedMode: true`, `ingest-seed.sh` `10/10` (DBLP `UnknownContentTypeException` `0건`), Vite `http://localhost:5173` 프록시 `200 OK`
+- **사용자 확인 포인트 및 다음 작업:** 현재 `GEMINI_API_KEY`가 Google AI Studio **`HTTP 402 Payment Required` (`Your prepayment credits are depleted`)** 상태이므로 Billing에서 크레딧 충전/결제 연결 복구 후 `http://localhost:5173`에서 바로 Lens 분석 재시도(코드 수정·재배포 불필요). 로컬 `.env`의 `OTEL_TRACING_ENDPOINT=false` 반영 권장.
 
 ### [2026-12-24 (15차)] 실제 AI 논문 60편 수동 적재 엔드포인트(`POST /api/v1/admin/ingest/seed`) · 단발 CLI · 스크립트 추가
 - **무엇을 왜 했는가:** 합성 벤치마크 시드(`load_benchmark_seed.sql`) 외에 [`seed-60-papers.json`](benchmarks/seed/seed-60-papers.json)의 유명 AI 논문 60편을 실제 OpenAlex/DBLP/S2/Europe PMC 파이프라인으로 바로 적재해 로컬 UI에서 테스트할 수 있도록 진입점을 추가함.

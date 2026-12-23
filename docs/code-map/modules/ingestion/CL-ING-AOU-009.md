@@ -32,7 +32,7 @@ pattern: StrategyEnricherAdapter
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-ING-AOU-009`
-- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/external/DblpEnrichmentAdapter.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/external/DblpEnrichmentAdapter.java) (`152줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/external/DblpEnrichmentAdapter.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/external/DblpEnrichmentAdapter.java) (`168줄`, `java`)
 - **Bounded Context / Layer:** `ingestion` / `adapter-out`
 - **요구사항:** `FR-102`, `FR-501`, `NFR-03`, `NFR-05`
 

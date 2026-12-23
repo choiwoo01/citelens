@@ -178,6 +178,6 @@
   - `GEMINI_EMBEDDING_MODEL=gemini-embedding-2`, `GEMINI_EMBEDDING_DIMENSIONS=768`
   - `GROBID_ENABLED=true`
   - `ANALYSIS_JOB_POLLER_ENABLED=true`, `ANALYSIS_JOB_POLL_INTERVAL_MS=2000`, `ANALYSIS_JOB_LEASE_SECONDS=90`, `ANALYSIS_JOB_MAX_RETRIES=3`
-  - `OTEL_TRACING_SAMPLING_PROBABILITY=1.0`, `OTEL_EXPORT_ENABLED=false`
-- [ ] **포트 불일치 수정:** `OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318/v1/traces` (기존 `4317` gRPC 포트 → `4318` HTTP OTLP 포트로 통일)
+  - `OTEL_TRACING_SAMPLING_PROBABILITY=1.0`, `OTEL_TRACING_ENDPOINT=false`
+- [ ] **OTLP Collector 연동 시:** `OTEL_TRACING_ENDPOINT=http://localhost:4318/v1/traces` 입력 (Spring Boot 3.3.6에서는 빈 문자열 대신 `false`로 Exporter 비활성화, Collector 포트는 HTTP `4318`)
 - [ ] **보안 점검:** `git status`에 `.env` 미노출, 키 원문 코드/문서/로그 미포함, 유출 의심 시 즉시 Revoke 후 재발급

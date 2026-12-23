@@ -26,6 +26,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientResponseException;
 
 @Component
 public class GeminiEmbeddingAdapter implements TextEmbeddingPort {
@@ -95,6 +96,9 @@ public class GeminiEmbeddingAdapter implements TextEmbeddingPort {
         );
         try {
             return circuitBreaker.executeSupplier(() -> callAndParse(endpoint, gemini.apiKey().trim(), body));
+        } catch (RestClientResponseException ex) {
+            log.warn("Gemini embedding fallback to lexical search: model={}, status={}", model, ex.getStatusCode().value());
+            return Optional.empty();
         } catch (RuntimeException ex) {
             log.warn("Gemini embedding fallback to lexical search due to {}", ex.getClass().getSimpleName());
             return Optional.empty();

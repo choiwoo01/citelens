@@ -33,7 +33,7 @@ pattern: ExternalLlmAdapter
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-AOU-002`
-- **소스 파일:** [`backend/src/main/java/com/citelens/paper/adapter/out/external/GeminiEmbeddingAdapter.java`](../../../../backend/src/main/java/com/citelens/paper/adapter/out/external/GeminiEmbeddingAdapter.java) (`125줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/paper/adapter/out/external/GeminiEmbeddingAdapter.java`](../../../../backend/src/main/java/com/citelens/paper/adapter/out/external/GeminiEmbeddingAdapter.java) (`129줄`, `java`)
 - **Bounded Context / Layer:** `paper` / `adapter-out`
 - **요구사항:** `FR-101`, `NFR-03`, `NFR-05`
 

@@ -3802,6 +3802,11 @@
       "type": "code_import"
     },
     {
+      "from": "CL-LNS-HOK-001",
+      "to": "CL-SHR-API-001",
+      "type": "code_import"
+    },
+    {
       "from": "CL-LNS-PIN-001",
       "to": "CL-LNS-DOM-004",
       "type": "code_import"
@@ -4777,7 +4782,7 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-24T00:44:43+09:00",
+  "generated_at": "2026-12-24T01:01:25+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -4921,7 +4926,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 186,
+      "line_count": 194,
       "normalized_endpoints": [],
       "pattern": "ExternalLlmAdapter",
       "reqs": [
@@ -4931,7 +4936,7 @@
         "NFR-05"
       ],
       "role": "Gemini generateContent(flash-lite, thinkingLevel=minimal, CircuitBreaker) 프리셋 어댑터",
-      "sha256": "7de2f02834a5c1b5d62b6d214fcb11788852e3fbc71cda1ca7e038ce7f3d77ec",
+      "sha256": "fe35f9c7f3f6b218ce909002476fd5303d01b1a384e430e105fb07278eba88b6",
       "symbols": [
         "GeminiFilterAssistAdapter",
         "com.citelens.filterassist.adapter.out.external.GeminiFilterAssistAdapter"
@@ -6593,7 +6598,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 152,
+      "line_count": 168,
       "normalized_endpoints": [],
       "pattern": "StrategyEnricherAdapter",
       "reqs": [
@@ -6603,7 +6608,7 @@
         "NFR-05"
       ],
       "role": "DBLP CS/AI Spoke 보강 어댑터(DOI 조회·DBLP 별칭·워크숍 분리·CircuitBreaker/Bulkhead)",
-      "sha256": "c058928ce10d486e1b61910c390df420979ca675bc46b934cadc1add5cb726c4",
+      "sha256": "dc407a622be1885e3ce72a58f2e5bc6eb18430db87f59b32bae678e9ba339894",
       "symbols": [
         "DblpEnrichmentAdapter",
         "com.citelens.ingestion.adapter.out.external.DblpEnrichmentAdapter"
@@ -7165,14 +7170,14 @@
       ],
       "language": "java",
       "layer": "adapter-in",
-      "line_count": 43,
+      "line_count": 45,
       "normalized_endpoints": [],
       "pattern": "ResponseDtoRecord",
       "reqs": [
         "FR-502"
       ],
       "role": "AnalysisJobResponse OpenAPI 1:1 매핑 응답 DTO",
-      "sha256": "04d5890977255b74dbe805d7a8a35d80567a730f0e679e1f80cf347d937e2964",
+      "sha256": "46e0e776289a90d897efb19cdaaf4c80c5b837457086e98c87cbf33b3581f8a5",
       "symbols": [
         "JobStatusResponseDto",
         "com.citelens.analysisjob.adapter.in.web.JobStatusResponseDto"
@@ -7579,7 +7584,7 @@
         "NFR-05"
       ],
       "role": "Lease 회수·SKIP LOCKED 소비·트랜잭션 외 본문 분석 실행·Fencing 확정 핸들러",
-      "sha256": "71836733e57b4f2fe1b9b98f7fbde57abc51a1c86d33395ff68b4a43a55fca13",
+      "sha256": "2c8dd934c99ef2da0ce2dcb1e73a50b8c6aa2b118c0e135adc0929ff0db993eb",
       "symbols": [
         "ProcessOutboxBatchHandler",
         "com.citelens.analysisjob.application.service.ProcessOutboxBatchHandler"
@@ -8091,14 +8096,14 @@
       ],
       "language": "java",
       "layer": "adapter-in",
-      "line_count": 44,
+      "line_count": 45,
       "normalized_endpoints": [],
       "pattern": "ResponseDtoRecord",
       "reqs": [
         "FR-502"
       ],
       "role": "AnalysisJobResponse OpenAPI 1:1 매핑 응답 DTO",
-      "sha256": "e07f7c1f2c702b4d62c20990e11dc0a192845ad3dfd1f2dba2f3ddcff41331be",
+      "sha256": "c6cb36aeca096dda7e577016773165ca96c8debe522e53371c6bd5c5d1a92cdf",
       "symbols": [
         "AnalysisJobResponseDto",
         "com.citelens.lens.adapter.in.web.AnalysisJobResponseDto"
@@ -8375,7 +8380,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 210,
+      "line_count": 229,
       "normalized_endpoints": [],
       "pattern": "ExternalLlmAdapter",
       "reqs": [
@@ -8385,7 +8390,7 @@
         "NFR-05"
       ],
       "role": "Gemini generateContent(x-goog-api-key, responseJsonSchema, 단일 축 재시도) 어댑터",
-      "sha256": "9d920f0294e660ee43e44ab14612540785f0d97e176db159c903b3ba336a0e36",
+      "sha256": "6c377c36da9090219c3a3f494616b5ccebbd6d80291d675600203ab21ea016d2",
       "symbols": [
         "GeminiLensAdapter",
         "com.citelens.lens.adapter.out.external.GeminiLensAdapter"
@@ -8816,7 +8821,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 117,
+      "line_count": 130,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -8825,7 +8830,7 @@
         "FR-502"
       ],
       "role": "5축 저자 관점 카드·비동기 작업 상태·원문 문장 근거 검증/누락 배지 패널",
-      "sha256": "eba8b25575434b604bca9ee18ce1da4bf9052460d89a6895168d558b079a2673",
+      "sha256": "aaf54b5a70cd37a0195dfae5cb8667073a22a9ea727a29bc8897d2f4b0fa62d6",
       "symbols": [
         "PaperLensPanel",
         "PaperLensPanelProps"
@@ -9229,11 +9234,13 @@
       "db_tables": [],
       "declared_depends_on": [
         "CL-LNS-API-001",
-        "CL-LNS-MDL-001"
+        "CL-LNS-MDL-001",
+        "CL-SHR-API-001"
       ],
       "depends_on": [
         "CL-LNS-API-001",
-        "CL-LNS-MDL-001"
+        "CL-LNS-MDL-001",
+        "CL-SHR-API-001"
       ],
       "doc": "docs/code-map/modules/lens/CL-LNS-HOK-001.md",
       "endpoints": [],
@@ -9242,11 +9249,12 @@
       "id": "CL-LNS-HOK-001",
       "imported_depends_on": [
         "CL-LNS-API-001",
-        "CL-LNS-MDL-001"
+        "CL-LNS-MDL-001",
+        "CL-SHR-API-001"
       ],
       "language": "ts",
       "layer": "hooks",
-      "line_count": 147,
+      "line_count": 164,
       "normalized_endpoints": [],
       "pattern": "DataHook",
       "reqs": [
@@ -9255,7 +9263,7 @@
         "FR-502"
       ],
       "role": "저자 관점 5축 조회·초록 동기 분석·본문 비동기 작업 폴링 상태 훅",
-      "sha256": "2523b845bf314e096fb9488b5d61288bad3e04f94a39a9dff279ac306991c830",
+      "sha256": "55b92063ee2b523aab46d3485a231b6475bf9ad4dd9406b9ae4cdc950a8c28e6",
       "symbols": [
         "usePaperLens"
       ],
@@ -9277,7 +9285,7 @@
       "imported_depends_on": [],
       "language": "ts",
       "layer": "model",
-      "line_count": 58,
+      "line_count": 59,
       "normalized_endpoints": [],
       "pattern": "Model",
       "reqs": [
@@ -9286,7 +9294,7 @@
         "FR-502"
       ],
       "role": "저자 관점 5축, 원문 문장 근거 검증, 비동기 작업 상태 타입 정의",
-      "sha256": "4222a8b837f9f58cccbc457c3e6607e1dc797cff0061fcf8dd2abad359d67217",
+      "sha256": "3eeb3140d2916a03da7c207b85bdf91254134e4e43457c8a834b92195b9e3a51",
       "symbols": [
         "AnalysisJobResponse",
         "AnalysisJobStatus",
@@ -9885,7 +9893,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 125,
+      "line_count": 129,
       "normalized_endpoints": [],
       "pattern": "ExternalLlmAdapter",
       "reqs": [
@@ -9894,7 +9902,7 @@
         "NFR-05"
       ],
       "role": "Gemini Embedding 2(embedContent·768d MRL·CircuitBreaker·폴백) 임베딩 어댑터",
-      "sha256": "998932e8fb1aa7b03c8ed1797921bd44f9033506a8977f3e3ffaad9d1b8880a4",
+      "sha256": "697c258ca6e163941fd5f3968be08365be274a5b3e5dcc5e5ad911b17c00d0f0",
       "symbols": [
         "GeminiEmbeddingAdapter",
         "com.citelens.paper.adapter.out.external.GeminiEmbeddingAdapter"
@@ -11938,6 +11946,7 @@
       "used_by": [
         "CL-FLT-API-001",
         "CL-LNS-API-001",
+        "CL-LNS-HOK-001",
         "CL-PPR-API-001",
         "CL-SHR-HOK-001",
         "CL-TRE-API-001"
@@ -12792,7 +12801,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 123,
+      "line_count": 129,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -12800,7 +12809,7 @@
         "FR-302"
       ],
       "role": "React Flow DAG·철회/우려 전파 경고 배너·추천 읽기 순서 패널",
-      "sha256": "a915c3a5bc24d2cb6eab877a0283d46a618dd80b735bd37f7747803d63fe4cab",
+      "sha256": "ed29d644e778c50b3683f05efc08fddf1b7256f7c728761890d5cfd5a20a5db6",
       "symbols": [
         "DependencyTreePanel",
         "DependencyTreePanelProps"
@@ -13320,7 +13329,7 @@
     },
     "component_count": 170,
     "db_table_count": 6,
-    "edge_count": 559,
+    "edge_count": 560,
     "endpoint_count": 8,
     "feature_count": 7,
     "test_file_count": 30

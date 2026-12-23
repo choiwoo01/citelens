@@ -1,8 +1,7 @@
 management:
   otlp:
     tracing:
-      export:
-        enabled: false
+      endpoint: false
 
 spring:
   flyway:

@@ -6,7 +6,7 @@
  * @citelens-role: 저자 관점 5축 조회·초록 동기 분석·본문 비동기 작업 폴링 상태 훅
  * @citelens-reqs: FR-401, FR-402, FR-502
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-HOK-001.md
- * @citelens-depends-on: CL-LNS-API-001, CL-LNS-MDL-001
+ * @citelens-depends-on: CL-LNS-API-001, CL-LNS-MDL-001, CL-SHR-API-001
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -16,6 +16,7 @@ import {
   triggerFullTextLens,
 } from '@/features/lens/api/lensApi';
 import type { AnalysisJobResponse, PaperLensResponse } from '@/features/lens/model/lensTypes';
+import { ApiError } from '@/shared/api/httpClient';
 
 const POLL_INTERVAL_MS = 1_000;
 const MAX_POLL_ATTEMPTS = 30;
@@ -29,6 +30,7 @@ export function usePaperLens(paperId: number | null) {
   const [job, setJob] = useState<AnalysisJobResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [analyzing, setAnalyzing] = useState(false);
+  const [notYetAnalyzed, setNotYetAnalyzed] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const pollTimerRef = useRef<number | null>(null);
 
@@ -44,16 +46,19 @@ export function usePaperLens(paperId: number | null) {
     if (paperId === null) {
       setLens(null);
       setJob(null);
+      setNotYetAnalyzed(false);
       setErrorMessage(null);
       return;
     }
     const controller = new AbortController();
     setLoading(true);
     setJob(null);
+    setNotYetAnalyzed(false);
     setErrorMessage(null);
     fetchPaperLens(paperId, controller.signal)
       .then((data) => {
         setLens(data);
+        setNotYetAnalyzed(false);
         setLoading(false);
       })
       .catch((err: unknown) => {
@@ -62,6 +67,11 @@ export function usePaperLens(paperId: number | null) {
         }
         setLens(null);
         setLoading(false);
+        if (err instanceof ApiError && err.problem.status === 404) {
+          setNotYetAnalyzed(true);
+          setErrorMessage(null);
+          return;
+        }
         setErrorMessage(err instanceof Error ? err.message : '관점 결과를 불러오지 못했습니다.');
       });
     return () => {
@@ -76,12 +86,14 @@ export function usePaperLens(paperId: number | null) {
     }
     clearPoll();
     setAnalyzing(true);
+    setNotYetAnalyzed(false);
     setErrorMessage(null);
     try {
       const receipt = await triggerAbstractLens(paperId);
       setJob(receipt);
       const updated = await fetchPaperLens(paperId);
       setLens(updated);
+      setNotYetAnalyzed(false);
     } catch (err: unknown) {
       setErrorMessage(err instanceof Error ? err.message : '초록 관점 분석 실행에 실패했습니다.');
     } finally {
@@ -102,7 +114,10 @@ export function usePaperLens(paperId: number | null) {
         }
         if (isTerminal(current.status)) {
           setAnalyzing(false);
-          setErrorMessage(`분석 작업이 ${current.status} 상태로 종료되었습니다 (${current.lastErrorCode ?? 'UNKNOWN'}).`);
+          const detail = current.lastErrorDetail ? ` — ${current.lastErrorDetail}` : '';
+          setErrorMessage(
+            `분석 작업이 ${current.status} 상태로 종료되었습니다 (${current.lastErrorCode ?? 'UNKNOWN'})${detail}`
+          );
           return;
         }
         if (attempt >= MAX_POLL_ATTEMPTS) {
@@ -126,6 +141,7 @@ export function usePaperLens(paperId: number | null) {
     }
     clearPoll();
     setAnalyzing(true);
+    setNotYetAnalyzed(false);
     setErrorMessage(null);
     try {
       const receipt = await triggerFullTextLens(paperId);
@@ -133,6 +149,7 @@ export function usePaperLens(paperId: number | null) {
       if (receipt.status === 'DONE' || receipt.status === 'PARTIAL') {
         const updated = await fetchPaperLens(paperId);
         setLens(updated);
+        setNotYetAnalyzed(false);
         setAnalyzing(false);
         return;
       }
@@ -143,5 +160,5 @@ export function usePaperLens(paperId: number | null) {
     }
   }, [paperId, clearPoll, pollJob]);
 
-  return { lens, job, loading, analyzing, errorMessage, runAbstractAnalysis, runFullTextAnalysis };
+  return { lens, job, loading, analyzing, notYetAnalyzed, errorMessage, runAbstractAnalysis, runFullTextAnalysis };
 }
