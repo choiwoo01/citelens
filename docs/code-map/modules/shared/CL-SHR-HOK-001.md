@@ -41,7 +41,7 @@ pattern: DataHook
 - [`CL-SHR-MDL-001`](CL-SHR-MDL-001.md) — RFC 7807 ProblemDetail 및 시스템 메타 공용 타입 정의 (`shared/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-SHR-CMP-001`](CL-SHR-CMP-001.md) — CiteLens v1.0 초기 셸 및 백엔드 런타임 메타 상태 표시 컴포넌트 (`shared/components`)
+- [`CL-SHR-CMP-001`](CL-SHR-CMP-001.md) — CiteLens v1.0 통합 셸(런타임 메타 + 검색 패널 + 5축 관점 패널) (`shared/components`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

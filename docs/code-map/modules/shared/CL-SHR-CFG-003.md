@@ -40,6 +40,11 @@ pattern: ConfigPropertiesRecord
 - 없음 (`none`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
+- [`CL-ING-AOU-002`](../ingestion/CL-ING-AOU-002.md) — OpenAlex 파이프 배치 조회 및 예산 가드 기반 정규화 변환 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-003`](../ingestion/CL-ING-AOU-003.md) — arXiv Atom XML 단건·소량 조회 어댑터(3.1초 간격 및 단일 동시성 준수) (`ingestion/adapter-out`)
+- [`CL-ING-CFG-001`](../ingestion/CL-ING-CFG-001.md) — 학술 API RestClient 타임아웃 설정 및 일일 예산 추적기 빈 등록 (`ingestion/config`)
+- [`CL-LNS-AOU-002`](../lens/CL-LNS-AOU-002.md) — Gemini generateContent(x-goog-api-key, responseJsonSchema, thinkingLevel) 어댑터 (`lens/adapter-out`)
+- [`CL-LNS-APP-002`](../lens/CL-LNS-APP-002.md) — 멱등 확인 및 외부 LLM 호출(트랜잭션 분리) 기반 초록 관점 추출 핸들러 (`lens/application`)
 - [`CL-SHR-AIN-002`](CL-SHR-AIN-002.md) — 런타임 LLM·프롬프트 버전 메타 정보 조회 REST 컨트롤러 (`shared/adapter-in`)
 
 ### 크로스스택 / 공유 리소스 연관 문서

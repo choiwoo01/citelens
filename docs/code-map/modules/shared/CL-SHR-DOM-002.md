@@ -15,6 +15,7 @@ pattern: ErrorCatalog
 
 ## 2. 공개 계약 및 불변식
 - `httpStatus()`(순수 `int`), `code()`, `defaultTitle()` 제공.
+- `EXTERNAL_LLM_ERROR(502, ...)`, `EXTERNAL_SOURCE_ERROR(502, ...)` 포함(`v1.0` 추가).
 
 ## 3. 적용 OOP 패턴 및 선택 근거
 - Spring `HttpStatus`를 import하지 않아 `domain` 계층 순수 Java 21 제약을 100% 유지한다.
@@ -27,12 +28,13 @@ pattern: ErrorCatalog
 
 ## 6. 변경 이력
 - `2026-12-23`: `v1.0` 스캐폴딩 최초 작성
+- `2026-12-23`: `v1.0` 핵심 기능 — `EXTERNAL_LLM_ERROR`, `EXTERNAL_SOURCE_ERROR` 코드 추가
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-SHR-DOM-002`
-- **소스 파일:** [`backend/src/main/java/com/citelens/shared/domain/ErrorCode.java`](../../../../backend/src/main/java/com/citelens/shared/domain/ErrorCode.java) (`41줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/shared/domain/ErrorCode.java`](../../../../backend/src/main/java/com/citelens/shared/domain/ErrorCode.java) (`43줄`, `java`)
 - **Bounded Context / Layer:** `shared` / `domain`
 - **요구사항:** `SHARED`
 
@@ -40,6 +42,11 @@ pattern: ErrorCatalog
 - 없음 (`none`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
+- [`CL-ING-AOU-002`](../ingestion/CL-ING-AOU-002.md) — OpenAlex 파이프 배치 조회 및 예산 가드 기반 정규화 변환 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-DOM-002`](../ingestion/CL-ING-DOM-002.md) — OpenAlex 일일 크레딧 예산(마이크로달러) 원자적 추적 및 하드캡 차단기 (`ingestion/domain`)
+- [`CL-LNS-AOU-002`](../lens/CL-LNS-AOU-002.md) — Gemini generateContent(x-goog-api-key, responseJsonSchema, thinkingLevel) 어댑터 (`lens/adapter-out`)
+- [`CL-LNS-APP-001`](../lens/CL-LNS-APP-001.md) — 저장된 저자 관점 조회 유스케이스 핸들러 (`lens/application`)
+- [`CL-LNS-APP-002`](../lens/CL-LNS-APP-002.md) — 멱등 확인 및 외부 LLM 호출(트랜잭션 분리) 기반 초록 관점 추출 핸들러 (`lens/application`)
 - [`CL-SHR-AIN-001`](CL-SHR-AIN-001.md) — RFC 7807 ProblemDetail 전역 예외 응답 변환기 (`shared/adapter-in`)
 - [`CL-SHR-DOM-003`](CL-SHR-DOM-003.md) — ErrorCode를 보유하는 도메인 공통 런타임 예외 (`shared/domain`)
 
@@ -47,6 +54,8 @@ pattern: ErrorCatalog
 - 없음
 
 ### 연관 테스트 파일
+- [`backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java`](../../../../backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java)
+- [`backend/src/test/java/com/citelens/ingestion/domain/DailyBudgetTrackerUnitTest.java`](../../../../backend/src/test/java/com/citelens/ingestion/domain/DailyBudgetTrackerUnitTest.java)
 - [`backend/src/test/java/com/citelens/shared/adapter/in/web/SystemMetaAndErrorIntegrationTest.java`](../../../../backend/src/test/java/com/citelens/shared/adapter/in/web/SystemMetaAndErrorIntegrationTest.java)
 - [`backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java`](../../../../backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java)
 <!-- AUTO-INDEX:END -->

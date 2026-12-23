@@ -7,7 +7,7 @@
 ## 1. 프로젝트 스냅샷
 
 - **프로젝트:** CiteLens — 논문 의존성 트리 및 저자 관점 분석 플랫폼
-- **현재 마일스톤:** `v1.0` **스캐폴딩 · Zero-Trust 감사 통과** (`Phase 0` 커밋 `660e1aa` → Backend/Frontend/Benchmarks/CI 21개 컴포넌트, 결함 `F-01~F-08` 보완 완료, 클린 테스트 **20/20** + `Vitest` **4/4**)
+- **현재 마일스톤:** `v1.0` **핵심 기능 구현 · `EXP-01`/`EXP-06` Baseline · Zero-Trust 감사 통과** (`ee87c93` → `paper`·`ingestion`·`lens` + 최소 UI **72개 컴포넌트**, Backend **34/34** + `Vitest` **4 files / 6 tests**, 결함 `F-09` 보완 및 `F-10` 병목 기록 완료)
 - **포트폴리오 포지셔닝:** 기존 졸업작품(`Capstone_AI_MoodSnapper` — WebSocket·파일 전송·Signed URL·스트리밍 ZIP)과 대비해 **대규모 복합 검색 · 인용 그래프 탐색 최적화 · LLM 비용/장애 제어 · 재현 가능한 쿼리/적재 튜닝**을 정량 증명
 - **목표 기술 스택:** `Java 21 + Spring Boot 3.3+`, `PostgreSQL 16` (`pg_trgm`/`tsvector`/`CYCLE`), `Redis 7`, `React 18 + TypeScript + React Flow`, `GROBID`, `Resilience4j`, `OpenTelemetry`, `Testcontainers`, `k6 + WireMock`
 - **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`)
@@ -21,10 +21,10 @@
 
 | 지표 | 현재 값 | 비고 |
 | --- | --- | --- |
-| 아키텍처 상태 | `활성 컴포넌트 21개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
-| 등록 컴포넌트 / Feature | `21` / `5` | 목표 Bounded Context 7개 |
-| 정방향·크로스스택 엣지 | `15` | DB 테이블 `6` · 엔드포인트 `1` |
-| 자동 매칭 테스트 파일 | `7` | `backend/src/test`, `frontend/src/**/*.test.*` |
+| 아키텍처 상태 | `활성 컴포넌트 72개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
+| 등록 컴포넌트 / Feature | `72` / `6` | 목표 Bounded Context 7개 |
+| 정방향·크로스스택 엣지 | `159` | DB 테이블 `6` · 엔드포인트 `4` |
+| 자동 매칭 테스트 파일 | `14` | `backend/src/test`, `frontend/src/**/*.test.*` |
 <!-- AUTO-DASHBOARD-METRICS:END -->
 
 ---
@@ -33,14 +33,14 @@
 
 | ID | 요구사항명 | 도입 버전 | 상태 | 구현 컴포넌트 ID | 근거 / 검증 링크 |
 | --- | --- | --- | --- | --- | --- |
-| `FR-101` | 연구자 고급 필터 검색 | `v1.0` | **DDL·API 계약 완료** | [`CL-PPR-SQL-001`](docs/code-map/modules/paper/CL-PPR-SQL-001.md) | [openapi.yaml](docs/api/openapi.yaml) · [프로젝트기획.md](docs/프로젝트기획.md) |
-| `FR-102` | 시드 메타데이터 정규화 적재 및 병합 | `v1.0` | **DDL·사전 완료** | [`CL-PPR-SQL-001`](docs/code-map/modules/paper/CL-PPR-SQL-001.md) | [venue-dictionary.json](backend/src/main/resources/data/venue-dictionary.json) |
+| `FR-101` | 연구자 고급 필터 검색 | `v1.0` | **구현·실DB 검증 완료** | `CL-PPR-DOM-001~011`, `CL-PPR-AIN-001~002`, `CL-PPR-AOU-001`, `CL-PPR-CMP-001` | [EXP-01 리포트](docs/benchmarks/2026-12-23-01-exp01-exp06-v1-baseline.md) · [개발 일지 03](docs/devlog/2026-12-23-03-v1-core-features-and-baseline.md) |
+| `FR-102` | 시드 메타데이터 정규화 적재 및 병합 | `v1.0` | **구현·멱등 검증 완료** | `CL-ING-DOM-001~002`, `CL-ING-APP-001`, `CL-ING-AOU-001~003` | [seed-60-papers.json](benchmarks/seed/seed-60-papers.json) · [EXP-06 리포트](docs/benchmarks/2026-12-23-01-exp01-exp06-v1-baseline.md) |
 | `FR-201` | 자연어 → 구조화 필터 프리셋 변환 | `v1.1` | **API·프롬프트 스키마 완료** | - | [openapi.yaml](docs/api/openapi.yaml) · [filter-assist-v1.0.json](backend/src/main/resources/prompts/filter-assist-v1.0.json) |
 | `FR-202` | 고속 Dry-Run 미리보기 | `v1.1` | **API·인덱스 완료** | [`CL-PPR-SQL-001`](docs/code-map/modules/paper/CL-PPR-SQL-001.md) | [openapi.yaml](docs/api/openapi.yaml) |
 | `FR-203` | 과소 결과(0건) 방지 조건 자동 완화 | `v1.1` | API 계약 완료 | - | [openapi.yaml](docs/api/openapi.yaml) |
 | `FR-301` | 2단계 엣지 가중치 산정 및 가지치기 | `v1.1` | **DDL·API 계약 완료** | [`CL-TRE-SQL-001`](docs/code-map/modules/dependencytree/CL-TRE-SQL-001.md) | [openapi.yaml](docs/api/openapi.yaml) |
 | `FR-302` | 사이클 제거 및 읽기 순서 트리 투영 | `v1.1` | **DDL·API 계약 완료** | [`CL-TRE-SQL-001`](docs/code-map/modules/dependencytree/CL-TRE-SQL-001.md) | [openapi.yaml](docs/api/openapi.yaml) |
-| `FR-401` | 단일 논문 완결형 5축 저자 관점 추출 | `v1.0/v1.2/v2.0` | **DDL·API·프롬프트 완료** | [`CL-LNS-SQL-001`](docs/code-map/modules/lens/CL-LNS-SQL-001.md) | [lens-v1.0.json](backend/src/main/resources/prompts/lens-v1.0.json) |
+| `FR-401` | 단일 논문 완결형 5축 저자 관점 추출 | `v1.0/v1.2/v2.0` | **초록 Baseline 완료** (`WireMock` 검증) | `CL-LNS-DOM-001~005`, `CL-LNS-APP-001~002`, `CL-LNS-AOU-001~002`, `CL-LNS-AIN-001~003`, `CL-LNS-CMP-001` | [lens-v1.0.json](backend/src/main/resources/prompts/lens-v1.0.json) · [개발 일지 03](docs/devlog/2026-12-23-03-v1-core-features-and-baseline.md) |
 | `FR-402` | 문장 ID 기반 원문 근거 검증 및 신뢰도 배지 | `v1.2` | **DDL·API·프롬프트 완료** | [`CL-LNS-SQL-001`](docs/code-map/modules/lens/CL-LNS-SQL-001.md) | [lens-v1.0.json](backend/src/main/resources/prompts/lens-v1.0.json) |
 | `FR-501` | 외부 소스 중앙 Rate Limit·배치 병합·예산 통제 | `v1.1` | 환경·설계 확정 | - | [.env.example](.env.example) · [ADR-002](docs/adr/002-academic-api-acl-batch-and-idempotent-ingestion.md) |
 | `FR-502` | 중복 분석 방지(Short-Lock+Lease)·비동기 상태 관리 | `v1.1~v1.2` | **DDL·API 계약 완료** | [`CL-JOB-SQL-001`](docs/code-map/modules/analysisjob/CL-JOB-SQL-001.md) | [openapi.yaml](docs/api/openapi.yaml) |
@@ -60,12 +60,12 @@
 
 | ID | 검증 영역 | Before → After 요약 | 대상 버전 | 상태 |
 | --- | --- | --- | --- | --- |
-| `EXP-01` | 다중 조건 필터 검색 | `ILIKE`·`OFFSET` → `GIN(pg_trgm/tsvector)` + 복합/부분 인덱스 + Keyset | `v1.0`→`v1.1` | 설계 완료 |
+| `EXP-01` | 다중 조건 필터 검색 | `ILIKE`·`OFFSET` → `GIN(pg_trgm/tsvector)` + 복합/부분 인덱스 + Keyset | `v1.0`→`v1.1` | **`v1.0` Baseline 실측 완료** (`2.202ms → 0.322ms`, `-85.4%`) |
 | `EXP-02` | 필터 프리셋 Dry-Run | 매 요청 정밀 `COUNT(*)` → Filter AST + 해시 캐시 + `statement_timeout` + 상한/근사 집계 | `v1.1` | 설계 완료 |
 | `EXP-03` | 인용 의존성 트리 | 앱 재귀 N+1 → `WITH RECURSIVE ... CYCLE` + `LATERAL` + 양방향 커버링 인덱스 + Redis | `v1.1` | 설계 완료 |
 | `EXP-04` | 동시성·콜드스타트 | 기본 설정 → HikariCP · Cloud Run 동시성 튜닝 (`k6` Ramp-up/Spike) | `v2.0` | 설계 완료 |
 | `EXP-05` | AI 추천·저자 관점 | 동기 LLM 직결 → 질문 캐시 + JSON Schema + 폴백 + Outbox 배치 (`prompt_version`) | `v1.0`→`v1.2` | 설계 완료 |
-| `EXP-06` | 대량 데이터 적재 | 단건 `INSERT`/API → Batch API + JDBC Batch/`COPY` + 멱등 Upsert (중복 0건) | `v1.0`→`v1.1` | 설계 완료 |
+| `EXP-06` | 대량 데이터 적재 | 단건 `INSERT`/API → Batch API + JDBC Batch/`COPY` + 멱등 Upsert (중복 0건) | `v1.0`→`v1.1` | **`v1.0` Baseline 실측 완료** (`243ms vs 393ms`, `replay_dupes=0`, 병목 식별) |
 
 ---
 
@@ -83,6 +83,25 @@
 ---
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
+
+### [2026-12-23 (7차)] `v1.0` 핵심 기능(`FR-102`·`FR-101`·`FR-401`) 구현 · `EXP-01`/`EXP-06` 실측 · Zero-Trust 감사 통과
+- **무엇을 왜 했는가:** `v1.0` 스캐폴딩(`ee87c93`) 위에 OpenAlex+arXiv 정규화/배치 적재(`FR-102`), 고급 필터·Keyset 페이징 검색(`FR-101`), 초록 기반 `gemini-helium` 5축 관점 Baseline(`FR-401`)과 최소 UI(`paper`/`lens`)를 수직 슬라이스로 구현하고, 7대 Zero-Trust Stage-Gate Audit 및 실DB 기준선 측정을 완료함.
+- **적용한 OOP 패턴·설계 선택:**
+  - `domain/` 순수 Java 21 불변 `record`(`Doi`, `ArxivId`, `KeysetCursor`, `PaperLens`, `PromptVersion`), **1 UseCase = 1 Handler**(`IngestSeedCorpusHandler`, `SearchPapersQueryHandler`, `GetPaperLensHandler`, `ExtractAbstractLensHandler`)
+  - 외부 LLM I/O 격리(`ExtractAbstractLensHandler`는 `@Transactional` 미적용), `x-goog-api-key` 헤더 전송, `responseJsonSchema` + `thinkingLevel: low` 강제, `ON CONFLICT` 멱등성 보장
+- **감사 결함·실측 병목 발견 및 조치:**
+  - **`F-09` (해결):** `GeminiLensWireMockIntegrationTest`의 `post` import 충돌 및 `Map.of` 비결정적 키 순서 정규식 실패(`502`) → `WireMock.post` 정규화 + `matchingJsonPath`로 수정해 **34/34 통과**
+  - **`F-10` (후속 최적화 기록):** `EXP-06`에서 `batch_upsert_1000`(`393ms`, `2,544.5 rows/s`, 별칭·간선·`tsvector` 포함, **`replay_dupes=0`**)이 `single_insert_1000`(`243ms`, 4컬럼 단독)보다 느린 이유(비동등 기준선 + `insertPaper()` 개별 `RETURNING id` 왕복)를 정직하게 분석·기록함
+  - **`F-12` (후속 권장):** `CL-LNS-DOM-004`/`005` 등은 HTTP/WireMock E2E 검증 완료; `v1.1`/`v1.2`에서 순수 단위 테스트 추가 권장
+- **최종 검증 결과:**
+  - Backend (`Gradle 8.11.1`, `clean bootJar test`, 경고 `0건`): **34/34 통과** (`ArchUnit` `10/10`, 단일 `app.jar` `67,788,009 B`, `Swap: 0B`)
+  - Frontend (`Node v26.15.1`): `typecheck` · `lint` · `vitest` **4 files / 6 tests (`633ms`)** · `vite build` (`152.62 kB / gzip 49.81 kB`)
+  - `EXP-01` (5,000편 실 PostgreSQL 16): `Execution Time` **`2.202 ms → 0.322 ms` (-85.4%, 6.8×)**, `Planning` `0.487 → 0.123 ms`, `Sort Memory` `91 → 30 kB`, `shared hit` `218 → 226`
+  - 보안·계약·거버넌스: `openapi.yaml` DTO 1:1 일치, H2·시크릿·TS `any` `0건`, `validate_code_rules.py --strict` · `--check` · `.githooks/pre-commit` 통과
+- **상세 문서:** [EXP-01/06 리포트](docs/benchmarks/2026-12-23-01-exp01-exp06-v1-baseline.md) · [개발 일지 03](docs/devlog/2026-12-23-03-v1-core-features-and-baseline.md)
+- **사용자 확인 포인트 / 다음 작업:**
+  - [ ] `v1.0` 핵심 기능 변경분 커밋 승인 여부
+  - [ ] `v1.1` 착수(`FR-201~203`, `FR-301~302`, `FR-501`, `EXP-06` 다중 행 `INSERT`/`COPY` 최적화)
 
 ### [2026-12-23 (6차)] `v1.0` 스캐폴딩 Zero-Trust 감사(`F-01~F-08` 보완) · 상시 규칙 신설 · 클린 재검증
 - **무엇을 왜 했는가:** 사용자 요청에 따라 주요 단계 전환마다 **Zero-Trust Stage-Gate Audit**을 상시 강제하는 규칙([zero-trust-stage-audit.md](.agents/rules/zero-trust-stage-audit.md))을 제정하고, `v1.0` 스캐폴딩 커밋 직전에 7대 체크리스트 기반 독립 감사를 수행해 결함 **8건(`F-01~F-08`)**을 선제 제거함.

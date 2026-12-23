@@ -32,11 +32,13 @@ pattern: PresentationalComponent
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-SHR-CMP-001`
-- **소스 파일:** [`frontend/src/App.tsx`](../../../../frontend/src/App.tsx) (`44줄`, `ts`)
+- **소스 파일:** [`frontend/src/App.tsx`](../../../../frontend/src/App.tsx) (`53줄`, `ts`)
 - **Bounded Context / Layer:** `shared` / `components`
-- **요구사항:** `NFR-06`
+- **요구사항:** `FR-101`, `FR-401`, `NFR-06`
 
 ### 정방향 의존 문서 (`depends_on`)
+- [`CL-LNS-CMP-001`](../lens/CL-LNS-CMP-001.md) — 5축 저자 관점 카드 및 신뢰도 배지 표시 컴포넌트 (`lens/components`, `code_import`)
+- [`CL-PPR-CMP-001`](../paper/CL-PPR-CMP-001.md) — 고급 필터 검색바·논문 목록·Keyset 더보기 UI 패널 (`paper/components`, `code_import`)
 - [`CL-SHR-HOK-001`](CL-SHR-HOK-001.md) — 시스템 메타 정보 조회 상태(loading/data/error) 관리 React 훅 (`shared/hooks`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)

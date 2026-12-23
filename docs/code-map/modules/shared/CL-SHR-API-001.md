@@ -14,7 +14,7 @@ pattern: ApiClient
 - **비책임:** React 컴포넌트 렌더링 및 상태 훅 관리.
 
 ## 2. 공개 계약 및 불변식
-- `apiGetJson<T>(path, signal?)`, `fetchSystemMeta(signal?)`, `ApiError`
+- `apiGetJson<T>(path, signal?)`, `apiPostJson<T>(path, body?, signal?)`, `fetchSystemMeta(signal?)`, `ApiError`
 - 타입 가드 `isProblemDetail`로 `unknown` 응답을 안전 검증(`any` 미사용).
 
 ## 3. 적용 OOP 패턴 및 선택 근거
@@ -28,12 +28,13 @@ pattern: ApiClient
 
 ## 6. 변경 이력
 - `2026-12-23`: `v1.0` 스캐폴딩 최초 작성
+- `2026-12-23`: `v1.0` 핵심 기능 — `apiPostJson<T>` 헬퍼 추가
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-SHR-API-001`
-- **소스 파일:** [`frontend/src/shared/api/httpClient.ts`](../../../../frontend/src/shared/api/httpClient.ts) (`63줄`, `ts`)
+- **소스 파일:** [`frontend/src/shared/api/httpClient.ts`](../../../../frontend/src/shared/api/httpClient.ts) (`96줄`, `ts`)
 - **Bounded Context / Layer:** `shared` / `api`
 - **요구사항:** `NFR-06`, `SHARED`
 
@@ -41,6 +42,8 @@ pattern: ApiClient
 - [`CL-SHR-MDL-001`](CL-SHR-MDL-001.md) — RFC 7807 ProblemDetail 및 시스템 메타 공용 타입 정의 (`shared/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
+- [`CL-LNS-API-001`](../lens/CL-LNS-API-001.md) — 5축 저자 관점 조회 및 초록 기반 분석 실행 REST 클라이언트 (`lens/api`)
+- [`CL-PPR-API-001`](../paper/CL-PPR-API-001.md) — 고급 필터 및 Keyset 페이징 논문 검색 REST 클라이언트 (`paper/api`)
 - [`CL-SHR-HOK-001`](CL-SHR-HOK-001.md) — 시스템 메타 정보 조회 상태(loading/data/error) 관리 React 훅 (`shared/hooks`)
 
 ### 크로스스택 / 공유 리소스 연관 문서

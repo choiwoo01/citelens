@@ -61,3 +61,36 @@ export async function apiGetJson<T>(path: string, signal?: AbortSignal): Promise
 export function fetchSystemMeta(signal?: AbortSignal): Promise<SystemMeta> {
   return apiGetJson<SystemMeta>('/api/v1/system/meta', signal);
 }
+
+export async function apiPostJson<T>(
+  path: string,
+  body?: unknown,
+  signal?: AbortSignal
+): Promise<T> {
+  const response = await fetch(path, {
+    method: 'POST',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+    signal,
+  });
+
+  if (!response.ok) {
+    const errBody: unknown = await response.json().catch(() => null);
+    if (isProblemDetail(errBody)) {
+      throw new ApiError(errBody);
+    }
+    throw new ApiError({
+      type: 'about:blank',
+      title: response.statusText || 'Request failed',
+      status: response.status,
+      detail: `HTTP ${response.status} error for ${path}`,
+      errorCode: 'HTTP_ERROR',
+      traceId: 'none',
+    });
+  }
+
+  return (await response.json()) as T;
+}

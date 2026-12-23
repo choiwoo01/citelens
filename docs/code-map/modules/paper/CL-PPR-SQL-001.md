@@ -51,7 +51,10 @@ pattern: SQL Migration
 - [`CL-TRE-SQL-001`](../dependencytree/CL-TRE-SQL-001.md) — citation_edges 테이블 및 양방향 커버링·LATERAL Top-M 인덱스 생성 (`dependencytree/migration`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
-- 없음
+- [`CL-ING-AOU-001`](../ingestion/CL-ING-AOU-001.md) — 공유 DB 테이블 `paper_external_ids` (`ingestion/adapter-out`)
+- [`CL-ING-AOU-001`](../ingestion/CL-ING-AOU-001.md) — 공유 DB 테이블 `papers` (`ingestion/adapter-out`)
+- [`CL-LNS-AOU-001`](../lens/CL-LNS-AOU-001.md) — 공유 DB 테이블 `papers` (`lens/adapter-out`)
+- [`CL-PPR-AOU-001`](CL-PPR-AOU-001.md) — 공유 DB 테이블 `papers` (`paper/adapter-out`)
 
 ### 연관 테스트 파일
 - 자동 매칭된 테스트 파일 없음

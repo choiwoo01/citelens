@@ -15,6 +15,8 @@ public enum ErrorCode {
     PAPER_NOT_FOUND(404, "PAPER_NOT_FOUND", "Paper not found"),
     JOB_NOT_FOUND(404, "JOB_NOT_FOUND", "Analysis job not found"),
     EXTERNAL_BUDGET_EXCEEDED(503, "EXTERNAL_BUDGET_EXCEEDED", "External API budget exceeded"),
+    EXTERNAL_LLM_ERROR(502, "EXTERNAL_LLM_ERROR", "External LLM request failed"),
+    EXTERNAL_SOURCE_ERROR(502, "EXTERNAL_SOURCE_ERROR", "External academic source request failed"),
     INTERNAL_ERROR(500, "INTERNAL_ERROR", "Internal server error");
 
     private final int httpStatus;

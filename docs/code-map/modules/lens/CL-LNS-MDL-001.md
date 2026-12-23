@@ -41,7 +41,9 @@ pattern: Model
 - 없음 (`none`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- 없음 (진입점 또는 리프 컴포넌트)
+- [`CL-LNS-API-001`](CL-LNS-API-001.md) — 5축 저자 관점 조회 및 초록 기반 분석 실행 REST 클라이언트 (`lens/api`)
+- [`CL-LNS-CMP-001`](CL-LNS-CMP-001.md) — 5축 저자 관점 카드 및 신뢰도 배지 표시 컴포넌트 (`lens/components`)
+- [`CL-LNS-HOK-001`](CL-LNS-HOK-001.md) — 저자 관점 5축 조회·분석 실행 상태 관리 React 훅 (`lens/hooks`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

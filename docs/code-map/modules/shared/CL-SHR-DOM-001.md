@@ -40,7 +40,18 @@ pattern: ValueObject
 - 없음 (`none`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- 없음 (진입점 또는 리프 컴포넌트)
+- [`CL-LNS-AIN-003`](../lens/CL-LNS-AIN-003.md) — 저자 관점 5축 조회 및 초록 기반 분석 실행(v1.0 Baseline) REST 컨트롤러 (`lens/adapter-in`)
+- [`CL-LNS-AOU-001`](../lens/CL-LNS-AOU-001.md) — paper_lenses JSONB 및 analysis_jobs 완료 레코드 영속·조회 어댑터 (`lens/adapter-out`)
+- [`CL-LNS-APP-001`](../lens/CL-LNS-APP-001.md) — 저장된 저자 관점 조회 유스케이스 핸들러 (`lens/application`)
+- [`CL-LNS-APP-002`](../lens/CL-LNS-APP-002.md) — 멱등 확인 및 외부 LLM 호출(트랜잭션 분리) 기반 초록 관점 추출 핸들러 (`lens/application`)
+- [`CL-LNS-DOM-004`](../lens/CL-LNS-DOM-004.md) — 5축 저자 관점 분석 결과 불변 도메인 모델 (`lens/domain`)
+- [`CL-LNS-DOM-005`](../lens/CL-LNS-DOM-005.md) — 초록 기반 관점 추출용 논문 입력 스냅샷 record (`lens/domain`)
+- [`CL-LNS-PIN-001`](../lens/CL-LNS-PIN-001.md) — 저장된 저자 관점 5축 결과 조회 유스케이스 포트 (`lens/port-in`)
+- [`CL-LNS-PIN-002`](../lens/CL-LNS-PIN-002.md) — 초록 기반 5축 저자 관점 추출 작업 실행(v1.0 동기 Baseline) 유스케이스 포트 (`lens/port-in`)
+- [`CL-LNS-POU-001`](../lens/CL-LNS-POU-001.md) — 저자 관점 및 완료 작업 레코드 영속화 포트 (`lens/port-out`)
+- [`CL-LNS-POU-002`](../lens/CL-LNS-POU-002.md) — 관점 추출용 논문 초록 스냅샷 조회 포트 (`lens/port-out`)
+- [`CL-PPR-AOU-001`](../paper/CL-PPR-AOU-001.md) — GIN(tsvector/pg_trgm/categories) 및 Keyset 커서 기반 명시적 SQL 검색 어댑터 (`paper/adapter-out`)
+- [`CL-PPR-DOM-010`](../paper/CL-PPR-DOM-010.md) — 논문 검색 결과 요약 읽기 모델 불변 record (`paper/domain`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음
