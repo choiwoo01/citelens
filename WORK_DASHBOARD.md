@@ -7,7 +7,7 @@
 ## 1. 프로젝트 스냅샷
 
 - **프로젝트:** CiteLens — 논문 의존성 트리 및 저자 관점 분석 플랫폼
-- **현재 마일스톤:** **`Stage D` (`v2.0`) + Track A(실데이터 333편·백필) + Track D(UI 폴리싱) 완료** (`182개` 컴포넌트, Backend **84/84** + `Vitest` **8 files / 18 tests**)
+- **현재 마일스톤:** **`CiteLens v2.0` + Track A(실데이터 333편·백필) + Track D(UI 폴리싱) + Track B(`README.md` 마감) 완료** (`182개` 컴포넌트, Backend **84/84** + `Vitest` **8 files / 18 tests**, `EXP-01`~`07` 전체 실측 완료)
 - **포트폴리오 포지셔닝:** 기존 졸업작품(`Capstone_AI_MoodSnapper` — WebSocket·파일 전송·Signed URL·스트리밍 ZIP)과 대비해 **대규모 복합 검색 · 인용 그래프 탐색 최적화 · LLM 비용/장애 제어 · 재현 가능한 쿼리/적재 튜닝**을 정량 증명
 - **목표 기술 스택:** `Java 21 + Spring Boot 3.3+`, `PostgreSQL 16` (`pg_trgm`/`tsvector`/`CYCLE`), `Redis 7`, `React 18 + TypeScript + React Flow`, `GROBID`, `Resilience4j`, `OpenTelemetry`, `Testcontainers`, `k6 + WireMock`
 - **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`)
@@ -88,6 +88,14 @@
 ---
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
+
+### [2026-12-24 (21차)] Track B 완료 — `README.md` 포트폴리오 최종 마감 (`182개` 컴포넌트 · 실데이터 333편 · UI 워크플로우)
+- **무엇을 왜 했는가:** 사용자가 정한 **A → D → B** 순서를 완결하기 위해 [`README.md`](README.md)의 오래된 지표(`166개`)를 최신 실측 수치(`182개`, Backend `84/84`, Frontend `18/18`, 실데이터 `333편`/`S2 218편`/`HYBRID_RRF`)와 핵심 UI 워크플로우·백필 재현 명령으로 마감함.
+- **적용한 OOP 패턴·설계 선택:** 문서 변경만 포함하며 코드·인프라 변경 없음(클라우드 배포 Track C는 사용자 결정에 따라 보류).
+- **변경 파일 및 코드 문서 링크:** [`README.md`](README.md), [개발 일지 08](docs/devlog/2026-12-24-08-track-b-readme-portfolio-finalization.md)
+- **연관 모듈 영향 범위:** 문서 전용.
+- **검증 결과:** 거버넌스 **`182/182`**, 시크릿 스캔 이상 없음.
+- **사용자 확인 포인트 및 다음 작업:** `http://localhost:5173`에서 333편 실데이터 · 의미 하이브리드(RRF) · 새로워진 디자인을 바로 체험 가능. 추후 공개 배포 시 Track C([`infra/cloudrun/README.md`](infra/cloudrun/README.md)) 진행.
 
 ### [2026-12-24 (20차)] Track D 완료 — UI 디자인 시스템(`citelens.css`) 및 전 패널 레이아웃·배지·반응형 폴리싱
 - **무엇을 왜 했는가:** 인라인 스타일 중심 프로토타입 UI를 모던 학술 워크벤치 톤으로 통합 정리해 데모 시인성과 사용성을 높임(추가 CSS 프레임워크 없이 순수 CSS 변수 사용).
