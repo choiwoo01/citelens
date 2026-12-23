@@ -49,7 +49,7 @@ public class ArxivMetadataAdapter {
             var cfg = properties.academic().arxiv();
             String body = restClient.get()
                     .uri(cfg.baseUrl() + "/api/query?id_list={id}", normalized.baseId())
-                    .header("User-Agent", cfg.userAgent())
+                    .header("User-Agent", properties.academic().resolvePoliteUserAgent())
                     .retrieve()
                     .body(String.class);
             return Optional.ofNullable(body).filter(s -> !s.isBlank());

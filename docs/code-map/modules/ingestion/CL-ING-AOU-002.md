@@ -17,6 +17,7 @@ pattern: AntiCorruptionAdapter
 - **소스 파일:** `backend/src/main/java/com/citelens/ingestion/adapter/out/external/OpenAlexBatchAdapter.java`
 - **패턴 / 계층:** `AntiCorruptionAdapter` (`ingestion` / `adapter-out`)
 - **불변식:** 생성자/컴팩트 생성자 검증 및 `@citelens-*` 의존성 선언 일치 유지.
+- `UriComponentsBuilder.fromUriString(...)`으로 `mailto`·`api_key`가 비공백일 때만 쿼리 파라미터를 추가하고, 공통 `User-Agent`(`resolvePoliteUserAgent()`) 헤더를 부착한다. `.encode().build().toUri()` 결과 `URI`를 전달해 파이프(`|`) 이중 인코딩을 방지한다.
 
 ## 3. 적용 OOP 패턴 및 선택 근거 (Agent-First Design Rationale)
 - `AntiCorruptionAdapter` 패턴으로 파일 응집도를 높이고 변경 폭발 반경(Blast Radius)을 단일 책임 파일로 격리했다.
@@ -28,13 +29,14 @@ pattern: AntiCorruptionAdapter
 - 수정 전 `query_index.py --impact CL-ING-AOU-002`로 직·간접 영향 범위를 확인하고, 의존성 변경 시 `@citelens-depends-on`과 `index_codebase.py --sync`를 함께 수행한다.
 
 ## 6. 변경 이력 (Change Log)
+- `2026-12-24`: 빈 `api_key`/`mailto` 쿼리 파라미터 생략 및 `User-Agent` 헤더 부착 (`UriComponentsBuilder.fromUriString`)
 - `2026-12-23`: `v1.0` 핵심 기능 구현 최초 작성 (`FR-102, FR-501, NFR-03, NFR-07`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-ING-AOU-002`
-- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/external/OpenAlexBatchAdapter.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/external/OpenAlexBatchAdapter.java) (`98줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/external/OpenAlexBatchAdapter.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/external/OpenAlexBatchAdapter.java) (`110줄`, `java`)
 - **Bounded Context / Layer:** `ingestion` / `adapter-out`
 - **요구사항:** `FR-102`, `FR-501`, `NFR-03`, `NFR-07`
 

@@ -1,18 +1,50 @@
-# CiteLens API 키 발급 가이드 & Google AI Pro 요금제 최대 활용 전략
+# CiteLens 외부 API 전수 조사 · 키 발급 가이드 & Google AI Pro 활용 전략
 
-> **보안 원칙:** 발급받은 실제 API 키·토큰·이메일 비밀번호는 **절대 Git 저장소나 Markdown 문서에 붙여넣지 말고**, 로컬 전용 `.env` 파일(`.gitignore` 제외 완료)에만 입력합니다.
+> **보안 원칙:** 발급받은 실제 API 키·토큰·이메일 비밀번호는 **절대 Git 저장소나 Markdown 문서에 붙여넣지 말고**, 로컬 전용 `.env` 파일(`.gitignore` 제외 완료) 또는 `Stage D` Cloud Run **Secret Manager**에만 입력합니다.
 
 ---
 
-## 1. 필요한 API 키 한눈에 보기
+## 1. 전체 외부 API · 로컬 권위 사전 전수 조사 매트릭스 (11종)
 
-| 환경변수 | 서비스 | 필수 여부 / 도입 시점 | 비용 / 기본 무료 한도 | CiteLens 사용처 |
+`Stage C (v1.2)`까지 확장된 **모든 학술/LLM/파싱 소스 11종**의 코드 연결 상태, 키 필요 여부, 전송 방식 및 Rate Limit 제어 기준입니다.
+
+### 1.1 API 키 필수 / 권장 (3종)
+| # | 서비스 | 환경변수 | 전송 방식 / 보안 | 무료 한도 / 비용 | CiteLens 어댑터 (`@citelens-id`) & 연결 상태 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Google Gemini API** (단일 키 1개로 3모델 공용) | `GEMINI_API_KEY`<br>`GEMINI_FILTER_MODEL`<br>`GEMINI_LENS_MODEL`<br>`GEMINI_EMBEDDING_MODEL`<br>`GEMINI_EMBEDDING_DIMENSIONS` | `x-goog-api-key` HTTP 헤더 (URL 쿼리 노출 금지) | 무료 티어 / **Google AI Pro 월 \$10 크레딧** 연동 가능 (`gemini-embedding-2`: `3K RPM / 1M TPM / 무제한 RPD`) | `CL-FLT-AOU-001` (`FR-201`), `CL-LNS-AOU-002` (`FR-401`/`402`), `Stage D` `EXP-07` 임베딩 예정 — **연결 완료** |
+| 2 | **OpenAlex API** | `OPENALEX_API_KEY`<br>`OPENALEX_MAILTO` | 쿼리 파라미터 (`api_key`, `mailto` — **비공백일 때만 전송**) + 공통 `User-Agent` 헤더 | 무료 키 **일 \$1.00 크레딧** 자동 리필 (키 미사용 시 IP 공유 \$0.10) | `CL-ING-AOU-002` (`FR-102`, `FR-501`, 일 \$0.80 경고 / \$0.95 하드캡) — **수정·연결 완료** (`API-01`) |
+| 3 | **Semantic Scholar Graph API** | `S2_ENABLED`<br>`S2_API_KEY`<br>`S2_MIN_INTERVAL_MS` | `x-api-key` HTTP 헤더 + 공통 `User-Agent` 헤더 (`POST /graph/v1/paper/batch`, 최대 100건 청크 / API 상한 500건·10 MB) | 무료 키 신청 시 **1 RPS** (미발급·공백 시 자동 skip, HTTP `0회`) | `CL-ING-AOU-011` (`FR-102`, `FR-301`, `FR-501`, Bulkhead 1 + CircuitBreaker + Lua `1100ms`) — **신규 구현·연결 완료** (`API-02`) |
+
+### 1.2 키 불필요 — 무료 공개 API / 자체 컨테이너 (4종)
+| # | 서비스 | 환경변수 | 식별 / Rate Limit 제어 | 무료 한도 / 정책 | CiteLens 어댑터 (`@citelens-id`) & 연결 상태 |
+| --- | --- | --- | --- | --- | --- |
+| 4 | **arXiv API** | `ARXIV_BASE_URL`<br>`ARXIV_USER_AGENT` | 공통 `User-Agent` (`resolvePoliteUserAgent()`) + Lua `3,100ms` + Bulkhead `1` | 무료 (연락처 표기 + 3초당 1요청·단일 연결) | `CL-ING-AOU-003` (`FR-102`, `FR-501`) — **폴백 보강·연결 완료** (`API-04`) |
+| 5 | **DBLP API** (`CS_AI` Spoke) | `DBLP_ENRICHMENT_ENABLED`<br>`DBLP_BASE_URL`<br>`DBLP_MIN_INTERVAL_MS` | 키 불필요 + 공통 `User-Agent` 헤더 + Lua `1,500ms` + Bulkhead `1` + CircuitBreaker | 무료 (`429` + `Retry-After` 시 1~2초 이상 대기 권장, 대량 처리 시 `dblp.xml.gz` 권장) | `CL-ING-AOU-009` (`FR-102`, `FR-501`) — **`User-Agent` 추가·연결 완료** (`API-03`) |
+| 6 | **Europe PMC REST & OA JATS API** (`BIOMED_HEALTH` Spoke + 본문 XML) | `EUROPE_PMC_ENABLED`<br>`EUROPE_PMC_BASE_URL`<br>`EUROPE_PMC_MIN_INTERVAL_MS` | 키 불필요 + 공통 `User-Agent` 헤더 + Lua `200ms` + Bulkhead `2` + CircuitBreaker (XXE 방어 적용) | 무료 (IP당 **10 RPS**, 일 한도 없음 — PubMed/NCBI 키 없이 PMID/PMCID/MeSH/OA JATS 대체) | `CL-ING-AOU-010`, `CL-LNS-AOU-004` (`FR-102`, `FR-402`) — **`User-Agent` 추가·연결 완료** (`API-03`) |
+| 7 | **GROBID Sidecar** (자체 컨테이너 PDF→TEI XML) | `GROBID_ENABLED`<br>`GROBID_BASE_URL`<br>`GROBID_TIMEOUT_MS` | 키 불필요 (로컬/내부망 컨테이너 `lfoppiano/grobid:0.8.1`), OA PDF 다운로드 시 공통 `User-Agent` 헤더 + 15 MB 상한 + XXE 방어 | 오픈소스 무료 (`--profile grobid`) | `CL-LNS-AOU-003` (`FR-402`) — **`User-Agent` 추가·연결 완료** (`API-05`) |
+
+### 1.3 키 불필요 — 무료 공개 로컬 권위 사전 CSV/JSON (3종)
+| # | 로컬 권위 사전 | 리소스 파일 | 갱신 출처 (키 불필요) | CiteLens 어댑터 (`@citelens-id`) |
 | --- | --- | --- | --- | --- |
-| `GEMINI_API_KEY` | **Google Gemini API** (Google AI Studio) | **필수** (`v1.0`~) | 무료 티어(Flash 계열) / **Google AI Pro 월 \$10 크레딧** 연동 가능 | `FR-201` 필터 프리셋 추천, `FR-401`/`FR-402` 5축 저자 관점 추출 |
-| `OPENALEX_API_KEY`<br>`OPENALEX_MAILTO` | **OpenAlex API** | **필수** (`v1.0`~) | 무료 키 **일 \$1.00 크레딧** 자동 리필 (키 미사용 시 IP 공유 \$0.10) | `FR-102` 논문 메타데이터·연도별 피인용·OA PDF URL |
-| `S2_API_KEY` | **Semantic Scholar Graph API** | **권장/필수급** (`v1.0`~) | 무료 키 신청 시 안정적 **1 RPS** (`/paper/batch` 최대 500건) | `FR-102`, `FR-301` `isInfluential`·인용 의도·참고문헌 배치 |
-| `ARXIV_USER_AGENT` | **arXiv API** | **키 불필요** (`v1.0`~) | 무료 (연락처 표기 + **3초당 1요청·단일 연결** 정책 준수) | `FR-102` 프리프린트 식별자·최신 버전 메타데이터 |
-| Google Cloud (`gcloud`) | **Cloud Run / Cloud SQL / Artifact Registry** | 선택 (`v2.0` 배포) | Google AI Pro 월 \$10 Google Cloud 크레딧 연계 가능 | `v2.0` 서버리스 배포·스파이크 확장성 검증 |
+| 8 | **Retraction Watch Database** | `backend/src/main/resources/data/retraction-watch-sample.csv` | Crossref GitLab 공개 CC0/무료 CSV (`retraction_watch.csv`) | `CL-ING-AOU-006` (`FR-102`, 철회 vs 우려 표명 구분) |
+| 9 | **DOAJ Public Journal List** | `backend/src/main/resources/data/doaj-journals-sample.csv` | [DOAJ Public Data Dump](https://doaj.org/docs/public-data-dump/) (CC0 CSV) | `CL-ING-AOU-007` (`FR-102`, OA 동료심사 저널 검증) |
+| 10 | **ICORE / Venue Dictionary** | `backend/src/main/resources/data/venue-dictionary.json` | [ICORE Conference Portal](https://portal.core.edu.au/conf-ranks/) | `CL-PPR-CFG-001` / `CL-PPR-DOM-005` (`FR-101`, `FR-102`) |
+
+### 1.4 배포 인프라 (`Stage D` 선택, 1종)
+| # | 서비스 | 인증 / 키 관리 | 용도 |
+| --- | --- | --- | --- |
+| 11 | **Google Cloud** (`gcloud` / Cloud Run / Artifact Registry / Secret Manager) | 로컬: `gcloud auth login` / Cloud Run: **Secret Manager `secretKeyRef`** (평문 env 금지) | `Stage D (v2.0)` 서버리스 배포 및 스파이크 확장성 검증 |
+
+> **참고 (미연동·대체 완료 소스):**
+> - **Crossref Polite Pool API:** 별도 키 불필요. 현재 OpenAlex `locations[]` + Retraction Watch CSV로 철회/출판본 검증을 대체 중이며, 추후 `PaperEnrichmentPort` 플러그인으로 추가 가능.
+> - **NCBI PubMed E-utilities:** 별도 API 키(`NCBI_API_KEY`)를 발급받지 않아도 **Europe PMC REST API**(#6)가 `PMID`/`PMCID`/`MeSH`/OA JATS XML을 무료 10 RPS로 제공하므로 대체 완료.
+> - **Unpaywall API:** 이메일 기반 공개 API. 현재 OpenAlex `open_access` 필드 + Semantic Scholar `openAccessPdf` 보강으로 대체 완료.
+
+### 1.5 `Stage D` Cloud Run 배포 시 환경변수 vs Secret Manager 분류
+| 구분 | 변수 목록 |
+| --- | --- |
+| **Secret Manager (`secretKeyRef` 필수)** | `GEMINI_API_KEY`, `OPENALEX_API_KEY`, `S2_API_KEY`, `SPRING_DATASOURCE_PASSWORD` |
+| **일반 환경변수 (비민감 설정)** | `OPENALEX_MAILTO`, `ARXIV_USER_AGENT`, `S2_ENABLED`, `S2_MIN_INTERVAL_MS`, `DBLP_ENRICHMENT_ENABLED`, `DBLP_MIN_INTERVAL_MS`, `EUROPE_PMC_ENABLED`, `EUROPE_PMC_MIN_INTERVAL_MS`, `GEMINI_FILTER_MODEL`, `GEMINI_LENS_MODEL`, `GEMINI_EMBEDDING_MODEL`, `GEMINI_EMBEDDING_DIMENSIONS`, `GROBID_ENABLED`, `GROBID_BASE_URL`, `ANALYSIS_JOB_*`, `OTEL_*` |
 
 ---
 
@@ -29,103 +61,123 @@
 ### 2.2 개발 단계별 2티어 운용 전략
 | 단계 | 권장 티어 | 장점 및 주의사항 |
 | --- | --- | --- |
-| **`v1.0` 기능 프로토타입** | **AI Studio 무료 티어** | 비용 \$0, Flash 계열 Structured Outputs 지원. 단, **프로젝트 단위** RPM(약 5~15)·RPD(약 100~1,500) 제한(키를 여러 개 만들어도 한도 합산 불가)과 **입력 데이터 학습 활용 가능 정책**이 있으므로 **공개 Open Access 논문 테스트에만 사용** |
-| **`v1.1`~`v2.0` 대량 추출·부하 검증** | **Paid Tier 1 + AI Pro 월 \$10 크레딧** | 높은 RPM/TPM으로 `429` 방지, **입력 데이터 미학습(프라이빗 보장)**, `.env` 월 예산 하드캡(`GEMINI_MONTHLY_BUDGET_HARD_CAP_USD=9.50`)으로 추가 과금 원천 차단 |
+| **`v1.0` 기능 프로토타입** | **AI Studio 무료 티어** | 비용 \$0, Flash 계열 Structured Outputs 지원. 단, **프로젝트 단위** RPM/RPD 제한 및 입력 데이터 학습 활용 가능 정책이 있으므로 **공개 Open Access 논문 테스트에만 사용** |
+| **`v1.1`~`v2.0` 대량 추출·임베딩·부하 검증** | **Paid Tier 1 + AI Pro 월 \$10 크레딧** | 높은 RPM/TPM으로 `429` 방지, **입력 데이터 미학습(프라이빗 보장)**, `.env` 월 예산 하드캡(`GEMINI_MONTHLY_BUDGET_HARD_CAP_USD=9.50`)으로 추가 과금 원천 차단 |
 
 ### 2.3 CiteLens 아키텍처 연계 4대 비용 절감 기법
-1. **역할별 모델 라우팅 & `thinking_level` 제어 (`.env` 외부화):**
-   - `FR-201` 실시간 필터 프리셋 추천(`2s` 타임아웃): **`GEMINI_FILTER_MODEL=gemini-3.5-flash-lite`** (`4K RPM / 4M TPM / 150K RPD`, `$0.30 / $2.50` per 1M) + **`GEMINI_FILTER_THINKING_LEVEL=minimal`**
-   - `FR-401`/`FR-402` 비동기 5축 본문 관점 추출: **`GEMINI_LENS_MODEL=gemini-helium`** (`1K RPM / 2M TPM / 10K RPD`, `$1.50 / $7.50`, Implicit Cache `$0.075`, Batch 50% `$0.75 / $3.75`) + **`GEMINI_LENS_THINKING_LEVEL=low`** (`gemini-helium` 기본값이 `high`이므로 `low`/`medium` 명시로 사고 토큰 과소비 방지)
-   - *포트폴리오 실험(`EXP-05`):* 골든 샘플 20편에서 `gemini-3.5-flash-lite` vs `gemini-helium`의 `EvidenceVerifier` 원문 검증 통과율과 토큰 단가를 A/B 실측해 라우팅 근거를 증명합니다.
-   - *참고:* 모델 세대 교체에 대비해 코드에 모델명을 하드코딩하지 않고 `.env`와 `paper_lenses.model_name`에 함께 기록합니다.
+1. **역할별 모델 라우팅 & `thinking_level` 제어 (`.env` 외부화, 단일 `GEMINI_API_KEY` 공용):**
+   - `FR-201` 실시간 필터 프리셋 추천(`2s` 타임아웃): `GEMINI_FILTER_MODEL=gemini-3.5-flash-lite` + `GEMINI_FILTER_THINKING_LEVEL=minimal`
+   - `FR-401`/`FR-402` 비동기 5축 본문 관점 추출: `GEMINI_LENS_MODEL=gemini-helium` + `GEMINI_LENS_THINKING_LEVEL=low`
+   - `Stage D (EXP-07)` 하이브리드 의미 검색 임베딩: `GEMINI_EMBEDDING_MODEL=gemini-embedding-2` + `GEMINI_EMBEDDING_DIMENSIONS=768` (`3K RPM / 1M TPM / 무제한 RPD`)
 2. **Gemini Structured Outputs 네이티브 강제 (`responseJsonSchema`):**
-   - `generationConfig.responseMimeType = "application/json"`과 `generationConfig.responseJsonSchema`에 [filter-assist-v1.0.json](../backend/src/main/resources/prompts/filter-assist-v1.0.json) · [lens-v1.0.json](../backend/src/main/resources/prompts/lens-v1.0.json)의 표준 JSON Schema(`$defs`/`$ref` 지원)를 그대로 전달해 파싱 실패율을 최소화합니다.
+   - [filter-assist-v1.0.json](../backend/src/main/resources/prompts/filter-assist-v1.0.json) · [lens-v1.0.json](../backend/src/main/resources/prompts/lens-v1.0.json)의 JSON Schema를 그대로 전달해 파싱 실패율 최소화.
 3. **Gemini Batch API (토큰 단가 50% 할인):**
-   - `v1.2` 시드 코퍼스 2,000편+ 사전 분석처럼 즉시 응답이 불필요한 비동기 작업(`EXP-05`)에는 Batch API(`GEMINI_USE_BATCH_API=true`)를 적용해 표준 입·출력 토큰 단가 대비 **50% 절감**합니다.
+   - 즉시 응답이 불필요한 대규모 사전 분석 시 `GEMINI_USE_BATCH_API=true` 적용.
 4. **Context Caching (반복 입력 비용 절감):**
-   - 반복 전송되는 시스템 프롬프트나, `EvidenceVerifier` 검증 실패 시 동일 논문 본문 문장 맵을 1회 재추출할 때 Context Caching을 적용해 캐시된 입력 토큰 비용을 대폭 낮춥니다.
-
-### 2.4 개발 생산성 병행 활용
-- 코딩·리팩토링·인덱싱·테스트 자동화는 **Antigravity**에서 진행합니다.
-- `FR-402` **골든 샘플 20편 수동 품질 검수** 및 `lens-v1.0` → `v1.1` 프롬프트 A/B 비교 실험은 **Google AI Studio Playground**와 **Gemini 앱**에서 병행하면 API 토큰을 아끼면서 빠르게 튜닝할 수 있습니다.
+   - 시스템 프롬프트 및 단일 축 재시도 시 동일 원문 컨텍스트 재사용.
 
 ---
 
-## 3. API별 발급 방법 및 동작 확인 명령어
+## 3. 서비스별 발급 방법 및 `curl` 동작 확인 명령어
 
-### 3.1 Google Gemini API (`GEMINI_API_KEY`)
+### 3.1 Google Gemini API (`GEMINI_API_KEY`) — 필터·관점·임베딩 단일 키 공용
 1. [Google AI Studio](https://aistudio.google.com/) 접속 및 로그인
-2. 좌측 메뉴 **`Get API key`** → **`Create API key`** 클릭 (신규 프로젝트 생성 또는 기존 프로젝트 선택)
+2. 좌측 메뉴 **`Get API key`** → **`Create API key`** 클릭
 3. 발급된 키를 `.env`의 `GEMINI_API_KEY=` 뒤에 복사
 4. *(Google AI Pro 크레딧 사용 시)* 좌측 **`Claim monthly credits`**로 월 \$10 크레딧 연결 완료
 5. **연결 테스트 (`x-goog-api-key` 헤더 사용 — URL 쿼리 노출 방지):**
    ```bash
-   # 사용 가능한 최신 모델 목록과 키 유효성 동시 확인
+   # 1) 사용 가능한 모델 목록 및 키 유효성 확인
    curl -sS -H "x-goog-api-key: <YOUR_GEMINI_API_KEY>" \
      "https://generativelanguage.googleapis.com/v1beta/models" | head -n 40
-   ```
-   - `.env`의 `GEMINI_FILTER_MODEL` / `GEMINI_LENS_MODEL`이 위 응답 목록에 존재하는지 확인하세요(구세대 모델 종료 시 최신 안정 별칭으로 즉시 교체).
 
----
+   # 2) Stage D 임베딩(gemini-embedding-2, 768차원) 테스트
+   curl -sS -X POST \
+     "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-2:embedContent" \
+     -H "x-goog-api-key: <YOUR_GEMINI_API_KEY>" \
+     -H "Content-Type: application/json" \
+     -d '{"content":{"parts":[{"text":"retrieval augmented generation"}]},"outputDimensionality":768}' | head -c 300
+   ```
 
 ### 3.2 OpenAlex API (`OPENALEX_API_KEY`, `OPENALEX_MAILTO`)
-1. [OpenAlex](https://openalex.org/) 접속 → 무료 계정 가입 (신용카드 불필요)
-2. 계정 설정(`Settings` → API Key)에서 무료 **`OPENALEX_API_KEY`** 발급
-   - 무료 키는 **매일 \$1.00 크레딧**이 24시간 주기로 리필됩니다.
-   - *주의:* 신규 계정의 첫 \$1.00은 스로틀 방지를 위해 5분당 \$0.10씩 점진 지급될 수 있습니다.
+1. [OpenAlex](https://openalex.org/) 무료 가입 (신용카드 불필요)
+2. `Settings` → API Key에서 무료 **`OPENALEX_API_KEY`** 발급 (일 **\$1.00 크레딧** 자동 리필; 신규 계정은 초기 5분당 \$0.10씩 점진 지급될 수 있음)
 3. `.env`에 `OPENALEX_API_KEY=`와 본인 이메일 `OPENALEX_MAILTO=` 입력
-4. **엔드포인트별 대략적 단가 (1,000 호출 기준):**
-   | 호출 유형 | 1,000건당 비용 | CiteLens 활용 지침 |
-   | --- | --- | --- |
-   | 단건 ID/DOI 조회 | **\$0.00 (무료)** | 개별 보정 시에만 사용 |
-   | List + Filter (`openalex_id:W1\|W2\|...`) | **\$0.10** | **기본 채택 (50건 Batch Coalescing)** |
-   | Full-text Search / Semantic Search | **\$1.00** | 꼭 필요할 때만 제한 사용 |
-   | Content PDF 다운로드 | **\$10.00** | 미사용 (arXiv/OA 원문 직접 링크 우선) |
-   - CiteLens Redis 예산 가드는 일 누적 **\$0.80 경고(`WARN`)**, **\$0.95 하드캡 즉시 차단**으로 안전 마진을 둡니다([ADR-004](adr/004-short-lock-lease-and-budget-guard.md)).
+   - *참고:* CiteLens(`CL-ING-AOU-002`)는 값이 비어 있으면 `api_key`/`mailto` 파라미터를 자동 생략하고 `User-Agent` 헤더를 항상 포함합니다.
+4. **엔드포인트별 대략적 단가 (1,000 호출 기준):** 단건 조회 **\$0.00**, List+Filter **\$0.10** (CiteLens 기본 50건 배치), 키워드/의미 검색 **\$1.00**, PDF 다운로드 **\$10.00**(미사용).
 5. **연결 테스트:**
    ```bash
-   curl -sS "https://api.openalex.org/works?filter=publication_year:2024&per-page=1&api_key=<YOUR_OPENALEX_API_KEY>&mailto=<YOUR_EMAIL>" | head -c 400
+   curl -sS -A "CiteLens/0.1 (mailto:<YOUR_EMAIL>)" \
+     "https://api.openalex.org/works?filter=publication_year:2024&per-page=1&api_key=<YOUR_OPENALEX_API_KEY>&mailto=<YOUR_EMAIL>" | head -c 400
    ```
-
----
 
 ### 3.3 Semantic Scholar Graph API (`S2_API_KEY`)
 1. [Semantic Scholar API 신청 페이지](https://www.semanticscholar.org/product/api#api-key-form) 접속
 2. 프로젝트 용도(`Academic research / personal portfolio project - CiteLens citation dependency analysis`)를 간략히 작성해 제출
-3. 승인 이메일로 받은 키를 `.env`의 `S2_API_KEY=`에 입력
-   - *발급 전 임시:* 승인 대기 중에는 `S2_API_KEY=`를 비워 두고 **`OpenAlex` + `arXiv`만으로 `v1.0` 전체 구현·적재를 진행**합니다(`ADR-002` ACL 덕분에 추후 키를 `.env`에 추가하기만 하면 `is_influential`/`intent_type` 보강 어댑터가 활성화되며, `429`/장애 검증은 `WireMock`으로 수행).
-4. **Batch 엔드포인트 연결 테스트 (최대 500편 일괄 조회 → 1 RPS 효율 극대화):**
+3. 승인 이메일로 받은 키를 `.env`의 `S2_API_KEY=`에 입력 (`S2_ENABLED=true`, `S2_MIN_INTERVAL_MS=1100`)
+   - *미발급 시:* `S2_API_KEY=`를 비워 두면 `CL-ING-AOU-011`이 자동으로 요청 `0회`로 스킵합니다.
+4. **Batch 엔드포인트 연결 테스트 (`x-api-key` 헤더, 최대 500건 / 응답 10 MB 상한):**
    ```bash
-   curl -sS -X POST "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,year,citationCount,influentialCitationCount" \
+   curl -sS -X POST \
+     "https://api.semanticscholar.org/graph/v1/paper/batch?fields=paperId,citationCount,influentialCitationCount,openAccessPdf" \
      -H "x-api-key: <YOUR_S2_API_KEY>" \
+     -H "User-Agent: CiteLens/0.1 (mailto:<YOUR_EMAIL>)" \
      -H "Content-Type: application/json" \
      -d '{"ids": ["ARXIV:1706.03762", "ARXIV:2005.11401"]}'
    ```
 
----
-
-### 3.4 arXiv API (`ARXIV_USER_AGENT` — 키 발급 불필요)
-- 별도 API 키가 필요 없습니다.
-- `.env`의 `ARXIV_USER_AGENT=CiteLens/0.1 (mailto:your-email@example.com)`에 본인 연락처 이메일만 기입합니다.
-- **정책 준수:** 최소 **3초당 1요청 + 동시 연결 1개**(`Redis Lua 3,100ms` + Resilience4j `Bulkhead(1)`).
+### 3.4 arXiv API (`ARXIV_USER_AGENT` — 키 불필요)
+- `.env`의 `ARXIV_USER_AGENT=CiteLens/0.1 (mailto:your-email@example.com)`에 본인 연락처만 입력합니다.
+- 이 값은 `Academic.resolvePoliteUserAgent()`를 통해 arXiv뿐 아니라 **OpenAlex · DBLP · Europe PMC · GROBID OA PDF 요청의 공통 식별 `User-Agent`**로 재사용됩니다.
 - **연결 테스트:**
   ```bash
   curl -sS -A "CiteLens/0.1 (mailto:<YOUR_EMAIL>)" \
     "https://export.arxiv.org/api/query?id_list=1706.03762" | head -n 25
   ```
 
+### 3.5 DBLP API (키 불필요, `CS_AI` Spoke)
+- 별도 키 발급 없이 기본 활성화(`DBLP_ENRICHMENT_ENABLED=true`, `DBLP_MIN_INTERVAL_MS=1500`).
+- `429` 수신 시 `Retry-After` 존중 및 1~2초 이상 간격 권장(대규모 일괄 처리 시 `dblp.xml.gz` 덤프 사용).
+- **연결 테스트:**
+  ```bash
+  curl -sS -A "CiteLens/0.1 (mailto:<YOUR_EMAIL>)" \
+    "https://dblp.org/search/publ/api?q=10.1145/3292500.3330701&format=json&h=3" | head -c 400
+  ```
+
+### 3.6 Europe PMC REST & OA JATS Full-Text API (키 불필요, `BIOMED_HEALTH` Spoke + 본문 XML)
+- 별도 키 발급 없이 IP당 **10 RPS** 무료 사용 가능(`EUROPE_PMC_ENABLED=true`, `EUROPE_PMC_MIN_INTERVAL_MS=200`).
+- **연결 테스트:**
+  ```bash
+  # 1) DOI 기반 PMID/PMCID/MeSH 검색
+  curl -sS -A "CiteLens/0.1 (mailto:<YOUR_EMAIL>)" \
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1371/journal.pone.0000308%22&format=json&resultType=core" | head -c 400
+
+  # 2) OA 논문 JATS Full-Text XML 조회 (예: PMC3257301)
+  curl -sS -A "CiteLens/0.1 (mailto:<YOUR_EMAIL>)" \
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3257301/fullTextXML" | head -n 20
+  ```
+
+### 3.7 GROBID Sidecar (키 불필요, 자체 컨테이너)
+- `--profile grobid`로 컨테이너 구동 시 `GROBID_BASE_URL=http://localhost:8070`에 연결됩니다(`GROBID_ENABLED=true`).
+- **헬스 확인:**
+  ```bash
+  curl -sS "http://localhost:8070/api/isalive"
+  ```
+
 ---
 
-### 3.5 Google Cloud (`v2.0` 배포 단계 — 선택)
-- `Phase 0`~`v1.2` 로컬 개발 및 벤치마크 단계에서는 불필요합니다.
-- `v2.0` Cloud Run + Cloud SQL 배포 시점에 [Google Cloud Console](https://console.cloud.google.com/)에서 프로젝트를 준비하고, Google AI Pro 월 \$10 크레딧 및 예산 알림(Budget Alert)을 설정합니다.
+## 4. 로컬 `.env` 동기화 · 보안 점검 체크리스트
 
----
+[`.env.example`](../.env.example)이 `application.yml` 및 `docker-compose.yml`과 **1:1로 동기화**되었습니다. 기존 로컬 `.env` 파일에 아래 항목이 있는지 직접 확인·추가해 주세요.
 
-## 4. `.env` 보안 자가 점검 체크리스트
-
-- [ ] `cp .env.example .env`로 로컬 파일 생성 후 키 입력 완료
-- [ ] `git status`에 `.env`가 절대 표시되지 않음(`.gitignore` 등록 확인)
-- [ ] Gemini 호출 시 URL 쿼리(`?key=...`) 대신 **`x-goog-api-key` 헤더** 사용
-- [ ] 코드·`docs/devlog/`·`docs/benchmarks/`·스크린샷에 키 원문 미포함
-- [ ] 키 유출 의심 시 각 콘솔(AI Studio / OpenAlex / S2)에서 **즉시 폐기(Revoke) 후 재발급**
+- [ ] **필수/권장 키:** `GEMINI_API_KEY`, `OPENALEX_API_KEY`, `OPENALEX_MAILTO`, `ARXIV_USER_AGENT`, *(승인 시)* `S2_API_KEY`
+- [ ] **이번 전수 조사로 `.env.example`에 추가된 항목:**
+  - `S2_ENABLED=true`, `S2_MIN_INTERVAL_MS=1100`
+  - `DBLP_ENRICHMENT_ENABLED=true`, `DBLP_BASE_URL=https://dblp.org`, `DBLP_MIN_INTERVAL_MS=1500`
+  - `EUROPE_PMC_ENABLED=true`, `EUROPE_PMC_BASE_URL=https://www.ebi.ac.uk/europepmc/webservices/rest`, `EUROPE_PMC_MIN_INTERVAL_MS=200`
+  - `GEMINI_EMBEDDING_MODEL=gemini-embedding-2`, `GEMINI_EMBEDDING_DIMENSIONS=768`
+  - `GROBID_ENABLED=true`
+  - `ANALYSIS_JOB_POLLER_ENABLED=true`, `ANALYSIS_JOB_POLL_INTERVAL_MS=2000`, `ANALYSIS_JOB_LEASE_SECONDS=90`, `ANALYSIS_JOB_MAX_RETRIES=3`
+  - `OTEL_TRACING_SAMPLING_PROBABILITY=1.0`, `OTEL_EXPORT_ENABLED=false`
+- [ ] **포트 불일치 수정:** `OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318/v1/traces` (기존 `4317` gRPC 포트 → `4318` HTTP OTLP 포트로 통일)
+- [ ] **보안 점검:** `git status`에 `.env` 미노출, 키 원문 코드/문서/로그 미포함, 유출 의심 시 즉시 Revoke 후 재발급

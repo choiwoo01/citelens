@@ -89,7 +89,11 @@ public class GrobidFullTextAdapter implements FullTextSourcePort {
     }
 
     private Optional<IndexedDocument> parseSafely(FullTextCandidate candidate) {
-        byte[] pdfBytes = restClient.get().uri(candidate.oaPdfUrl()).retrieve().body(byte[].class);
+        byte[] pdfBytes = restClient.get()
+                .uri(candidate.oaPdfUrl())
+                .header("User-Agent", properties.academic().resolvePoliteUserAgent())
+                .retrieve()
+                .body(byte[].class);
         if (pdfBytes == null || pdfBytes.length == 0 || pdfBytes.length > MAX_PDF_BYTES) {
             return Optional.empty();
         }

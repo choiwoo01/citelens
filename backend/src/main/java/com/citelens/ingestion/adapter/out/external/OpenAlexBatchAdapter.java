@@ -18,6 +18,7 @@ import com.citelens.shared.config.CiteLensRuntimeProperties;
 import com.citelens.shared.domain.DomainException;
 import com.citelens.shared.domain.ErrorCode;
 import com.fasterxml.jackson.databind.JsonNode;
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 import org.slf4j.Logger;
@@ -25,6 +26,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
+import org.springframework.web.util.UriComponentsBuilder;
 
 @Component
 public class OpenAlexBatchAdapter implements AcademicBatchSourcePort {
@@ -74,10 +76,20 @@ public class OpenAlexBatchAdapter implements AcademicBatchSourcePort {
             log.warn("OpenAlex daily budget crossed WARN threshold ({} micro-USD)", budgetTracker.currentSpentMicroUsd());
         }
         var cfg = properties.academic().openalex();
+        UriComponentsBuilder uriBuilder = UriComponentsBuilder.fromUriString(cfg.baseUrl() + "/works")
+                .queryParam("filter", filterExpr)
+                .queryParam("per-page", 50);
+        if (cfg.mailto() != null && !cfg.mailto().isBlank()) {
+            uriBuilder.queryParam("mailto", cfg.mailto().trim());
+        }
+        if (cfg.apiKey() != null && !cfg.apiKey().isBlank()) {
+            uriBuilder.queryParam("api_key", cfg.apiKey().trim());
+        }
+        URI uri = uriBuilder.encode().build().toUri();
         try {
             JsonNode root = restClient.get()
-                    .uri(cfg.baseUrl() + "/works?filter={filter}&per-page=50&mailto={mailto}&api_key={key}",
-                            filterExpr, cfg.mailto(), cfg.apiKey())
+                    .uri(uri)
+                    .header("User-Agent", properties.academic().resolvePoliteUserAgent())
                     .retrieve()
                     .body(JsonNode.class);
             if (root == null || !root.path("results").isArray()) {

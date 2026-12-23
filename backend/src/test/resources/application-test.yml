@@ -10,6 +10,8 @@ spring:
 
 citelens:
   academic:
+    s2:
+      enabled: false
     dblp:
       enabled: false
     europe-pmc:

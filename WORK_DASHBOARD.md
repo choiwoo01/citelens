@@ -7,7 +7,7 @@
 ## 1. 프로젝트 스냅샷
 
 - **프로젝트:** CiteLens — 논문 의존성 트리 및 저자 관점 분석 플랫폼
-- **현재 마일스톤:** **`Stage C` (`v1.2`) 완료 — 7/7 Bounded Context 가동 · `FR-402` GROBID/JATS 근거 검증 · `FR-502` Outbox/Lease/DLQ · `BIOMED_HEALTH` Europe PMC Spoke · `v1.2` UI · `EXP-05` 실측 · Zero-Trust 감사 통과** (`156개` 컴포넌트, Backend **65/65** + `Vitest` **6 files / 11 tests**)
+- **현재 마일스톤:** **`Stage C` (`v1.2`) 완료 + 클라우드 패키징 전 외부 API 11종 전수 조사·`S2_API_KEY` 연동·`User-Agent` 표준화 완료** (`157개` 컴포넌트, Backend **70/70** + `Vitest` **6 files / 11 tests**, `.env.example` 누락 `0건`)
 - **포트폴리오 포지셔닝:** 기존 졸업작품(`Capstone_AI_MoodSnapper` — WebSocket·파일 전송·Signed URL·스트리밍 ZIP)과 대비해 **대규모 복합 검색 · 인용 그래프 탐색 최적화 · LLM 비용/장애 제어 · 재현 가능한 쿼리/적재 튜닝**을 정량 증명
 - **목표 기술 스택:** `Java 21 + Spring Boot 3.3+`, `PostgreSQL 16` (`pg_trgm`/`tsvector`/`CYCLE`), `Redis 7`, `React 18 + TypeScript + React Flow`, `GROBID`, `Resilience4j`, `OpenTelemetry`, `Testcontainers`, `k6 + WireMock`
 - **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`)
@@ -21,10 +21,10 @@
 
 | 지표 | 현재 값 | 비고 |
 | --- | --- | --- |
-| 아키텍처 상태 | `활성 컴포넌트 156개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
-| 등록 컴포넌트 / Feature | `156` / `7` | 목표 Bounded Context 7개 |
-| 정방향·크로스스택 엣지 | `487` | DB 테이블 `6` · 엔드포인트 `7` |
-| 자동 매칭 테스트 파일 | `26` | `backend/src/test`, `frontend/src/**/*.test.*` |
+| 아키텍처 상태 | `활성 컴포넌트 157개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
+| 등록 컴포넌트 / Feature | `157` / `7` | 목표 Bounded Context 7개 |
+| 정방향·크로스스택 엣지 | `493` | DB 테이블 `6` · 엔드포인트 `7` |
+| 자동 매칭 테스트 파일 | `27` | `backend/src/test`, `frontend/src/**/*.test.*` |
 <!-- AUTO-DASHBOARD-METRICS:END -->
 
 ---
@@ -87,6 +87,13 @@
 ---
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
+
+### [2026-12-24 (13차)] 클라우드 패키징 전 외부 API 11종 전수 조사 · `S2_API_KEY` 신규 연동 · `User-Agent` 표준화 · 가이드 갱신
+- **무엇을 왜 했는가:** `Stage D (v2.0)` Cloud Run 패키징 전에 늘어난 모든 외부 학술/LLM/파싱 소스 11종의 키 연결 상태를 전수 조사해 7건의 결함(`API-01`~`API-07`)을 수정함: 미연동이던 `S2_API_KEY`를 `SemanticScholarEnrichmentAdapter`(`CL-ING-AOU-011`)로 실제 연결하고, OpenAlex 빈 쿼리 파라미터 생략, 전 어댑터 공통 `User-Agent` 폴백 통일, `.env.example` 1:1 동기화(`OTEL` 포트 `4318/v1/traces` 수정 포함), `Gemini` 임베딩 설정 선제 반영을 완료함.
+- **적용한 OOP 패턴·설계 선택:** `PaperEnrichmentPort` 전략 구현체(`CL-ING-AOU-011`)로 `IngestSeedCorpusHandler` 코어 수정 없이(OCP) Semantic Scholar `/graph/v1/paper/batch`를 연결하고, `x-api-key` 헤더 전송·미설정 시 HTTP `0회` 스킵·Lua `1100ms`·`Bulkhead(1)`·`CircuitBreaker`로 장애를 격리함.
+- **변경 파일 및 문서:** `CL-SHR-CFG-003`, `CL-ING-AOU-002/003/009/010/011`, `CL-LNS-AOU-003/004`, `application.yml`, `application-test.yml`, `.env.example`, [API_KEYS_GUIDE.md](docs/API_KEYS_GUIDE.md), [개발 일지 01](docs/devlog/2026-12-24-01-api-keys-audit-and-s2-wiring.md)
+- **검증 결과:** 환경변수 1:1 누락 **`0건`**, `validate_code_rules.py --strict` · `--check` (**`157/157`**, 드리프트 `0건`), Backend 클린 빌드 **`70/70` 통과** (`31s`, `ArchUnit` `10/10`, 경고 `0건`, 단일 `app.jar` `68,254,793 B`).
+- **다음 작업:** 로컬 `.env` 동기화 확인 후 `Stage D` (`v2.0`: `pgvector` RRF `EXP-07`, `k6` 동시성/콜드스타트 `EXP-04`, Docker Compose `api`·Cloud Run 패키징) 진행
 
 ### [2026-12-23 (12차)] `Stage C` (`v1.2`) 완료 — 7/7 Bounded Context 가동 · `FR-402` GROBID/JATS · `FR-502` Outbox/Lease/DLQ · `EXP-05` 실측
 - **무엇을 왜 했는가:** 추가 DDL 없이 `V3`/`V4` 스키마 위에 **7번째 Bounded Context(`analysisjob`)**를 개설하고, `FR-402`(OA 라이선스 화이트리스트, `EvidenceVerifier`, GROBID TEI + Europe PMC JATS, XXE 방어, 1회 축 재시도, `OMITTED_UNVERIFIED`), `FR-502`(Short-Lock, DB Unique, `SKIP LOCKED`, Lease 90s, Fencing, `10s→30s→90s` 백오프, DLQ), `BIOMED_HEALTH` Europe PMC Spoke(코어 수정 0줄 OCP 증명), `v1.2` 비동기 폴링 UI를 완성함.

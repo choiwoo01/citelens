@@ -80,6 +80,7 @@ public class EuropePmcFullTextAdapter implements FullTextSourcePort {
     private Optional<IndexedDocument> fetchAndParse(FullTextCandidate candidate) {
         String xml = restClient.get()
                 .uri(properties.academic().europePmc().baseUrl() + "/{pmcid}/fullTextXML", candidate.pmcid().trim())
+                .header("User-Agent", properties.academic().resolvePoliteUserAgent())
                 .retrieve()
                 .body(String.class);
         if (xml == null || xml.isBlank()) {

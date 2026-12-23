@@ -1,7 +1,9 @@
 package com.citelens.ingestion;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
+import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
+import static com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -133,6 +135,8 @@ class RateLimiterAndDblpIntegrationTest extends AbstractIntegrationTest {
         assertThat(enriched.get(0).integrity().reviewStatus()).isEqualTo(ReviewStatus.VERIFIED_HIGH);
         assertThat(enriched.get(1).externalIds()).containsEntry(ExternalIdType.DBLP, "conf/neurips/ws/Tiny02");
         assertThat(enriched.get(1).integrity().documentType()).isEqualTo(DocumentType.WORKSHOP);
+        WIREMOCK.verify(2, getRequestedFor(urlPathEqualTo("/search/publ/api"))
+                .withHeader("User-Agent", equalTo("CiteLens/0.1")));
 
         WIREMOCK.stubFor(get(urlPathEqualTo("/search/publ/api")).willReturn(aResponse().withStatus(429)));
         NormalizedPaperDraft fallbackTarget = draft("Rate Limited", "10.1145/rl.003", VenueTier.OTHER_VENUE);

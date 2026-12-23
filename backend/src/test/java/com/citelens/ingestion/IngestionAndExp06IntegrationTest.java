@@ -1,16 +1,23 @@
 package com.citelens.ingestion;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
+import static com.github.tomakehurst.wiremock.client.WireMock.absent;
+import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
+import static com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.citelens.ingestion.adapter.out.external.DoajCatalogAdapter;
 import com.citelens.ingestion.adapter.out.external.OpenAlexBatchAdapter;
+import com.citelens.ingestion.adapter.out.external.OpenAlexWorkMapper;
 import com.citelens.ingestion.adapter.out.external.RetractionWatchCatalogAdapter;
 import com.citelens.ingestion.application.port.out.BulkPaperUpsertPort;
+import com.citelens.ingestion.application.port.out.ExternalRateLimiterPort;
+import com.citelens.ingestion.domain.DailyBudgetTracker;
 import com.citelens.paper.domain.*;
+import com.citelens.shared.config.CiteLensRuntimeProperties;
 import com.citelens.shared.domain.DomainException;
 import com.citelens.shared.domain.ErrorCode;
 import com.citelens.support.AbstractIntegrationTest;
@@ -18,6 +25,7 @@ import com.github.tomakehurst.wiremock.WireMockServer;
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration;
 import java.math.BigDecimal;
 import java.sql.Date;
+import java.time.Clock;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,6 +37,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.web.client.RestClient;
 
 class IngestionAndExp06IntegrationTest extends AbstractIntegrationTest {
 
@@ -52,6 +61,8 @@ class IngestionAndExp06IntegrationTest extends AbstractIntegrationTest {
 
     private final BulkPaperUpsertPort upsertPort;
     private final OpenAlexBatchAdapter openAlexAdapter;
+    private final OpenAlexWorkMapper openAlexWorkMapper;
+    private final ExternalRateLimiterPort rateLimiter;
     private final RetractionWatchCatalogAdapter retractionWatchAdapter;
     private final DoajCatalogAdapter doajCatalogAdapter;
     private final JdbcTemplate jdbcTemplate;
@@ -60,12 +71,16 @@ class IngestionAndExp06IntegrationTest extends AbstractIntegrationTest {
     IngestionAndExp06IntegrationTest(
             BulkPaperUpsertPort upsertPort,
             OpenAlexBatchAdapter openAlexAdapter,
+            OpenAlexWorkMapper openAlexWorkMapper,
+            ExternalRateLimiterPort rateLimiter,
             RetractionWatchCatalogAdapter retractionWatchAdapter,
             DoajCatalogAdapter doajCatalogAdapter,
             JdbcTemplate jdbcTemplate
     ) {
         this.upsertPort = upsertPort;
         this.openAlexAdapter = openAlexAdapter;
+        this.openAlexWorkMapper = openAlexWorkMapper;
+        this.rateLimiter = rateLimiter;
         this.retractionWatchAdapter = retractionWatchAdapter;
         this.doajCatalogAdapter = doajCatalogAdapter;
         this.jdbcTemplate = jdbcTemplate;
@@ -213,6 +228,10 @@ class IngestionAndExp06IntegrationTest extends AbstractIntegrationTest {
 
         List<NormalizedPaperDraft> drafts = openAlexAdapter.fetchByArxivIds(List.of("1706.03762"));
         assertThat(drafts).hasSize(1);
+        WIREMOCK.verify(1, getRequestedFor(urlPathEqualTo("/works"))
+                .withQueryParam("api_key", equalTo("dummy-key"))
+                .withQueryParam("mailto", equalTo("test@example.com"))
+                .withHeader("User-Agent", equalTo("CiteLens/0.1")));
         NormalizedPaperDraft d = drafts.get(0);
         assertThat(d.venueTier()).isEqualTo(VenueTier.TOP_CONF);
         assertThat(d.integrity().reviewStatus()).isEqualTo(ReviewStatus.VERIFIED_HIGH);
@@ -238,5 +257,39 @@ class IngestionAndExp06IntegrationTest extends AbstractIntegrationTest {
                 .isInstanceOf(DomainException.class)
                 .extracting(e -> ((DomainException) e).errorCode())
                 .isEqualTo(ErrorCode.EXTERNAL_SOURCE_ERROR);
+    }
+
+    @Test
+    void openAlexOmitsBlankApiKeyAndMailtoQueryParams() {
+        WIREMOCK.stubFor(get(urlPathEqualTo("/works"))
+                .willReturn(aResponse().withStatus(200)
+                        .withHeader("Content-Type", "application/json")
+                        .withBody("{\"results\":[]}")));
+
+        CiteLensRuntimeProperties blankProps = new CiteLensRuntimeProperties(
+                null, null, null,
+                new CiteLensRuntimeProperties.Academic(
+                        new CiteLensRuntimeProperties.OpenAlex(WIREMOCK.baseUrl(), "  ", "", new BigDecimal("0.80"), new BigDecimal("0.95")),
+                        new CiteLensRuntimeProperties.SemanticScholar(false, "https://api.semanticscholar.org", "", 1100L),
+                        new CiteLensRuntimeProperties.Arxiv("https://export.arxiv.org", "CiteLens/0.1 (mailto:pol@example.com)"),
+                        new CiteLensRuntimeProperties.Dblp(false, "https://dblp.org", 1500L),
+                        new CiteLensRuntimeProperties.EuropePmc(false, "https://www.ebi.ac.uk/europepmc/webservices/rest", 200L)
+                ),
+                null, null
+        );
+        OpenAlexBatchAdapter anonymousAdapter = new OpenAlexBatchAdapter(
+                RestClient.create(),
+                blankProps,
+                new DailyBudgetTracker(Clock.systemUTC(), new BigDecimal("0.80"), new BigDecimal("0.95")),
+                rateLimiter,
+                openAlexWorkMapper
+        );
+
+        anonymousAdapter.fetchByOpenAlexIds(List.of("W1", "W2"));
+
+        WIREMOCK.verify(1, getRequestedFor(urlPathEqualTo("/works"))
+                .withQueryParam("api_key", absent())
+                .withQueryParam("mailto", absent())
+                .withHeader("User-Agent", equalTo("CiteLens/0.1 (mailto:pol@example.com)")));
     }
 }

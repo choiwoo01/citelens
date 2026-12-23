@@ -79,6 +79,7 @@ flowchart LR
     CL_ING_AOU_008["CL-ING-AOU-008 (ingestion/adapter-out)"]
     CL_ING_AOU_009["CL-ING-AOU-009 (ingestion/adapter-out)"]
     CL_ING_AOU_010["CL-ING-AOU-010 (ingestion/adapter-out)"]
+    CL_ING_AOU_011["CL-ING-AOU-011 (ingestion/adapter-out)"]
     CL_ING_APP_001["CL-ING-APP-001 (ingestion/application)"]
     CL_ING_CFG_001["CL-ING-CFG-001 (ingestion/config)"]
     CL_ING_DOM_001["CL-ING-DOM-001 (ingestion/domain)"]
@@ -362,6 +363,12 @@ flowchart LR
     CL_ING_AOU_010 --> CL_PPR_DOM_016
     CL_ING_AOU_010 --> CL_PPR_DOM_017
     CL_ING_AOU_010 --> CL_SHR_CFG_003
+    CL_ING_AOU_011 --> CL_ING_POU_003
+    CL_ING_AOU_011 --> CL_ING_POU_004
+    CL_ING_AOU_011 --> CL_PPR_DOM_003
+    CL_ING_AOU_011 --> CL_PPR_DOM_011
+    CL_ING_AOU_011 --> CL_PPR_DOM_012
+    CL_ING_AOU_011 --> CL_SHR_CFG_003
     CL_ING_APP_001 --> CL_ING_DOM_001
     CL_ING_APP_001 --> CL_ING_PIN_001
     CL_ING_APP_001 --> CL_ING_POU_001
@@ -696,16 +703,16 @@ flowchart LR
 | Component ID | Feature / Layer | 직속 역참조 (`used_by`) | 크로스스택 링크 | 연관 테스트 |
 | --- | --- | --- | --- | --- |
 | `CL-SHR-DOM-001` | `shared/domain` | `25` | `0` | `4` |
-| `CL-PPR-DOM-012` | `paper/domain` | `21` | `0` | `6` |
-| `CL-PPR-DOM-004` | `paper/domain` | `17` | `0` | `7` |
-| `CL-PPR-DOM-014` | `paper/domain` | `16` | `0` | `6` |
-| `CL-SHR-CFG-003` | `shared/config` | `15` | `0` | `1` |
+| `CL-PPR-DOM-012` | `paper/domain` | `22` | `0` | `7` |
+| `CL-PPR-DOM-004` | `paper/domain` | `17` | `0` | `8` |
+| `CL-PPR-DOM-014` | `paper/domain` | `16` | `0` | `7` |
+| `CL-SHR-CFG-003` | `shared/config` | `16` | `0` | `3` |
 | `CL-SHR-DOM-002` | `shared/domain` | `14` | `0` | `4` |
 | `CL-SHR-DOM-003` | `shared/domain` | `14` | `0` | `4` |
+| `CL-PPR-DOM-011` | `paper/domain` | `13` | `0` | `4` |
 | `CL-FLT-DOM-003` | `filterassist/domain` | `12` | `0` | `2` |
 | `CL-LNS-DOM-004` | `lens/domain` | `12` | `0` | `2` |
-| `CL-PPR-DOM-011` | `paper/domain` | `12` | `0` | `3` |
-| `CL-PPR-DOM-013` | `paper/domain` | `10` | `0` | `5` |
+| `CL-PPR-DOM-013` | `paper/domain` | `10` | `0` | `6` |
 | `CL-JOB-DOM-003` | `analysisjob/domain` | `9` | `0` | `1` |
 | `CL-PPR-MDL-001` | `paper/model` | `9` | `0` | `0` |
 | `CL-FLT-DOM-005` | `filterassist/domain` | `8` | `0` | `2` |

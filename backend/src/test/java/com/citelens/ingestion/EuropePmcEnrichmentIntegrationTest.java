@@ -1,6 +1,7 @@
 package com.citelens.ingestion;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
+import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
 import static com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
@@ -102,6 +103,7 @@ class EuropePmcEnrichmentIntegrationTest extends AbstractIntegrationTest {
         assertThat(out.integrity().reviewStatus()).isEqualTo(ReviewStatus.RETRACTED);
         assertThat(out.isOpenAccess()).isTrue();
         assertThat(out.oaLicense()).isEqualTo("pmc-open");
-        WIREMOCK.verify(1, getRequestedFor(urlPathEqualTo("/search")));
+        WIREMOCK.verify(1, getRequestedFor(urlPathEqualTo("/search"))
+                .withHeader("User-Agent", equalTo("CiteLens/0.1")));
     }
 }

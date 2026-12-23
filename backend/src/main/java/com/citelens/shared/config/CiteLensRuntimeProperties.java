@@ -33,7 +33,9 @@ public record CiteLensRuntimeProperties(
             String lensThinkingLevel,
             boolean useBatchApi,
             BigDecimal monthlyBudgetSoftCapUsd,
-            BigDecimal monthlyBudgetHardCapUsd
+            BigDecimal monthlyBudgetHardCapUsd,
+            String embeddingModel,
+            int embeddingDimensions
     ) {}
 
     public record Prompt(
@@ -50,7 +52,17 @@ public record CiteLensRuntimeProperties(
             Arxiv arxiv,
             Dblp dblp,
             EuropePmc europePmc
-    ) {}
+    ) {
+        public String resolvePoliteUserAgent() {
+            if (arxiv != null && arxiv.userAgent() != null && !arxiv.userAgent().isBlank()) {
+                return arxiv.userAgent().trim();
+            }
+            if (openalex != null && openalex.mailto() != null && !openalex.mailto().isBlank()) {
+                return "CiteLens/0.1 (mailto:" + openalex.mailto().trim() + ")";
+            }
+            return "CiteLens/0.1";
+        }
+    }
 
     public record OpenAlex(
             String baseUrl,
@@ -60,7 +72,7 @@ public record CiteLensRuntimeProperties(
             BigDecimal dailyBudgetHardCapUsd
     ) {}
 
-    public record SemanticScholar(String baseUrl, String apiKey) {}
+    public record SemanticScholar(boolean enabled, String baseUrl, String apiKey, long minIntervalMs) {}
 
     public record Arxiv(String baseUrl, String userAgent) {}
 

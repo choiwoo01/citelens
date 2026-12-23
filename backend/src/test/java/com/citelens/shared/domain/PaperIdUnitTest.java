@@ -50,7 +50,9 @@ class PaperIdUnitTest {
                                 "low",
                                 false,
                                 new BigDecimal("8.00"),
-                                new BigDecimal("9.50")
+                                new BigDecimal("9.50"),
+                                "gemini-embedding-2",
+                                768
                         )
                 ),
                 new CiteLensRuntimeProperties.Prompt(1, "lens-v1.0", "filter-assist-v1.0"),
@@ -58,7 +60,7 @@ class PaperIdUnitTest {
                 new CiteLensRuntimeProperties.Academic(
                         new CiteLensRuntimeProperties.OpenAlex(
                                 "https://api.openalex.org", "test@example.com", "", new BigDecimal("0.80"), new BigDecimal("0.95")),
-                        new CiteLensRuntimeProperties.SemanticScholar("https://api.semanticscholar.org", ""),
+                        new CiteLensRuntimeProperties.SemanticScholar(false, "https://api.semanticscholar.org", "", 1100L),
                         new CiteLensRuntimeProperties.Arxiv("https://export.arxiv.org", "CiteLens/0.1"),
                         new CiteLensRuntimeProperties.Dblp(false, "https://dblp.org", 1500L),
                         new CiteLensRuntimeProperties.EuropePmc(false, "https://www.ebi.ac.uk/europepmc/webservices/rest", 200L)
@@ -72,5 +74,35 @@ class PaperIdUnitTest {
         assertThat(response.filterModel()).isEqualTo("gemini-3.5-flash-lite");
         assertThat(response.lensModel()).isEqualTo("gemini-helium");
         assertThat(response.timestamp()).isEqualTo("2026-12-23T09:00:00Z");
+    }
+
+    @Test
+    void resolvePoliteUserAgentFollowsFallbackOrder() {
+        var customUa = new CiteLensRuntimeProperties.Academic(
+                new CiteLensRuntimeProperties.OpenAlex("https://api.openalex.org", "mail@example.com", "", BigDecimal.ONE, BigDecimal.ONE),
+                new CiteLensRuntimeProperties.SemanticScholar(false, "https://api.semanticscholar.org", "", 1100L),
+                new CiteLensRuntimeProperties.Arxiv("https://export.arxiv.org", "  CiteLens-Custom/1.0  "),
+                new CiteLensRuntimeProperties.Dblp(false, "https://dblp.org", 1500L),
+                new CiteLensRuntimeProperties.EuropePmc(false, "https://www.ebi.ac.uk/europepmc/webservices/rest", 200L)
+        );
+        assertThat(customUa.resolvePoliteUserAgent()).isEqualTo("CiteLens-Custom/1.0");
+
+        var mailtoFallback = new CiteLensRuntimeProperties.Academic(
+                new CiteLensRuntimeProperties.OpenAlex("https://api.openalex.org", "researcher@example.com", "", BigDecimal.ONE, BigDecimal.ONE),
+                new CiteLensRuntimeProperties.SemanticScholar(false, "https://api.semanticscholar.org", "", 1100L),
+                new CiteLensRuntimeProperties.Arxiv("https://export.arxiv.org", "  "),
+                new CiteLensRuntimeProperties.Dblp(false, "https://dblp.org", 1500L),
+                new CiteLensRuntimeProperties.EuropePmc(false, "https://www.ebi.ac.uk/europepmc/webservices/rest", 200L)
+        );
+        assertThat(mailtoFallback.resolvePoliteUserAgent()).isEqualTo("CiteLens/0.1 (mailto:researcher@example.com)");
+
+        var defaultFallback = new CiteLensRuntimeProperties.Academic(
+                new CiteLensRuntimeProperties.OpenAlex("https://api.openalex.org", "", "", BigDecimal.ONE, BigDecimal.ONE),
+                new CiteLensRuntimeProperties.SemanticScholar(false, "https://api.semanticscholar.org", "", 1100L),
+                new CiteLensRuntimeProperties.Arxiv("https://export.arxiv.org", ""),
+                new CiteLensRuntimeProperties.Dblp(false, "https://dblp.org", 1500L),
+                new CiteLensRuntimeProperties.EuropePmc(false, "https://www.ebi.ac.uk/europepmc/webservices/rest", 200L)
+        );
+        assertThat(defaultFallback.resolvePoliteUserAgent()).isEqualTo("CiteLens/0.1");
     }
 }

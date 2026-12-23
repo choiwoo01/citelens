@@ -94,6 +94,7 @@ public class EuropePmcEnrichmentAdapter implements PaperEnrichmentPort {
                 rateLimiter.acquireBlocking("europepmc", 1, Math.max(cfg.minIntervalMs(), 50L), 5_000L);
                 JsonNode root = restClient.get()
                         .uri(cfg.baseUrl() + "/search?query=DOI:\"{doi}\"&format=json&resultType=core", doi)
+                        .header("User-Agent", properties.academic().resolvePoliteUserAgent())
                         .retrieve()
                         .body(JsonNode.class);
                 return applyEuropePmcMatch(draft, root);

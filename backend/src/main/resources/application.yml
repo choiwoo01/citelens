@@ -61,6 +61,8 @@ citelens:
       use-batch-api: ${GEMINI_USE_BATCH_API:false}
       monthly-budget-soft-cap-usd: ${GEMINI_MONTHLY_BUDGET_SOFT_CAP_USD:8.00}
       monthly-budget-hard-cap-usd: ${GEMINI_MONTHLY_BUDGET_HARD_CAP_USD:9.50}
+      embedding-model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-2}
+      embedding-dimensions: ${GEMINI_EMBEDDING_DIMENSIONS:768}
   prompt:
     lens-schema-version: ${LENS_SCHEMA_VERSION:1}
     lens-prompt-version: ${LENS_PROMPT_VERSION:lens-v1.0}
@@ -75,8 +77,10 @@ citelens:
       daily-budget-warn-usd: ${OPENALEX_DAILY_BUDGET_WARN_USD:0.80}
       daily-budget-hard-cap-usd: ${OPENALEX_DAILY_BUDGET_HARD_CAP_USD:0.95}
     s2:
+      enabled: ${S2_ENABLED:true}
       base-url: ${S2_BASE_URL:https://api.semanticscholar.org}
       api-key: ${S2_API_KEY:}
+      min-interval-ms: ${S2_MIN_INTERVAL_MS:1100}
     arxiv:
       base-url: ${ARXIV_BASE_URL:https://export.arxiv.org}
       user-agent: ${ARXIV_USER_AGENT:CiteLens/0.1}

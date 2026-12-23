@@ -144,6 +144,7 @@
       "CL-ING-AOU-008",
       "CL-ING-AOU-009",
       "CL-ING-AOU-010",
+      "CL-ING-AOU-011",
       "CL-ING-APP-001",
       "CL-ING-CFG-001",
       "CL-ING-DOM-001",
@@ -269,6 +270,7 @@
       "CL-ING-AOU-008",
       "CL-ING-AOU-009",
       "CL-ING-AOU-010",
+      "CL-ING-AOU-011",
       "CL-JOB-AOU-001",
       "CL-JOB-AOU-002",
       "CL-LNS-AOU-001",
@@ -457,6 +459,7 @@
       "CL-ING-AOU-007",
       "CL-ING-AOU-009",
       "CL-ING-AOU-010",
+      "CL-ING-AOU-011",
       "CL-ING-APP-001",
       "CL-ING-DOM-001",
       "CL-ING-PIN-001",
@@ -533,6 +536,7 @@
       "CL-FLT-PIN-001"
     ],
     "FR-301": [
+      "CL-ING-AOU-011",
       "CL-SHR-CMP-001",
       "CL-TRE-AIN-001",
       "CL-TRE-AIN-002",
@@ -638,6 +642,7 @@
       "CL-ING-AOU-008",
       "CL-ING-AOU-009",
       "CL-ING-AOU-010",
+      "CL-ING-AOU-011",
       "CL-ING-APP-001",
       "CL-ING-CFG-001",
       "CL-ING-DOM-001",
@@ -728,6 +733,7 @@
       "CL-ING-AOU-008",
       "CL-ING-AOU-009",
       "CL-ING-AOU-010",
+      "CL-ING-AOU-011",
       "CL-ING-CFG-001",
       "CL-ING-DOM-002",
       "CL-ING-POU-002",
@@ -780,6 +786,7 @@
       "CL-ING-AOU-008",
       "CL-ING-AOU-009",
       "CL-ING-AOU-010",
+      "CL-ING-AOU-011",
       "CL-JOB-AIN-003",
       "CL-JOB-AOU-001",
       "CL-JOB-AOU-002",
@@ -1281,6 +1288,9 @@
     "SearchPapersUseCase": [
       "CL-PPR-PIN-001"
     ],
+    "SemanticScholarEnrichmentAdapter": [
+      "CL-ING-AOU-011"
+    ],
     "SystemMeta": [
       "CL-SHR-MDL-001"
     ],
@@ -1528,6 +1538,9 @@
     ],
     "com.citelens.ingestion.adapter.out.external.RetractionWatchCatalogAdapter": [
       "CL-ING-AOU-006"
+    ],
+    "com.citelens.ingestion.adapter.out.external.SemanticScholarEnrichmentAdapter": [
+      "CL-ING-AOU-011"
     ],
     "com.citelens.ingestion.adapter.out.persistence.JdbcBulkPaperUpsertAdapter": [
       "CL-ING-AOU-001"
@@ -2627,6 +2640,36 @@
     },
     {
       "from": "CL-ING-AOU-010",
+      "to": "CL-SHR-CFG-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-011",
+      "to": "CL-ING-POU-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-011",
+      "to": "CL-ING-POU-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-011",
+      "to": "CL-PPR-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-011",
+      "to": "CL-PPR-DOM-011",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-011",
+      "to": "CL-PPR-DOM-012",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-011",
       "to": "CL-SHR-CFG-003",
       "type": "code_import"
     },
@@ -4266,7 +4309,7 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-23T23:53:56+09:00",
+  "generated_at": "2026-12-24T00:06:48+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -5546,7 +5589,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 98,
+      "line_count": 110,
       "normalized_endpoints": [],
       "pattern": "AntiCorruptionAdapter",
       "reqs": [
@@ -5556,7 +5599,7 @@
         "NFR-07"
       ],
       "role": "OpenAlex 파이프 배치 조회 및 중앙 Rate Limit·예산 가드 기반 정규화 어댑터",
-      "sha256": "65249ead67247973b7883ae49f38dfb1af642af8cf4fc3222d035ed5d9185362",
+      "sha256": "acf1a3c8c8c0c20612ea6121faf9233fe108b44c6e38f5fc7290d9127ae97f93",
       "symbols": [
         "OpenAlexBatchAdapter",
         "com.citelens.ingestion.adapter.out.external.OpenAlexBatchAdapter"
@@ -5599,7 +5642,7 @@
         "FR-501"
       ],
       "role": "arXiv Atom XML 조회 어댑터(중앙 Lua Rate Limiter 3.1초 + Bulkhead 단일 동시성)",
-      "sha256": "40b88ed931dd51b497d3179f71a070d57b70bff47abd287151d2ee635c64d8d0",
+      "sha256": "2a40e20136905f416b076f95195e96d4e1a3b72916fa15e4ab2fd1f693831dc8",
       "symbols": [
         "ArxivMetadataAdapter",
         "com.citelens.ingestion.adapter.out.external.ArxivMetadataAdapter"
@@ -5673,7 +5716,9 @@
         "OpenAlexWorkMapper",
         "com.citelens.ingestion.adapter.out.external.OpenAlexWorkMapper"
       ],
-      "tests": [],
+      "tests": [
+        "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java"
+      ],
       "used_by": [
         "CL-ING-AOU-002"
       ]
@@ -5912,7 +5957,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 151,
+      "line_count": 152,
       "normalized_endpoints": [],
       "pattern": "StrategyEnricherAdapter",
       "reqs": [
@@ -5922,7 +5967,7 @@
         "NFR-05"
       ],
       "role": "DBLP CS/AI Spoke 보강 어댑터(DOI 조회·DBLP 별칭·워크숍 분리·CircuitBreaker/Bulkhead)",
-      "sha256": "a8d464e99a38a3e273c819e89f74c8245405653d35171ce9dfa87049f8a0e4b0",
+      "sha256": "c058928ce10d486e1b61910c390df420979ca675bc46b934cadc1add5cb726c4",
       "symbols": [
         "DblpEnrichmentAdapter",
         "com.citelens.ingestion.adapter.out.external.DblpEnrichmentAdapter"
@@ -5975,7 +6020,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 170,
+      "line_count": 171,
       "normalized_endpoints": [],
       "pattern": "StrategyEnricherAdapter",
       "reqs": [
@@ -5985,13 +6030,68 @@
         "NFR-05"
       ],
       "role": "Europe PMC BIOMED_HEALTH Spoke 플러그인(PMID/PMCID·MeSH·출판유형·OA JATS 보강)",
-      "sha256": "96e49ad56fcc828f79b5b38312464d918276ecfb88dc07ca1c8bb6cbaed527dd",
+      "sha256": "81f921d31243c6faa74e42e8212aa0316c20b9d77171b83edb2b8132ab060b61",
       "symbols": [
         "EuropePmcEnrichmentAdapter",
         "com.citelens.ingestion.adapter.out.external.EuropePmcEnrichmentAdapter"
       ],
       "tests": [
         "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java"
+      ],
+      "used_by": []
+    },
+    "CL-ING-AOU-011": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-ING-POU-003",
+        "CL-ING-POU-004",
+        "CL-PPR-DOM-003",
+        "CL-PPR-DOM-011",
+        "CL-PPR-DOM-012",
+        "CL-SHR-CFG-003"
+      ],
+      "depends_on": [
+        "CL-ING-POU-003",
+        "CL-ING-POU-004",
+        "CL-PPR-DOM-003",
+        "CL-PPR-DOM-011",
+        "CL-PPR-DOM-012",
+        "CL-SHR-CFG-003"
+      ],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-AOU-011.md",
+      "endpoints": [],
+      "feature": "ingestion",
+      "file": "backend/src/main/java/com/citelens/ingestion/adapter/out/external/SemanticScholarEnrichmentAdapter.java",
+      "id": "CL-ING-AOU-011",
+      "imported_depends_on": [
+        "CL-ING-POU-003",
+        "CL-ING-POU-004",
+        "CL-PPR-DOM-003",
+        "CL-PPR-DOM-011",
+        "CL-PPR-DOM-012",
+        "CL-SHR-CFG-003"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 185,
+      "normalized_endpoints": [],
+      "pattern": "StrategyEnricherAdapter",
+      "reqs": [
+        "FR-102",
+        "FR-301",
+        "FR-501",
+        "NFR-03",
+        "NFR-05"
+      ],
+      "role": "Semantic Scholar Batch API(x-api-key·1 RPS Lua·Bulkhead·CircuitBreaker) 영향력 인용·OA PDF 보강 어댑터",
+      "sha256": "6bda3e9018ff843ae8b79e355bb0ec2ea0156ab122cd5fc9a0b952db6b112b65",
+      "symbols": [
+        "SemanticScholarEnrichmentAdapter",
+        "com.citelens.ingestion.adapter.out.external.SemanticScholarEnrichmentAdapter"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/ingestion/SemanticScholarEnrichmentIntegrationTest.java"
       ],
       "used_by": []
     },
@@ -6154,6 +6254,7 @@
         "com.citelens.ingestion.domain.DailyBudgetTracker"
       ],
       "tests": [
+        "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/domain/DailyBudgetTrackerUnitTest.java"
       ],
       "used_by": [
@@ -6317,6 +6418,7 @@
         "CL-ING-AOU-007",
         "CL-ING-AOU-009",
         "CL-ING-AOU-010",
+        "CL-ING-AOU-011",
         "CL-ING-APP-001"
       ]
     },
@@ -6347,14 +6449,17 @@
         "com.citelens.ingestion.application.port.out.ExternalRateLimiterPort"
       ],
       "tests": [
-        "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java"
+        "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
+        "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
+        "backend/src/test/java/com/citelens/ingestion/SemanticScholarEnrichmentIntegrationTest.java"
       ],
       "used_by": [
         "CL-ING-AOU-002",
         "CL-ING-AOU-003",
         "CL-ING-AOU-008",
         "CL-ING-AOU-009",
-        "CL-ING-AOU-010"
+        "CL-ING-AOU-010",
+        "CL-ING-AOU-011"
       ]
     },
     "CL-JOB-AIN-001": {
@@ -7602,7 +7707,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 169,
+      "line_count": 173,
       "normalized_endpoints": [],
       "pattern": "ExternalParserAdapter",
       "reqs": [
@@ -7611,7 +7716,7 @@
         "NFR-07"
       ],
       "role": "OA PDF 인메모리 조회·GROBID TEI XML 파싱(XXE 방어·CircuitBreaker·Bulkhead) 어댑터",
-      "sha256": "6a2ca4a9d86014cc3a6e0ea97a399443dd80fe0176dfd94a0e97d942dd00e8f9",
+      "sha256": "4a7795963a211aace30269f139e54b64e2436637bee1540d5439c67e2714950d",
       "symbols": [
         "GrobidFullTextAdapter",
         "com.citelens.lens.adapter.out.external.GrobidFullTextAdapter"
@@ -7647,7 +7752,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 135,
+      "line_count": 136,
       "normalized_endpoints": [],
       "pattern": "ExternalParserAdapter",
       "reqs": [
@@ -7656,7 +7761,7 @@
         "NFR-07"
       ],
       "role": "Europe PMC OA JATS Full-Text XML 파싱(XXE 방어·CircuitBreaker) 어댑터",
-      "sha256": "dac31a257152f185e7c8bac5b32d833bcf4816cd2cb2071884a955bd89dd0a55",
+      "sha256": "61dc18c9ac80d3741d673e2fc1438d6ab41d0f005da6756033c19f27f9e332bc",
       "symbols": [
         "EuropePmcFullTextAdapter",
         "com.citelens.lens.adapter.out.external.EuropePmcFullTextAdapter"
@@ -9314,7 +9419,8 @@
       "tests": [
         "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
-        "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java"
+        "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
+        "backend/src/test/java/com/citelens/ingestion/SemanticScholarEnrichmentIntegrationTest.java"
       ],
       "used_by": [
         "CL-ING-AOU-001",
@@ -9322,6 +9428,7 @@
         "CL-ING-AOU-006",
         "CL-ING-AOU-009",
         "CL-ING-AOU-010",
+        "CL-ING-AOU-011",
         "CL-ING-APP-001",
         "CL-PPR-DOM-011"
       ]
@@ -9359,6 +9466,7 @@
         "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
+        "backend/src/test/java/com/citelens/ingestion/SemanticScholarEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
       ],
       "used_by": [
@@ -9665,7 +9773,8 @@
       "tests": [
         "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
-        "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java"
+        "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
+        "backend/src/test/java/com/citelens/ingestion/SemanticScholarEnrichmentIntegrationTest.java"
       ],
       "used_by": [
         "CL-ING-AOU-001",
@@ -9676,6 +9785,7 @@
         "CL-ING-AOU-007",
         "CL-ING-AOU-009",
         "CL-ING-AOU-010",
+        "CL-ING-AOU-011",
         "CL-ING-APP-001",
         "CL-ING-POU-001",
         "CL-ING-POU-002",
@@ -9714,6 +9824,7 @@
         "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
+        "backend/src/test/java/com/citelens/ingestion/SemanticScholarEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
       ],
       "used_by": [
@@ -9730,6 +9841,7 @@
         "CL-ING-AOU-007",
         "CL-ING-AOU-009",
         "CL-ING-AOU-010",
+        "CL-ING-AOU-011",
         "CL-ING-POU-003",
         "CL-LNS-AOU-001",
         "CL-LNS-DOM-009",
@@ -9771,6 +9883,7 @@
         "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
+        "backend/src/test/java/com/citelens/ingestion/SemanticScholarEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
       ],
       "used_by": [
@@ -9820,6 +9933,7 @@
         "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
+        "backend/src/test/java/com/citelens/ingestion/SemanticScholarEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/lens/domain/PaperLensUnitTest.java",
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
       ],
@@ -9872,6 +9986,7 @@
         "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
+        "backend/src/test/java/com/citelens/ingestion/SemanticScholarEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
       ],
       "used_by": [
@@ -9924,7 +10039,8 @@
       "tests": [
         "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
-        "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java"
+        "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
+        "backend/src/test/java/com/citelens/ingestion/SemanticScholarEnrichmentIntegrationTest.java"
       ],
       "used_by": [
         "CL-ING-AOU-004",
@@ -10578,7 +10694,7 @@
       "imported_depends_on": [],
       "language": "java",
       "layer": "config",
-      "line_count": 74,
+      "line_count": 86,
       "normalized_endpoints": [],
       "pattern": "ConfigPropertiesRecord",
       "reqs": [
@@ -10587,12 +10703,14 @@
         "NFR-06"
       ],
       "role": "Gemini, 프롬프트 버전, Dry-Run, 학술 API, GROBID, 비동기 작업 설정 불변 record",
-      "sha256": "59821de0df0be2996f4ee704c11bc0f9c665238af3951da518c7874999e44986",
+      "sha256": "999ceeba8b0912c24eb7bd5e7f7b980f947917e3382236b0699baf48870412b3",
       "symbols": [
         "CiteLensRuntimeProperties",
         "com.citelens.shared.config.CiteLensRuntimeProperties"
       ],
       "tests": [
+        "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
+        "backend/src/test/java/com/citelens/ingestion/SemanticScholarEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java"
       ],
       "used_by": [
@@ -10603,6 +10721,7 @@
         "CL-ING-AOU-003",
         "CL-ING-AOU-009",
         "CL-ING-AOU-010",
+        "CL-ING-AOU-011",
         "CL-ING-CFG-001",
         "CL-JOB-APP-001",
         "CL-JOB-APP-003",
@@ -11830,19 +11949,19 @@
       "analysisjob": 19,
       "dependencytree": 19,
       "filterassist": 23,
-      "ingestion": 19,
+      "ingestion": 20,
       "lens": 32,
       "paper": 30,
       "shared": 14
     },
     "by_language": {
-      "java": 130,
+      "java": 131,
       "sql": 5,
       "ts": 21
     },
     "by_layer": {
       "adapter-in": 15,
-      "adapter-out": 22,
+      "adapter-out": 23,
       "api": 5,
       "application": 10,
       "components": 5,
@@ -11854,11 +11973,11 @@
       "port-in": 10,
       "port-out": 16
     },
-    "component_count": 156,
+    "component_count": 157,
     "db_table_count": 6,
-    "edge_count": 487,
+    "edge_count": 493,
     "endpoint_count": 7,
     "feature_count": 7,
-    "test_file_count": 26
+    "test_file_count": 27
   }
 }

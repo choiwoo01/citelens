@@ -96,6 +96,7 @@ public class DblpEnrichmentAdapter implements PaperEnrichmentPort {
                 rateLimiter.acquireBlocking("dblp", 1, Math.max(cfg.minIntervalMs(), 100L), 5_000L);
                 JsonNode root = restClient.get()
                         .uri(cfg.baseUrl() + "/search/publ/api?q={doi}&format=json&h=3", doi)
+                        .header("User-Agent", properties.academic().resolvePoliteUserAgent())
                         .retrieve()
                         .body(JsonNode.class);
                 return applyDblpMatch(draft, doi, root);
