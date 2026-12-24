@@ -1,0 +1,8 @@
+docs/chat-raw/
+benchmarks/raw/
+backend/build/
+backend/bin/
+frontend/node_modules/
+frontend/dist/
+data/
+.venv-etl/

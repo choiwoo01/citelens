@@ -5,20 +5,32 @@
       "CL-JOB-SQL-001",
       "CL-LNS-AOU-001"
     ],
+    "authors": [
+      "CL-PPR-SQL-004"
+    ],
     "citation_edges": [
       "CL-ING-AOU-001",
       "CL-TRE-AOU-001",
       "CL-TRE-SQL-001"
     ],
+    "ingestion_sync_watermarks": [
+      "CL-PPR-SQL-004"
+    ],
     "outbox_events": [
       "CL-JOB-AOU-001",
       "CL-JOB-SQL-001"
+    ],
+    "paper_authors": [
+      "CL-PPR-SQL-004"
     ],
     "paper_external_ids": [
       "CL-ING-AOU-001",
       "CL-LNS-AOU-001",
       "CL-PPR-SQL-001",
       "CL-PPR-SQL-002"
+    ],
+    "paper_id_redirects": [
+      "CL-PPR-SQL-004"
     ],
     "paper_lenses": [
       "CL-LNS-AOU-001",
@@ -35,6 +47,7 @@
       "CL-PPR-SQL-001",
       "CL-PPR-SQL-002",
       "CL-PPR-SQL-003",
+      "CL-PPR-SQL-004",
       "CL-TRE-AOU-001"
     ]
   },
@@ -249,7 +262,8 @@
       "CL-PPR-POU-003",
       "CL-PPR-SQL-001",
       "CL-PPR-SQL-002",
-      "CL-PPR-SQL-003"
+      "CL-PPR-SQL-003",
+      "CL-PPR-SQL-004"
     ],
     "shared": [
       "CL-SHR-AIN-001",
@@ -435,6 +449,7 @@
       "CL-PPR-SQL-001",
       "CL-PPR-SQL-002",
       "CL-PPR-SQL-003",
+      "CL-PPR-SQL-004",
       "CL-TRE-SQL-001"
     ],
     "model": [
@@ -563,6 +578,9 @@
       "CL-PPR-DOM-017",
       "CL-PPR-SQL-001",
       "CL-PPR-SQL-002"
+    ],
+    "FR-104": [
+      "CL-PPR-SQL-004"
     ],
     "FR-201": [
       "CL-FLT-AIN-001",
@@ -739,6 +757,9 @@
       "CL-LNS-POU-003",
       "CL-LNS-POU-004",
       "CL-LNS-SQL-001"
+    ],
+    "FR-404": [
+      "CL-PPR-SQL-004"
     ],
     "FR-501": [
       "CL-ING-AIN-001",
@@ -949,6 +970,9 @@
       "CL-LNS-POU-004",
       "CL-LNS-SQL-001",
       "CL-PPR-SQL-001"
+    ],
+    "NFR-08": [
+      "CL-PPR-SQL-004"
     ],
     "SHARED": [
       "CL-SHR-API-001",
@@ -1560,6 +1584,9 @@
     "V6__add_pgvector_embeddings": [
       "CL-PPR-SQL-003"
     ],
+    "V7__add_authors_redirects_and_sync_watermarks": [
+      "CL-PPR-SQL-004"
+    ],
     "VenueClassifier": [
       "CL-PPR-DOM-005"
     ],
@@ -1590,6 +1617,9 @@
     ],
     "attachTreeToNotes": [
       "CL-SHR-MDL-002"
+    ],
+    "authors": [
+      "CL-PPR-SQL-004"
     ],
     "citation_edges": [
       "CL-TRE-SQL-001"
@@ -2080,6 +2110,9 @@
     "httpClient": [
       "CL-SHR-API-001"
     ],
+    "ingestion_sync_watermarks": [
+      "CL-PPR-SQL-004"
+    ],
     "lensApi": [
       "CL-LNS-API-001"
     ],
@@ -2098,9 +2131,15 @@
     "paperTypes": [
       "CL-PPR-MDL-001"
     ],
+    "paper_authors": [
+      "CL-PPR-SQL-004"
+    ],
     "paper_external_ids": [
       "CL-PPR-SQL-001",
       "CL-PPR-SQL-002"
+    ],
+    "paper_id_redirects": [
+      "CL-PPR-SQL-004"
     ],
     "paper_lenses": [
       "CL-LNS-SQL-001"
@@ -2108,7 +2147,8 @@
     "papers": [
       "CL-PPR-SQL-001",
       "CL-PPR-SQL-002",
-      "CL-PPR-SQL-003"
+      "CL-PPR-SQL-003",
+      "CL-PPR-SQL-004"
     ],
     "previewFilterPresets": [
       "CL-FLT-API-001"
@@ -2344,6 +2384,11 @@
     {
       "from": "CL-FLT-AOU-002",
       "to": "CL-PPR-SQL-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-PPR-SQL-004",
       "type": "shared_db_table"
     },
     {
@@ -2744,6 +2789,11 @@
     {
       "from": "CL-ING-AOU-001",
       "to": "CL-PPR-SQL-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-ING-AOU-001",
+      "to": "CL-PPR-SQL-004",
       "type": "shared_db_table"
     },
     {
@@ -3263,6 +3313,11 @@
     },
     {
       "from": "CL-JOB-AOU-001",
+      "to": "CL-PPR-SQL-004",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
       "to": "CL-SHR-DOM-001",
       "type": "code_import"
     },
@@ -3624,6 +3679,11 @@
     {
       "from": "CL-LNS-AOU-001",
       "to": "CL-PPR-SQL-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-LNS-AOU-001",
+      "to": "CL-PPR-SQL-004",
       "type": "shared_db_table"
     },
     {
@@ -4213,6 +4273,11 @@
     },
     {
       "from": "CL-PPR-AOU-001",
+      "to": "CL-PPR-SQL-004",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-AOU-001",
       "to": "CL-TRE-AOU-001",
       "type": "shared_db_table"
     },
@@ -4278,6 +4343,11 @@
     },
     {
       "from": "CL-PPR-AOU-003",
+      "to": "CL-PPR-SQL-004",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-AOU-003",
       "to": "CL-SHR-DOM-001",
       "type": "code_import"
     },
@@ -4329,6 +4399,11 @@
     {
       "from": "CL-PPR-AOU-004",
       "to": "CL-PPR-SQL-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-AOU-004",
+      "to": "CL-PPR-SQL-004",
       "type": "shared_db_table"
     },
     {
@@ -4673,6 +4748,11 @@
     },
     {
       "from": "CL-PPR-SQL-001",
+      "to": "CL-PPR-SQL-004",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-SQL-001",
       "to": "CL-TRE-AOU-001",
       "type": "shared_db_table"
     },
@@ -4688,6 +4768,11 @@
     },
     {
       "from": "CL-PPR-SQL-002",
+      "to": "CL-PPR-SQL-004",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-SQL-002",
       "to": "CL-TRE-AOU-001",
       "type": "shared_db_table"
     },
@@ -4698,6 +4783,21 @@
     },
     {
       "from": "CL-PPR-SQL-003",
+      "to": "CL-PPR-SQL-004",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-SQL-003",
+      "to": "CL-TRE-AOU-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-SQL-004",
+      "to": "CL-PPR-SQL-003",
+      "type": "declared"
+    },
+    {
+      "from": "CL-PPR-SQL-004",
       "to": "CL-TRE-AOU-001",
       "type": "shared_db_table"
     },
@@ -5192,7 +5292,7 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-24T05:13:20+09:00",
+  "generated_at": "2026-12-24T19:53:46+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -5399,6 +5499,11 @@
         {
           "detail": "papers",
           "id": "CL-PPR-SQL-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-004",
           "reason": "shared_db_table"
         },
         {
@@ -6538,6 +6643,11 @@
         {
           "detail": "papers",
           "id": "CL-PPR-SQL-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-004",
           "reason": "shared_db_table"
         },
         {
@@ -7742,6 +7852,11 @@
         },
         {
           "detail": "papers",
+          "id": "CL-PPR-SQL-004",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
           "id": "CL-TRE-AOU-001",
           "reason": "shared_db_table"
         }
@@ -8676,6 +8791,11 @@
         {
           "detail": "papers",
           "id": "CL-PPR-SQL-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-004",
           "reason": "shared_db_table"
         },
         {
@@ -10276,6 +10396,11 @@
         },
         {
           "detail": "papers",
+          "id": "CL-PPR-SQL-004",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
           "id": "CL-TRE-AOU-001",
           "reason": "shared_db_table"
         }
@@ -10420,6 +10545,11 @@
         },
         {
           "detail": "papers",
+          "id": "CL-PPR-SQL-004",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
           "id": "CL-TRE-AOU-001",
           "reason": "shared_db_table"
         }
@@ -10518,6 +10648,11 @@
         {
           "detail": "papers",
           "id": "CL-PPR-SQL-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-004",
           "reason": "shared_db_table"
         },
         {
@@ -12143,6 +12278,11 @@
         },
         {
           "detail": "papers",
+          "id": "CL-PPR-SQL-004",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
           "id": "CL-TRE-AOU-001",
           "reason": "shared_db_table"
         }
@@ -12249,6 +12389,11 @@
         },
         {
           "detail": "papers",
+          "id": "CL-PPR-SQL-004",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
           "id": "CL-TRE-AOU-001",
           "reason": "shared_db_table"
         }
@@ -12343,6 +12488,11 @@
         },
         {
           "detail": "papers",
+          "id": "CL-PPR-SQL-004",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
           "id": "CL-TRE-AOU-001",
           "reason": "shared_db_table"
         }
@@ -12375,6 +12525,108 @@
       "sha256": "5b1c741881c8b59339e52b26c2b50382ea1a501c0ac5ef5cffded035a0313278",
       "symbols": [
         "V6__add_pgvector_embeddings",
+        "papers"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-PPR-SQL-004"
+      ]
+    },
+    "CL-PPR-SQL-004": {
+      "cross_stack_links": [
+        {
+          "detail": "papers",
+          "id": "CL-FLT-AOU-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-JOB-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-LNS-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-004",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        }
+      ],
+      "db_tables": [
+        "authors",
+        "ingestion_sync_watermarks",
+        "paper_authors",
+        "paper_id_redirects",
+        "papers"
+      ],
+      "declared_depends_on": [
+        "CL-PPR-SQL-003"
+      ],
+      "depends_on": [
+        "CL-PPR-SQL-003"
+      ],
+      "doc": "docs/code-map/modules/paper/CL-PPR-SQL-004.md",
+      "endpoints": [],
+      "feature": "paper",
+      "file": "backend/src/main/resources/db/migration/V7__add_authors_redirects_and_sync_watermarks.sql",
+      "id": "CL-PPR-SQL-004",
+      "imported_depends_on": [],
+      "language": "sql",
+      "layer": "migration",
+      "line_count": 81,
+      "normalized_endpoints": [],
+      "pattern": "SQL Migration",
+      "reqs": [
+        "FR-104",
+        "FR-404",
+        "NFR-08"
+      ],
+      "role": "pgvector 버전 안전 갱신 가드, 저자(authors)·paper_authors·OpenAlex 병합 리다이렉트·증분 워터마크 테이블 추가",
+      "sha256": "b39ca2bcbbe3a34cc375b4811980280d30f5917de13baac291d60ad4243c1d1e",
+      "symbols": [
+        "V7__add_authors_redirects_and_sync_watermarks",
+        "authors",
+        "ingestion_sync_watermarks",
+        "paper_authors",
+        "paper_id_redirects",
         "papers"
       ],
       "tests": [],
@@ -13359,6 +13611,11 @@
           "reason": "shared_db_table"
         },
         {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-004",
+          "reason": "shared_db_table"
+        },
+        {
           "detail": "citation_edges",
           "id": "CL-TRE-SQL-001",
           "reason": "shared_db_table"
@@ -14324,12 +14581,12 @@
       "filterassist": 23,
       "ingestion": 24,
       "lens": 32,
-      "paper": 43,
+      "paper": 44,
       "shared": 18
     },
     "by_language": {
       "java": 147,
-      "sql": 6,
+      "sql": 7,
       "ts": 29
     },
     "by_layer": {
@@ -14341,14 +14598,14 @@
       "config": 10,
       "domain": 53,
       "hooks": 7,
-      "migration": 6,
+      "migration": 7,
       "model": 7,
       "port-in": 11,
       "port-out": 18
     },
-    "component_count": 182,
-    "db_table_count": 6,
-    "edge_count": 605,
+    "component_count": 183,
+    "db_table_count": 10,
+    "edge_count": 617,
     "endpoint_count": 9,
     "feature_count": 7,
     "test_file_count": 33

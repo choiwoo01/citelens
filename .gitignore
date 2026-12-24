@@ -35,3 +35,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.log
+
+# Local ETL datasets & venv
+data/
+.venv-etl/
+benchmarks/raw/

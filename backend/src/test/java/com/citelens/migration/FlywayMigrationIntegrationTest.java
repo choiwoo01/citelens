@@ -21,15 +21,21 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
-    void appliesAllMigrationsIncludingV6AndRequiredIndexes() {
+    void appliesAllMigrationsIncludingV7AndUpgradesPgVector() {
         Integer pgTrgm = jdbcClient.sql("SELECT COUNT(*) FROM pg_extension WHERE extname = 'pg_trgm'")
                 .query(Integer.class)
                 .single();
         assertThat(pgTrgm).isEqualTo(1);
-        Integer pgVector = jdbcClient.sql("SELECT COUNT(*) FROM pg_extension WHERE extname = 'vector'")
-                .query(Integer.class)
+        String pgVectorVersion = jdbcClient.sql("SELECT extversion FROM pg_extension WHERE extname = 'vector'")
+                .query(String.class)
                 .single();
-        assertThat(pgVector).isEqualTo(1);
+        assertThat(pgVectorVersion).isNotNull();
+        String[] parts = pgVectorVersion.split("\\.");
+        int major = Integer.parseInt(parts[0]);
+        int minor = parts.length > 1 ? Integer.parseInt(parts[1]) : 0;
+        int patch = parts.length > 2 ? Integer.parseInt(parts[2]) : 0;
+        boolean atLeast084 = major > 0 || minor > 8 || (minor == 8 && patch >= 4);
+        assertThat(atLeast084).as("pgvector version must be >= 0.8.4, got %s", pgVectorVersion).isTrue();
 
         List<String> tables = jdbcClient.sql(
                         "SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename")
@@ -41,7 +47,11 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
                 "citation_edges",
                 "paper_lenses",
                 "analysis_jobs",
-                "outbox_events"
+                "outbox_events",
+                "authors",
+                "paper_authors",
+                "paper_id_redirects",
+                "ingestion_sync_watermarks"
         );
 
         List<String> columns = jdbcClient.sql(
@@ -61,7 +71,9 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
                 "cited_by_percentile",
                 "trust_signals",
                 "embedding",
-                "embedding_model"
+                "embedding_model",
+                "openalex_updated_date",
+                "metrics_synced_at"
         );
 
         List<String> indexes = jdbcClient.sql(
@@ -84,7 +96,9 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
                 "idx_citation_edges_reverse_covering",
                 "idx_paper_lenses_upgrade_pending",
                 "idx_analysis_jobs_processing_lease",
-                "idx_outbox_events_ready"
+                "idx_outbox_events_ready",
+                "idx_paper_authors_author_id",
+                "idx_paper_id_redirects_canonical"
         );
     }
 

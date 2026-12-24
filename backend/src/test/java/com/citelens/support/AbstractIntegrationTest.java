@@ -19,10 +19,11 @@ public abstract class AbstractIntegrationTest {
     @ServiceConnection
     static final PostgreSQLContainer<?> POSTGRES =
             new PostgreSQLContainer<>(
-                    DockerImageName.parse("pgvector/pgvector:pg16").asCompatibleSubstituteFor("postgres"))
+                    DockerImageName.parse("pgvector/pgvector:1.0.0-pg16-trixie").asCompatibleSubstituteFor("postgres"))
                     .withDatabaseName("citelens")
                     .withUsername("citelens")
                     .withPassword("citelens_test")
+                    .withSharedMemorySize(256L * 1024 * 1024)
                     .withCommand("postgres", "-c", "random_page_cost=1.1");
 
     static final GenericContainer<?> REDIS =

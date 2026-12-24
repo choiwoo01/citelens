@@ -8,12 +8,13 @@
 
 services:
   postgres:
-    image: pgvector/pgvector:pg16
+    image: pgvector/pgvector:1.0.0-pg16-trixie
     container_name: citelens-postgres
     profiles: ["app"]
     restart: unless-stopped
     cpus: 2.0
-    mem_limit: 1536m
+    mem_limit: ${POSTGRES_MEM_LIMIT:-4g}
+    shm_size: ${POSTGRES_SHM_SIZE:-2gb}
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-citelens}
       POSTGRES_USER: ${POSTGRES_USER:-citelens}
@@ -21,13 +22,13 @@ services:
     command:
       - postgres
       - -c
-      - shared_buffers=384MB
+      - shared_buffers=${POSTGRES_SHARED_BUFFERS:-1GB}
       - -c
-      - effective_cache_size=1GB
+      - effective_cache_size=${POSTGRES_EFFECTIVE_CACHE_SIZE:-3GB}
       - -c
-      - work_mem=16MB
+      - work_mem=${POSTGRES_WORK_MEM:-32MB}
       - -c
-      - maintenance_work_mem=128MB
+      - maintenance_work_mem=${POSTGRES_MAINTENANCE_WORK_MEM:-512MB}
       - -c
       - random_page_cost=1.1
     ports:

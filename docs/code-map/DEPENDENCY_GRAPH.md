@@ -187,6 +187,7 @@ flowchart LR
     CL_PPR_SQL_001["CL-PPR-SQL-001 (paper/migration)"]
     CL_PPR_SQL_002["CL-PPR-SQL-002 (paper/migration)"]
     CL_PPR_SQL_003["CL-PPR-SQL-003 (paper/migration)"]
+    CL_PPR_SQL_004["CL-PPR-SQL-004 (paper/migration)"]
     CL_SHR_AIN_001["CL-SHR-AIN-001 (shared/adapter-in)"]
     CL_SHR_AIN_002["CL-SHR-AIN-002 (shared/adapter-in)"]
     CL_SHR_AIN_003["CL-SHR-AIN-003 (shared/adapter-in)"]
@@ -264,6 +265,7 @@ flowchart LR
     CL_FLT_AOU_002 -.->|"table"| CL_PPR_SQL_001
     CL_FLT_AOU_002 -.->|"table"| CL_PPR_SQL_002
     CL_FLT_AOU_002 -.->|"table"| CL_PPR_SQL_003
+    CL_FLT_AOU_002 -.->|"table"| CL_PPR_SQL_004
     CL_FLT_AOU_002 --> CL_SHR_CFG_003
     CL_FLT_AOU_002 --> CL_SHR_DOM_001
     CL_FLT_AOU_002 -.->|"table"| CL_TRE_AOU_001
@@ -344,6 +346,7 @@ flowchart LR
     CL_ING_AOU_001 -.->|"table"| CL_PPR_SQL_001
     CL_ING_AOU_001 -.->|"table"| CL_PPR_SQL_002
     CL_ING_AOU_001 -.->|"table"| CL_PPR_SQL_003
+    CL_ING_AOU_001 -.->|"table"| CL_PPR_SQL_004
     CL_ING_AOU_001 -.->|"table"| CL_TRE_AOU_001
     CL_ING_AOU_001 -.->|"table"| CL_TRE_SQL_001
     CL_ING_AOU_002 --> CL_ING_AOU_004
@@ -447,6 +450,7 @@ flowchart LR
     CL_JOB_AOU_001 -.->|"table"| CL_PPR_SQL_001
     CL_JOB_AOU_001 -.->|"table"| CL_PPR_SQL_002
     CL_JOB_AOU_001 -.->|"table"| CL_PPR_SQL_003
+    CL_JOB_AOU_001 -.->|"table"| CL_PPR_SQL_004
     CL_JOB_AOU_001 --> CL_SHR_DOM_001
     CL_JOB_AOU_001 -.->|"table"| CL_TRE_AOU_001
     CL_JOB_AOU_002 --> CL_JOB_POU_002
@@ -520,6 +524,7 @@ flowchart LR
     CL_LNS_AOU_001 -.->|"table"| CL_PPR_SQL_001
     CL_LNS_AOU_001 -.->|"table"| CL_PPR_SQL_002
     CL_LNS_AOU_001 -.->|"table"| CL_PPR_SQL_003
+    CL_LNS_AOU_001 -.->|"table"| CL_PPR_SQL_004
     CL_LNS_AOU_001 --> CL_SHR_DOM_001
     CL_LNS_AOU_001 -.->|"table"| CL_TRE_AOU_001
     CL_LNS_AOU_002 --> CL_LNS_DOM_001
@@ -637,6 +642,7 @@ flowchart LR
     CL_PPR_AOU_001 -.->|"table"| CL_PPR_SQL_001
     CL_PPR_AOU_001 -.->|"table"| CL_PPR_SQL_002
     CL_PPR_AOU_001 -.->|"table"| CL_PPR_SQL_003
+    CL_PPR_AOU_001 -.->|"table"| CL_PPR_SQL_004
     CL_PPR_AOU_001 -.->|"table"| CL_TRE_AOU_001
     CL_PPR_AOU_002 --> CL_PPR_DOM_019
     CL_PPR_AOU_002 --> CL_PPR_POU_002
@@ -650,6 +656,7 @@ flowchart LR
     CL_PPR_AOU_003 -.->|"table"| CL_PPR_SQL_001
     CL_PPR_AOU_003 -.->|"table"| CL_PPR_SQL_002
     CL_PPR_AOU_003 -.->|"table"| CL_PPR_SQL_003
+    CL_PPR_AOU_003 -.->|"table"| CL_PPR_SQL_004
     CL_PPR_AOU_003 --> CL_SHR_DOM_001
     CL_PPR_AOU_003 -.->|"table"| CL_TRE_AOU_001
     CL_PPR_AOU_004 --> CL_PPR_DOM_004
@@ -661,6 +668,7 @@ flowchart LR
     CL_PPR_AOU_004 -.->|"table"| CL_PPR_SQL_001
     CL_PPR_AOU_004 -.->|"table"| CL_PPR_SQL_002
     CL_PPR_AOU_004 -.->|"table"| CL_PPR_SQL_003
+    CL_PPR_AOU_004 -.->|"table"| CL_PPR_SQL_004
     CL_PPR_AOU_004 --> CL_SHR_DOM_001
     CL_PPR_AOU_004 -.->|"table"| CL_TRE_AOU_001
     CL_PPR_API_001 --> CL_PPR_MDL_001
@@ -729,12 +737,17 @@ flowchart LR
     CL_PPR_POU_003 --> CL_SHR_DOM_001
     CL_PPR_SQL_001 -.->|"table"| CL_PPR_SQL_002
     CL_PPR_SQL_001 -.->|"table"| CL_PPR_SQL_003
+    CL_PPR_SQL_001 -.->|"table"| CL_PPR_SQL_004
     CL_PPR_SQL_001 -.->|"table"| CL_TRE_AOU_001
     CL_PPR_SQL_002 --> CL_PPR_SQL_001
     CL_PPR_SQL_002 -.->|"table"| CL_PPR_SQL_003
+    CL_PPR_SQL_002 -.->|"table"| CL_PPR_SQL_004
     CL_PPR_SQL_002 -.->|"table"| CL_TRE_AOU_001
     CL_PPR_SQL_003 --> CL_PPR_SQL_002
+    CL_PPR_SQL_003 -.->|"table"| CL_PPR_SQL_004
     CL_PPR_SQL_003 -.->|"table"| CL_TRE_AOU_001
+    CL_PPR_SQL_004 --> CL_PPR_SQL_003
+    CL_PPR_SQL_004 -.->|"table"| CL_TRE_AOU_001
     CL_SHR_AIN_001 --> CL_SHR_DOM_002
     CL_SHR_AIN_001 --> CL_SHR_DOM_003
     CL_SHR_AIN_002 --> CL_SHR_AIN_003

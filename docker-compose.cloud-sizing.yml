@@ -1,0 +1,20 @@
+# CiteLens Cloud / Constrained-RAM Sizing Override
+# Usage: docker compose -f docker-compose.yml -f docker-compose.cloud-sizing.yml --profile app up -d
+# Reproduces small-container (Cloud SQL / 1.5 GiB Postgres) conditions cleanly on a 15 GiB desktop.
+
+services:
+  postgres:
+    mem_limit: 1536m
+    shm_size: 512m
+    command:
+      - postgres
+      - -c
+      - shared_buffers=384MB
+      - -c
+      - effective_cache_size=1GB
+      - -c
+      - work_mem=16MB
+      - -c
+      - maintenance_work_mem=128MB
+      - -c
+      - random_page_cost=1.1

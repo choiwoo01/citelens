@@ -41,7 +41,7 @@ pattern: FlywayMigration
 - [`CL-PPR-SQL-002`](CL-PPR-SQL-002.md) — 분야 프로파일·동료심사 다중 신호 상태·FWCI·Topics 컬럼 및 동료심사 전용 부분 인덱스 확장 (`paper/migration`, `declared`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- 없음 (진입점 또는 리프 컴포넌트)
+- [`CL-PPR-SQL-004`](CL-PPR-SQL-004.md) — pgvector 버전 안전 갱신 가드, 저자(authors)·paper_authors·OpenAlex 병합 리다이렉트·증분 워터마크 테이블 추가 (`paper/migration`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - [`CL-FLT-AOU-002`](../filterassist/CL-FLT-AOU-002.md) — 공유 DB 테이블 `papers` (`filterassist/adapter-out`)
@@ -53,6 +53,7 @@ pattern: FlywayMigration
 - [`CL-PPR-AOU-004`](CL-PPR-AOU-004.md) — 공유 DB 테이블 `papers` (`paper/adapter-out`)
 - [`CL-PPR-SQL-001`](CL-PPR-SQL-001.md) — 공유 DB 테이블 `papers` (`paper/migration`)
 - [`CL-PPR-SQL-002`](CL-PPR-SQL-002.md) — 공유 DB 테이블 `papers` (`paper/migration`)
+- [`CL-PPR-SQL-004`](CL-PPR-SQL-004.md) — 공유 DB 테이블 `papers` (`paper/migration`)
 - [`CL-TRE-AOU-001`](../dependencytree/CL-TRE-AOU-001.md) — 공유 DB 테이블 `papers` (`dependencytree/adapter-out`)
 
 ### 연관 테스트 파일
