@@ -53,3 +53,13 @@
 - [ ] `V8__halfvec_hnsw_and_facet_materialized_views.sql` (`executeInTransaction=false`, `flyway.postgresql.transactional.lock=false` 비-트랜잭션 `CREATE INDEX CONCURRENTLY`, `halfvec(768)` 표현식 HNSW, `mv_paper_facet_stats`, `mv_citation_hub_stats`)
 - [ ] `JdbcPaperVectorSearchAdapter`에 `SET LOCAL hnsw.iterative_scan = relaxed_order; SET LOCAL hnsw.max_scan_tuples = 20000;` 적용 (`pgvector 1.0` 기본값 `strict_order` 대응)
 - [ ] `citelens_scale`에 **10K → 50K → 100K → 250K → 500K** 실데이터 적재 후 `EXP-08` (`vector` vs `halfvec` vs `bit+rerank`, `shm_size`, `iterative_scan`, MV, `autovacuum` bloat) 실측 및 `ADR-010` 확정
+
+---
+
+## 6. 클라우드 배포 비용 조사 및 기획 조정 (`ADR-017`)
+- **질문 및 제약:** 예산 \$0 환경에서 GCP 외 클라우드 무료 옵션과 AWS 미경험 시 전략(AWS vs GCP, 또는 배포 준비까지만 완결) 재검토.
+- **2026 실사 결과 요약:**
+  - **AWS Free Plan (2025.07 개편):** 가입 **\$100 + 온보딩 태스크 \$100 = 6개월 \$200 크레딧**, Free 계정 선택 시 초과 청구 **물리 차단**. 단, **App Runner 신규 가입 중단(`2026-04-30`)** → ECS Fargate/Express 또는 EC2 ARM(`t4g.small`), **NAT Gateway(~\$32.85/월)** 배제, RDS `gp3` 과금 함정 회피(DB는 Neon Free).
+  - **영구 \$0 무카드 데이터·정적 계층:** Cloudflare Pages(대역폭 무제한) + Neon Postgres Free(`1 GB`, `pgvector`/`halfvec`, 월 100 CU-시간, 7일 정지 없음) + Upstash Redis Free(월 50만 커맨드, Lua `EVAL`/Streams/`rediss://`).
+  - **무카드 컴퓨트 & 대안:** Azure for Students(대학 이메일 무카드 \$100/12개월 + Container Apps Always Free), Koyeb/Render Free(`512 MB` → `-Xmx280m` + AppCDS), GCP Cloud Run `asia-east1`(Tier 1, 단 하드 컷오프 없음), Oracle ARM(2 OCPU/12 GB 하향 + 품절 극심), **로컬 배포 준비 + `cloudflared` 임시 터널**.
+- **조정된 Week 2~8 반영 사항 ([`ADR-017`](../adr/017-zero-cost-finops-cloud-neutral-deployment.md)):** `export_demo_subset.sh`(Week 2) → `dispatch-mode=poll|on-demand`(Week 5/7) → `application-prod-free.yml`(Week 6) → `infra/aws-terraform/` + `512MB` AppCDS 검증(Week 7~8).

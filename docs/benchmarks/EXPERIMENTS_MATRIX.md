@@ -20,7 +20,7 @@
 | **`EXP-09`** | LLMOps 회귀 통제 · Batch API · 3계층 캐시 | 무검증 프롬프트 변경 → Promptfoo Golden-20 CI(`--repeat 3 --no-cache` Wilson 95% CI); 실시간 vs Gemini Batch API 50%; Exact Hash vs Semantic Cache(`0.90` vs `0.93` vs `0.97` + 하드 제약 격리) | 근거 검증 통과율, `OMITTED` 누락률, 1,000편 백필 단가(USD), 캐시 히트율 vs **오탐률(FPR)** | `FR-402`, `FR-503`, `NFR-03~04`, `ADR-012`, `ADR-013` | `v2.4` | `Week 5 예정` |
 | **`EXP-10`** | 카오스 복원력 & 관측성 MTTR | 정상 경로 테스트 → Toxiproxy 4대 장애 주입(Redis 단절, Redis 1.5s+jitter, PG 2.5s 슬로우, WireMock LLM/GROBID 429/504) | 핵심 API 200 OK 가용성(%), `p95` 상한, HikariCP 고갈 `0건`, Exemplars→Tempo 트레이스 연결률 100% | `FR-504`, `NFR-09`, `NFR-10`, `ADR-014` | `v2.5` | `Week 6 예정` |
 | **`EXP-11`** | 다중 레플리카 & Outbox vs Redis Streams A/B | 단일 인스턴스 Outbox `SKIP LOCKED` → **2레플리카 Nginx + PostgreSQL Outbox vs Redis Streams Consumer Group (`XREADGROUP`/`XAUTOCLAIM`)** + 중도 `api-1` 종료 | 500 동시 잡 처리량(`jobs/s`), 지연 `p95`, DB CPU 점유율, 중복 LLM `0건`, SSE `Last-Event-ID` 유실 `0건` | `FR-503`, `NFR-10`, `ADR-015` | `v2.6` | `Week 7 예정` |
-| **`EXP-12`** | Playwright E2E (로컬) & 클라우드 실측 *(보류)* | 로컬 Playwright 5대 핵심 워크플로우 E2E 자동화 + *(보류)* 실 클라우드 배포(콜드스타트·p95·월 비용) | E2E 통과율 100%, *(보류)* 실 클라우드 콜드스타트·월 비용(USD) | `NFR-06`, `ADR-016` | `v3.0` | `로컬 E2E 예정` (클라우드 실배포는 추후 결정) |
+| **`EXP-12`** | Playwright E2E · `512MB` 경량 사이징 · \$0 배포 준비 | 로컬 Playwright 5대 E2E 자동화 + **`512MB`/`1GB` 초경량 JVM(AppCDS) 로컬 사이징** + **AWS Terraform IaC `validate`/`plan`** + *(선택)* \$0 실배포(AWS Free Plan / 무카드 Koyeb·Azure Students + Neon + Upstash + Cloudflare Pages) | E2E 통과율 100%, `512MB` OOM `0건`·기동시간, *(선택)* \$0 실배포 콜드스타트·비용 | `NFR-03`, `NFR-06`, `ADR-016`, `ADR-017` | `v3.0` | `로컬 E2E·IaC 준비 예정` (실배포는 추후 선택) |
 
 ---
 

@@ -74,11 +74,11 @@
 | `EXP-09` | LLMOps 회귀 · Batch · 3계층 캐시 | Promptfoo Golden-20 · Batch 50% · 시맨틱 캐시 오탐률(FPR) | `v2.4` | `Week 5 예정` |
 | `EXP-10` | 카오스 복원력 · 관측성 MTTR | Toxiproxy 4대 장애 · Outbox Span Links · Tempo/Grafana | `v2.5` | `Week 6 예정` |
 | `EXP-11` | 다중 레플리카 · Outbox vs Streams | Nginx 2레플리카 A/B · SSE `Last-Event-ID` 무손실 Failover | `v2.6` | `Week 7 예정` |
-| `EXP-12` | Playwright E2E · 클라우드 실측 | 로컬 5대 E2E 자동화 + *(보류)* 실 클라우드 콜드스타트·비용 | `v3.0` | `로컬 E2E 예정` (클라우드 보류) |
+| `EXP-12` | Playwright E2E · `512MB` · \$0 배포 | 로컬 5대 E2E · AppCDS `512MB` · AWS Terraform IaC + *(선택)* \$0 실배포 | `v3.0` | `로컬 E2E·IaC 예정` (`ADR-017`) |
 
 ---
 
-## 5. 아키텍처 의사결정 기록 (`ADR-001` ~ `ADR-016`)
+## 5. 아키텍처 의사결정 기록 (`ADR-001` ~ `ADR-017`)
 
 | ADR | 제목 | 상태 | 전환 임계점 요약 |
 | --- | --- | --- | --- |
@@ -98,10 +98,19 @@
 | `ADR-014` | Outbox W3C Span Links · DLQ 재처리 · OWASP API Top 10 | `Planned` | 보안 감사 실패 0건 유지 (`v2.5`) |
 | `ADR-015` | 다중 레플리카 Outbox vs Redis Streams Consumer Group | `Planned` | `EXP-11` A/B 실측 우위 전략 채택 (`v2.6`) |
 | `ADR-016` | Read-Only CiteLens MCP 서버 경계 및 컴플라이언스 | `Planned` | 외부 에이전트 쓰기/관리 도구 개방 금지 (`v2.6`) |
+| [ADR-017](docs/adr/017-zero-cost-finops-cloud-neutral-deployment.md) | \$0/월 FinOps 클라우드 중립 배포 전략 (AWS Free Plan · 무카드 \$0 · 로컬 검증) | `Accepted` | MAU > 1,000 / Neon > 1 GB / Upstash > 50만 cmd 시 재검토 |
 
 ---
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
+
+### [2026-12-24 (23차)] 기획 조정 — \$0/월 FinOps 클라우드 중립 배포 전략(`ADR-017`) 및 AWS vs GCP 비교 반영
+- **무엇을 왜 했는가:** 예산 제약(\$0) 하에서 월 \$35~90+ 과금 위험이 있는 Cloud SQL/Memorystore 구성을 배제하고, 기존 GCP 경험(`Capstone_AI_MoodSnapper`)을 **AWS Free Plan(`6개월 \$100~200`, 자동 과금 차단)** 및 **무카드 영구 \$0 스택**으로 보완하도록 Week 2~8 기획을 선제 조정함.
+- **적용한 OOP 패턴·설계 선택:** 코드 구현 전 문서 계층에서 `export_demo_subset.sh`(3K~5K편 `~150~250MB`), `dispatch-mode=poll|on-demand`, `application-prod-free.yml`(`rediss://`/`sslmode=require`/`Hikari min-idle=0`), `infra/aws-terraform/` IaC(App Runner 신규 중단·NAT Gateway 과금 함정 회피), `512MB` AppCDS JVM 프로필을 확정함.
+- **변경 파일 및 코드 문서 링크:** [`ADR-017`](docs/adr/017-zero-cost-finops-cloud-neutral-deployment.md), [`프로젝트기획.md`](docs/프로젝트기획.md), [`EXPERIMENTS_MATRIX.md`](docs/benchmarks/EXPERIMENTS_MATRIX.md), [`infra/cloudrun/README.md`](infra/cloudrun/README.md), [개발 일지 09](docs/devlog/2026-12-24-09-v2-1-alpha-s3-etl-and-pgvector-100.md)
+- **연관 모듈 영향 범위:** 문서 전용(코드 변경 `0줄`).
+- **검증 결과:** 거버넌스 검사 통과(`validate_code_rules.py --strict`, `index_codebase.py --check`).
+- **사용자 확인 포인트 및 다음 작업:** 조정된 \$0 배포·AWS/GCP 전략 확인 후 승인 시 **Week 2 (`v2.1`: `V8` `halfvec`·`iterative_scan`·MV & 50만 편 `EXP-08`)** 착수.
 
 ### [2026-12-24 (22차)] `v2.1-alpha (Week 1)` 완료 — 7주 확장 기획 동기화 · `pgvector 1.0.0-pg16-trixie` 고정 · `V7` · OpenAlex S3 DuckDB ETL & `COPY` 멱등 실측
 - **무엇을 왜 했는가:** 25페이지 고도화 전략을 반영해 `Week 1~7 (500K 풀 스케일업, Track C 클라우드 배포 보류)`로 기획을 확장하고, REST \$1/일·1 RPS 한계를 우회할 OpenAlex S3 Parquet DuckDB 선택 추출 + PostgreSQL `COPY` 파이프라인과 저자·병합·증분 워터마크 스키마(`V7`)를 구축함.

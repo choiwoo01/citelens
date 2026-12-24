@@ -1,5 +1,9 @@
 # CiteLens Cloud Run 배포 가이드 (`infra/cloudrun/`)
 
+> [!NOTE]
+> **비용 경고 (`ADR-017` 참조):** 본 문서의 **Cloud SQL + Memorystore Redis** 구성은 유휴 상태에서도 월 **\$35~90+** 고정비가 발생하며, `asia-northeast3`(서울)은 **Tier 2** 리전입니다(단가 +20~40%).
+> 예산 **\$0/월** 환경에서는 [`docs/adr/017-zero-cost-finops-cloud-neutral-deployment.md`](../../docs/adr/017-zero-cost-finops-cloud-neutral-deployment.md)의 **클라우드 중립 FinOps 전략**(Cloudflare Pages + Neon `1 GB` + Upstash Redis + `on-demand` Outbox + AWS Free Plan / Azure Students·Koyeb 무카드 / Cloud Run `asia-east1` Tier 1 중 택1)을 우선 적용하세요.
+
 이 디렉터리는 **`EXP-04` 실측 리소스 상한(`cpu: 2`, `memory: 1Gi`, `-Xmx640m`, `containerConcurrency: 40`, `HikariCP=10`, Virtual Threads)**을 반영한 Google Cloud Run Knative Service 매니페스트를 제공합니다.
 
 > **보안 원칙:** `service.yaml`에는 평문 시크릿을 절대 기재하지 않으며, 모든 API 키·DB 비밀번호는 **Secret Manager (`secretKeyRef`)**로만 주입합니다.
