@@ -36,3 +36,7 @@
 ## 5. 향후 전환 트리거 (Evolution Threshold)
 - **그래프 DB(`Neo4j`) 분리 검토:** 시드 논문 **5만 편 이상**에서 양방향 커버링 인덱스 + `CYCLE`/`LATERAL` + Redis 서브그래프 캐시 적용 후에도 3홉 트리 캐시 미스 **`p95 > 500ms`**가 지속될 때 (`EXP-03`).
 - **검색 엔진(`OpenSearch`/`Elasticsearch`) 분리 검토:** `GIN(tsvector/pg_trgm)` + 복합/부분 인덱스 + Keyset 페이징 튜닝 후에도 복합 필터/Dry-Run **`p95 > 200ms`**가 지속되거나 다국어 형태소·퍼지 가중치 랭킹 요구가 추가될 때 (`EXP-01`, `EXP-02`).
+
+## 6. 500K `EXP-08` 실측 보정 (`2026-12-24`)
+- `500,000`편 실데이터(`1,665,759` 내부 간선, 최대 허브 `in-degree=3,150`) 실측 결과 FTS **`14.883 ms`**, B-Tree **`58.843 ms`**, `FORWARD` 3홉 **`19.925 ms`**(`hit=332`), `BACKWARD` 3홉 **`11.173 ms`**, 패싯 MV **`0.131 ms`**로 단일 PostgreSQL 16 유지 근거가 재확인됨([`EXP-08` 리포트](../benchmarks/2026-12-24-04-exp08-500k-scaleup-halfvec-mv.md), [`ADR-010`](010-pgvector-halfvec-iterative-scan-and-mv-thresholds.md)).
+- 전환 임계점을 **Neo4j: 1,000만 간선+ / 4홉+ `p95 > 500ms`**, **OpenSearch: 200만 편+ / 다국어 BM25 `p95 > 200ms`**로 상향 보정함.

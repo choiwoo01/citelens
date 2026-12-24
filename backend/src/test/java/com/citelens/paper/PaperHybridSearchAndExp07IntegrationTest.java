@@ -266,7 +266,7 @@ class PaperHybridSearchAndExp07IntegrationTest extends AbstractIntegrationTest {
                   AND review_status IN ('VERIFIED_HIGH', 'PEER_REVIEWED')
                   AND embedding IS NOT NULL
                   AND domain_profile = 'CS_AI'
-                ORDER BY embedding <=> CAST(:qVec AS vector) ASC
+                ORDER BY (embedding::halfvec(768)) <=> CAST(:qVec AS halfvec(768)) ASC
                 LIMIT 50
                 """)
                 .param("qVec", sampleVec)
@@ -274,12 +274,67 @@ class PaperHybridSearchAndExp07IntegrationTest extends AbstractIntegrationTest {
                 .list();
         String joinedPlan = String.join("\n", hnswPlan);
         System.out.printf(
-                "[EXP-07] rows=2000 queries=%d | BEFORE(tsvector): Recall@10=%.3f MRR@10=%.3f hit=%d/%d p50=%.2fms p95=%.2fms | AFTER(HNSW+RRF): Recall@10=%.3f MRR@10=%.3f hit=%d/%d p50=%.2fms p95=%.2fms%n",
+                "[EXP-07] rows=2000 queries=%d | BEFORE(tsvector): Recall@10=%.3f MRR@10=%.3f hit=%d/%d p50=%.2fms p95=%.2fms | AFTER(halfvec HNSW+RRF): Recall@10=%.3f MRR@10=%.3f hit=%d/%d p50=%.2fms p95=%.2fms%n",
                 numQueries, beforeRecall, beforeMrr, beforeHits, numQueries, percentile(beforeLatenciesMs, 50), percentile(beforeLatenciesMs, 95),
                 afterRecall, afterMrr, afterHits, numQueries, percentile(afterLatenciesMs, 50), percentile(afterLatenciesMs, 95)
         );
         System.out.println("[EXP-07 HNSW EXPLAIN]\n" + joinedPlan);
-        assertThat(joinedPlan).contains("idx_papers_peer_reviewed_embedding_hnsw");
+        assertThat(joinedPlan).contains("idx_papers_peer_reviewed_halfvec_hnsw");
+    }
+
+    @Test
+    void relaxedOrderIterativeScanRecoversResultsUnderLowSelectivityFilter() throws Exception {
+        String targetVec = buildClusterVector(0, 0.0f).toPgVectorLiteral();
+        String sql = """
+                INSERT INTO papers (
+                    title, abstract_text, published_date, published_year, venue_raw, venue_tier,
+                    categories, has_code, is_open_access, citation_count, influential_citation_count,
+                    citation_acceleration, domain_profile, document_type, review_status, fwci,
+                    cited_by_percentile, topics, embedding, embedding_model
+                ) VALUES (
+                    ?, ?, make_date(?, 6, 1), ?, 'NeurIPS', 'TOP_CONF', ARRAY['cs.CL'], ?, TRUE,
+                    50, 10, 2.0, 'CS_AI', 'CONFERENCE_MAIN', 'VERIFIED_HIGH', 2.0, 75,
+                    ARRAY['IterativeScan'], CAST(? AS vector), 'gemini-embedding-2'
+                )
+                """;
+        // 150 closer non-matching peer-reviewed distractors (exceeds default HNSW ef_search=40)
+        List<Object[]> rows = new ArrayList<>(160);
+        for (int i = 0; i < 150; i++) {
+            rows.add(new Object[]{
+                    "Older NonCode Paper " + i, "No code baseline.", 2020, 2020, false,
+                    buildClusterVector(0, 0.0001f * (i % 5)).toPgVectorLiteral()
+            });
+        }
+        // 10 matching rare-slice peer-reviewed papers slightly farther in cosine distance
+        for (int i = 0; i < 10; i++) {
+            rows.add(new Object[]{
+                    "OpenCode Sparse Memory " + i, "Dynamic eviction routing.", 2025, 2025, true,
+                    buildClusterVector(0, 0.08f + i * 0.005f).toPgVectorLiteral()
+            });
+        }
+        jdbcTemplate.batchUpdate(sql, rows, 80, (PreparedStatement ps, Object[] r) -> {
+            ps.setString(1, (String) r[0]);
+            ps.setString(2, (String) r[1]);
+            ps.setInt(3, (Integer) r[2]);
+            ps.setShort(4, ((Integer) r[3]).shortValue());
+            ps.setBoolean(5, (Boolean) r[4]);
+            ps.setString(6, (String) r[5]);
+        });
+        jdbcTemplate.execute("ANALYZE papers");
+        stubEmbeddingResponse(buildClusterVector(0, 0.0f));
+
+        String body = mockMvc.perform(get("/api/v1/papers")
+                        .param("query", "sub-quadratic long-context memory")
+                        .param("domainProfile", "CS_AI")
+                        .param("hasCode", "true")
+                        .param("yearFrom", "2025")
+                        .param("hybrid", "true")
+                        .param("limit", "10"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.searchMode").value("HYBRID_RRF"))
+                .andReturn().getResponse().getContentAsString();
+        JsonNode items = objectMapper.readTree(body).path("items");
+        assertThat(items.size()).isEqualTo(10);
     }
 
     @Test

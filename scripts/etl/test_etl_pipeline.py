@@ -225,6 +225,26 @@ class OpenAlexEtlPipelineTest(unittest.TestCase):
         self.assertEqual(set(rows.keys()), {"W100", "W200", "WCANON"})
         self.assertEqual(rows["W100"]["fwci"], "3.450")
 
+    def test_min_citations_filter_pushed_to_duckdb(self) -> None:
+        out_dir = self.root / "out_min_cit"
+        res = subprocess.run(
+            [
+                sys.executable, str(EXTRACTOR),
+                "--input-parquet", str(self.fixture_parquet),
+                "--merged-ids-csv", str(self.merged_csv),
+                "--deleted-ids-csv", str(self.deleted_csv),
+                "--min-citations", "50",
+                "--output-dir", str(out_dir),
+                "--target-papers", "100",
+            ],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        with (out_dir / "papers.csv").open(encoding="utf-8") as fh:
+            papers = {r["openalex_id"]: r for r in csv.DictReader(fh)}
+        self.assertEqual(set(papers.keys()), {"W100", "WCANON"})
+        self.assertNotIn("W200", papers)
+
 
 if __name__ == "__main__":
     unittest.main()

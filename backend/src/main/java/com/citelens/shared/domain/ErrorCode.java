@@ -14,6 +14,7 @@ public enum ErrorCode {
     INVALID_REQUEST(400, "INVALID_REQUEST", "Invalid request"),
     INVALID_FILTER_AST(400, "INVALID_FILTER_AST", "Invalid filter criteria"),
     FORBIDDEN(403, "FORBIDDEN", "Operation forbidden or disabled"),
+    CONFLICT(409, "CONFLICT", "Resource state conflict or lock busy"),
     PAPER_NOT_FOUND(404, "PAPER_NOT_FOUND", "Paper not found"),
     JOB_NOT_FOUND(404, "JOB_NOT_FOUND", "Analysis job not found"),
     EXTERNAL_BUDGET_EXCEEDED(503, "EXTERNAL_BUDGET_EXCEEDED", "External API budget exceeded"),

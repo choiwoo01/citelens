@@ -31,7 +31,7 @@ ensure_target_db() {
   local exists
   exists="$(docker compose exec -T postgres psql -U "${PG_USER}" -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname = '${TARGET_DB}'")"
   if [[ "${exists}" != "1" ]]; then
-    echo "Creating database '${TARGET_DB}' and applying V1..V7 schema migrations..."
+    echo "Creating database '${TARGET_DB}' and applying schema migrations (V*.sql)..."
     docker compose exec -T postgres psql -v ON_ERROR_STOP=1 -U "${PG_USER}" -d postgres -c "CREATE DATABASE ${TARGET_DB};"
     for sql_file in $(ls "${MIG_DIR}"/V*.sql | sort -V); do
       echo "  applying $(basename "${sql_file}")"

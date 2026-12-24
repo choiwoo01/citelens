@@ -34,7 +34,7 @@ pattern: ErrorCatalog
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-SHR-DOM-002`
-- **소스 파일:** [`backend/src/main/java/com/citelens/shared/domain/ErrorCode.java`](../../../../backend/src/main/java/com/citelens/shared/domain/ErrorCode.java) (`45줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/shared/domain/ErrorCode.java`](../../../../backend/src/main/java/com/citelens/shared/domain/ErrorCode.java) (`46줄`, `java`)
 - **Bounded Context / Layer:** `shared` / `domain`
 - **요구사항:** `SHARED`
 
@@ -55,7 +55,9 @@ pattern: ErrorCatalog
 - [`CL-LNS-APP-002`](../lens/CL-LNS-APP-002.md) — 멱등 확인·외부 LLM 호출·원문 검증(트랜잭션 분리) 기반 초록 관점 추출 핸들러 (`lens/application`)
 - [`CL-LNS-APP-003`](../lens/CL-LNS-APP-003.md) — OA 정책 판정·본문 파싱(JATS/GROBID)·원문 검증(>=0.90)·단일 축 1회 재시도 핸들러 (`lens/application`)
 - [`CL-PPR-AIN-003`](../paper/CL-PPR-AIN-003.md) — 미생성 논문 pgvector 임베딩 배치 백필 수동 트리거 REST 컨트롤러 (`paper/adapter-in`)
+- [`CL-PPR-AIN-004`](../paper/CL-PPR-AIN-004.md) — 패싯·인용 허브 Materialized View 무중단 리프레시 수동 트리거 REST 컨트롤러 (`paper/adapter-in`)
 - [`CL-PPR-APP-002`](../paper/CL-PPR-APP-002.md) — 트랜잭션 외부에서 Gemini Embedding 2로 미생성 논문 벡터를 백필·저장하는 핸들러 (`paper/application`)
+- [`CL-PPR-APP-003`](../paper/CL-PPR-APP-003.md) — Materialized View 무중단 동시 리프레시 유스케이스 핸들러(락 경합 시 409) (`paper/application`)
 - [`CL-SHR-AIN-001`](CL-SHR-AIN-001.md) — RFC 7807 ProblemDetail 전역 예외 응답 변환기 (`shared/adapter-in`)
 - [`CL-SHR-DOM-003`](CL-SHR-DOM-003.md) — ErrorCode를 보유하는 도메인 공통 런타임 예외 (`shared/domain`)
 - [`CL-TRE-APP-001`](../dependencytree/CL-TRE-APP-001.md) — 캐시 조회·재귀 CTE 추출·2단계 가지치기·DAG 투영 유스케이스 핸들러 (`dependencytree/application`)

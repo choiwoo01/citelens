@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 public class JdbcPaperVectorSearchAdapter implements PaperVectorSearchPort {
@@ -33,15 +34,21 @@ public class JdbcPaperVectorSearchAdapter implements PaperVectorSearchPort {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<PaperSummaryView> searchByVector(
             PaperFilterCriteria criteria, EmbeddingVector queryVector, int topK
     ) {
+        // SET LOCAL requires an active transaction (autocommit=true silently discards it, M-01).
+        // pgvector 1.0.0 defaults hnsw.iterative_scan to strict_order; set relaxed_order explicitly.
+        jdbcClient.sql("SET LOCAL hnsw.iterative_scan = relaxed_order").update();
+        jdbcClient.sql("SET LOCAL hnsw.max_scan_tuples = 20000").update();
+
         StringBuilder sql = new StringBuilder(PaperFilterSqlBuilder.BASE_SELECT);
         sql.append(" AND embedding IS NOT NULL");
         Map<String, Object> params = new HashMap<>();
         sqlBuilder.appendIntegrityFilter(criteria, sql);
         sqlBuilder.appendMetadataFilters(criteria, sql, params);
-        sql.append(" ORDER BY embedding <=> CAST(:queryEmbedding AS vector) ASC LIMIT :topK");
+        sql.append(" ORDER BY (embedding::halfvec(768)) <=> CAST(:queryEmbedding AS halfvec(768)) ASC LIMIT :topK");
         params.put("queryEmbedding", queryVector.toPgVectorLiteral());
         params.put("topK", topK);
 

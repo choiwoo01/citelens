@@ -36,3 +36,7 @@
 
 ## 5. 향후 전환 트리거 (Evolution Threshold)
 - 근사 건수 오차가 핵심 UX 결함으로 확인되거나, **50만 편 이상 복합 패싯 집계**에서 인덱스·캐시 튜닝 후에도 **`p95 > 200ms`**가 지속될 때 PostgreSQL Materialized View 또는 OpenSearch 집계를 분리 검토한다.
+
+## 6. 500K `EXP-08` 실측 보정 (`2026-12-24`)
+- 실제 `500,000`편 코퍼스에서 실시간 패싯 `GROUP BY`가 **`199.179 ms`**(`shared hit=25,071 read=133,834`)로 본 문서의 `200ms` 임계선에 정확히 도달함.
+- `V8`에서 `mv_paper_facet_stats` (`CONCURRENTLY` 리프레시 `392.8 ms`, 조회 **`0.131 ms` = `1,520×`**) 및 Advisory Lock 관리 API(`POST /api/v1/admin/views/refresh`)를 도입해 OpenSearch 분리 없이 임계점을 해소함([`EXP-08` 리포트](../benchmarks/2026-12-24-04-exp08-500k-scaleup-halfvec-mv.md), [`ADR-010`](010-pgvector-halfvec-iterative-scan-and-mv-thresholds.md)).

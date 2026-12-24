@@ -37,3 +37,7 @@
   2. HNSW 인덱스 상주 메모리가 **PostgreSQL `shared_buffers`/RAM 상한(예: 1.5 GiB)**을 초과해 디스크 I/O가 급증하거나,
   3. 벡터 검색 `p95` 지연이 **`200 ms`**를 상회할 경우.
 - **Cloud Run `minScale: 1` 전환 기준:** 사용자 대면 데모 또는 P95 콜드스타트 SLA `< 1.0 s`가 요구될 때.
+
+## 5. 500K `EXP-08` 실측 보정 (`2026-12-24`)
+- `476,654` 동료심사 논문에서 `float32 vector(768)` HNSW는 **`1,829.86 MB`**(`195.03s`, `284,925` 튜플 시점 `maintenance_work_mem=1GB` 스필)로 본 문서의 `1.5 GiB` 임계점을 실제로 초과함.
+- [`ADR-010`](010-pgvector-halfvec-iterative-scan-and-mv-thresholds.md)에 따라 **`halfvec(768)`**(`915.02 MB`, `-50.0%`, `70.79s`, 스필 0건, `p95=3.632ms`) + **`relaxed_order`**(`fwci >= 50` `1/10 → 10/10`)로 컷오버해 전용 벡터 DB 분리 임계점을 **`halfvec` `>= 2 GiB` / `ef_search=200` `p95 > 100ms`**로 보정함([`EXP-08` 리포트](../benchmarks/2026-12-24-04-exp08-500k-scaleup-halfvec-mv.md)).

@@ -10,11 +10,12 @@ pattern: JdbcQueryAdapter
 # CL-PPR-AOU-003 — `JdbcPaperVectorSearchAdapter`
 
 ## 1. 책임과 비책임 경계 (Responsibilities & Non-Responsibilities)
-- **책임 (Owns):** `pgvector` `vector_cosine_ops` 연산자(`<=>`) 기반 Top-K 근사 최근접 검색 및 `papers.embedding` 저장.
+- **책임 (Owns):** `pgvector` **`halfvec(768)`** 코사인 거리 연산자(`<=>`) 기반 Top-K 근사 최근접 검색(`SET LOCAL hnsw.iterative_scan = relaxed_order` + `max_scan_tuples = 20000`) 및 `papers.embedding` 저장.
 - **비책임 (Does NOT Own):** 텍스트 임베딩 생성, 어휘 검색, RRF 융합.
 
 ## 2. 공개 계약 및 불변식 (Public Contract & Invariants)
-- `embedding IS NOT NULL` 및 `review_status IN ('VERIFIED_HIGH', 'PEER_REVIEWED')` 조건으로 `idx_papers_peer_reviewed_embedding_hnsw` Partial HNSW 인덱스를 활용한다.
+- `searchByVector()`는 반드시 **`@Transactional(readOnly = true)`** 안에서 실행해 `SET LOCAL` 옵션이 JDBC `autocommit=true`로 무시되지 않도록 보장한다(`M-01`).
+- `(embedding::halfvec(768)) <=> CAST(:queryEmbedding AS halfvec(768))` 표현식과 `review_status IN ('VERIFIED_HIGH', 'PEER_REVIEWED')` 조건으로 `idx_papers_peer_reviewed_halfvec_hnsw` 인덱스를 활용한다.
 - 리터럴은 `EmbeddingVector.toPgVectorLiteral()` 바인드 변수로만 전달한다.
 
 ## 3. 적용 OOP 패턴 및 선택 근거 (Agent-First Design Rationale)
@@ -28,12 +29,13 @@ pattern: JdbcQueryAdapter
 
 ## 6. 변경 이력 (Change Log)
 - `2026-12-24`: `Stage D (v2.0)` `pgvector` Partial HNSW 어댑터 최초 작성 (`FR-101`, `EXP-07`)
+- `2026-12-24`: `v2.1 (Week 2)` `halfvec(768)` 표현식 전환 및 `@Transactional(readOnly = true)` + `SET LOCAL hnsw.iterative_scan = relaxed_order` 적용 (`M-01`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-AOU-003`
-- **소스 파일:** [`backend/src/main/java/com/citelens/paper/adapter/out/persistence/JdbcPaperVectorSearchAdapter.java`](../../../../backend/src/main/java/com/citelens/paper/adapter/out/persistence/JdbcPaperVectorSearchAdapter.java) (`102줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/paper/adapter/out/persistence/JdbcPaperVectorSearchAdapter.java`](../../../../backend/src/main/java/com/citelens/paper/adapter/out/persistence/JdbcPaperVectorSearchAdapter.java) (`109줄`, `java`)
 - **Bounded Context / Layer:** `paper` / `adapter-out`
 - **요구사항:** `FR-101`, `NFR-01`
 
@@ -59,6 +61,7 @@ pattern: JdbcQueryAdapter
 - [`CL-PPR-SQL-002`](CL-PPR-SQL-002.md) — 공유 DB 테이블 `papers` (`paper/migration`)
 - [`CL-PPR-SQL-003`](CL-PPR-SQL-003.md) — 공유 DB 테이블 `papers` (`paper/migration`)
 - [`CL-PPR-SQL-004`](CL-PPR-SQL-004.md) — 공유 DB 테이블 `papers` (`paper/migration`)
+- [`CL-PPR-SQL-005`](CL-PPR-SQL-005.md) — 공유 DB 테이블 `papers` (`paper/migration`)
 - [`CL-TRE-AOU-001`](../dependencytree/CL-TRE-AOU-001.md) — 공유 DB 테이블 `papers` (`dependencytree/adapter-out`)
 
 ### 연관 테스트 파일

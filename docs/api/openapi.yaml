@@ -286,6 +286,22 @@ paths:
         "403":
           $ref: "#/components/responses/Forbidden"
 
+  /api/v1/admin/views/refresh:
+    post:
+      tags: [Papers]
+      operationId: refreshMaterializedViews
+      summary: 패싯·인용 허브 Materialized View 무중단 CONCURRENTLY 리프레시 (advisory lock)
+      responses:
+        "200":
+          description: 리프레시 완료 결과
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MaterializedViewRefreshResponse" }
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
 components:
   parameters:
     PaperId:
@@ -307,6 +323,11 @@ components:
           schema: { $ref: "#/components/schemas/ProblemDetail" }
     Forbidden:
       description: 수동 적재 기능이 비활성화됨 (MANUAL_INGESTION_ENABLED=false)
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/ProblemDetail" }
+    Conflict:
+      description: 리소스 상태 충돌 또는 Materialized View 리프레시 advisory lock 경합
       content:
         application/problem+json:
           schema: { $ref: "#/components/schemas/ProblemDetail" }
@@ -643,4 +664,15 @@ components:
         failed: { type: integer }
         remainingWithoutEmbedding: { type: integer }
         modelName: { type: string }
+        elapsedMillis: { type: integer, format: int64 }
+
+    MaterializedViewRefreshResponse:
+      type: object
+      required: [refreshedViews, facetRows, hubRows, elapsedMillis]
+      properties:
+        refreshedViews:
+          type: array
+          items: { type: string }
+        facetRows: { type: integer, format: int64 }
+        hubRows: { type: integer, format: int64 }
         elapsedMillis: { type: integer, format: int64 }

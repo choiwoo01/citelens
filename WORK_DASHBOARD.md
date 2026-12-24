@@ -7,7 +7,7 @@
 ## 1. 프로젝트 스냅샷
 
 - **프로젝트:** CiteLens — 논문 의존성 트리 및 저자 관점 분석 플랫폼
-- **현재 마일스톤:** **`CiteLens v2.1-alpha (Week 1)` 완료 · `v2.1 → v2.6` (500K 풀 스케일업 · 7주 확장) 진행 중** (`183개` 컴포넌트, Backend **84/84** + `Vitest` **8 files / 18 tests**, Track C 클라우드 배포 보류)
+- **현재 마일스톤:** **`CiteLens v2.1 (Week 2)` 완료 · `v2.2 → v2.6` 진행 중** (`189개` 컴포넌트, Backend **87/87** + `Vitest` **8 files / 18 tests**, **`EXP-08` 500K 실데이터 완료**, Track C 클라우드 배포 보류)
 - **포트폴리오 포지셔닝:** 기존 졸업작품(`Capstone_AI_MoodSnapper` — WebSocket·파일 전송·Signed URL·스트리밍 ZIP)과 대비해 **대규모 복합 검색 · 인용 그래프 탐색 최적화 · LLM 비용/장애 제어 · 재현 가능한 쿼리/적재 튜닝**을 정량 증명
 - **목표 기술 스택:** `Java 21 + Spring Boot 3.3+`, `PostgreSQL 16` (`pg_trgm`/`tsvector`/`CYCLE`), `Redis 7`, `React 18 + TypeScript + React Flow`, `GROBID`, `Resilience4j`, `OpenTelemetry`, `Testcontainers`, `k6 + WireMock`
 - **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`)
@@ -21,10 +21,10 @@
 
 | 지표 | 현재 값 | 비고 |
 | --- | --- | --- |
-| 아키텍처 상태 | `활성 컴포넌트 183개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
-| 등록 컴포넌트 / Feature | `183` / `7` | 목표 Bounded Context 7개 |
-| 정방향·크로스스택 엣지 | `617` | DB 테이블 `10` · 엔드포인트 `9` |
-| 자동 매칭 테스트 파일 | `33` | `backend/src/test`, `frontend/src/**/*.test.*` |
+| 아키텍처 상태 | `활성 컴포넌트 189개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
+| 등록 컴포넌트 / Feature | `189` / `7` | 목표 Bounded Context 7개 |
+| 정방향·크로스스택 엣지 | `642` | DB 테이블 `12` · 엔드포인트 `10` |
+| 자동 매칭 테스트 파일 | `34` | `backend/src/test`, `frontend/src/**/*.test.*` |
 <!-- AUTO-DASHBOARD-METRICS:END -->
 
 ---
@@ -35,7 +35,7 @@
 | --- | --- | --- | --- | --- | --- |
 | `FR-101` | 연구자 고급 필터 검색 | `v1.0`→`Stage A` | **신뢰성 필터·FWCI·Partial Index 완료** | `CL-PPR-SQL-002`, `CL-PPR-DOM-009~016`, `CL-PPR-AOU-001`, `CL-PPR-CMP-001` | [EXP-01B 리포트](docs/benchmarks/2026-12-23-02-exp01b-exp06-stage-a.md) · [개발 일지 05](docs/devlog/2026-12-23-05-stage-a-domain-profiles-peer-review.md) |
 | `FR-102` | Hub-and-Spoke 정규화·동료심사 판정·적재 | `v1.0`→`Stage A` | **다중 신호 판정·다중 행 Upsert 완료** | `CL-PPR-DOM-017`, `CL-ING-POU-003`, `CL-ING-AOU-001~007` | [ADR-007](docs/adr/007-hub-and-spoke-domain-enrichment-and-local-catalogs.md) · [EXP-06 리포트](docs/benchmarks/2026-12-23-02-exp01b-exp06-stage-a.md) |
-| `FR-104` | OpenAlex S3 Parquet DuckDB ETL & 증분·병합 동기화 | `v2.1` | **`v2.1-alpha` 파이프라인·스모크 완료** (`citelens_scale` 5,000편 2회 멱등 검증) | `CL-PPR-SQL-004`, `scripts/etl/*` | [ADR-011](docs/adr/011-openalex-s3-duckdb-etl-and-zero-downtime-flyway.md) · [개발 일지 09](docs/devlog/2026-12-24-09-v2-1-alpha-s3-etl-and-pgvector-100.md) |
+| `FR-104` | OpenAlex S3 Parquet DuckDB ETL & 증분·병합 동기화 | `v2.1` | **`v2.1` 완료** (`500K` 실데이터 `130s` 추출 · `COPY 205s` · `1.66M` 간선 · `0` 고아) | `CL-PPR-SQL-004`, `scripts/etl/*` | [EXP-08 리포트](docs/benchmarks/2026-12-24-04-exp08-500k-scaleup-halfvec-mv.md) · [개발 일지 10](docs/devlog/2026-12-24-10-v2-1-week2-exp08-500k-halfvec-mv.md) |
 | `FR-201` | 자연어 → 구조화 필터 프리셋 변환 | `v1.1` | **구현 완료** (`gemini-3.5-flash-lite` + 서킷 브레이커 + 규칙 폴백) | `CL-FLT-DOM-001`, `CL-FLT-DOM-003`, `CL-FLT-DOM-007`, `CL-FLT-AOU-001`, `CL-FLT-APP-001`, `CL-FLT-AIN-002`, `CL-FLT-CMP-001` | [개발 일지 06](docs/devlog/2026-12-23-06-stage-b-v1-1-filterassist-tree-ratelimit.md) |
 | `FR-202` | 고속 Dry-Run 미리보기 | `v1.1` | **구현·`EXP-02` 실측 완료** (`LIMIT 1001` + `statement_timeout` + Redis 해시 캐시) | `CL-FLT-DOM-002`, `CL-FLT-DOM-005`, `CL-FLT-DOM-006`, `CL-FLT-AOU-002`, `CL-FLT-AOU-003`, `CL-FLT-CMP-001` | [EXP-02/03 리포트](docs/benchmarks/2026-12-23-03-exp02-exp03-v1-1-stage-b.md) |
 | `FR-203` | 과소 결과(0건) 방지 조건 자동 완화 | `v1.1` | **구현 완료** (3단계 상태 머신, `RETRACTED` 제외 불변) | `CL-FLT-DOM-004`, `CL-FLT-DOM-008`, `CL-FLT-APP-001`, `CL-FLT-CMP-001` | [개발 일지 06](docs/devlog/2026-12-23-06-stage-b-v1-1-filterassist-tree-ratelimit.md) |
@@ -52,7 +52,7 @@
 | `NFR-05` | 장애 격리·가용성 (20% 장애 시 99%+ 유지) | `v1.2` | **WireMock 검증 완료** (Toxiproxy 카오스는 `EXP-10` 예정) | `CL-FLT-AOU-001`, `CL-LNS-AOU-002~004` | [EXP-05 리포트](docs/benchmarks/2026-12-23-04-exp05-v1-2-async-evidence-fault.md) |
 | `NFR-06` | 관측성·진화 추적 (자동 기록 + 거버넌스 + 인덱싱) | `Phase 0~v2.0` | **스캐폴딩·CI 완료** (`Tempo`/Grafana 자동 프로비저닝 `EXP-10` 예정) | `CL-SHR-CFG-003`, `CL-SHR-AIN-002`, `CL-SHR-API-001` | [ci.yml](.github/workflows/ci.yml) · [회고 문서](docs/interview/DECISION_RETROSPECTIVE.md) |
 | `NFR-07` | 저작권 컴플라이언스 (OA 전용·단문 스니펫) | `v1.0~v1.2` | **검증 완료** (`OaLicensePolicy` 화이트리스트·S2 표기는 Week 3 추가) | `CL-LNS-DOM-007`, `CL-LNS-APP-003` | [개발 일지 07](docs/devlog/2026-12-23-07-stage-c-v1-2-outbox-evidence-biomed.md) |
-| `NFR-08` | 대규모 실데이터 확장성 (`100K~500K`) | `v2.1` | **`v2.1-alpha` 기반 구축 완료** (`EXP-08` 500K 실측 Week 2 예정) | `CL-PPR-SQL-004` | [ADR-011](docs/adr/011-openalex-s3-duckdb-etl-and-zero-downtime-flyway.md) |
+| `NFR-08` | 대규모 실데이터 확장성 (`100K~500K`) | `v2.1` | **`v2.1` 실측 완료** (`halfvec 915MB`/`2.76×`, `relaxed_order 10/10`, MV `0.131ms`, `FWD hit -96.5%`) | `CL-PPR-SQL-005`, `CL-PPR-AOU-003/005`, `CL-PPR-APP-003`, `CL-PPR-AIN-004` | [ADR-010](docs/adr/010-pgvector-halfvec-iterative-scan-and-mv-thresholds.md) · [EXP-08 리포트](docs/benchmarks/2026-12-24-04-exp08-500k-scaleup-halfvec-mv.md) |
 
 ---
 
@@ -70,7 +70,7 @@
 | `EXP-05` | AI 추천·저자 관점 | 동기 LLM 직결 → 질문 캐시 + JSON Schema + 폴백 + Outbox 배치 (`prompt_version`) | `v1.0`→`v1.2` | **실측 완료** (`265.49→12.62ms`, 중복 `0건`, DLQ/Lease 검증, 환각 `0건`) |
 | `EXP-06` | 대량 데이터 적재 | 동등 단건 `INSERT` → 다중 행 `INSERT ... RETURNING` + 멱등 Upsert | `v1.0`→`Stage A` | **실측 완료** (`721ms → 186ms`, **3.88×**, `replay_dupes=0`) |
 | `EXP-07` | 하이브리드 의미 검색 | `tsvector` 단독 → `pgvector`(`Gemini Embedding 2`) + `tsvector` RRF | `v2.0` | **`v2.0` 실측 완료** (`Recall/MRR 0.000→1.000`, HNSW `hit 4,629→534`, `0.331ms`) |
-| `EXP-08` | 50만 편 스케일업 & `pgvector 1.0` | `10K→50K→100K→250K→500K` · `halfvec` · `iterative_scan` · MV · bloat | `v2.1` | `Week 2 예정` (ETL·`shm_size: 2gb` 준비 완료) |
+| `EXP-08` | 50만 편 스케일업 & `pgvector 1.0` | `10K→50K→100K→250K→500K` · `halfvec` · `iterative_scan` · MV · bloat | `v2.1` | **`v2.1` 실측 완료** (`halfvec 1,830→915MB`, MV `199.2→0.131ms`, `fwci>=50` `1→10/10`, `FWD` `hit -96.5%`) |
 | `EXP-09` | LLMOps 회귀 · Batch · 3계층 캐시 | Promptfoo Golden-20 · Batch 50% · 시맨틱 캐시 오탐률(FPR) | `v2.4` | `Week 5 예정` |
 | `EXP-10` | 카오스 복원력 · 관측성 MTTR | Toxiproxy 4대 장애 · Outbox Span Links · Tempo/Grafana | `v2.5` | `Week 6 예정` |
 | `EXP-11` | 다중 레플리카 · Outbox vs Streams | Nginx 2레플리카 A/B · SSE `Last-Event-ID` 무손실 Failover | `v2.6` | `Week 7 예정` |
@@ -91,7 +91,7 @@
 | [ADR-007](docs/adr/007-hub-and-spoke-domain-enrichment-and-local-catalogs.md) | Hub-and-Spoke 분야별 보강 및 로컬 권위 사전 채택 | `Accepted` | 일 보강 5만 건+·배치 30분+ 시 `dblp.xml.gz`/S3 스냅샷 전환 |
 | [ADR-008](docs/adr/008-soft-classification-peer-review-and-partial-index.md) | 프리프린트 Soft Classification · 다중 신호 동료심사 · Partial Index | `Accepted` | 프리프린트 70%+ 쓰기 부하 시 상태별 파티셔닝 검토 |
 | [ADR-009](docs/adr/009-pgvector-rrf-hybrid-search-and-cloudrun-sizing.md) | 단일 PostgreSQL `pgvector` Partial HNSW + RRF · Cloud Run 사이징 | `Accepted` | 50만 편+·HNSW > 1.5 GiB·p95 > 200ms 시 전용 벡터 DB 분리 |
-| `ADR-010` | `pgvector` `halfvec(768)` · `iterative_scan` · `Materialized View` | `Planned` | `EXP-08` 50만 편 실측 데이터 기반 전환 임계 보정 (`v2.1`) |
+| [ADR-010](docs/adr/010-pgvector-halfvec-iterative-scan-and-mv-thresholds.md) | `pgvector` `halfvec(768)` · `iterative_scan` · `Materialized View` | `Accepted` | `halfvec >= 2 GiB` / `ef_search=200` `p95 > 100ms` 시 벡터 DB 재검토 |
 | [ADR-011](docs/adr/011-openalex-s3-duckdb-etl-and-zero-downtime-flyway.md) | OpenAlex S3 DuckDB ETL · `COPY` 적재 · 무중단 Flyway · `1.0.0-trixie` 고정 | `Accepted` | 일 100만 행+ 또는 배치 30분 초과 시 별도 ETL 워커 분리 |
 | `ADR-012` | Promptfoo Golden-20 CI · Batch API · 3계층 LLM 캐시 | `Planned` | 시맨틱 캐시 오탐률 `> 0.5%` 시 3계층 비활성화 (`v2.4`) |
 | `ADR-013` | SSE(`SseEmitter`) vs WebSocket 선택 및 6대 운영 방어 | `Planned` | 양방향 필요 시에만 WebSocket 도입 (`v2.4`) |
@@ -103,6 +103,14 @@
 ---
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
+
+### [2026-12-24 (25차)] `CiteLens v2.1 (Week 2)` 완료 · Zero-Trust Audit #1 통과 — `V8` `halfvec(768)` · `relaxed_order` · MV 리프레시 API · `500K` `EXP-08` 실측
+- **무엇을 왜 했는가:** `M-01`/`M-02` 설계 마진에 따라 `V8` 비-트랜잭션 컷오버, `JdbcPaperVectorSearchAdapter` 트랜잭션 내 `relaxed_order` 강제, `POST /api/v1/admin/views/refresh`(Advisory Lock), Neon Free 데모 서브셋 스크립트를 구현하고 실제 OpenAlex S3 **500,000편** `EXP-08` 벤치마크 및 `ADR-010`·`ADR-001/006/009` 보정을 완결함.
+- **적용한 OOP 패턴·설계 선택:** Flyway 10 `transactional-lock=false` + `.sql.conf`(`executeInTransaction=false`), MV 리프레시 1 UseCase = 1 Handler 수직 슬라이스(`CL-PPR-PIN-003/POU-004/AOU-005/APP-003/AIN-004`), 단일 커넥션 `pg_try_advisory_lock`(`409 Conflict`), DuckDB `v2.0.1` `lambda x:` 슬림 투영 + `--order-by-citations --max-refs 0` (`45.568s → 1.895s`, **24.0×**).
+- **변경 파일 및 코드 문서 링크:** [`V8`](backend/src/main/resources/db/migration/V8__halfvec_hnsw_and_facet_materialized_views.sql) (`CL-PPR-SQL-005`), `CL-PPR-AOU-003/005`, `CL-PPR-PIN-003`, `CL-PPR-POU-004`, `CL-PPR-APP-003`, `CL-PPR-AIN-004`, [`openapi.yaml`](docs/api/openapi.yaml), [`scripts/etl/*`](scripts/etl/), [`EXP-08 리포트`](docs/benchmarks/2026-12-24-04-exp08-500k-scaleup-halfvec-mv.md), [`ADR-010`](docs/adr/010-pgvector-halfvec-iterative-scan-and-mv-thresholds.md), [개발 일지 10](docs/devlog/2026-12-24-10-v2-1-week2-exp08-500k-halfvec-mv.md)
+- **연관 모듈 영향 범위:** `paper`(`V8`, 벡터 조회, MV 리프레시 API), `shared`(`ErrorCode.CONFLICT`), `dependencytree`(`FORWARD` 역방향 Top-M 인덱스 혜택), ETL/벤치마크.
+- **검증 결과 (Zero-Trust Audit #1):** 거버넌스 **`189/189`** (`0` 위반/`0` 드리프트) · Backend `clean bootJar test` **`87/87` (`app.jar 66M`)** · Frontend **`18/18` (`build` 통과)** · ETL **`3/3`** · `500K` 코퍼스 **`95.33%` 동료심사 / `1,665,759` 간선 / `0` 고아 / `in-degree 3,150` / `indisvalid=0`** · `halfvec` **`1,829.86→915.02 MB` (`-50.0%`, `2.76×`)** · `fwci>=50` **`1/10 → 10/10` (`Recall 0.10→0.90`)** · `FORWARD` **`29.116→19.925ms` (`hit -96.5%`)** · `MV` **`199.179→0.131ms` (`1,520.5×`)** · `citelens` 데모 DB **`333|333|3` 보존**(`citelens_pg_data` 유지, `19G` 원시 Parquet 캐시 회수).
+- **사용자 확인 포인트 및 다음 작업:** `bit(768)`는 희소/고첨도 벡터 분포에서 `Recall@10=0.04`로 붕괴함을 실측해 `halfvec(768)`을 기본값으로 확정함. 다음 단계는 **Week 3 (`v2.2`)** — `V9` 인용 문맥·스탠스, `MainPath` (SPC), `RelatedWorks`, `RetractionBlastRadius`, Evidence Jump Drawer, `App.tsx` 사전 분리.
 
 ### [2026-12-24 (24차)] 구현 전 프리모템 감사 완료 — `M-01~M-12` 설계 마진 마스터 규격 고정 (`프로젝트기획.md v0.6`)
 - **무엇을 왜 했는가:** Week 2~8 구현 중 충돌·재작업·의사결정 모호성을 줄이기 위해 실제 코드(`JdbcPaperVectorSearchAdapter`, `JdbcCitationSubgraphAdapter`, `JdbcAnalysisJobOutboxAdapter`, `OutboxPollingScheduler`, `App.tsx`, `V2/V3/V4`, `validate_code_rules.py`)를 전수 실사하고 **12대 잠재 지뢰와 고정 마진(`M-01`~`M-12`)**을 명문화함.

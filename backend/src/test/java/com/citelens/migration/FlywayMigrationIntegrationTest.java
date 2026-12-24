@@ -90,16 +90,30 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
                 "idx_papers_peer_reviewed_profile_fwci",
                 "idx_papers_peer_reviewed_tier_accel",
                 "idx_papers_peer_reviewed_fts",
-                "idx_papers_peer_reviewed_embedding_hnsw",
+                "idx_papers_peer_reviewed_halfvec_hnsw",
                 "idx_papers_integrity_alerts",
                 "idx_citation_edges_forward_top_m",
                 "idx_citation_edges_reverse_covering",
+                "idx_citation_edges_reverse_top_m",
+                "uq_mv_paper_facet_stats",
+                "uq_mv_citation_hub_stats",
                 "idx_paper_lenses_upgrade_pending",
                 "idx_analysis_jobs_processing_lease",
                 "idx_outbox_events_ready",
                 "idx_paper_authors_author_id",
                 "idx_paper_id_redirects_canonical"
         );
+
+        Integer invalidIndexes = jdbcClient.sql("SELECT COUNT(*) FROM pg_index WHERE NOT indisvalid")
+                .query(Integer.class)
+                .single();
+        assertThat(invalidIndexes).isZero();
+
+        List<String> matviews = jdbcClient.sql(
+                        "SELECT matviewname FROM pg_matviews WHERE schemaname = 'public' ORDER BY matviewname")
+                .query(String.class)
+                .list();
+        assertThat(matviews).contains("mv_paper_facet_stats", "mv_citation_hub_stats");
     }
 
     @Test

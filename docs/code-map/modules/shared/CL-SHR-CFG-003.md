@@ -61,6 +61,7 @@ pattern: ConfigPropertiesRecord
 - [`CL-LNS-AOU-004`](../lens/CL-LNS-AOU-004.md) — Europe PMC OA JATS Full-Text XML 파싱(XXE 방어·CircuitBreaker) 어댑터 (`lens/adapter-out`)
 - [`CL-LNS-APP-002`](../lens/CL-LNS-APP-002.md) — 멱등 확인·외부 LLM 호출·원문 검증(트랜잭션 분리) 기반 초록 관점 추출 핸들러 (`lens/application`)
 - [`CL-PPR-AIN-003`](../paper/CL-PPR-AIN-003.md) — 미생성 논문 pgvector 임베딩 배치 백필 수동 트리거 REST 컨트롤러 (`paper/adapter-in`)
+- [`CL-PPR-AIN-004`](../paper/CL-PPR-AIN-004.md) — 패싯·인용 허브 Materialized View 무중단 리프레시 수동 트리거 REST 컨트롤러 (`paper/adapter-in`)
 - [`CL-PPR-AOU-002`](../paper/CL-PPR-AOU-002.md) — Gemini Embedding 2(embedContent·768d MRL·CircuitBreaker·폴백) 임베딩 어댑터 (`paper/adapter-out`)
 - [`CL-PPR-APP-002`](../paper/CL-PPR-APP-002.md) — 트랜잭션 외부에서 Gemini Embedding 2로 미생성 논문 벡터를 백필·저장하는 핸들러 (`paper/application`)
 - [`CL-SHR-AIN-002`](CL-SHR-AIN-002.md) — 런타임 LLM·프롬프트 버전 메타 정보 조회 REST 컨트롤러 (`shared/adapter-in`)

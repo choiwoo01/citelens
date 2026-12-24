@@ -303,28 +303,65 @@ def resolve_shard_urls(args: argparse.Namespace) -> tuple[list[str], str]:
         manifest = json.loads(resp.read().decode("utf-8"))
     snapshot_date = str(manifest.get("date", "unknown"))
     files = list(manifest.get("files", []))
+    # Select shards from latest partition first; 'head' yields heavily-cited canonical works, 'tail' yields newest records.
     if args.partition_date:
         files = [f for f in files if f"updated_date={args.partition_date}" in f.get("url", "")]
-    # Pick newest shards first so recent CS_AI/BIOMED metadata & metrics are well represented.
-    files.sort(key=lambda f: f.get("url", ""), reverse=True)
+    else:
+        latest_partition = max((f.get("url", "").split("/")[-2] for f in files if "updated_date=" in f.get("url", "")), default="")
+        if latest_partition:
+            files = [f for f in files if latest_partition in f.get("url", "")]
+    files.sort(key=lambda f: f.get("url", ""), reverse=(args.shard_order == "tail"))
     selected: list[str] = []
     accum_records = 0
-    # Over-select slightly because noise filtering drops rows (~5-15%).
-    target_raw = int(args.target_papers * 1.4) + 1000
+    target_raw = int(args.target_papers * (3.0 if args.min_citations > 0 else 1.4)) + 2000
     for f in files:
         url = str(f["url"])
         if url.startswith("s3://openalex/"):
             url = S3_HTTP_PREFIX + url[len("s3://openalex/"):]
         selected.append(url)
         accum_records += int((f.get("meta") or {}).get("record_count") or 0)
-        if accum_records >= target_raw or len(selected) >= args.max_shards:
+        if len(selected) >= args.max_shards or (args.min_citations == 0 and accum_records >= target_raw):
             break
     return selected, snapshot_date
 
 
-def run_duckdb_export(duckdb_bin: str, sources: list[str], out_jsonl: Path, limit: int, mode: str, local_only: bool) -> None:
+def _build_domain_sql_filter(domain_filter: str | None) -> str:
+    if not domain_filter:
+        return ""
+    tokens = {t.strip().upper() for t in domain_filter.split(",") if t.strip()}
+    if not tokens or tokens == {"CS_AI", "BIOMED_HEALTH", "GENERAL"}:
+        return ""
+    clauses: list[str] = []
+    if "CS_AI" in tokens:
+        kw = " OR ".join(f"lower(coalesce(primary_topic.field.display_name, '')) LIKE '%{k}%'" for k in CS_AI_FIELDS)
+        clauses.append(f"({kw} OR lower(coalesce(primary_topic.display_name, '')) LIKE '%artificial intelligence%' OR lower(coalesce(primary_topic.display_name, '')) LIKE '%machine learning%')")
+    if "BIOMED_HEALTH" in tokens:
+        kw = " OR ".join(f"lower(coalesce(primary_topic.field.display_name, '')) LIKE '%{k}%'" for k in BIOMED_FIELDS)
+        clauses.append(f"({kw})")
+    return f"AND ({' OR '.join(clauses)})" if clauses else ""
+
+
+def run_duckdb_export(
+    duckdb_bin: str,
+    sources: list[str],
+    out_jsonl: Path,
+    limit: int,
+    mode: str,
+    local_only: bool,
+    min_citations: int,
+    skip_abstract: bool,
+    max_refs: int = MAX_REFS_PER_PAPER,
+    order_by_citations: bool = False,
+    duckdb_domain_filter: str | None = None,
+) -> None:
     quoted_sources = ", ".join("'" + s.replace("'", "''") + "'" for s in sources)
     load_ext = "" if local_only else "INSTALL httpfs; LOAD httpfs; SET enable_progress_bar=false;\n"
+    cit_filter = f"AND coalesce(cited_by_count, 0) >= {max(0, min_citations)}" if min_citations > 0 else ""
+    dom_filter = _build_domain_sql_filter(duckdb_domain_filter)
+    order_clause = "ORDER BY coalesce(cited_by_count, 0) DESC" if order_by_citations else ""
+    abs_col = "NULL::VARCHAR AS abstract_inverted_index" if skip_abstract else "abstract_inverted_index"
+    refs_col = "coalesce(referenced_works, [])" if max_refs <= 0 else f"coalesce(referenced_works, [])[1:{max_refs}]"
+    union_flag = "" if local_only else ", union_by_name=true"
     if mode == "metrics-only":
         query = f"""
         {load_ext}
@@ -335,10 +372,12 @@ def run_duckdb_export(duckdb_bin: str, sources: list[str], out_jsonl: Path, limi
                 fwci,
                 cited_by_percentile_year.max AS cited_by_percentile,
                 CAST(updated_date AS VARCHAR) AS updated_date
-            FROM read_parquet([{quoted_sources}], union_by_name=true)
+            FROM read_parquet([{quoted_sources}]{union_flag})
             WHERE id IS NOT NULL
               AND coalesce(is_paratext, false) = false
               AND coalesce(type, '') NOT IN ('paratext', 'erratum')
+              {cit_filter}
+            {order_clause}
             LIMIT {limit}
         ) TO '{out_jsonl.as_posix()}' (FORMAT JSON, ARRAY false);
         """
@@ -358,22 +397,64 @@ def run_duckdb_export(duckdb_bin: str, sources: list[str], out_jsonl: Path, limi
                 cited_by_count,
                 fwci,
                 cited_by_percentile_year.max AS cited_by_percentile,
-                open_access,
-                primary_location,
-                locations,
-                primary_topic,
-                topics,
-                authorships,
-                referenced_works,
+                CASE WHEN open_access IS NULL THEN NULL ELSE {{'is_oa': open_access.is_oa}} END AS open_access,
+                CASE WHEN primary_location IS NULL THEN NULL ELSE {{
+                    'is_oa': primary_location.is_oa,
+                    'is_published': primary_location.is_published,
+                    'is_accepted': primary_location.is_accepted,
+                    'version': primary_location."version",
+                    'pdf_url': primary_location.pdf_url,
+                    'license': primary_location.license,
+                    'license_id': primary_location.license_id,
+                    'source': CASE WHEN primary_location.source IS NULL THEN NULL ELSE {{
+                        'display_name': primary_location.source.display_name,
+                        'type': primary_location.source."type",
+                        'is_in_doaj': primary_location.source.is_in_doaj,
+                        'is_core': primary_location.source.is_core
+                    }} END
+                }} END AS primary_location,
+                list_transform(coalesce(locations, [])[1:8], lambda l: {{
+                    'is_oa': l.is_oa,
+                    'is_published': l.is_published,
+                    'is_accepted': l.is_accepted,
+                    'version': l."version",
+                    'pdf_url': l.pdf_url,
+                    'license': l.license,
+                    'license_id': l.license_id,
+                    'source': CASE WHEN l.source IS NULL THEN NULL ELSE {{
+                        'display_name': l.source.display_name,
+                        'type': l.source."type",
+                        'is_in_doaj': l.source.is_in_doaj,
+                        'is_core': l.source.is_core
+                    }} END
+                }}) AS locations,
+                CASE WHEN primary_topic IS NULL THEN NULL ELSE {{
+                    'display_name': primary_topic.display_name,
+                    'field': {{'display_name': primary_topic.field.display_name}},
+                    'subfield': {{'display_name': primary_topic.subfield.display_name}}
+                }} END AS primary_topic,
+                list_transform(coalesce(topics, [])[1:8], lambda t: {{'display_name': t.display_name}}) AS topics,
+                list_transform(coalesce(authorships, [])[1:{MAX_AUTHORS_PER_PAPER}], lambda a: {{
+                    'is_corresponding': a.is_corresponding,
+                    'author': {{
+                        'id': a.author.id,
+                        'display_name': a.author.display_name,
+                        'orcid': a.author.orcid
+                    }}
+                }}) AS authorships,
+                {refs_col} AS referenced_works,
                 counts_by_year,
-                abstract_inverted_index,
+                {abs_col},
                 CAST(updated_date AS VARCHAR) AS updated_date
-            FROM read_parquet([{quoted_sources}], union_by_name=true)
+            FROM read_parquet([{quoted_sources}]{union_flag})
             WHERE id IS NOT NULL
               AND title IS NOT NULL
               AND length(trim(title)) >= 3
               AND coalesce(is_paratext, false) = false
               AND coalesce(type, '') NOT IN ('paratext', 'erratum')
+              {cit_filter}
+              {dom_filter}
+            {order_clause}
             LIMIT {limit}
         ) TO '{out_jsonl.as_posix()}' (FORMAT JSON, ARRAY false);
         """
@@ -422,18 +503,21 @@ def write_full_outputs(
     target_papers: int,
     redirects: dict[str, tuple[str, str]],
     deleted: dict[str, str],
+    peer_reviewed_only: bool = False,
+    max_refs: int = MAX_REFS_PER_PAPER,
 ) -> dict[str, Any]:
     papers_f = (out_dir / "papers.csv").open("wt", encoding="utf-8", newline="")
     ext_f = (out_dir / "paper_external_ids.csv").open("wt", encoding="utf-8", newline="")
     authors_f = (out_dir / "authors.csv").open("wt", encoding="utf-8", newline="")
     pa_f = (out_dir / "paper_authors.csv").open("wt", encoding="utf-8", newline="")
-    edges_f = (out_dir / "citation_edges.csv").open("wt", encoding="utf-8", newline="")
+    raw_edges_path = out_dir / ".candidate_edges.tmp"
+    raw_edges_f = raw_edges_path.open("wt", encoding="utf-8", newline="")
 
     p_w = csv.writer(papers_f)
     e_w = csv.writer(ext_f)
     a_w = csv.writer(authors_f)
     pa_w = csv.writer(pa_f)
-    ed_w = csv.writer(edges_f)
+    raw_ed_w = csv.writer(raw_edges_f)
 
     p_w.writerow([
         "openalex_id", "title", "abstract_text", "published_date", "published_year", "arxiv_version",
@@ -445,13 +529,13 @@ def write_full_outputs(
     e_w.writerow(["openalex_id", "id_type", "external_id"])
     a_w.writerow(["openalex_author_id", "display_name", "orcid"])
     pa_w.writerow(["openalex_id", "openalex_author_id", "author_position", "is_corresponding"])
-    ed_w.writerow(["citing_openalex_id", "cited_openalex_id", "base_edge_score"])
 
     seen_papers: set[str] = set()
     seen_authors: set[str] = set()
     review_counts: dict[str, int] = {}
     domain_counts: dict[str, int] = {}
-    edge_count = 0
+    candidate_edge_count = 0
+    internal_edge_count = 0
     pa_count = 0
     skipped_noise = 0
     skipped_deleted = 0
@@ -486,6 +570,8 @@ def write_full_outputs(
                 status, doc_type, venue_raw, source_type, is_core, is_doaj, oa_pdf, oa_lic, extra = evaluate_trust_and_location(row)
                 if status == "EXCLUDED_NOISE":
                     skipped_noise += 1
+                    continue
+                if peer_reviewed_only and status not in ("VERIFIED_HIGH", "PEER_REVIEWED"):
                     continue
 
                 title = str(row.get("title") or "").replace("\x00", "").strip()[:2000]
@@ -548,7 +634,10 @@ def write_full_outputs(
 
                 edge_score = compute_edge_score(cit_count)
                 seen_refs: set[str] = set()
-                for ref in (row.get("referenced_works") or [])[:MAX_REFS_PER_PAPER]:
+                raw_refs = row.get("referenced_works") or []
+                if max_refs > 0:
+                    raw_refs = raw_refs[:max_refs]
+                for ref in raw_refs:
                     rid = short_openalex_id(ref)
                     if not rid:
                         continue
@@ -557,18 +646,29 @@ def write_full_outputs(
                     if rid in deleted or rid == oid or rid in seen_refs:
                         continue
                     seen_refs.add(rid)
-                    ed_w.writerow([oid, rid, edge_score])
-                    edge_count += 1
+                    raw_ed_w.writerow([oid, rid, edge_score])
+                    candidate_edge_count += 1
     finally:
-        for fh in (papers_f, ext_f, authors_f, pa_f, edges_f):
+        for fh in (papers_f, ext_f, authors_f, pa_f, raw_edges_f):
             fh.close()
+
+    # Pass 2: retain only internal edges whose target exists in seen_papers (10x faster PG COPY)
+    with raw_edges_path.open("rt", encoding="utf-8") as src_ed, (out_dir / "citation_edges.csv").open("wt", encoding="utf-8", newline="") as dst_ed:
+        ed_w = csv.writer(dst_ed)
+        ed_w.writerow(["citing_openalex_id", "cited_openalex_id", "base_edge_score"])
+        for row_ed in csv.reader(src_ed):
+            if len(row_ed) == 3 and row_ed[1] in seen_papers:
+                ed_w.writerow(row_ed)
+                internal_edge_count += 1
+    raw_edges_path.unlink(missing_ok=True)
 
     return {
         "mode": "full",
         "papers": len(seen_papers),
         "authors": len(seen_authors),
         "paper_authors": pa_count,
-        "candidate_edges": edge_count,
+        "candidate_edges": candidate_edge_count,
+        "internal_edges": internal_edge_count,
         "skipped_noise": skipped_noise,
         "skipped_deleted": skipped_deleted,
         "max_updated_date": max_date,
@@ -597,7 +697,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--mode", choices=["full", "metrics-only"], default="full")
     parser.add_argument("--domains", default="CS_AI,BIOMED_HEALTH,GENERAL")
     parser.add_argument("--partition-date", default=None)
-    parser.add_argument("--max-shards", type=int, default=4)
+    parser.add_argument("--max-shards", type=int, default=25)
+    parser.add_argument("--shard-order", choices=["head", "tail"], default="head")
+    parser.add_argument("--min-citations", type=int, default=0)
+    parser.add_argument("--skip-abstract", action="store_true")
+    parser.add_argument("--peer-reviewed-only", action="store_true")
+    parser.add_argument("--order-by-citations", action="store_true")
+    parser.add_argument("--max-refs", type=int, default=MAX_REFS_PER_PAPER, help="0 for unlimited references")
+    parser.add_argument("--duckdb-domain-filter", default=None)
     parser.add_argument("--input-parquet", action="append", default=None)
     parser.add_argument("--merged-ids-csv", default=None)
     parser.add_argument("--deleted-ids-csv", default=None)
@@ -616,16 +723,27 @@ def main() -> int:
     redirects = load_redirects(Path(args.merged_ids_csv)) if args.merged_ids_csv else {}
     deleted = load_deleted_ids(Path(args.deleted_ids_csv)) if args.deleted_ids_csv else {}
     allowed_domains = {d.strip() for d in args.domains.split(",") if d.strip()}
-    raw_limit = max(args.target_papers * 2, args.target_papers + 2000) if args.mode == "full" else args.target_papers
+    raw_limit = int(args.target_papers * 1.12) + 2000 if args.mode == "full" else args.target_papers
 
+    print(f"[ETL] Extracting from {len(sources)} shards (snapshot={snapshot_date}, order={args.shard_order}, min_citations={args.min_citations}, max_refs={args.max_refs}, order_by_citations={args.order_by_citations})...", file=sys.stderr, flush=True)
     with tempfile.TemporaryDirectory(prefix="citelens_etl_") as tmp:
         raw_jsonl = Path(tmp) / "raw_works.jsonl"
-        run_duckdb_export(duckdb_bin, sources, raw_jsonl, raw_limit, args.mode, bool(args.input_parquet))
+        run_duckdb_export(
+            duckdb_bin, sources, raw_jsonl, raw_limit, args.mode,
+            bool(args.input_parquet), args.min_citations, args.skip_abstract,
+            max_refs=args.max_refs, order_by_citations=args.order_by_citations,
+            duckdb_domain_filter=args.duckdb_domain_filter,
+        )
+        print("[ETL] DuckDB export complete; transforming CSVs...", file=sys.stderr, flush=True)
         write_reconciliation_csvs(out_dir, redirects, deleted)
         if args.mode == "metrics-only":
             summary = write_metrics_outputs(raw_jsonl, out_dir, redirects, deleted)
         else:
-            summary = write_full_outputs(raw_jsonl, out_dir, allowed_domains, args.target_papers, redirects, deleted)
+            summary = write_full_outputs(
+                raw_jsonl, out_dir, allowed_domains, args.target_papers,
+                redirects, deleted, peer_reviewed_only=args.peer_reviewed_only,
+                max_refs=args.max_refs,
+            )
 
     elapsed = round(time.monotonic() - started, 3)
     summary.update({
