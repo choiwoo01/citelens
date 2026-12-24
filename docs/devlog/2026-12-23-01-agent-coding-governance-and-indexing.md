@@ -24,8 +24,8 @@
    - **최종 결정:** `@citelens-*` 기계판독 헤더 + `docs/code-map/modules/<feature>/<ID>.md` 카드 + `index_codebase.py`(AST/정규식 기반 실제 `import` 해석, 역참조 `used_by` 자동 주입, REST 경로 `{paperId}`↔`${paperId}` 정규화 매칭 및 DB 테이블 공유 크로스스택 자동 링크, 테스트 파일 자동 매칭) + `query_index.py --impact` CLI로 완성함.
 3. **[사용자 확인용 루트 대시보드 및 기존 `log-session` 통합]**
    - **최종 결정:** 루트에 `WORK_DASHBOARD.md`를 생성하고 `index_codebase.py --sync`가 메트릭 블록을 자동 갱신하며, 기존 `stop_hook.py`를 확장해 `docs/chat-raw/` 마스킹 자동 백업은 그대로 유지하면서 **코드 규칙·인덱스 드리프트·`WORK_DASHBOARD.md`·`docs/devlog/`**를 단일 `Stop` 게이트(턴당 최대 2회 보정, 무한 루프 차단)에서 검사하도록 통합함.
-4. **[2차 보강 — 인턴십 대용 포트폴리오 정량 증명 거버넌스 및 ADR·실험 매트릭스 확정]**
-   - **가설 / 사용자 의도:** 기존 졸업작품(`Capstone_AI_MoodSnapper` — 실시간 WebSocket·파일 전송·Signed URL·스트리밍 ZIP)과 대비되는 **복합 검색·그래프 탐색·LLM 비용/장애 제어·재현 가능한 쿼리/적재 튜닝** 역량을 개발 착수 전부터 규칙과 산출물 템플릿으로 고정해야 구현 중 측정 왜곡과 근거 누락을 막을 수 있음.
+4. **[2차 보강 — 정량 성능 검증 거버넌스 및 ADR·실험 매트릭스 확정]**
+   - **가설 / 사용자 의도:** **복합 검색·그래프 탐색·LLM 비용/장애 제어·재현 가능한 쿼리/적재 튜닝**을 개발 착수 전부터 규칙과 산출물 템플릿으로 고정해야 구현 중 측정 왜곡과 근거 누락을 막을 수 있음.
    - **관측 / 기존 대비 Gap:** `docs/프로젝트기획.md` `v0.2`에는 큰 골격이 있었으나, ① Docker Compose `profiles`/JVM `-Xmx` 상한, ② H2 금지 + `Testcontainers` 강제, ③ `OpenTelemetry` Span 계측, ④ PostgreSQL 네이티브 `CYCLE` 절·`pg_trgm` GIN·역방향 커버링 인덱스, ⑤ 화이트리스트 Filter AST·`statement_timeout`·스탬피드 방어, ⑥ `prompt_version` 및 JDBC Batch/`COPY`, ⑦ `docs/adr/001~006` 실문서와 `EXP-01~06` 매트릭스가 비어 있었음.
    - **최종 결정:** 로컬 호스트 메모리 실측(`RAM 15 GiB / Swap 4.0 GiB`)에도 불구하고 재현성·Cloud Run 동등성을 위해 컨테이너별 `cpus`/`memory`/`-Xmx` 제한과 `profiles` 분리를 규칙화하고, SRS `v0.3`, `ADR-001~006`, `EXPERIMENTS_MATRIX.md`, 템플릿·패턴 카탈로그 고도화를 일괄 반영함.
 5. **[3차 구현 — `Phase 0` 잔여 A 그룹 산출물(환경·Flyway DDL·OpenAPI·기준 데이터) 동결]**
@@ -58,15 +58,15 @@
 - **코드 맵 및 루트 대시보드:**
   - `WORK_DASHBOARD.md`, `docs/code-map/README.md`, `docs/code-map/INDEX.json`, `docs/code-map/INDEX.md`, `docs/code-map/DEPENDENCY_GRAPH.md`, `docs/code-map/modules/.gitkeep`
 - **정리:** `.agents/rules/.gitkeep`, `docs/adr/.gitkeep`, `docs/benchmarks/.gitkeep` 삭제
-- **2차 포트폴리오 증명 보강 추가·수정 파일:**
-  - `.agents/rules/portfolio-evidence-and-perf.md`: 실측 신뢰도(`profiles`/`-Xmx`/`Testcontainers`/`OpenTelemetry`), 3대 난제 가드레일, `EXP-01~06`, 가설 중심 로그 상시 규칙 신설
-  - `GEMINI.md`: 섹션 6(포트폴리오 정량 증명·실측 신뢰도 규칙) 추가
+- **2차 정량 검증 보강 추가·수정 파일:**
+  - `.agents/rules/engineering-evidence-and-perf.md`: 실측 신뢰도(`profiles`/`-Xmx`/`Testcontainers`/`OpenTelemetry`), 3대 난제 가드레일, `EXP-01~06`, 가설 중심 로그 상시 규칙 신설
+  - `GEMINI.md`: 섹션 6(정량 성능 증명·실측 신뢰도 규칙) 추가
   - `docs/프로젝트기획.md`: `v0.2` → `v0.3` (Filter AST, `statement_timeout`, 정규화 해시 캐시, `pg_trgm`, `CYCLE` 절, `(cited_paper_id, citing_paper_id)`, `prompt_version`, JDBC Batch/`COPY`, `OpenTelemetry`/`Testcontainers`, `ADR-006`, `EXP-01~06` 매핑)
   - `docs/adr/001~006-*.md`: 초기 핵심 아키텍처 의사결정 기록 6종 신규 작성
   - `docs/benchmarks/EXPERIMENTS_MATRIX.md`: `EXP-01~06` Before → After 표준 실험 매트릭스 및 `benchmarks/` 재현 패키지 규약 신설
   - `.agents/skills/log-session/resources/{benchmark-template.md,devlog-template.md}`: 컨테이너/JVM 스펙 표·`EXPLAIN (ANALYZE, BUFFERS)` 발췌·가설 기반 인과 로그 구조 강화
   - `.agents/skills/agent-coding-workflow/references/oop-patterns-catalog.md`: `FilterAstNode`, `DryRunCountStrategy`, `KeysetCursor`, `PromptVersion`, `BulkPaperUpsertPort` 추가
-  - `WORK_DASHBOARD.md`: 포트폴리오 포지셔닝, `EXP-01~06` 현황판, `ADR-001~006` 현황판 및 2차 타임라인 추가
+  - `WORK_DASHBOARD.md`: 핵심 엔지니어링 초점, `EXP-01~06` 현황판, `ADR-001~006` 현황판 및 2차 타임라인 추가
 - **3차 `Phase 0` A 그룹 마감 추가 파일:**
   - 루트·인프라: `README.md`, `.env.example`, `docker-compose.yml`, `infra/observability/prometheus.yml`
   - Flyway 물리 DDL (최초 등록 프로덕션 파일 4개): `V1__init_extensions_and_papers.sql` (`CL-PPR-SQL-001`), `V2__init_citation_edges.sql` (`CL-TRE-SQL-001`), `V3__init_paper_lenses.sql` (`CL-LNS-SQL-001`), `V4__init_analysis_jobs_and_outbox.sql` (`CL-JOB-SQL-001`)

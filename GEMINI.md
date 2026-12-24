@@ -23,21 +23,22 @@
 - **사용자 확인용 루트 대시보드:** 작업·테스트가 포함된 모든 턴 종료 전에 프로젝트 루트의 [`WORK_DASHBOARD.md`](WORK_DASHBOARD.md)를 갱신해 사용자가 작업 과정·OOP 설계 의도·변경 영향 범위·검증 결과를 한눈에 이해할 수 있도록 관리한다.
 
 ## 4. 4중 물리 강제 메커니즘
-1. **Always-On 규칙:** `GEMINI.md` + `.agents/rules/*.md` (OOP · 문서/인덱싱 · 포트폴리오 성능 · **Zero-Trust 단계 감사** [`.agents/rules/zero-trust-stage-audit.md`](.agents/rules/zero-trust-stage-audit.md))
+1. **Always-On 규칙:** `GEMINI.md` + `.agents/rules/*.md` (OOP · 문서/인덱싱 · 엔지니어링 성능/검증 · **Zero-Trust 단계 감사** [`.agents/rules/zero-trust-stage-audit.md`](.agents/rules/zero-trust-stage-audit.md))
 2. **표준 스킬:** `.agents/skills/agent-coding-workflow/SKILL.md` + `.agents/skills/log-session/SKILL.md`
 3. **Antigravity 라이프사이클 훅 (`.agents/hooks.json`):** `SessionStart`(규칙·인덱스 컨텍스트 주입), `PreToolUse`(`write_file`/`edit_file` 위반 즉시 `deny` 차단), `Stop`(원문 백업 + 코드 규칙/인덱스 드리프트/`WORK_DASHBOARD.md`/`docs/devlog/` 누락 시 자동 보완 강제)
 4. **Git 훅 (`.githooks/pre-commit`):** 커밋 시 `validate_code_rules.py --strict` 및 `index_codebase.py --check` 통과 필수
 
-## 5. 포트폴리오 근거 및 테스트 자동 기록 규칙 (Always-On)
+## 5. 엔지니어링 근거 및 테스트 자동 기록 규칙 (Always-On)
 - **수동 호출 없이 상시 자동 기록:** 사용자가 `/log-session`을 직접 입력하지 않더라도, **코드·스키마·설정·문서 변경이나 테스트·벤치마크 실행이 포함된 작업을 완료할 때마다** 최종 응답 전에 `.agents/skills/log-session/SKILL.md` 절차에 따라 반드시 기록 문서를 자동 생성 또는 갱신한다.
   - *예외:* 파일 변경이나 테스트 실행이 없는 단순 개념 질문·코드 설명·구현 전 계획(`/plan`) 초안 확인 턴에서는 개발 일지(`docs/devlog/`) 및 `WORK_DASHBOARD.md` 갱신을 생략한다(대화 원문은 `Stop` 훅이 매 턴 `docs/chat-raw/`에 자동 백업함).
   - *세션 단위 누적 갱신(Upsert):* 동일 채팅 세션(`Conversation ID`) 내 후속 작업은 기존 `docs/devlog/YYYY-MM-DD-NN-주제.md`에 누적 갱신한다(완전히 새로운 독립 주제일 때만 새 순번 파일 생성).
 - 모든 개발 일지(`docs/devlog/`)는 4가지 핵심 근거(요구사항/의도, 검토 대안 및 수정·기각 사유, 최종 변경 파일·로직, 검증 명령어·테스트·정량 수치)를 포함한다.
 - 상세 측정 원문은 `docs/benchmarks/`, 주요 아키텍처 결정(전환 임계점 포함)은 `docs/adr/`에 분리 기록한다.
 - 기록 문서에는 API 키, 토큰, 비밀번호, `.env` 실제 값 등 민감 정보를 절대 포함하지 않는다.
+- **문서 톤·단계 표기:** 일정에 종속된 주 단위 라벨 대신 마일스톤 단계(`Phase 0`, `Stage A~D`, `Stage 1~8`)와 버전 태그를 사용하고, 모든 문서는 특정 평가·지원 목적을 드러내지 않는 자연스러운 기술 프로젝트 어조로 작성한다.
 
-## 6. 포트폴리오 정량 증명 · 실측 신뢰도 규칙 (Always-On)
-- 상세 규칙: [`.agents/rules/portfolio-evidence-and-perf.md`](.agents/rules/portfolio-evidence-and-perf.md), 실험 매트릭스: [`docs/benchmarks/EXPERIMENTS_MATRIX.md`](docs/benchmarks/EXPERIMENTS_MATRIX.md), 결정 기록: [`docs/adr/`](docs/adr/).
+## 6. 정량 성능 증명 · 실측 신뢰도 규칙 (Always-On)
+- 상세 규칙: [`.agents/rules/engineering-evidence-and-perf.md`](.agents/rules/engineering-evidence-and-perf.md), 실험 매트릭스: [`docs/benchmarks/EXPERIMENTS_MATRIX.md`](docs/benchmarks/EXPERIMENTS_MATRIX.md), 결정 기록: [`docs/adr/`](docs/adr/).
 - **실측 환경 고정:** Docker Compose `profiles`(`app`/`loadtest`/`observability`) 분리, 컨테이너 `cpus`/`memory` 및 JVM `-Xmx` 상한 명시, Swap 사용량 확인으로 측정 왜곡을 차단한다.
 - **실DB·관측성 강제:** 통합 테스트는 **H2 금지 + `Testcontainers`(PostgreSQL 16 + Redis 7)**를 사용하고, `OpenTelemetry` Span 추적으로 구간별 병목을 분리한다.
 - **정량 인과 증명:** 성능·인덱스·캐시·배치 변경은 `EXP-01`~`EXP-06` 기준 동일 조건 **Before → After** 실측과 `EXPLAIN (ANALYZE, BUFFERS)`(`Shared Hit` vs `Shared Read`) 발췌를 `docs/benchmarks/`에 저장하고, `docs/devlog/`는 **가설 → 지표 → 실패/수정** 엔지니어링 로그로 정리한다.

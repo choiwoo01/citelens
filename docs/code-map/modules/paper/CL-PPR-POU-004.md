@@ -26,7 +26,7 @@ pattern: OutboundPort
 - 신규 MV 추가 시 `V8` 이후 마이그레이션의 순수 컬럼 `UNIQUE INDEX` 존재 여부를 먼저 확인한다.
 
 ## 6. 변경 이력 (Change Log)
-- `2026-12-24`: `v2.1 (Week 2)` 최초 작성 (`M-02`)
+- `2026-12-24`: `v2.1 (Stage 2)` 최초 작성 (`M-02`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.

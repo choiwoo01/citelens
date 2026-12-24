@@ -1,15 +1,15 @@
-# [2026-12-24-10] `CiteLens v2.1 (Week 2)` — `V8` `halfvec(768)` · `relaxed_order` · MV 리프레시 API · `500K` `EXP-08`
+# [2026-12-24-10] `CiteLens v2.1 (Stage 2)` — `V8` `halfvec(768)` · `relaxed_order` · MV 리프레시 API · `500K` `EXP-08`
 
 - **작성일:** `2026-12-24`
 - **세션 ID:** `0c4152a0-1db8-41a4-a24e-ed48c2bcfddf`
-- **대상 버전 / 마일스톤:** `CiteLens v2.1 (Week 2)`
+- **대상 버전 / 마일스톤:** `CiteLens v2.1 (Stage 2)`
 - **관련 요구사항:** `FR-101`, `FR-104`, `FR-301`, `NFR-01`, `NFR-02`, `NFR-08`
 - **관련 ADR / 벤치마크:** [`ADR-010`](../adr/010-pgvector-halfvec-iterative-scan-and-mv-thresholds.md) · [`EXP-08` 리포트](../benchmarks/2026-12-24-04-exp08-500k-scaleup-halfvec-mv.md) · [`M-01`/`M-02` 규격](../specs/V2_1_TO_V3_0_ENGINEERING_MARGINS.md)
 
 ---
 
 ## 1. 작업 목표
-- `v2.1 (Week 2)` 범위인 비-트랜잭션 `V8` 마이그레이션(`halfvec(768)` HNSW 컷오버, `FORWARD` 역방향 Top-M 인덱스, 패싯·허브 `Materialized View`), `JdbcPaperVectorSearchAdapter`의 `@Transactional(readOnly=true)` + `hnsw.iterative_scan=relaxed_order`, `POST /api/v1/admin/views/refresh`(Advisory Lock `409 Conflict`), Neon Free 데모 서브셋(`export_demo_subset.sh`), **실제 OpenAlex S3 500,000편 `EXP-08` 벤치마크**, 및 Zero-Trust Audit #1을 완료한다.
+- `v2.1 (Stage 2)` 범위인 비-트랜잭션 `V8` 마이그레이션(`halfvec(768)` HNSW 컷오버, `FORWARD` 역방향 Top-M 인덱스, 패싯·허브 `Materialized View`), `JdbcPaperVectorSearchAdapter`의 `@Transactional(readOnly=true)` + `hnsw.iterative_scan=relaxed_order`, `POST /api/v1/admin/views/refresh`(Advisory Lock `409 Conflict`), Neon Free 데모 서브셋(`export_demo_subset.sh`), **실제 OpenAlex S3 500,000편 `EXP-08` 벤치마크**, 및 Zero-Trust Audit #1을 완료한다.
 
 ## 2. 채팅 Q&A 및 가설 기반 엔지니어링 로그
 
@@ -56,4 +56,8 @@
   | 인덱스 무결성 / 고아 간선 | — | **`indisvalid=0` / `orphan=0`** | `M-01`, `M-02` 통과 |
 
 ## 5. 다음 작업 (Next Step)
-- [ ] **Week 3 (`v2.2`):** `V9` `citation_contexts`·`citation_stance` (`M-03` 상한), `MainPathAnalyzer` (SPC), `RelatedWorks` (Co-citation/Coupling), `RetractionBlastRadius`, Evidence Jump Drawer (`NFR-07` `<=4문장/1,200자`), `App.tsx` 사전 분리(`AppHeader`, `useUrlDeepLink`).
+- [ ] **`Stage 3 (v2.2)`:** `V9` `citation_contexts`·`citation_stance` (`M-03` 상한), `MainPathAnalyzer` (SPC), `RelatedWorks` (Co-citation/Coupling), `RetractionBlastRadius`, Evidence Jump Drawer (`NFR-07` `<=4문장/1,200자`), `App.tsx` 사전 분리(`AppHeader`, `useUrlDeepLink`).
+
+## 6. 문서 톤 및 단계 표기 표준화 (후속 반영)
+- 시간 의존적 라벨을 **`Stage 1`~`Stage 8`** 체계로 통일하고, 모든 규칙·문서·ADR·개발 일지에서 특정 평가/지원 목적 표현 및 타 프로젝트 비교 문구를 제거해 자연스러운 기술 프로젝트 서술로 정비함.
+- 디렉터리/파일 정비: `docs/interview/` → `docs/architecture/`, `.agents/rules/portfolio-evidence-and-perf.md` → `.agents/rules/engineering-evidence-and-perf.md`, `devlog 08`/`10` 파일명 갱신.

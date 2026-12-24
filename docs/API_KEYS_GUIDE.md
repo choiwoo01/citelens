@@ -113,7 +113,7 @@
 
 ### 3.3 Semantic Scholar Graph API (`S2_API_KEY`)
 1. [Semantic Scholar API 신청 페이지](https://www.semanticscholar.org/product/api#api-key-form) 접속
-2. 프로젝트 용도(`Academic research / personal portfolio project - CiteLens citation dependency analysis`)를 간략히 작성해 제출
+2. 프로젝트 용도(`Academic research / independent project - CiteLens citation dependency analysis`)를 간략히 작성해 제출
 3. 승인 이메일로 받은 키를 `.env`의 `S2_API_KEY=`에 입력 (`S2_ENABLED=true`, `S2_MIN_INTERVAL_MS=1100`)
    - *미발급 시:* `S2_API_KEY=`를 비워 두면 `CL-ING-AOU-011`이 자동으로 요청 `0회`로 스킵합니다.
 4. **Batch 엔드포인트 연결 테스트 (`x-api-key` 헤더, 최대 500건 / 응답 10 MB 상한):**

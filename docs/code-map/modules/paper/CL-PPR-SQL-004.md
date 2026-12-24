@@ -28,7 +28,7 @@ pattern: FlywayMigration
 - Flyway 마이그레이션은 적용 후 변경하지 않는다. `halfvec(768)` 표현식 인덱스 및 Materialized View는 비-트랜잭션 실행이 필요한 `V8__...` 마이그레이션으로 분리하며, `pgvector 1.0`에서는 `hnsw.iterative_scan` 기본값이 `strict_order`이므로 `relaxed_order` 명시가 필수다.
 
 ## 6. 변경 이력 (Change Log)
-- `2026-12-24`: `v2.1-alpha (Week 1)` `pgvector` 안전 갱신 가드(`1.0.0-pg16-trixie` 고정) 및 저자·병합 리다이렉트·증분 워터마크 스키마 최초 추가 (`FR-104`, `FR-404`, `NFR-08`)
+- `2026-12-24`: `v2.1-alpha (Stage 1)` `pgvector` 안전 갱신 가드(`1.0.0-pg16-trixie` 고정) 및 저자·병합 리다이렉트·증분 워터마크 스키마 최초 추가 (`FR-104`, `FR-404`, `NFR-08`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.

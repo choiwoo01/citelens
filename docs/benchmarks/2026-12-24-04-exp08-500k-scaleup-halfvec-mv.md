@@ -1,7 +1,7 @@
 # [Benchmark Report] 2026-12-24-04 `EXP-08` 500K 실데이터 스케일업 · `halfvec(768)` · `iterative_scan` · Materialized View
 
 - **측정일:** `2026-12-24`
-- **실험 ID / 대상 버전:** `EXP-08` | **`CiteLens v2.1 (Week 2)`**
+- **실험 ID / 대상 버전:** `EXP-08` | **`CiteLens v2.1 (Stage 2)`**
 - **검증 대상 SLO / 설계 마진:** `FR-104`, `NFR-08`, `M-01`, `M-02`, [`ADR-010`](../adr/010-pgvector-halfvec-iterative-scan-and-mv-thresholds.md)
 - **원시 결과 파일 (gitignored):** `data/exp08-results.json`, `data/exp08-supplement.json`
 

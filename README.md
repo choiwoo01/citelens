@@ -1,12 +1,12 @@
-# CiteLens (`v2.0`) — 논문 의존성 트리 및 저자 관점 분석 플랫폼
+# CiteLens (`v2.1`) — 논문 의존성 트리 및 저자 관점 분석 플랫폼
 
-> **동료심사 검증된 학술 논문**의 선행·후속 연구 계보(Dependency Tree)와 저자의 핵심 관점(5축 Lens)을 **원문 문장 근거 검증 · `pgvector` RRF 하이브리드 검색 · 비동기 Outbox 격리**와 함께 탐색하는 백엔드 중심 포트폴리오 프로젝트입니다.
+> **동료심사 검증된 학술 논문**의 선행·후속 연구 계보(Dependency Tree)와 저자의 핵심 관점(5축 Lens)을 **원문 문장 근거 검증 · `pgvector` `halfvec` RRF 하이브리드 검색 · 비동기 Outbox 격리**와 함께 탐색하는 학술 분석 백엔드 플랫폼입니다.
 
 ---
 
-## 1. 포트폴리오 정량 증명 요약 (`EXP-01` ~ `EXP-07` + 실데이터 `333편` 검증 완료)
+## 1. 핵심 아키텍처 · 성능 정량 검증 요약 (`EXP-01` ~ `EXP-08` + 실데이터 검증 완료)
 
-기존 졸업작품(`Capstone_AI_MoodSnapper` — WebSocket · 파일 전송 · Signed URL · 스트리밍 ZIP)과 대비해, **대규모 복합/하이브리드 검색 · 그래프 탐색 · LLM 비용/장애 제어 · 동시성/적재 튜닝**을 동일 리소스 상한(`Swap: 0B`, `Testcontainers` PostgreSQL 16 + Redis 7, `k6`, `WireMock`)에서 증명했습니다.
+**대규모 복합/하이브리드 검색 · 인용 그래프 탐색 · LLM 비용/장애 제어 · 동시성/적재 튜닝**을 리소스 상한이 고정된 환경(`Testcontainers` PostgreSQL 16 + Redis 7, `k6`, `WireMock`, OpenAlex S3 `500,000편`)에서 동일 조건 Before → After로 검증했습니다.
 
 | 실험 ID | 검증 영역 | Before → After 핵심 실측 결과 | 근거 리포트 / ADR |
 | --- | --- | --- | --- |
@@ -18,6 +18,7 @@
 | **`EXP-05`** | AI 비동기·근거 검증 | 동기 LLM → Outbox `SKIP LOCKED` + Lease + `EvidenceVerifier`: **`265.49 → 12.62 ms` (21.0×)**, 20스레드 중복 **`0건`**, 환각 노출 **`0건`**, `429`→DLQ | [리포트 04](docs/benchmarks/2026-12-23-04-exp05-v1-2-async-evidence-fault.md) · [ADR-003](docs/adr/003-outbox-async-author-lens-separation.md)~[005](docs/adr/005-sentence-anchor-evidence-verification.md) |
 | **`EXP-06`** | 대량 멱등 적재 | 단건 `INSERT` → 다중 행 `INSERT ... RETURNING` + `ON CONFLICT`: **`721 → 186 ms` (3.88×)**, `5,376.3 rows/s`, 재실행 중복 **`0건`** | [리포트 02](docs/benchmarks/2026-12-23-02-exp01b-exp06-stage-a.md) · [ADR-002](docs/adr/002-academic-api-acl-batch-and-idempotent-ingestion.md) |
 | **`EXP-07`** | 하이브리드 의미 검색 | `tsvector` 단독 → `pgvector` Partial HNSW(`768d`) + RRF: **`Recall@10` / `MRR@10` `0.000 → 1.000` (`0/8→8/8`)**, HNSW `shared hit 4,629 → 534` (**-88.5%**), **`3.304 → 0.331 ms`** | [리포트 05](docs/benchmarks/2026-12-24-01-exp04-exp07-v2-hybrid-loadtest.md) · [실데이터 백필 리포트](docs/benchmarks/2026-12-24-03-real-corpus-s2-and-hybrid-backfill.md) |
+| **`EXP-08`** | 50만 편 스케일업 & `pgvector 1.0` | `vector(768)` → `halfvec(768)`(`1,829.86→915.02 MB`, **`2.76×` 빌드**), `fwci>=50` 오버필터링 **`1/10 → 10/10` (`Recall 0.10→0.90`)**, `FORWARD` 3홉 **`hit -96.5%`**, 패싯 MV **`199.179 → 0.131 ms` (`1,520×`)** | [리포트 06](docs/benchmarks/2026-12-24-04-exp08-500k-scaleup-halfvec-mv.md) · [ADR-010](docs/adr/010-pgvector-halfvec-iterative-scan-and-mv-thresholds.md) |
 
 ### 라이브 실데이터 (`OpenAlex` + `Semantic Scholar` + `DBLP` + `Gemini`) 검증 하이라이트
 - **실데이터 코퍼스:** 4개 분야 60편 시드 + 1홉 → 고유 논문 **`333편`**, 실제 인용 간선 **`1,256건`** (`VERIFIED_HIGH 210` · `PEER_REVIEWED 57` · `PREPRINT 66`), **`S2_API_KEY` 보강 `218편` (65.5%)**
@@ -28,7 +29,7 @@
 
 ## 2. 아키텍처 & 품질 게이트
 
-- **7개 Bounded Context:** `shared`, `paper`, `filterassist`, `dependencytree`, `lens`, `ingestion`, `analysisjob` (**`182개`** 등록 컴포넌트, **`Backend 84/84`** [`ArchUnit 10/10`] + **`Frontend 8 files / 18 passed`** + `validate_code_rules.py --strict` 이중 게이트)
+- **7개 Bounded Context:** `shared`, `paper`, `filterassist`, `dependencytree`, `lens`, `ingestion`, `analysisjob` (**`189개`** 등록 컴포넌트, **`Backend 87/87`** [`ArchUnit 10/10`] + **`Frontend 8 files / 18 passed`** + `validate_code_rules.py --strict` 이중 게이트)
 - **외부 API 11종 ACL 통합:** Gemini(`gemini-3.5-flash-lite` 필터 추천 / `gemini-helium` 5축 Lens / `gemini-embedding-2` 임베딩), OpenAlex(일 \$0.95 하드캡), Semantic Scholar(`x-api-key` 배치), arXiv, DBLP(`CS_AI`, 비-JSON 방어), Europe PMC(`BIOMED_HEALTH` + JATS XML), GROBID(TEI XML, XXE 방어), Retraction Watch/DOAJ/ICORE 로컬 권위 사전
 - **관측성 · 운영 위생:** Spring Boot 3.3.6 `OTEL_TRACING_ENDPOINT=false` 기본 비활성(인프로세스 `traceId` 유지, Collector 연결 시 `http://localhost:4318/v1/traces`), `MANUAL_INGESTION_ENABLED` 토글(Cloud Run `"false"` → `403`)
 
@@ -105,9 +106,9 @@ docker compose --profile app down -v
 
 ## 5. 핵심 문서 바로가기
 - **루트 작업 대시보드:** [WORK_DASHBOARD.md](WORK_DASHBOARD.md)
-- **요구사항 명세서 (SRS):** [docs/프로젝트기획.md](docs/프로젝트기획.md) · **OpenAPI (`0.7.0-v2.0`):** [docs/api/openapi.yaml](docs/api/openapi.yaml)
+- **요구사항 명세서 (SRS):** [docs/프로젝트기획.md](docs/프로젝트기획.md) · **OpenAPI:** [docs/api/openapi.yaml](docs/api/openapi.yaml)
 - **외부 API 전수 조사 & 발급 가이드:** [docs/API_KEYS_GUIDE.md](docs/API_KEYS_GUIDE.md)
-- **ADR (`001`~`009`):** [docs/adr/](docs/adr/)
-- **벤치마크 매트릭스 & 리포트:** [docs/benchmarks/EXPERIMENTS_MATRIX.md](docs/benchmarks/EXPERIMENTS_MATRIX.md) · [라이브 E2E 리포트](docs/benchmarks/2026-12-24-02-live-ui-browser-and-perf-report.md) · [실데이터/백필 리포트](docs/benchmarks/2026-12-24-03-real-corpus-s2-and-hybrid-backfill.md)
+- **ADR (`001`~`011`, `017`):** [docs/adr/](docs/adr/) · **의사결정 회고:** [DECISION_RETROSPECTIVE.md](docs/architecture/DECISION_RETROSPECTIVE.md)
+- **벤치마크 매트릭스 & 리포트:** [docs/benchmarks/EXPERIMENTS_MATRIX.md](docs/benchmarks/EXPERIMENTS_MATRIX.md) · [라이브 E2E 리포트](docs/benchmarks/2026-12-24-02-live-ui-browser-and-perf-report.md) · [실데이터/백필 리포트](docs/benchmarks/2026-12-24-03-real-corpus-s2-and-hybrid-backfill.md) · [500K 스케일업 리포트](docs/benchmarks/2026-12-24-04-exp08-500k-scaleup-halfvec-mv.md)
 - **기계판독 코드 맵 인덱스:** [docs/code-map/INDEX.md](docs/code-map/INDEX.md) · [DEPENDENCY_GRAPH.md](docs/code-map/DEPENDENCY_GRAPH.md)
 - **개발 일지:** [docs/devlog/](docs/devlog/)

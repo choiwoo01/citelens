@@ -15,7 +15,7 @@
 1. **대안 A (채택): 읽기/쓰기 경로 분리 + PostgreSQL `outbox_events` (`FOR UPDATE SKIP LOCKED`) + `schema_version`/`prompt_version`/`model_name` 버전 관리**
    - 작업 등록(`analysis_jobs`)과 이벤트 발행(`outbox_events`)을 동일 로컬 DB 트랜잭션으로 원자 처리한 뒤 즉시 `202 Accepted` 반환; 워커가 별도 실행 경로에서 GROBID/LLM을 호출해 `paper_lenses`에 저장한다.
 2. **대안 B (기각): 조회 API에서 LLM 동기 직접 호출**
-   - 응답 지연 급증, 외부 LLM 장애 전파, 중복 호출 과금 폭발이 발생해 포트폴리오 목표(`NFR-05` 99%+ 가용성)에 정면으로 위배된다.
+   - 응답 지연 급증, 외부 LLM 장애 전파, 중복 호출 과금 폭발이 발생해 시스템 가용성 목표(`NFR-05` 99%+)에 정면으로 위배된다.
 3. **대안 C (보류): 초기부터 Kafka / RabbitMQ 메시지 브로커 도입**
    - 로컬/Cloud Run 환경에서 추가 브로커 메모리·운영 비용과 Dual-Write 정합성 문제가 발생하며, 현재 처리량에서는 PostgreSQL Outbox로 충분함.
 

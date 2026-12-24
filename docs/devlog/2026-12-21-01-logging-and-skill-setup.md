@@ -12,8 +12,8 @@
 - Antigravity IDE의 내부 아티팩트·대화 기록(`~/.gemini/antigravity/brain/<대화ID>/`)이 프로젝트 Git 저장소에 자동으로 남지 않는 한계를 해결하기 위해, 사용자가 `/log-session` 입력을 깜빡하더라도 이 프로젝트 폴더에서 수행하는 모든 구현·트러블슈팅·테스트 및 벤치마크 수치가 누락 없이 자동 기록되는 **상시 규칙 + 라이프사이클 훅 + 마감 스킬** 체계를 구축한다.
 
 ## 2. 채팅 Q&A 및 의사결정 로그
-1. **[정제된 포트폴리오 근거 vs 날것의 채팅 원문 분리]**
-   - **사용자 의도:** GitHub 저장소에는 포트폴리오 근거(`devlog`, `adr`, `benchmarks`, `artifacts`)만 깔끔하게 버전 관리하고, 민감 정보나 시행착오가 섞일 수 있는 원문 덤프(`chat-raw`)는 로컬에만 보관하길 원함.
+1. **[정제된 기술 근거 문서 vs 날것의 채팅 원문 분리]**
+   - **사용자 의도:** GitHub 저장소에는 정제된 기술 문서(`devlog`, `adr`, `benchmarks`, `artifacts`)만 깔끔하게 버전 관리하고, 민감 정보나 시행착오가 섞일 수 있는 원문 덤프(`chat-raw`)는 로컬에만 보관하길 원함.
    - **구현 및 보강:** `.gitignore`에 `.env*` 및 `docs/chat-raw/`를 등록해 원문 유출을 차단하고, 정제 문서는 표준 템플릿(`resources/*.md`)으로 일관성을 강제함.
 2. **[Antigravity IDE 채팅 원문(`transcript_full.jsonl`) 자동 추출 연동]**
    - **검토 내용:** 가이드 초안에서는 CLI(`agy`)에서만 `transcript_full.jsonl`이 남는 것으로 가정했으나, 실제 Antigravity IDE 환경 점검 결과 `~/.gemini/antigravity/brain/<대화ID>/.system_generated/logs/transcript_full.jsonl`에도 전체 입력·응답·도구 호출 기록이 실시간 저장됨을 확인함.
@@ -24,7 +24,7 @@
    - **사용자 질문/의도:** 매번 작업 끝에 `/log-session`을 직접 입력하는 것을 잊어버려도 프로젝트 폴더 내에서 항상 자동으로 기록 스킬이 동작하도록 만들 수 있는지 질문함.
    - **검토 대안:**
      - *대안 A (`GEMINI.md` 텍스트 규칙에만 의존):* 구현은 간단하지만 대화가 길어지면 모델이 기록 단계를 건너뛰거나, 사용자가 채팅창을 바로 닫을 때 원문이 누락될 수 있음.
-     - *대안 B (매 턴 무조건 신규 `devlog` 파일 생성):* 코드 변경 없는 단순 개념 질문에도 일지 파일이 남발되어 포트폴리오 가독성이 저하됨.
+     - *대안 B (매 턴 무조건 신규 `devlog` 파일 생성):* 코드 변경 없는 단순 개념 질문에도 일지 파일이 남발되어 문서 가독성이 저하됨.
      - *대안 C (채택 — `GEMINI.md` 상시 자동 규칙 + `.agents/hooks.json` `Stop` 훅 물리 안전망 + 세션 ID 누적 Upsert):*
        1. `GEMINI.md`에서 파일 변경이나 테스트·벤치마크 실행이 포함된 턴 종료 시 `/log-session` 호출 없이도 동일 세션(`Conversation ID`)의 `docs/devlog/`를 능동 생성·누적 갱신하도록 강제함.
        2. `.agents/hooks.json`의 `Stop` 라이프사이클 훅(`stop_hook.py`)이 **매 턴 종료 시 토큰 소모 없이 `docs/chat-raw/` 원문을 자동 동기화**하고, 만약 작업·테스트(`write_file`, `edit_file`, `gradlew`, `k6`, `EXPLAIN ANALYZE` 등)가 있었는데도 `docs/devlog/` 갱신이 빠졌다면 `"decision": "continue"`를 반환해 에이전트가 자동으로 일지를 기록하고 종료하도록 물리적으로 보장함(턴당 최대 1회 멱등 가드 적용).

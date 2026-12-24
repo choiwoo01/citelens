@@ -29,7 +29,7 @@ pattern: JdbcQueryAdapter
 
 ## 6. 변경 이력 (Change Log)
 - `2026-12-24`: `Stage D (v2.0)` `pgvector` Partial HNSW 어댑터 최초 작성 (`FR-101`, `EXP-07`)
-- `2026-12-24`: `v2.1 (Week 2)` `halfvec(768)` 표현식 전환 및 `@Transactional(readOnly = true)` + `SET LOCAL hnsw.iterative_scan = relaxed_order` 적용 (`M-01`)
+- `2026-12-24`: `v2.1 (Stage 2)` `halfvec(768)` 표현식 전환 및 `@Transactional(readOnly = true)` + `SET LOCAL hnsw.iterative_scan = relaxed_order` 적용 (`M-01`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.

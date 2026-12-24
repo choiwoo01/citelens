@@ -28,7 +28,7 @@
 - **기대 효과 (Pros):**
   - ACID 단일 트랜잭션으로 메타데이터·인용 간선·Outbox·분석 작업 상태의 정합성을 단순하게 보장
   - 컨테이너 메모리 절감 및 Cloud SQL 단일 인스턴스 기반 저비용 운영
-  - 인덱스·실행계획(`EXPLAIN (ANALYZE, BUFFERS)`)·`CYCLE`/`LATERAL` 튜닝 역량을 면접 근거로 선명하게 증명
+  - 인덱스·실행계획(`EXPLAIN (ANALYZE, BUFFERS)`)·`CYCLE`/`LATERAL` 튜닝 결과를 실측 근거로 투명하게 검증
 - **감수하는 한계/비용 (Cons & Risks):**
   - 무제한 깊이 양방향 그래프 탐색이나 다국어 형태소·BM25 고급 랭킹에는 전용 엔진(Neo4j/Elasticsearch) 대비 한계가 존재
   - `citation_edges` 및 `papers`가 수백만 행 이상으로 커지면 단일 DB CPU/메모리 경합이 가시화될 수 있음

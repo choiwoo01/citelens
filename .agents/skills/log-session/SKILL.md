@@ -1,6 +1,6 @@
 ---
 name: log-session
-description: 현재 채팅 세션에서 나눈 논의 내용, 사용자 질문과 피드백, 코드 변경사항, 테스트·벤치마크 검증 결과를 포트폴리오용 개발 일지(docs/devlog), 벤치마크 리포트(docs/benchmarks), ADR(docs/adr), 로컬 채팅 원문(docs/chat-raw)으로 저장·갱신한다. 코드 변경/테스트 완료 시 자동 실행되거나 사용자가 /log-session을 호출할 때 사용한다.
+description: 현재 채팅 세션에서 나눈 논의 내용, 사용자 질문과 피드백, 코드 변경사항, 테스트·벤치마크 검증 결과를 엔지니어링 개발 일지(docs/devlog), 벤치마크 리포트(docs/benchmarks), ADR(docs/adr), 로컬 채팅 원문(docs/chat-raw)으로 저장·갱신한다. 코드 변경/테스트 완료 시 자동 실행되거나 사용자가 /log-session을 호출할 때 사용한다.
 ---
 
 # Session, Test & Chat Logging Procedure

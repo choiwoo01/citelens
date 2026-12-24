@@ -27,7 +27,7 @@ pattern: JdbcRepositoryAdapter
 - `@Transactional`을 추가하면 트랜잭션 내부에서 `REFRESH ... CONCURRENTLY` 및 세션 락 동작이 꼬일 수 있으므로 붙이지 않는다.
 
 ## 6. 변경 이력 (Change Log)
-- `2026-12-24`: `v2.1 (Week 2)` 최초 작성 (`M-02`)
+- `2026-12-24`: `v2.1 (Stage 2)` 최초 작성 (`M-02`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.

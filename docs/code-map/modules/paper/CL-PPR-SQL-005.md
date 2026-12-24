@@ -27,7 +27,7 @@ pattern: FlywayMigration
 - Flyway 마이그레이션은 적용 후 변경하지 않는다. `CONCURRENTLY` 실패 시 `pg_index.indisvalid = false` 잔류 여부를 점검해 `DROP INDEX CONCURRENTLY` 후 재생성한다.
 
 ## 6. 변경 이력 (Change Log)
-- `2026-12-24`: `v2.1 (Week 2)` 비-트랜잭션 `halfvec(768)` 컷오버, `FORWARD` Top-M 인덱스 및 MV 최초 추가 (`M-01`, `M-02`)
+- `2026-12-24`: `v2.1 (Stage 2)` 비-트랜잭션 `halfvec(768)` 컷오버, `FORWARD` Top-M 인덱스 및 MV 최초 추가 (`M-01`, `M-02`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.

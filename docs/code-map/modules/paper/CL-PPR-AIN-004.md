@@ -11,7 +11,7 @@ pattern: RestController
 
 ## 1. 책임과 비책임 경계 (Responsibilities & Non-Responsibilities)
 - **책임 (Owns):** `POST /api/v1/admin/views/refresh` 엔드포인트 매핑 및 `manualTriggerEnabled` 운영 토글 검증.
-- **비책임 (Does NOT Own):** 리프레시 SQL·advisory lock·Spring Security RBAC(`Week 6` `AdminSecurityConfig`에서 일괄 보호).
+- **비책임 (Does NOT Own):** 리프레시 SQL·advisory lock·Spring Security RBAC(`Stage 6` `AdminSecurityConfig`에서 일괄 보호).
 
 ## 2. 공개 계약 및 불변식 (Public Contract & Invariants)
 - 성공 `200 OK`, 토글 비활성 `403 Forbidden`, 락 경합 `409 Conflict` (RFC 7807 `ProblemDetail`).
@@ -23,10 +23,10 @@ pattern: RestController
 - `CL-PPR-PIN-003`(`RefreshMaterializedViewsUseCase`)을 호출한다.
 
 ## 5. 수정 시 에이전트 주의사항 (Agent Change Guardrails)
-- `Week 6` `AdminSecurityConfig` 도입 시 `/api/v1/admin/**` 경로가 자동으로 `X-Admin-Api-Key` RBAC 보호 대상에 포함된다.
+- `Stage 6` `AdminSecurityConfig` 도입 시 `/api/v1/admin/**` 경로가 자동으로 `X-Admin-Api-Key` RBAC 보호 대상에 포함된다.
 
 ## 6. 변경 이력 (Change Log)
-- `2026-12-24`: `v2.1 (Week 2)` 최초 작성 (`M-02`, `M-08`)
+- `2026-12-24`: `v2.1 (Stage 2)` 최초 작성 (`M-02`, `M-08`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.

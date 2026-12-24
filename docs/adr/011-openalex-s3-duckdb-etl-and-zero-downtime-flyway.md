@@ -1,6 +1,6 @@
 # ADR-011: OpenAlex S3 Parquet DuckDB 선택 추출 · PG `COPY` 적재 · 무중단 Flyway 전략
 
-- **상태:** `Accepted` (`2026-12-24`, `v2.1-alpha / Week 1`)
+- **상태:** `Accepted` (`2026-12-24`, `v2.1-alpha / Stage 1`)
 - **관련 요구사항:** `FR-104`, `FR-404`, `NFR-08`
 - **관련 스키마:** [`V7__add_authors_redirects_and_sync_watermarks.sql`](../../backend/src/main/resources/db/migration/V7__add_authors_redirects_and_sync_watermarks.sql) (`CL-PPR-SQL-004`)
 
@@ -29,7 +29,7 @@
    - `V8`의 `halfvec(768)` 및 MV 인덱스 생성 시 `executeInTransaction=false` + `flyway.postgresql.transactional.lock=false`(또는 `BaseCallback`)로 `virtualxid` 대기 교착을 차단한다.
 4. **`pgvector 1.0.0-pg16-trixie` 보안·콜레이션·`/dev/shm` 방어:**
    - 기존 `citelens_pg_data` 볼륨(부동 태그 `pgvector/pgvector:pg16`)은 이미 **`pgvector 1.0.0` + `glibc 2.41` (Debian Trixie)**로 생성되어 있었으며, `0.8.4-pg16`(Bookworm `glibc 2.36`) 지정 시 `extension "vector" has no update path from version "1.0.0" to version "0.8.4"` 및 콜레이션 불일치 경고가 발생함을 실사했다.
-   - 따라서 `CVE-2026-3172`·`0.8.3` `VACUUM` 손상 패치를 모두 포함하면서 기존 볼륨과 완벽히 호환되는 **`pgvector/pgvector:1.0.0-pg16-trixie`**로 이미지를 고정하고, `V7`의 `ALTER EXTENSION vector UPDATE;`는 `installed_version < default_version` 버전 비교 `DO $$` 가드로 보호한다. *(참고: `pgvector 1.0`에서는 `hnsw.iterative_scan` 기본값이 `strict_order`이므로 Week 2 `V8` 검색 어댑터에서 `relaxed_order` 명시가 필수다.)*
+   - 따라서 `CVE-2026-3172`·`0.8.3` `VACUUM` 손상 패치를 모두 포함하면서 기존 볼륨과 완벽히 호환되는 **`pgvector/pgvector:1.0.0-pg16-trixie`**로 이미지를 고정하고, `V7`의 `ALTER EXTENSION vector UPDATE;`는 `installed_version < default_version` 버전 비교 `DO $$` 가드로 보호한다. *(참고: `pgvector 1.0`에서는 `hnsw.iterative_scan` 기본값이 `strict_order`이므로 `Stage 2` `V8` 검색 어댑터에서 `relaxed_order` 명시가 필수다.)*
    - 병렬 HNSW 빌드 시 Docker 기본 `shm_size=64MB` 크래시를 막기 위해 `docker-compose.yml`에 **`shm_size: 2gb`**를 명시한다(소형 컨테이너 재현은 `docker-compose.cloud-sizing.yml`로 분리).
 
 ## 4. 전환 임계점 (Re-evaluation Triggers)

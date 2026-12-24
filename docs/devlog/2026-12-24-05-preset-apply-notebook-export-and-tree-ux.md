@@ -22,7 +22,7 @@
   - `PaperSearchPanel`이 220줄 상한을 넘지 않도록 필터 폼과 적용 프리셋 배지를 `PaperSearchFilters`(`CL-PPR-CMP-002`)로 분리.
   - `ResearchNotebook`은 별도 DB 테이블 없이 `localStorage`(`citelens.researchNotebook.v1`) 영속 + 순수 불변 리듀서(`researchNotebook.ts`) + 순수 포맷터(`researchNotebookExport.ts`)로 분리.
   - 노드 단일 클릭은 트리를 파괴하지 않고 `TreeNodeInspector`를 여는 포커스로, 더블클릭 또는 `이 논문 중심으로 트리 탐색` 버튼을 의도적 루트 전환(`pivot` + 방문 스택 적재)으로 분리.
-  - `browser` 서브에이전트가 WSL2 환경의 Chrome `DevToolsActivePort` 부재로 `BLOCKED`를 반환하여, 우회하지 않고 상태를 투명 기록한 뒤 실제 Vite 프록시(`http://localhost:5173`) + 라이브 Gemini API E2E 성능·토큰 실측치를 [벤치마크 리포트](../../benchmarks/2026-12-24-02-live-ui-browser-and-perf-report.md)에 저장.
+  - `browser` 서브에이전트가 WSL2 환경의 Chrome `DevToolsActivePort` 부재로 `BLOCKED`를 반환하여, 우회하지 않고 상태를 투명 기록한 뒤 실제 Vite 프록시(`http://localhost:5173`) + 라이브 Gemini API E2E 성능·토큰 실측치를 [벤치마크 리포트](../benchmarks/2026-12-24-02-live-ui-browser-and-perf-report.md)에 저장.
 
 ---
 
@@ -50,7 +50,7 @@
 - **Backend (`Gradle 8.11.1`, `Testcontainers`):** `clean bootJar test --no-daemon` **`BUILD SUCCESSFUL` (`32s`)**, **`82/82 passed` (`ArchUnit 10/10`)**
   - `BACKWARD` CTE: `Index Only Scan using idx_citation_edges_forward_top_m`, `shared hit=40`, **`0.071 ms`** (`n_plus_1 124건 16.29ms → 1건 0.64ms`)
   - `FORWARD` CTE: `Index Scan using idx_citation_edges_reverse_covering`, `shared hit=50`, **`0.118 ms`**
-- **라이브 E2E 실측 (`http://localhost:5173`, 실제 Gemini API 활성) — 상세: [벤치마크 리포트](../../benchmarks/2026-12-24-02-live-ui-browser-and-perf-report.md):**
+- **라이브 E2E 실측 (`http://localhost:5173`, 실제 Gemini API 활성) — 상세: [벤치마크 리포트](../benchmarks/2026-12-24-02-live-ui-browser-and-perf-report.md):**
   - `citelens-api`: **`Healthy` (`6.3s`)**
   - `FilterAssist` (실제 `gemini-3.5-flash-lite`, `degraded=false`): Cold `2,405.59 ms` → Warm Redis HIT **`21.57 ms`** (**111.5×, -99.1%**)
   - 프리셋 적용 `FR-101` 검색: **`7.34 ms`**

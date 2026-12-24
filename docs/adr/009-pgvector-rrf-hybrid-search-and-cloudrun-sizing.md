@@ -13,7 +13,7 @@
 ## 2. 검토한 대안 (Options Considered)
 1. **하이브리드 의미 검색:**
    - **대안 A (채택):** 기존 PostgreSQL 16에 `pgvector` 확장(`pgvector/pgvector:pg16`) + `Gemini Embedding 2` Matryoshka `768차원` L2 정규화 벡터 + **동료심사 전용 Partial HNSW 인덱스**(`m=16, ef_construction=64`) + 순수 Java 21 `k=60` RRF 융합.
-   - **대안 B (기각):** Qdrant / Pinecone / Milvus / OpenSearch 등 전용 벡터 검색 엔진 추가 도입 → 단일 포트폴리오·1인 운영 환경에서 RAM·동기화(이중 쓰기)·운영 복잡도가 과도하게 상승([ADR-001](001-single-postgresql-unified-store.md) 위배).
+   - **대안 B (기각):** Qdrant / Pinecone / Milvus / OpenSearch 등 전용 벡터 검색 엔진 추가 도입 → 단일 모듈러 모놀리스·1인 운영 환경에서 RAM·동기화(이중 쓰기)·운영 복잡도가 과도하게 상승([ADR-001](001-single-postgresql-unified-store.md) 위배).
 2. **Cloud Run 콜드스타트 및 동시성:**
    - **대안 A (채택):** `cpu: 2`, `memory: 1Gi`, `-Xms256m -Xmx640m`, `containerConcurrency: 40`, `HIKARI_MAX_POOL_SIZE: 10`, `SPRING_THREADS_VIRTUAL_ENABLED: true`, 기본 `minScale: 0` + `startup-cpu-boost: true` (데모·피크 시 `minScale: 1` 전환).
    - **대안 B (기각):** 기본 `Hikari=2` / 플랫폼 스레드 고정 → `60 VU` 스파이크에서 커넥션 획득 대기(`41.20 ms`)와 `p95`(`10.15 ms`)가 약 2배 악화됨.

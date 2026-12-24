@@ -27,7 +27,7 @@ pattern: UseCaseHandler
 - 외부 I/O나 장시간 `REFRESH` 구간에 `@Transactional`을 걸지 않는다.
 
 ## 6. 변경 이력 (Change Log)
-- `2026-12-24`: `v2.1 (Week 2)` 최초 작성 (`M-02`, `M-08`)
+- `2026-12-24`: `v2.1 (Stage 2)` 최초 작성 (`M-02`, `M-08`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.

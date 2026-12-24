@@ -37,7 +37,7 @@
   - `validate_code_rules.py --strict` · `index_codebase.py --check`: **`182/182` 컴포넌트**, 위반/드리프트 `0건`
   - Backend: `clean bootJar test --no-daemon` **`84/84 passed` (`31s`, `ArchUnit 10/10`)**
   - `citelens-api`: **`Healthy` (`6.3s`)**
-- **실데이터 적재 · S2 보강 · 임베딩 백필 · RRF 비교 — 상세: [리포트 03](../../benchmarks/2026-12-24-03-real-corpus-s2-and-hybrid-backfill.md):**
+- **실데이터 적재 · S2 보강 · 임베딩 백필 · RRF 비교 — 상세: [리포트 03](../benchmarks/2026-12-24-03-real-corpus-s2-and-hybrid-backfill.md):**
   - 고유 논문 **`333편`**, 실제 인용 간선 **`1,256건`**, **`VERIFIED_HIGH` 210 / `PEER_REVIEWED` 57 / `PREPRINT` 66**
   - **`S2` 보강 성공:** **`218 / 333편 (65.5%)`** (`OPENALEX` 333, `DOI` 198, `ARXIV` 106, `PMID/PMCID` 1)
   - **임베딩 백필:** **`333 / 333 (100%, failed=0, remaining=0)`**, 총 **`2m 20s`** (`7배치`)
@@ -47,4 +47,4 @@
 
 ## 5. 다음 작업 (Next Step)
 - [ ] Track D: UI 디자인 시스템(`frontend/src/styles/citelens.css`) 및 전 패널 레이아웃·타이포그래피·배지·반응형 폴리싱
-- [ ] Track B: `README.md` 포트폴리오 수치·워크플로우·실데이터 리포트 최종 마감
+- [ ] Track B: `README.md` 정량 수치·워크플로우·실데이터 리포트 최종 마감
