@@ -104,6 +104,14 @@
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
 
+### [2026-12-24 (24차)] 구현 전 프리모템 감사 완료 — `M-01~M-12` 설계 마진 마스터 규격 고정 (`프로젝트기획.md v0.6`)
+- **무엇을 왜 했는가:** Week 2~8 구현 중 충돌·재작업·의사결정 모호성을 줄이기 위해 실제 코드(`JdbcPaperVectorSearchAdapter`, `JdbcCitationSubgraphAdapter`, `JdbcAnalysisJobOutboxAdapter`, `OutboxPollingScheduler`, `App.tsx`, `V2/V3/V4`, `validate_code_rules.py`)를 전수 실사하고 **12대 잠재 지뢰와 고정 마진(`M-01`~`M-12`)**을 명문화함.
+- **적용한 OOP 패턴·설계 선택:** 단일 진실 공급원([`V2_1_TO_V3_0_ENGINEERING_MARGINS.md`](docs/specs/V2_1_TO_V3_0_ENGINEERING_MARGINS.md))에 `SET LOCAL` 트랜잭션 경계, Flyway 10 `transactional-lock=false` + `.sql.conf`, `FORWARD` 역방향 Top-M 인덱스, `NFR-07` Evidence Jump 상한(`<=4문장 / <=1,200자`), `on-demand` SSE `Semaphore(4)`, `fencing_token` DLQ 재처리, Spring Security `X-Admin-Api-Key` 호환, 임계 파일 분리 맵(`App.tsx 174줄`, `JdbcAnalysisJobOutboxAdapter 221줄`, `JdbcPaperLensAdapter 219줄`), 비로그인 서명 토큰 워크스페이스, `512MB` AppCDS JVM 프로필을 동결함.
+- **변경 파일 및 코드 문서 링크:** [`V2_1_TO_V3_0_ENGINEERING_MARGINS.md`](docs/specs/V2_1_TO_V3_0_ENGINEERING_MARGINS.md), [`프로젝트기획.md`](docs/프로젝트기획.md) (`v0.6`), [`EXPERIMENTS_MATRIX.md`](docs/benchmarks/EXPERIMENTS_MATRIX.md), [`DECISION_RETROSPECTIVE.md`](docs/interview/DECISION_RETROSPECTIVE.md) (`사례 6`), [개발 일지 09](docs/devlog/2026-12-24-09-v2-1-alpha-s3-etl-and-pgvector-100.md)
+- **연관 모듈 영향 범위:** 문서·설계 규격 전용(코드 변경 `0줄`).
+- **검증 결과:** 상대 링크 **`226/226` 정상**, `CL-*` ID **`22개`(기존 `10`·신규 예정 `12`) 일치**, 시크릿 패턴 **`0건`**, 거버넌스 **`183/183`**(`validate_code_rules.py --strict`, `index_codebase.py --check` 통과).
+- **사용자 확인 포인트 및 다음 작업:** 이제 의사결정 모호성 없이 **Week 2 (`v2.1`: `V8` + `halfvec`/`iterative_scan`/MV + `500K` `EXP-08` + `export_demo_subset.sh`)** 구현 착수 가능.
+
 ### [2026-12-24 (23차)] 기획 조정 — \$0/월 FinOps 클라우드 중립 배포 전략(`ADR-017`) 및 AWS vs GCP 비교 반영
 - **무엇을 왜 했는가:** 예산 제약(\$0) 하에서 월 \$35~90+ 과금 위험이 있는 Cloud SQL/Memorystore 구성을 배제하고, 기존 GCP 경험(`Capstone_AI_MoodSnapper`)을 **AWS Free Plan(`6개월 \$100~200`, 자동 과금 차단)** 및 **무카드 영구 \$0 스택**으로 보완하도록 Week 2~8 기획을 선제 조정함.
 - **적용한 OOP 패턴·설계 선택:** 코드 구현 전 문서 계층에서 `export_demo_subset.sh`(3K~5K편 `~150~250MB`), `dispatch-mode=poll|on-demand`, `application-prod-free.yml`(`rediss://`/`sslmode=require`/`Hikari min-idle=0`), `infra/aws-terraform/` IaC(App Runner 신규 중단·NAT Gateway 과금 함정 회피), `512MB` AppCDS JVM 프로필을 확정함.

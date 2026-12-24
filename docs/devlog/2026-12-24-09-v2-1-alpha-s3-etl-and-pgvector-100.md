@@ -63,3 +63,10 @@
   - **영구 \$0 무카드 데이터·정적 계층:** Cloudflare Pages(대역폭 무제한) + Neon Postgres Free(`1 GB`, `pgvector`/`halfvec`, 월 100 CU-시간, 7일 정지 없음) + Upstash Redis Free(월 50만 커맨드, Lua `EVAL`/Streams/`rediss://`).
   - **무카드 컴퓨트 & 대안:** Azure for Students(대학 이메일 무카드 \$100/12개월 + Container Apps Always Free), Koyeb/Render Free(`512 MB` → `-Xmx280m` + AppCDS), GCP Cloud Run `asia-east1`(Tier 1, 단 하드 컷오프 없음), Oracle ARM(2 OCPU/12 GB 하향 + 품절 극심), **로컬 배포 준비 + `cloudflared` 임시 터널**.
 - **조정된 Week 2~8 반영 사항 ([`ADR-017`](../adr/017-zero-cost-finops-cloud-neutral-deployment.md)):** `export_demo_subset.sh`(Week 2) → `dispatch-mode=poll|on-demand`(Week 5/7) → `application-prod-free.yml`(Week 6) → `infra/aws-terraform/` + `512MB` AppCDS 검증(Week 7~8).
+
+---
+
+## 7. 구현 전 프리모템 감사 및 설계 마진 고정 (`M-01` ~ `M-12`)
+- **목적:** `/goal` 요청에 따라 Week 2~8 구현 중 터질 수 있는 잠재 버그와 설계 공백을 코드 실사로 사전 포착하고 단일 규격 문서([`V2_1_TO_V3_0_ENGINEERING_MARGINS.md`](../specs/V2_1_TO_V3_0_ENGINEERING_MARGINS.md))에 고정.
+- **포착된 핵심 지뢰 6선:** ① `JdbcPaperVectorSearchAdapter` 트랜잭션 부재(`SET LOCAL` autocommit 무력화), ② `FORWARD` 역방향 인덱스 `base_edge_score DESC` 누락, ③ `uq_analysis_jobs_idempotency` vs DLQ 재처리 충돌(`fencing_token` 도입), ④ 서버리스 `on-demand` `202` 이후 CPU 동결(SSE 연결 중 `Semaphore(4)` 실행), ⑤ `NFR-07` 2문장 상한 vs Evidence Jump 컨텍스트 충돌(`<=4문장 / <=1,200자` 명시 개정), ⑥ Spring Security 도입 시 기존 84개 테스트 `401` 충돌(`X-Admin-Api-Key` + `application-test.yml`).
+- **추가 고정 사항:** `V8`~`V12` DDL 청사진(Flyway 10 `transactional-lock=false` + `.sql.conf`), 12개 REST API 계약 매트릭스, 크기 상한 임박 파일 분리 맵(`JdbcAnalysisJobOutboxAdapter 221줄`, `JdbcPaperLensAdapter 219줄`, `App.tsx 174줄`), 비로그인 서명 토큰 워크스페이스(`SHA-256` 해시), `512MB` AppCDS JVM 프로필(`-Xmx280m`).

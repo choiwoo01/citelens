@@ -41,6 +41,9 @@ benchmarks/
 - [ ] 컨테이너 `cpus`/`memory`/`shm_size` 상한 및 Spring Boot JVM **`-Xmx` 상한** 명시:
   - **데스크톱 WSL2 기본 (`docker-compose.yml`, 호스트 `15 GiB RAM / 8 vCPU / Swap 0B`):** PostgreSQL `cpus: 2.0`, `mem_limit: 4g`, `shm_size: 2gb`, `shared_buffers=1GB`, `maintenance_work_mem=512MB` (500K `EXP-08` 스케일업용) / API `cpus: 2.0`, `mem_limit: 1g`, `-Xmx640m`
   - **소형/클라우드 재현 오버라이드 (`docker-compose.cloud-sizing.yml`):** PostgreSQL `mem_limit: 1536m`, `shm_size: 512m`, `shared_buffers=384MB`, `maintenance_work_mem=128MB`
+  - **호스트 15 GiB 피크 메모리 예산 (`M-12`):** `app + observability` ≈ **`6.5 GiB`**, `ha` 2레플리카 ≈ **`6.4 GiB`**, `512MB` Cloud-Free AppCDS JVM(`-Xms128m -Xmx280m -XX:+UseSerialGC`, `HIKARI_MAX_POOL_SIZE=5`, `HIKARI_MIN_IDLE=0`, OOM Kill `0건`)
+- [ ] **`EXP-08` 500K 코퍼스 품질 게이트 (`M-02`):** 계층 다중 샤드 추출로 동료심사 비중 `>= 55%`, 내부 연결 간선 `>= 1,500,000건`, Zipf 허브(`in-degree >= 500`) 실재를 확인한 뒤 측정한다.
+- [ ] **`EXP-11` 공정 A/B 규약 (`M-09`):** `nginx` + `api-1` + `api-2`, WireMock LLM `200ms` 지연 고정, 동시 잡 `500건`에서 Outbox vs Redis Streams(`XREADGROUP`/`XAUTOCLAIM`) 비교 + 중도 `docker stop citelens-api-1` 시 SSE `Last-Event-ID` 유실 `0건` 검증.
 - [ ] 측정 전후 **`free -h`**로 **Swap 사용량(0 MiB 확인)**을 `docs/benchmarks/` 리포트에 기록
 - [ ] 동일 데이터셋·동일 워밍업(Warm-up) 횟수·동일 동시성 조건으로 Before/After 실행
 - [ ] 결과 리포트 파일명: `docs/benchmarks/YYYY-MM-DD-NN-expXX-주제.md` ([템플릿](../../.agents/skills/log-session/resources/benchmark-template.md))

@@ -42,3 +42,10 @@
 - **결정 이유:** 기존 데이터 보존과 콜레이션 일관성이 최우선이며, `1.0.0`은 `CVE-2026-3172`와 `0.8.3`/`0.8.4` 패치를 모두 포함한다. 또한 `citelens` 데모 DB(333편) 오염 방지를 위해 `load_postgres_copy.sh` 기본 대상을 `citelens_scale`로 격리함.
 - **정량 결과:** 실 OpenAlex S3 `5,000`편 추출(`45.568s`, API 크레딧 `0건`), `citelens_scale` 1차 `COPY` 적재 **`2,973ms`** → 2차 재실행 **`1,302ms`**(`replay_dupes=0`, `orphan_edges=0`), `metrics-only` 500건 **`492ms`**, `citelens` 333편 콜레이션 경고 `0건` 보존, Backend `84/84` · Frontend `18/18` · ETL 단위 테스트 `2/2` 통과.
 - **한계 / AI 실수 교정:** 부동 태그(`pg16`) 사용으로 인해 버전 상승을 사전에 인지하지 못한 점을 고정 태그(`1.0.0-pg16-trixie`)로 교정했으며, `pgvector 1.0`의 `hnsw.iterative_scan` 기본값(`strict_order`)에 따라 Week 2에서 `relaxed_order` 명시를 강제함.
+
+## 사례 6. Week 2~8 구현 전 코드베이스 프리모템 감사로 6대 숨은 결함 선제 차단 (24차)
+- **문제 상황:** 대규모 확장 구현 착수 전 실제 코드(`JdbcPaperVectorSearchAdapter`, `JdbcCitationSubgraphAdapter`, `JdbcAnalysisJobOutboxAdapter`, `OutboxPollingScheduler`, `App.tsx`, `V3/V4`)를 전수 실사하자, 계획서대로 구현했을 때 터질 6대 구조 충돌이 확인됨: ① `SET LOCAL` autocommit 소멸, ② `FORWARD` 역방향 인덱스 `base_edge_score DESC` 누락, ③ `uq_analysis_jobs_idempotency`와 DLQ 재처리 충돌, ④ 서버리스 `202` 응답 직후 CPU 동결, ⑤ `NFR-07` 2문장 상한 vs Evidence Jump 컨텍스트 충돌, ⑥ Spring Security 추가 시 기존 84개 테스트 일괄 `401` 실패.
+- **검토 선택지:** (A) 구현 중 장애가 날 때마다 임시 패치 (B) 단일 진실 공급원([`V2_1_TO_V3_0_ENGINEERING_MARGINS.md`](../specs/V2_1_TO_V3_0_ENGINEERING_MARGINS.md))에 12대 설계 마진(`M-01`~`M-12`), `V8`~`V12` DDL 청사진, API 계약 동결, 임계 파일 분리 맵을 선행 고정.
+- **결정 이유:** AI 에이전트 구현 속도가 빠를수록 모호한 경계 조건 하나가 수백 줄의 재작업과 테스트 회귀를 유발함. 특히 `fencing_token` 단조 증가, Flyway 10 `transactional-lock=false` + `.sql.conf`, Redis `connect-timeout=300ms`, 비로그인 서명 토큰 워크스페이스(`SHA-256` 해시)까지 사전에 못 박아 의사결정 혼란을 0으로 줄임.
+- **정량 결과:** `M-01`~`M-12` 12개 마진, `V8`~`V12` 5개 마이그레이션 청사진, 12개 REST 계약 매트릭스 확정 및 자동 링크·ID·거버넌스 검증 100% 통과.
+- **한계 / AI 실수 교정:** 기존 Planning 단계의 추상 문장("`on-demand` Outbox", "Evidence Jump 앞뒤 컨텍스트", "Admin RBAC")이 코드 실사 없이는 바로 구현 결함으로 이어질 뻔한 점을 프리모템 감사로 사전 차단함.
