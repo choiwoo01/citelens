@@ -123,8 +123,8 @@ public class PreviewFilterPresetsHandler implements PreviewFilterPresetsUseCase 
         if (cached.isPresent()) {
             return cached.get().withCacheHit(true);
         }
-        boolean lockAcquired = cachePort.tryAcquireDryRunLock(drHash);
-        if (!lockAcquired) {
+        Optional<String> lockToken = cachePort.tryAcquireDryRunLock(drHash);
+        if (lockToken.isEmpty()) {
             sleepBriefly();
             Optional<FilterAssistPreview.DryRunMetrics> retry = cachePort.getDryRun(drHash);
             if (retry.isPresent()) {
@@ -138,9 +138,7 @@ public class PreviewFilterPresetsHandler implements PreviewFilterPresetsUseCase 
             cachePort.putDryRun(drHash, computed);
             return computed;
         } finally {
-            if (lockAcquired) {
-                cachePort.releaseDryRunLock(drHash);
-            }
+            lockToken.ifPresent(token -> cachePort.releaseDryRunLock(drHash, token));
         }
     }
 

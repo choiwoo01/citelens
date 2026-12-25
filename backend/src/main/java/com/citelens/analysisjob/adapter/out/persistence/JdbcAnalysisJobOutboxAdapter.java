@@ -31,6 +31,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 public class JdbcAnalysisJobOutboxAdapter implements AnalysisJobRepositoryPort {
+    private static final long STALE_PENDING_THRESHOLD_SECONDS = 60L;
     private static final String JOB_COLS = """
             job_id, paper_id, target_mode, schema_version, prompt_version, status,
             retry_count, locked_until, next_retry_at, last_error_code, last_error_detail, created_at, updated_at
@@ -94,14 +95,23 @@ public class JdbcAnalysisJobOutboxAdapter implements AnalysisJobRepositoryPort {
     @Transactional
     public int recoverExpiredLeases(Instant now) {
         Timestamp ts = Timestamp.from(now);
+        Timestamp stalePendingCutoff = Timestamp.from(now.minusSeconds(STALE_PENDING_THRESHOLD_SECONDS));
         List<RecoveredRef> recovered = jdbcClient.sql("""
                 UPDATE analysis_jobs
                 SET status = 'PENDING', locked_until = NULL, updated_at = :ts
                 WHERE (status = 'PROCESSING' AND locked_until < :ts)
                    OR (status = 'FAILED' AND next_retry_at <= :ts)
+                   OR (status = 'PENDING'
+                       AND updated_at < :stalePendingCutoff
+                       AND NOT EXISTS (
+                           SELECT 1 FROM outbox_events oe
+                           WHERE oe.aggregate_id = analysis_jobs.job_id::text
+                             AND oe.status = 'READY'
+                       ))
                 RETURNING job_id, paper_id, target_mode
                 """)
                 .param("ts", ts)
+                .param("stalePendingCutoff", stalePendingCutoff)
                 .query((rs, rn) -> new RecoveredRef(
                         rs.getObject("job_id", UUID.class), rs.getLong("paper_id"), rs.getString("target_mode")
                 ))

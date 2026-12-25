@@ -14,6 +14,7 @@ import com.citelens.ingestion.adapter.out.external.OpenAlexBatchAdapter;
 import com.citelens.ingestion.adapter.out.external.OpenAlexWorkMapper;
 import com.citelens.ingestion.adapter.out.external.RetractionWatchCatalogAdapter;
 import com.citelens.ingestion.application.port.out.BulkPaperUpsertPort;
+import com.citelens.ingestion.application.port.out.ExternalBudgetGuardPort;
 import com.citelens.ingestion.application.port.out.ExternalRateLimiterPort;
 import com.citelens.ingestion.domain.DailyBudgetTracker;
 import com.citelens.paper.domain.*;
@@ -30,10 +31,12 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -66,6 +69,7 @@ class IngestionAndExp06IntegrationTest extends AbstractIntegrationTest {
     private final RetractionWatchCatalogAdapter retractionWatchAdapter;
     private final DoajCatalogAdapter doajCatalogAdapter;
     private final JdbcTemplate jdbcTemplate;
+    private final StringRedisTemplate redisTemplate;
 
     @Autowired
     IngestionAndExp06IntegrationTest(
@@ -75,7 +79,8 @@ class IngestionAndExp06IntegrationTest extends AbstractIntegrationTest {
             ExternalRateLimiterPort rateLimiter,
             RetractionWatchCatalogAdapter retractionWatchAdapter,
             DoajCatalogAdapter doajCatalogAdapter,
-            JdbcTemplate jdbcTemplate
+            JdbcTemplate jdbcTemplate,
+            StringRedisTemplate redisTemplate
     ) {
         this.upsertPort = upsertPort;
         this.openAlexAdapter = openAlexAdapter;
@@ -84,11 +89,16 @@ class IngestionAndExp06IntegrationTest extends AbstractIntegrationTest {
         this.retractionWatchAdapter = retractionWatchAdapter;
         this.doajCatalogAdapter = doajCatalogAdapter;
         this.jdbcTemplate = jdbcTemplate;
+        this.redisTemplate = redisTemplate;
     }
 
     @BeforeEach
     void cleanTables() {
         WIREMOCK.resetAll();
+        Set<String> budgetKeys = redisTemplate.keys("citelens:budget:openalex:*");
+        if (budgetKeys != null && !budgetKeys.isEmpty()) {
+            redisTemplate.delete(budgetKeys);
+        }
         jdbcTemplate.execute("TRUNCATE TABLE outbox_events, analysis_jobs, paper_lenses, citation_edges, paper_external_ids, papers RESTART IDENTITY CASCADE");
     }
 
@@ -277,10 +287,23 @@ class IngestionAndExp06IntegrationTest extends AbstractIntegrationTest {
                 ),
                 null, null, null
         );
+        DailyBudgetTracker localTracker = new DailyBudgetTracker(
+                Clock.systemUTC(), new BigDecimal("0.80"), new BigDecimal("0.95"));
+        ExternalBudgetGuardPort localBudgetGuard = new ExternalBudgetGuardPort() {
+            @Override
+            public boolean consume(String sourceKey, long costMicroUsd) {
+                return localTracker.consume(costMicroUsd);
+            }
+
+            @Override
+            public long currentSpentMicroUsd(String sourceKey) {
+                return localTracker.currentSpentMicroUsd();
+            }
+        };
         OpenAlexBatchAdapter anonymousAdapter = new OpenAlexBatchAdapter(
                 RestClient.create(),
                 blankProps,
-                new DailyBudgetTracker(Clock.systemUTC(), new BigDecimal("0.80"), new BigDecimal("0.95")),
+                localBudgetGuard,
                 rateLimiter,
                 openAlexWorkMapper
         );

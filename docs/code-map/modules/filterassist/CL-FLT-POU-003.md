@@ -14,8 +14,8 @@ pattern: CachePort
 - **비책임 (Does NOT Own):** Redis 직렬화·TTL·장애 bypass 구현은 `RedisFilterAssistCacheAdapter`가 소유한다.
 
 ## 2. 공개 계약 및 불변식 (Public Contract & Invariants)
-- **주요 메서드 / 타입 / 엔드포인트:** `get/putQuestionPresets`, `get/putDryRun`, `tryAcquire/releaseDryRunLock`
-- **불변식 (Invariants):** 캐시 장애 시 서비스 중단 없이 빈 Optional/락 우회를 허용한다.
+- **주요 메서드 / 타입 / 엔드포인트:** `get/putQuestionPresets`, `get/putDryRun`, `tryAcquireDryRunLock(dryRunHash) -> Optional<String>`, `releaseDryRunLock(dryRunHash, ownerToken) -> boolean`
+- **불변식 (Invariants):** 캐시 장애 시 서비스 중단 없이 빈 Optional을 반환하며, 락 해제는 획득 시 발급된 UUID 소유자 토큰 일치 시에만 수행한다.
 - **실패 / 예외 정책:** 예외를 던지지 않는 soft-fail 계약.
 
 ## 3. 적용 OOP 패턴 및 선택 근거 (Agent-First Design Rationale)
@@ -29,6 +29,7 @@ pattern: CachePort
 - 락 획득 실패 시 무한 대기하지 않고 짧은 재조회 후 진행하도록 설계한다.
 
 ## 6. 변경 이력 (Change Log)
+- `2026-12-26`: 스탬피드 락 시그니처를 UUID 소유자 토큰(`Optional<String>`) 및 `releaseDryRunLock(hash, ownerToken)`으로 변경
 - `2026-12-23`: 최초 작성 (`FR-201`, `FR-202`, `NFR-01`, `NFR-05`)
 
 <!-- AUTO-INDEX:START -->
@@ -51,5 +52,5 @@ pattern: CachePort
 - 없음
 
 ### 연관 테스트 파일
-- 자동 매칭된 테스트 파일 없음
+- [`backend/src/test/java/com/citelens/filterassist/FilterAssistAndExp02IntegrationTest.java`](../../../../backend/src/test/java/com/citelens/filterassist/FilterAssistAndExp02IntegrationTest.java)
 <!-- AUTO-INDEX:END -->

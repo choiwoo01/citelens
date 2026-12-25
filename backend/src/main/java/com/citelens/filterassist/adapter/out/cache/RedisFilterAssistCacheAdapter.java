@@ -18,9 +18,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -29,14 +31,24 @@ public class RedisFilterAssistCacheAdapter implements FilterAssistCachePort {
     private static final Duration QUESTION_TTL = Duration.ofMinutes(30);
     private static final Duration DRY_RUN_TTL = Duration.ofMinutes(5);
     private static final Duration LOCK_TTL = Duration.ofSeconds(3);
+    private static final String LOCK_KEY_PREFIX = "citelens:fa:lock:";
+    private static final String RELEASE_IF_OWNER_LUA = """
+            if redis.call('GET', KEYS[1]) == ARGV[1] then
+              return redis.call('DEL', KEYS[1])
+            else
+              return 0
+            end
+            """;
     private static final TypeReference<List<FilterPresetAst>> PRESET_LIST_TYPE = new TypeReference<>() {};
 
     private final StringRedisTemplate redisTemplate;
     private final ObjectMapper objectMapper;
+    private final DefaultRedisScript<Long> releaseLockScript;
 
     public RedisFilterAssistCacheAdapter(StringRedisTemplate redisTemplate, ObjectMapper objectMapper) {
         this.redisTemplate = redisTemplate;
         this.objectMapper = objectMapper;
+        this.releaseLockScript = new DefaultRedisScript<>(RELEASE_IF_OWNER_LUA, Long.class);
     }
 
     @Override
@@ -88,23 +100,31 @@ public class RedisFilterAssistCacheAdapter implements FilterAssistCachePort {
     }
 
     @Override
-    public boolean tryAcquireDryRunLock(String dryRunHash) {
+    public Optional<String> tryAcquireDryRunLock(String dryRunHash) {
+        String token = UUID.randomUUID().toString();
         try {
             Boolean acquired = redisTemplate.opsForValue()
-                    .setIfAbsent("citelens:fa:lock:" + dryRunHash, "1", LOCK_TTL);
-            return Boolean.TRUE.equals(acquired);
+                    .setIfAbsent(LOCK_KEY_PREFIX + dryRunHash, token, LOCK_TTL);
+            return Boolean.TRUE.equals(acquired) ? Optional.of(token) : Optional.empty();
         } catch (Exception ex) {
             log.warn("Filter assist lock bypassed: {}", ex.getClass().getSimpleName());
-            return true;
+            return Optional.empty();
         }
     }
 
     @Override
-    public void releaseDryRunLock(String dryRunHash) {
+    public boolean releaseDryRunLock(String dryRunHash, String ownerToken) {
+        if (ownerToken == null || ownerToken.isBlank()) {
+            return false;
+        }
         try {
-            redisTemplate.delete("citelens:fa:lock:" + dryRunHash);
+            Long deleted = redisTemplate.execute(
+                    releaseLockScript, List.of(LOCK_KEY_PREFIX + dryRunHash), ownerToken
+            );
+            return deleted != null && deleted == 1L;
         } catch (Exception ex) {
             log.warn("Filter assist lock release bypassed: {}", ex.getClass().getSimpleName());
+            return false;
         }
     }
 }

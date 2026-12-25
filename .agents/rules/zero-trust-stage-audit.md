@@ -1,6 +1,6 @@
 ---
 trigger: always_on
-description: CiteLens 주요 단계 전환 및 마일스톤 커밋 전 필수 Zero-Trust Stage-Gate Audit (7대 독립 증거 검증) 규칙
+description: CiteLens 주요 단계 전환 및 마일스톤 커밋 전 필수 Zero-Trust Stage-Gate Audit (9대 독립 증거 검증) 규칙
 ---
 
 # CiteLens Zero-Trust Stage-Gate Audit Rules
@@ -9,7 +9,7 @@ description: CiteLens 주요 단계 전환 및 마일스톤 커밋 전 필수 Ze
 
 > **핵심 원칙:** 이전 단계의 "통과" 보고, 캐시된 빌드 결과, 목(Mock) 단위 테스트, 문서상 주장을 절대 그대로 신뢰하지 않는다. 매 게이트마다 **클린 빌드 · 실런타임 · 계약 일치 · 보안 · 회귀**를 독립된 최신 증거로 재증명한다.
 
-## 필수 7대 Zero-Trust 감사 체크리스트
+## 필수 9대 Zero-Trust 감사 체크리스트
 
 1. **클린 빌드 및 패키징 무결성 (Clean Build & Packaging):**
    - Backend: `clean bootJar test --no-daemon` 실행으로 캐시 없는 클린 컴파일·단일 실행 JAR(`app.jar`, `-plain.jar` 혼재 금지)·deprecation 경고 0건·`Dockerfile`/`.dockerignore` 일치 확인.
@@ -27,3 +27,7 @@ description: CiteLens 주요 단계 전환 및 마일스톤 커밋 전 필수 Ze
 7. **증거 기록 및 Git 위생 (Evidence & Git Hygiene):**
    - IDE/빌드 임시 산출물(`backend/bin/`, `backend/build/`, `node_modules/`, `dist/`)이 커밋 대상에 섞이지 않았는지 확인한다.
    - 감사에서 발견된 모든 결함(`F-01`, `F-02`, ...)과 수정 조치, 최종 재검증 수치를 `docs/devlog/`와 `WORK_DASHBOARD.md`에 기록한 뒤 커밋한다.
+8. **ADR ↔ 코드 구현 일치 감사 (ADR-to-Code Parity):**
+   - `docs/adr/`에 `Accepted`로 기록된 기술 수단(Redis Lua 예산/Rate Limit, UUID 토큰+Lua 락 해제, 비-트랜잭션/`TransactionTemplate` 경계, 부분 인덱스, Outbox 비종료 상태 고아 회수 등)이 JVM 인메모리나 단순화 임시 대체물에 머물지 않고 실제 코드에 구현되어 있는지 대조한다.
+9. **장애 · 폴백 · 복구 경로 실실행 증거 (Fault & Fallback Execution Evidence):**
+   - 타임아웃(`57014`), 고아 상태 크래시 복구, 락 소유권 불일치 해제 거부, 분산 예산 하드캡 초과, Redis/LLM 장애 폴백 등 방어 `catch`·복구 분기가 `Testcontainers` / `WireMock` 회귀 테스트에서 실제로 실행되었음을 확인한다(해피패스 전용 검증 불가).

@@ -22,6 +22,7 @@ import com.citelens.shared.domain.DomainException;
 import com.citelens.shared.domain.ErrorCode;
 import java.time.Clock;
 import java.time.Duration;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
 
@@ -65,7 +66,7 @@ public class EnqueueLensAnalysisJobHandler implements EnqueueLensAnalysisJobUseC
         String lockKey = "citelens:job:enq:" + command.paperId().value()
                 + ":" + mode.name() + ":" + schemaVer + ":" + promptVer;
 
-        boolean locked = shortLockPort.tryAcquire(lockKey, SHORT_LOCK_TTL);
+        Optional<String> lockToken = shortLockPort.tryAcquire(lockKey, SHORT_LOCK_TTL);
         try {
             AnalysisJobRepositoryPort.EnqueueRecord rec = repositoryPort.enqueueJobAndOutboxAtomic(
                     UUID.randomUUID(), command.paperId(), mode, schemaVer, promptVer, clock.instant()
@@ -74,9 +75,7 @@ public class EnqueueLensAnalysisJobHandler implements EnqueueLensAnalysisJobUseC
             boolean done = job.status() == JobStatus.DONE || job.status() == JobStatus.PARTIAL;
             return new EnqueueResult(job, done);
         } finally {
-            if (locked) {
-                shortLockPort.release(lockKey);
-            }
+            lockToken.ifPresent(token -> shortLockPort.release(lockKey, token));
         }
     }
 }

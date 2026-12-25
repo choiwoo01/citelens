@@ -10,7 +10,7 @@ pattern: JdbcRepositoryAdapter
 # CL-JOB-AOU-001 — JdbcAnalysisJobOutboxAdapter
 
 ## 1. 책임과 비책임 경계
-- **책임:** `analysis_jobs`·`outbox_events` 원자 등록(`ON CONFLICT DO NOTHING`), 만료 Lease/재시도 회수, `FOR UPDATE SKIP LOCKED` 소비, Fencing 갱신 SQL 실행.
+- **책임:** `analysis_jobs`·`outbox_events` 원자 등록(`ON CONFLICT DO NOTHING`), 만료 Lease/재시도/고아 `PENDING`(60초 초과·활성 `READY` 이벤트 없음) 회수, `FOR UPDATE SKIP LOCKED` 소비, Fencing 갱신 SQL 실행.
 - **비책임:** 외부 LLM/파서 호출.
 
 ## 2. 공개 계약 및 불변식
@@ -26,13 +26,14 @@ pattern: JdbcRepositoryAdapter
 - `SKIP LOCKED`와 Fencing 조건(`locked_until > :now`)을 유지한다.
 
 ## 6. 변경 이력
+- `2026-12-26`: `recoverExpiredLeases()`에 Outbox 선점 후 크래시 고아 `PENDING`(60초 임계 + `NOT EXISTS READY`) 회수 조건 추가 (`FR-502`, `NFR-05`)
 - `2026-12-23`: 최초 작성 (`FR-502`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-JOB-AOU-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/analysisjob/adapter/out/persistence/JdbcAnalysisJobOutboxAdapter.java`](../../../../backend/src/main/java/com/citelens/analysisjob/adapter/out/persistence/JdbcAnalysisJobOutboxAdapter.java) (`221줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/analysisjob/adapter/out/persistence/JdbcAnalysisJobOutboxAdapter.java`](../../../../backend/src/main/java/com/citelens/analysisjob/adapter/out/persistence/JdbcAnalysisJobOutboxAdapter.java) (`231줄`, `java`)
 - **Bounded Context / Layer:** `analysisjob` / `adapter-out`
 - **요구사항:** `FR-502`, `NFR-03`, `NFR-05`
 

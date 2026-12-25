@@ -11,9 +11,10 @@
 package com.citelens.analysisjob.application.port.out;
 
 import java.time.Duration;
+import java.util.Optional;
 
 public interface JobShortLockPort {
-    boolean tryAcquire(String lockKey, Duration ttl);
+    Optional<String> tryAcquire(String lockKey, Duration ttl);
 
-    void release(String lockKey);
+    boolean release(String lockKey, String ownerToken);
 }

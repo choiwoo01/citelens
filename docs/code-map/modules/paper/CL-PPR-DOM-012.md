@@ -43,6 +43,7 @@ pattern: ValueEnum
 - [`CL-FLT-AIN-002`](../filterassist/CL-FLT-AIN-002.md) — 자연어 필터 프리셋 추천 및 Dry-Run 미리보기 REST 컨트롤러 (`filterassist/adapter-in`)
 - [`CL-FLT-AOU-001`](../filterassist/CL-FLT-AOU-001.md) — Gemini generateContent(flash-lite, thinkingLevel=minimal, CircuitBreaker) 프리셋 어댑터 (`filterassist/adapter-out`)
 - [`CL-FLT-AOU-002`](../filterassist/CL-FLT-AOU-002.md) — statement_timeout·LIMIT 1001 상한 집계·부분 인덱스·제외 논문 건수 Dry-Run 어댑터 (`filterassist/adapter-out`)
+- [`CL-FLT-AOU-004`](../filterassist/CL-FLT-AOU-004.md) — Dry-Run 샘플 논문 ResultSet을 PaperSummaryView로 명시적 매핑하는 행 매퍼 (`filterassist/adapter-out`)
 - [`CL-FLT-APP-001`](../filterassist/CL-FLT-APP-001.md) — 질문 캐시·LLM 폴백·스탬피드 방지 Dry-Run·3단계 자동 완화 오케스트레이션 핸들러 (`filterassist/application`)
 - [`CL-FLT-DOM-006`](../filterassist/CL-FLT-DOM-006.md) — 순서 불변 정규화 질문·필터 AST SHA-256 캐시 해시 생성기 (`filterassist/domain`)
 - [`CL-FLT-PIN-001`](../filterassist/CL-FLT-PIN-001.md) — 자연어 필터 프리셋 추천·Dry-Run·자동 완화 유스케이스 인바운드 포트 (`filterassist/port-in`)

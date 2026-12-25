@@ -6,9 +6,12 @@ import static com.github.tomakehurst.wiremock.client.WireMock.get;
 import static com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.citelens.ingestion.adapter.out.cache.RedisDailyBudgetGuardAdapter;
 import com.citelens.ingestion.adapter.out.external.DblpEnrichmentAdapter;
 import com.citelens.ingestion.application.port.out.ExternalRateLimiterPort;
+import com.citelens.ingestion.domain.DailyBudgetTracker;
 import com.citelens.paper.domain.DocumentType;
 import com.citelens.paper.domain.DomainProfile;
 import com.citelens.paper.domain.ExternalIdType;
@@ -17,22 +20,31 @@ import com.citelens.paper.domain.PaperIntegrityMetadata;
 import com.citelens.paper.domain.ReviewStatus;
 import com.citelens.paper.domain.TrustSignals;
 import com.citelens.paper.domain.VenueTier;
+import com.citelens.shared.domain.DomainException;
+import com.citelens.shared.domain.ErrorCode;
 import com.citelens.support.AbstractIntegrationTest;
 import com.github.tomakehurst.wiremock.WireMockServer;
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration;
 import java.math.BigDecimal;
+import java.time.Clock;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.RedisConnectionFailureException;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.data.redis.core.ValueOperations;
+import org.springframework.data.redis.core.script.RedisScript;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
@@ -151,6 +163,104 @@ class RateLimiterAndDblpIntegrationTest extends AbstractIntegrationTest {
         List<NormalizedPaperDraft> htmlResult = dblpAdapter.enrichBatch(List.of(fallbackTarget));
         assertThat(htmlResult).hasSize(1);
         assertThat(htmlResult.get(0).title()).isEqualTo("Rate Limited");
+    }
+
+    @Test
+    void twoBudgetGuardInstancesShareDailyRedisKeyAndBlockHardCapAtomically() throws InterruptedException {
+        Clock fixedClock = Clock.fixed(Instant.parse("2026-12-26T10:00:00Z"), ZoneOffset.UTC);
+        String source = "openalex_shared_test";
+        String redisKey = "citelens:budget:" + source + ":20261226";
+        redisTemplate.delete(redisKey);
+
+        RedisDailyBudgetGuardAdapter guardA = new RedisDailyBudgetGuardAdapter(
+                redisTemplate, fixedClock,
+                new DailyBudgetTracker(fixedClock, new BigDecimal("0.80"), new BigDecimal("0.95"))
+        );
+        RedisDailyBudgetGuardAdapter guardB = new RedisDailyBudgetGuardAdapter(
+                redisTemplate, fixedClock,
+                new DailyBudgetTracker(fixedClock, new BigDecimal("0.80"), new BigDecimal("0.95"))
+        );
+
+        try {
+            assertThat(guardA.consume(source, 500_000L)).isFalse();
+            assertThat(guardB.currentSpentMicroUsd(source)).isEqualTo(500_000L);
+
+            assertThat(guardB.consume(source, 350_000L)).isTrue();
+            assertThat(guardA.currentSpentMicroUsd(source)).isEqualTo(850_000L);
+
+            assertThatThrownBy(() -> guardA.consume(source, 150_000L))
+                    .isInstanceOf(DomainException.class)
+                    .extracting(ex -> ((DomainException) ex).errorCode())
+                    .isEqualTo(ErrorCode.EXTERNAL_BUDGET_EXCEEDED);
+            assertThat(redisTemplate.opsForValue().get(redisKey)).isEqualTo("850000");
+            Long ttlSeconds = redisTemplate.getExpire(redisKey, TimeUnit.SECONDS);
+            assertThat(ttlSeconds).isNotNull().isGreaterThan(0L).isLessThanOrEqualTo(48L * 3600L);
+
+            int threads = 8;
+            ExecutorService pool = Executors.newFixedThreadPool(threads);
+            CountDownLatch ready = new CountDownLatch(threads);
+            CountDownLatch go = new CountDownLatch(1);
+            CountDownLatch done = new CountDownLatch(threads);
+            AtomicInteger succeeded = new AtomicInteger(0);
+            AtomicInteger blocked = new AtomicInteger(0);
+            for (int i = 0; i < threads; i++) {
+                RedisDailyBudgetGuardAdapter target = (i % 2 == 0) ? guardA : guardB;
+                pool.submit(() -> {
+                    ready.countDown();
+                    try {
+                        go.await();
+                        target.consume(source, 100_000L);
+                        succeeded.incrementAndGet();
+                    } catch (DomainException ex) {
+                        if (ex.errorCode() == ErrorCode.EXTERNAL_BUDGET_EXCEEDED) {
+                            blocked.incrementAndGet();
+                        }
+                    } catch (InterruptedException ex) {
+                        Thread.currentThread().interrupt();
+                    } finally {
+                        done.countDown();
+                    }
+                });
+            }
+            ready.await();
+            go.countDown();
+            done.await();
+            pool.shutdownNow();
+
+            assertThat(succeeded.get()).isEqualTo(1);
+            assertThat(blocked.get()).isEqualTo(threads - 1);
+            assertThat(redisTemplate.opsForValue().get(redisKey)).isEqualTo("950000");
+        } finally {
+            redisTemplate.delete(redisKey);
+        }
+    }
+
+    @Test
+    void budgetGuardFallsBackToLocalTrackerWhenRedisFails() {
+        Clock fixedClock = Clock.fixed(Instant.parse("2026-12-26T10:00:00Z"), ZoneOffset.UTC);
+        StringRedisTemplate failingRedis = new StringRedisTemplate() {
+            @Override
+            public <T> T execute(RedisScript<T> script, List<String> keys, Object... args) {
+                throw new RedisConnectionFailureException("Simulated Redis outage");
+            }
+
+            @Override
+            public ValueOperations<String, String> opsForValue() {
+                throw new RedisConnectionFailureException("Simulated Redis outage");
+            }
+        };
+        RedisDailyBudgetGuardAdapter guard = new RedisDailyBudgetGuardAdapter(
+                failingRedis, fixedClock,
+                new DailyBudgetTracker(fixedClock, new BigDecimal("0.80"), new BigDecimal("0.95"))
+        );
+
+        assertThat(guard.consume("openalex", 500_000L)).isFalse();
+        assertThat(guard.consume("openalex", 350_000L)).isTrue();
+        assertThat(guard.currentSpentMicroUsd("openalex")).isEqualTo(850_000L);
+        assertThatThrownBy(() -> guard.consume("openalex", 150_000L))
+                .isInstanceOf(DomainException.class)
+                .extracting(ex -> ((DomainException) ex).errorCode())
+                .isEqualTo(ErrorCode.EXTERNAL_BUDGET_EXCEEDED);
     }
 
     private NormalizedPaperDraft draft(String title, String doi, VenueTier tier) {

@@ -153,6 +153,7 @@
       "CL-FLT-AOU-001",
       "CL-FLT-AOU-002",
       "CL-FLT-AOU-003",
+      "CL-FLT-AOU-004",
       "CL-FLT-API-001",
       "CL-FLT-APP-001",
       "CL-FLT-CFG-001",
@@ -187,6 +188,7 @@
       "CL-ING-AOU-009",
       "CL-ING-AOU-010",
       "CL-ING-AOU-011",
+      "CL-ING-AOU-012",
       "CL-ING-APP-001",
       "CL-ING-CFG-001",
       "CL-ING-DOM-001",
@@ -196,7 +198,8 @@
       "CL-ING-POU-001",
       "CL-ING-POU-002",
       "CL-ING-POU-003",
-      "CL-ING-POU-004"
+      "CL-ING-POU-004",
+      "CL-ING-POU-005"
     ],
     "lens": [
       "CL-LNS-AIN-001",
@@ -332,6 +335,7 @@
       "CL-FLT-AOU-001",
       "CL-FLT-AOU-002",
       "CL-FLT-AOU-003",
+      "CL-FLT-AOU-004",
       "CL-ING-AOU-001",
       "CL-ING-AOU-002",
       "CL-ING-AOU-003",
@@ -343,6 +347,7 @@
       "CL-ING-AOU-009",
       "CL-ING-AOU-010",
       "CL-ING-AOU-011",
+      "CL-ING-AOU-012",
       "CL-JOB-AOU-001",
       "CL-JOB-AOU-002",
       "CL-LNS-AOU-001",
@@ -506,6 +511,7 @@
       "CL-ING-POU-002",
       "CL-ING-POU-003",
       "CL-ING-POU-004",
+      "CL-ING-POU-005",
       "CL-JOB-POU-001",
       "CL-JOB-POU-002",
       "CL-LNS-POU-001",
@@ -645,6 +651,7 @@
       "CL-FLT-AIN-002",
       "CL-FLT-AOU-002",
       "CL-FLT-AOU-003",
+      "CL-FLT-AOU-004",
       "CL-FLT-API-001",
       "CL-FLT-APP-001",
       "CL-FLT-CMP-001",
@@ -803,6 +810,7 @@
       "CL-ING-AOU-009",
       "CL-ING-AOU-010",
       "CL-ING-AOU-011",
+      "CL-ING-AOU-012",
       "CL-ING-APP-001",
       "CL-ING-CFG-001",
       "CL-ING-DOM-001",
@@ -811,7 +819,8 @@
       "CL-ING-PIN-001",
       "CL-ING-POU-001",
       "CL-ING-POU-003",
-      "CL-ING-POU-004"
+      "CL-ING-POU-004",
+      "CL-ING-POU-005"
     ],
     "FR-502": [
       "CL-JOB-AIN-001",
@@ -856,6 +865,7 @@
       "CL-FLT-AOU-001",
       "CL-FLT-AOU-002",
       "CL-FLT-AOU-003",
+      "CL-FLT-AOU-004",
       "CL-FLT-APP-001",
       "CL-FLT-DOM-006",
       "CL-FLT-POU-002",
@@ -905,10 +915,12 @@
       "CL-ING-AOU-009",
       "CL-ING-AOU-010",
       "CL-ING-AOU-011",
+      "CL-ING-AOU-012",
       "CL-ING-CFG-001",
       "CL-ING-DOM-002",
       "CL-ING-POU-002",
       "CL-ING-POU-004",
+      "CL-ING-POU-005",
       "CL-JOB-AOU-001",
       "CL-JOB-APP-001",
       "CL-JOB-APP-003",
@@ -962,6 +974,7 @@
       "CL-ING-AOU-009",
       "CL-ING-AOU-010",
       "CL-ING-AOU-011",
+      "CL-ING-AOU-012",
       "CL-JOB-AIN-003",
       "CL-JOB-AOU-001",
       "CL-JOB-AOU-002",
@@ -1158,6 +1171,9 @@
       "CL-PPR-DOM-012",
       "CL-PPR-MDL-001"
     ],
+    "DryRunPaperRowMapper": [
+      "CL-FLT-AOU-004"
+    ],
     "EmbeddingVector": [
       "CL-PPR-DOM-019"
     ],
@@ -1181,6 +1197,9 @@
     ],
     "EvidenceVerifier": [
       "CL-LNS-DOM-008"
+    ],
+    "ExternalBudgetGuardPort": [
+      "CL-ING-POU-005"
     ],
     "ExternalIdType": [
       "CL-PPR-DOM-003"
@@ -1506,6 +1525,9 @@
     "RecordedReadingStep": [
       "CL-SHR-MDL-002"
     ],
+    "RedisDailyBudgetGuardAdapter": [
+      "CL-ING-AOU-012"
+    ],
     "RedisDependencyTreeCacheAdapter": [
       "CL-TRE-AOU-002"
     ],
@@ -1794,6 +1816,9 @@
     "com.citelens.filterassist.adapter.out.external.GeminiFilterAssistAdapter": [
       "CL-FLT-AOU-001"
     ],
+    "com.citelens.filterassist.adapter.out.persistence.DryRunPaperRowMapper": [
+      "CL-FLT-AOU-004"
+    ],
     "com.citelens.filterassist.adapter.out.persistence.JdbcFilterDryRunAdapter": [
       "CL-FLT-AOU-002"
     ],
@@ -1848,6 +1873,9 @@
     "com.citelens.ingestion.adapter.in.web.SeedIngestionResponseDto": [
       "CL-ING-AIN-001"
     ],
+    "com.citelens.ingestion.adapter.out.cache.RedisDailyBudgetGuardAdapter": [
+      "CL-ING-AOU-012"
+    ],
     "com.citelens.ingestion.adapter.out.cache.RedisLuaRateLimiterAdapter": [
       "CL-ING-AOU-008"
     ],
@@ -1889,6 +1917,9 @@
     ],
     "com.citelens.ingestion.application.port.out.BulkPaperUpsertPort": [
       "CL-ING-POU-002"
+    ],
+    "com.citelens.ingestion.application.port.out.ExternalBudgetGuardPort": [
+      "CL-ING-POU-005"
     ],
     "com.citelens.ingestion.application.port.out.ExternalRateLimiterPort": [
       "CL-ING-POU-004"
@@ -2374,6 +2405,11 @@
     },
     {
       "from": "CL-FLT-AOU-002",
+      "to": "CL-FLT-AOU-004",
+      "type": "declared"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
       "to": "CL-FLT-DOM-002",
       "type": "code_import"
     },
@@ -2424,11 +2460,6 @@
     },
     {
       "from": "CL-FLT-AOU-002",
-      "to": "CL-PPR-DOM-004",
-      "type": "code_import"
-    },
-    {
-      "from": "CL-FLT-AOU-002",
       "to": "CL-PPR-DOM-007",
       "type": "code_import"
     },
@@ -2440,16 +2471,6 @@
     {
       "from": "CL-FLT-AOU-002",
       "to": "CL-PPR-DOM-012",
-      "type": "code_import"
-    },
-    {
-      "from": "CL-FLT-AOU-002",
-      "to": "CL-PPR-DOM-013",
-      "type": "code_import"
-    },
-    {
-      "from": "CL-FLT-AOU-002",
-      "to": "CL-PPR-DOM-014",
       "type": "code_import"
     },
     {
@@ -2484,11 +2505,6 @@
     },
     {
       "from": "CL-FLT-AOU-002",
-      "to": "CL-SHR-DOM-001",
-      "type": "code_import"
-    },
-    {
-      "from": "CL-FLT-AOU-002",
       "to": "CL-TRE-AOU-001",
       "type": "shared_db_table"
     },
@@ -2505,6 +2521,36 @@
     {
       "from": "CL-FLT-AOU-003",
       "to": "CL-FLT-POU-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-004",
+      "to": "CL-PPR-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-004",
+      "to": "CL-PPR-DOM-010",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-004",
+      "to": "CL-PPR-DOM-012",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-004",
+      "to": "CL-PPR-DOM-013",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-004",
+      "to": "CL-PPR-DOM-014",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-FLT-AOU-004",
+      "to": "CL-SHR-DOM-001",
       "type": "code_import"
     },
     {
@@ -2904,17 +2950,17 @@
     },
     {
       "from": "CL-ING-AOU-002",
-      "to": "CL-ING-DOM-002",
-      "type": "code_import"
-    },
-    {
-      "from": "CL-ING-AOU-002",
       "to": "CL-ING-POU-001",
       "type": "code_import"
     },
     {
       "from": "CL-ING-AOU-002",
       "to": "CL-ING-POU-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-002",
+      "to": "CL-ING-POU-005",
       "type": "code_import"
     },
     {
@@ -3220,6 +3266,26 @@
     {
       "from": "CL-ING-AOU-011",
       "to": "CL-SHR-CFG-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-012",
+      "to": "CL-ING-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-012",
+      "to": "CL-ING-POU-005",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-012",
+      "to": "CL-SHR-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-012",
+      "to": "CL-SHR-DOM-003",
       "type": "code_import"
     },
     {
@@ -5498,7 +5564,7 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-24T20:18:02+09:00",
+  "generated_at": "2026-12-26T07:35:14+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -5727,32 +5793,26 @@
         "papers"
       ],
       "declared_depends_on": [
+        "CL-FLT-AOU-004",
         "CL-FLT-DOM-002",
         "CL-FLT-DOM-003",
         "CL-FLT-DOM-005",
         "CL-FLT-POU-002",
-        "CL-PPR-DOM-004",
         "CL-PPR-DOM-007",
         "CL-PPR-DOM-010",
         "CL-PPR-DOM-012",
-        "CL-PPR-DOM-013",
-        "CL-PPR-DOM-014",
-        "CL-SHR-CFG-003",
-        "CL-SHR-DOM-001"
+        "CL-SHR-CFG-003"
       ],
       "depends_on": [
+        "CL-FLT-AOU-004",
         "CL-FLT-DOM-002",
         "CL-FLT-DOM-003",
         "CL-FLT-DOM-005",
         "CL-FLT-POU-002",
-        "CL-PPR-DOM-004",
         "CL-PPR-DOM-007",
         "CL-PPR-DOM-010",
         "CL-PPR-DOM-012",
-        "CL-PPR-DOM-013",
-        "CL-PPR-DOM-014",
-        "CL-SHR-CFG-003",
-        "CL-SHR-DOM-001"
+        "CL-SHR-CFG-003"
       ],
       "doc": "docs/code-map/modules/filterassist/CL-FLT-AOU-002.md",
       "endpoints": [],
@@ -5764,18 +5824,14 @@
         "CL-FLT-DOM-003",
         "CL-FLT-DOM-005",
         "CL-FLT-POU-002",
-        "CL-PPR-DOM-004",
         "CL-PPR-DOM-007",
         "CL-PPR-DOM-010",
         "CL-PPR-DOM-012",
-        "CL-PPR-DOM-013",
-        "CL-PPR-DOM-014",
-        "CL-SHR-CFG-003",
-        "CL-SHR-DOM-001"
+        "CL-SHR-CFG-003"
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 249,
+      "line_count": 244,
       "normalized_endpoints": [],
       "pattern": "JdbcQueryAdapter",
       "reqs": [
@@ -5784,7 +5840,7 @@
         "NFR-04"
       ],
       "role": "statement_timeout·LIMIT 1001 상한 집계·부분 인덱스·제외 논문 건수 Dry-Run 어댑터",
-      "sha256": "7a4bbb398bd18ef8c3239185d32bb6b7fb3a8d2b541831ff88b0cb78989af6c5",
+      "sha256": "8a225df42d5000b07b44135ac1751e469f9901689245dacc18e21e927c075611",
       "symbols": [
         "JdbcFilterDryRunAdapter",
         "com.citelens.filterassist.adapter.out.persistence.JdbcFilterDryRunAdapter"
@@ -5817,7 +5873,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 110,
+      "line_count": 130,
       "normalized_endpoints": [],
       "pattern": "RedisCacheAdapter",
       "reqs": [
@@ -5827,13 +5883,65 @@
         "NFR-05"
       ],
       "role": "필터 추천 질문·Dry-Run 해시 Redis JSON 캐시 및 SET NX 스탬피드 락 어댑터",
-      "sha256": "95cf8eaae061edf2f309754fcca176edf720f5f1dab1d9f108d761821c14378f",
+      "sha256": "9bc5246f293f2757f974b84c5ccf92f1df0cd3e7f30625da130861511ebed857",
       "symbols": [
         "RedisFilterAssistCacheAdapter",
         "com.citelens.filterassist.adapter.out.cache.RedisFilterAssistCacheAdapter"
       ],
       "tests": [],
       "used_by": []
+    },
+    "CL-FLT-AOU-004": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-010",
+        "CL-PPR-DOM-012",
+        "CL-PPR-DOM-013",
+        "CL-PPR-DOM-014",
+        "CL-SHR-DOM-001"
+      ],
+      "depends_on": [
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-010",
+        "CL-PPR-DOM-012",
+        "CL-PPR-DOM-013",
+        "CL-PPR-DOM-014",
+        "CL-SHR-DOM-001"
+      ],
+      "doc": "docs/code-map/modules/filterassist/CL-FLT-AOU-004.md",
+      "endpoints": [],
+      "feature": "filterassist",
+      "file": "backend/src/main/java/com/citelens/filterassist/adapter/out/persistence/DryRunPaperRowMapper.java",
+      "id": "CL-FLT-AOU-004",
+      "imported_depends_on": [
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-010",
+        "CL-PPR-DOM-012",
+        "CL-PPR-DOM-013",
+        "CL-PPR-DOM-014",
+        "CL-SHR-DOM-001"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 63,
+      "normalized_endpoints": [],
+      "pattern": "RowMapper",
+      "reqs": [
+        "FR-202",
+        "NFR-01"
+      ],
+      "role": "Dry-Run 샘플 논문 ResultSet을 PaperSummaryView로 명시적 매핑하는 행 매퍼",
+      "sha256": "41e7f90ad1832c4c4cda39ed33cb7e7c7722249181d6580eafbfc767b27477f8",
+      "symbols": [
+        "DryRunPaperRowMapper",
+        "com.citelens.filterassist.adapter.out.persistence.DryRunPaperRowMapper"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-FLT-AOU-002"
+      ]
     },
     "CL-FLT-API-001": {
       "cross_stack_links": [
@@ -5941,7 +6049,7 @@
       ],
       "language": "java",
       "layer": "application",
-      "line_count": 156,
+      "line_count": 154,
       "normalized_endpoints": [],
       "pattern": "UseCaseHandler",
       "reqs": [
@@ -5953,7 +6061,7 @@
         "NFR-05"
       ],
       "role": "질문 캐시·LLM 폴백·스탬피드 방지 Dry-Run·3단계 자동 완화 오케스트레이션 핸들러",
-      "sha256": "91501f4755c01b488c16877e16bf082be82c312bb9d7266a1b24d878de9b207c",
+      "sha256": "6100ef3c02e0736e71c6cf33d1d0807b857bf2c0d43e589739235d52a3017a09",
       "symbols": [
         "PreviewFilterPresetsHandler",
         "com.citelens.filterassist.application.service.PreviewFilterPresetsHandler"
@@ -6645,12 +6753,14 @@
         "NFR-05"
       ],
       "role": "정규화 질문·Dry-Run 해시 캐시 및 스탬피드 방지 락 포트",
-      "sha256": "6fe2929c6711eebd1a303b3beb1cca7c5c80f6eb9bc4efaa6604f619c8614cc5",
+      "sha256": "b7bf969de54d9754d65c9205fe8f94ffd45e069083f0288b5d6779656bbb75d4",
       "symbols": [
         "FilterAssistCachePort",
         "com.citelens.filterassist.application.port.out.FilterAssistCachePort"
       ],
-      "tests": [],
+      "tests": [
+        "backend/src/test/java/com/citelens/filterassist/FilterAssistAndExp02IntegrationTest.java"
+      ],
       "used_by": [
         "CL-FLT-AOU-003",
         "CL-FLT-APP-001"
@@ -6937,9 +7047,9 @@
       "db_tables": [],
       "declared_depends_on": [
         "CL-ING-AOU-004",
-        "CL-ING-DOM-002",
         "CL-ING-POU-001",
         "CL-ING-POU-004",
+        "CL-ING-POU-005",
         "CL-PPR-DOM-011",
         "CL-SHR-CFG-003",
         "CL-SHR-DOM-002",
@@ -6947,9 +7057,9 @@
       ],
       "depends_on": [
         "CL-ING-AOU-004",
-        "CL-ING-DOM-002",
         "CL-ING-POU-001",
         "CL-ING-POU-004",
+        "CL-ING-POU-005",
         "CL-PPR-DOM-011",
         "CL-SHR-CFG-003",
         "CL-SHR-DOM-002",
@@ -6961,9 +7071,9 @@
       "file": "backend/src/main/java/com/citelens/ingestion/adapter/out/external/OpenAlexBatchAdapter.java",
       "id": "CL-ING-AOU-002",
       "imported_depends_on": [
-        "CL-ING-DOM-002",
         "CL-ING-POU-001",
         "CL-ING-POU-004",
+        "CL-ING-POU-005",
         "CL-PPR-DOM-011",
         "CL-SHR-CFG-003",
         "CL-SHR-DOM-002",
@@ -6971,7 +7081,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 110,
+      "line_count": 112,
       "normalized_endpoints": [],
       "pattern": "AntiCorruptionAdapter",
       "reqs": [
@@ -6981,7 +7091,7 @@
         "NFR-07"
       ],
       "role": "OpenAlex 파이프 배치 조회 및 중앙 Rate Limit·예산 가드 기반 정규화 어댑터",
-      "sha256": "acf1a3c8c8c0c20612ea6121faf9233fe108b44c6e38f5fc7290d9127ae97f93",
+      "sha256": "70a2447c77ab34a79f682bc0637550dbdcb97663e9b3842894426595a524ed58",
       "symbols": [
         "OpenAlexBatchAdapter",
         "com.citelens.ingestion.adapter.out.external.OpenAlexBatchAdapter"
@@ -7477,6 +7587,53 @@
       ],
       "used_by": []
     },
+    "CL-ING-AOU-012": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-ING-DOM-002",
+        "CL-ING-POU-005",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "depends_on": [
+        "CL-ING-DOM-002",
+        "CL-ING-POU-005",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-AOU-012.md",
+      "endpoints": [],
+      "feature": "ingestion",
+      "file": "backend/src/main/java/com/citelens/ingestion/adapter/out/cache/RedisDailyBudgetGuardAdapter.java",
+      "id": "CL-ING-AOU-012",
+      "imported_depends_on": [
+        "CL-ING-DOM-002",
+        "CL-ING-POU-005",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 127,
+      "normalized_endpoints": [],
+      "pattern": "RedisLuaBudgetGuard",
+      "reqs": [
+        "FR-501",
+        "NFR-03",
+        "NFR-05"
+      ],
+      "role": "Redis Lua 원자적 일일 예산 가드(citelens:budget:{source}:{yyyyMMdd}, 장애 시 로컬 DailyBudgetTracker 폴백)",
+      "sha256": "76f2cbe0315db18f876375893be7d2203f082721c6ef6d6bcd0943bef66c14bb",
+      "symbols": [
+        "RedisDailyBudgetGuardAdapter",
+        "com.citelens.ingestion.adapter.out.cache.RedisDailyBudgetGuardAdapter"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java"
+      ],
+      "used_by": []
+    },
     "CL-ING-APP-001": {
       "cross_stack_links": [],
       "db_tables": [],
@@ -7631,7 +7788,7 @@
       ],
       "language": "java",
       "layer": "domain",
-      "line_count": 76,
+      "line_count": 84,
       "normalized_endpoints": [],
       "pattern": "DomainGuard",
       "reqs": [
@@ -7639,17 +7796,18 @@
         "NFR-03"
       ],
       "role": "OpenAlex 일일 크레딧 예산(마이크로달러) 원자적 추적 및 하드캡 차단기",
-      "sha256": "ac1a0f8e0bdaa88d0b831ba959cba52606846f281e355f42f29e94f98dfa9916",
+      "sha256": "4c3f28e240eeb82e1535d81f4f04b657bf238d2385b35645a354bfc6827199c2",
       "symbols": [
         "DailyBudgetTracker",
         "com.citelens.ingestion.domain.DailyBudgetTracker"
       ],
       "tests": [
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
+        "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/domain/DailyBudgetTrackerUnitTest.java"
       ],
       "used_by": [
-        "CL-ING-AOU-002",
+        "CL-ING-AOU-012",
         "CL-ING-CFG-001"
       ]
     },
@@ -7892,6 +8050,40 @@
         "CL-ING-AOU-011"
       ]
     },
+    "CL-ING-POU-005": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-POU-005.md",
+      "endpoints": [],
+      "feature": "ingestion",
+      "file": "backend/src/main/java/com/citelens/ingestion/application/port/out/ExternalBudgetGuardPort.java",
+      "id": "CL-ING-POU-005",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "port-out",
+      "line_count": 22,
+      "normalized_endpoints": [],
+      "pattern": "BudgetGuardPort",
+      "reqs": [
+        "FR-501",
+        "NFR-03"
+      ],
+      "role": "외부 학술 API 일일 크레딧 예산(마이크로달러) 분산 원자 차감·하드캡 차단 포트",
+      "sha256": "c157970c198485bc155397e840dda53b74c9eea7bbd252a129a153a1e272bc1d",
+      "symbols": [
+        "ExternalBudgetGuardPort",
+        "com.citelens.ingestion.application.port.out.ExternalBudgetGuardPort"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java"
+      ],
+      "used_by": [
+        "CL-ING-AOU-002",
+        "CL-ING-AOU-012"
+      ]
+    },
     "CL-JOB-AIN-001": {
       "cross_stack_links": [],
       "db_tables": [],
@@ -8126,7 +8318,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 221,
+      "line_count": 231,
       "normalized_endpoints": [],
       "pattern": "JdbcRepositoryAdapter",
       "reqs": [
@@ -8135,7 +8327,7 @@
         "NFR-05"
       ],
       "role": "analysis_jobs·outbox_events 원자 등록·SKIP LOCKED·Lease 회수·Fencing 어댑터",
-      "sha256": "d926f3d4fc1bcd0708c42eb137ebe15a7896c291258a538198be02715d4e0192",
+      "sha256": "36532816c4b7ff88ded2d23ca785ee2119a6ca181b630a1d1316499f9c73c1de",
       "symbols": [
         "JdbcAnalysisJobOutboxAdapter",
         "com.citelens.analysisjob.adapter.out.persistence.JdbcAnalysisJobOutboxAdapter"
@@ -8162,7 +8354,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 48,
+      "line_count": 68,
       "normalized_endpoints": [],
       "pattern": "RedisLockAdapter",
       "reqs": [
@@ -8170,7 +8362,7 @@
         "NFR-05"
       ],
       "role": "Redis SET NX EX 기반 짧은 등록 선점 락(장애 시 DB Unique 폴백)",
-      "sha256": "2f38d6c0eec047e9c4ca068e916d4dd7b4b88d91a0026b3a7571c787fde730e7",
+      "sha256": "cc3bc7c98b69fbfe2f89fd76dd8086caa971e049ece366ae3b0779ef9221fdad",
       "symbols": [
         "RedisJobShortLockAdapter",
         "com.citelens.analysisjob.adapter.out.cache.RedisJobShortLockAdapter"
@@ -8224,7 +8416,7 @@
       ],
       "language": "java",
       "layer": "application",
-      "line_count": 82,
+      "line_count": 81,
       "normalized_endpoints": [],
       "pattern": "UseCaseHandler",
       "reqs": [
@@ -8232,7 +8424,7 @@
         "NFR-03"
       ],
       "role": "동료심사 검증·Short-Lock·DB Unique·Transactional Outbox 원자 등록 핸들러",
-      "sha256": "ebdec74408d505c3e6bfb871f74942a592941d204b9547a1ceffb61b4257b568",
+      "sha256": "a462e559589faa73283faba49c34eaf976645046219fdc02e8c3361a0dd036e3",
       "symbols": [
         "EnqueueLensAnalysisJobHandler",
         "com.citelens.analysisjob.application.service.EnqueueLensAnalysisJobHandler"
@@ -8397,6 +8589,7 @@
         "com.citelens.analysisjob.domain.JobStatus"
       ],
       "tests": [
+        "backend/src/test/java/com/citelens/analysisjob/AsyncLensAndExp05IntegrationTest.java",
         "backend/src/test/java/com/citelens/analysisjob/domain/AnalysisJobDomainUnitTest.java"
       ],
       "used_by": [
@@ -8433,6 +8626,7 @@
         "com.citelens.analysisjob.domain.TargetMode"
       ],
       "tests": [
+        "backend/src/test/java/com/citelens/analysisjob/AsyncLensAndExp05IntegrationTest.java",
         "backend/src/test/java/com/citelens/analysisjob/domain/AnalysisJobDomainUnitTest.java"
       ],
       "used_by": [
@@ -8521,7 +8715,9 @@
         "OutboxEvent",
         "com.citelens.analysisjob.domain.OutboxEvent"
       ],
-      "tests": [],
+      "tests": [
+        "backend/src/test/java/com/citelens/analysisjob/AsyncLensAndExp05IntegrationTest.java"
+      ],
       "used_by": [
         "CL-JOB-AOU-001",
         "CL-JOB-APP-003",
@@ -8691,7 +8887,9 @@
         "AnalysisJobRepositoryPort",
         "com.citelens.analysisjob.application.port.out.AnalysisJobRepositoryPort"
       ],
-      "tests": [],
+      "tests": [
+        "backend/src/test/java/com/citelens/analysisjob/AsyncLensAndExp05IntegrationTest.java"
+      ],
       "used_by": [
         "CL-JOB-AOU-001",
         "CL-JOB-APP-001",
@@ -8712,7 +8910,7 @@
       "imported_depends_on": [],
       "language": "java",
       "layer": "port-out",
-      "line_count": 19,
+      "line_count": 20,
       "normalized_endpoints": [],
       "pattern": "LockPort",
       "reqs": [
@@ -8720,12 +8918,14 @@
         "NFR-03"
       ],
       "role": "중복 분석 등록 완화용 짧은 Redis 선점 락(Short-Lock) 포트",
-      "sha256": "545fe62d8da704887c95132f468af519945fe10eb4791c36f594b76ea6fb5871",
+      "sha256": "e514ea698cc526a455351b7fb029c0765f62ff2519f146d557cd1c4790d11d01",
       "symbols": [
         "JobShortLockPort",
         "com.citelens.analysisjob.application.port.out.JobShortLockPort"
       ],
-      "tests": [],
+      "tests": [
+        "backend/src/test/java/com/citelens/analysisjob/AsyncLensAndExp05IntegrationTest.java"
+      ],
       "used_by": [
         "CL-JOB-AOU-002",
         "CL-JOB-APP-001"
@@ -11550,7 +11750,7 @@
       ],
       "used_by": [
         "CL-FLT-AOU-001",
-        "CL-FLT-AOU-002",
+        "CL-FLT-AOU-004",
         "CL-FLT-DOM-003",
         "CL-FLT-DOM-007",
         "CL-FLT-DOM-008",
@@ -11813,6 +12013,7 @@
       "used_by": [
         "CL-FLT-AIN-001",
         "CL-FLT-AOU-002",
+        "CL-FLT-AOU-004",
         "CL-FLT-DOM-005",
         "CL-PPR-AIN-001",
         "CL-PPR-AOU-001",
@@ -11920,6 +12121,7 @@
         "CL-FLT-AIN-002",
         "CL-FLT-AOU-001",
         "CL-FLT-AOU-002",
+        "CL-FLT-AOU-004",
         "CL-FLT-APP-001",
         "CL-FLT-DOM-006",
         "CL-FLT-PIN-001",
@@ -11977,7 +12179,7 @@
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
       ],
       "used_by": [
-        "CL-FLT-AOU-002",
+        "CL-FLT-AOU-004",
         "CL-PPR-AIN-002",
         "CL-PPR-AOU-004",
         "CL-PPR-DOM-009",
@@ -12029,7 +12231,7 @@
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
       ],
       "used_by": [
-        "CL-FLT-AOU-002",
+        "CL-FLT-AOU-004",
         "CL-ING-AOU-004",
         "CL-JOB-AOU-001",
         "CL-JOB-APP-001",
@@ -13700,6 +13902,7 @@
         "com.citelens.shared.domain.PaperId"
       ],
       "tests": [
+        "backend/src/test/java/com/citelens/analysisjob/AsyncLensAndExp05IntegrationTest.java",
         "backend/src/test/java/com/citelens/analysisjob/domain/AnalysisJobDomainUnitTest.java",
         "backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java",
         "backend/src/test/java/com/citelens/lens/domain/PaperLensUnitTest.java",
@@ -13707,7 +13910,7 @@
         "backend/src/test/java/com/citelens/shared/domain/PaperIdUnitTest.java"
       ],
       "used_by": [
-        "CL-FLT-AOU-002",
+        "CL-FLT-AOU-004",
         "CL-JOB-AOU-001",
         "CL-JOB-DOM-003",
         "CL-JOB-PIN-001",
@@ -13763,6 +13966,7 @@
       ],
       "tests": [
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
+        "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/SeedIngestionEndpointIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/domain/DailyBudgetTrackerUnitTest.java",
         "backend/src/test/java/com/citelens/shared/adapter/in/web/SystemMetaAndErrorIntegrationTest.java",
@@ -13774,6 +13978,7 @@
         "CL-ING-AIN-002",
         "CL-ING-AOU-002",
         "CL-ING-AOU-008",
+        "CL-ING-AOU-012",
         "CL-ING-DOM-002",
         "CL-JOB-APP-001",
         "CL-JOB-APP-002",
@@ -13821,6 +14026,7 @@
       ],
       "tests": [
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
+        "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/SeedIngestionEndpointIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/domain/DailyBudgetTrackerUnitTest.java",
         "backend/src/test/java/com/citelens/shared/adapter/in/web/SystemMetaAndErrorIntegrationTest.java",
@@ -13832,6 +14038,7 @@
         "CL-ING-AIN-002",
         "CL-ING-AOU-002",
         "CL-ING-AOU-008",
+        "CL-ING-AOU-012",
         "CL-ING-DOM-002",
         "CL-JOB-APP-001",
         "CL-JOB-APP-002",
@@ -15205,20 +15412,20 @@
     "by_feature": {
       "analysisjob": 19,
       "dependencytree": 23,
-      "filterassist": 23,
-      "ingestion": 24,
+      "filterassist": 24,
+      "ingestion": 26,
       "lens": 32,
       "paper": 50,
       "shared": 18
     },
     "by_language": {
-      "java": 152,
+      "java": 155,
       "sql": 8,
       "ts": 29
     },
     "by_layer": {
       "adapter-in": 20,
-      "adapter-out": 27,
+      "adapter-out": 29,
       "api": 5,
       "application": 12,
       "components": 9,
@@ -15228,11 +15435,11 @@
       "migration": 8,
       "model": 7,
       "port-in": 12,
-      "port-out": 19
+      "port-out": 20
     },
-    "component_count": 189,
+    "component_count": 192,
     "db_table_count": 12,
-    "edge_count": 642,
+    "edge_count": 649,
     "endpoint_count": 10,
     "feature_count": 7,
     "test_file_count": 34

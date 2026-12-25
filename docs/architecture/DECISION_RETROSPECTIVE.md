@@ -49,3 +49,14 @@
 - **결정 이유:** AI 에이전트 구현 속도가 빠를수록 모호한 경계 조건 하나가 수백 줄의 재작업과 테스트 회귀를 유발함. 특히 `fencing_token` 단조 증가, Flyway 10 `transactional-lock=false` + `.sql.conf`, Redis `connect-timeout=300ms`, 비로그인 서명 토큰 워크스페이스(`SHA-256` 해시)까지 사전에 못 박아 의사결정 혼란을 0으로 줄임.
 - **정량 결과:** `M-01`~`M-12` 12개 마진, `V8`~`V12` 5개 마이그레이션 청사진, 12개 REST 계약 매트릭스 확정 및 자동 링크·ID·거버넌스 검증 100% 통과.
 - **한계 / AI 실수 교정:** 기존 Planning 단계의 추상 문장("`on-demand` Outbox", "Evidence Jump 앞뒤 컨텍스트", "Admin RBAC")이 코드 실사 없이는 바로 구현 결함으로 이어질 뻔한 점을 프리모템 감사로 사전 차단함.
+
+## 사례 7. `v2.1` 런타임 안전성·분산 상태·ADR 정합성 4대 결함 감사 및 정적 가드 봉쇄 (27차)
+- **문제 상황:** `v2.1` 코드베이스 실사 결과, 해피패스 테스트는 모두 통과했지만 장애·크래시·다중 레플리카 경계에서 터지는 4대 잠재 결함이 발견됨:
+  1. `JdbcFilterDryRunAdapter`(`CL-FLT-AOU-002`): `@Transactional(readOnly = true)` 내부에서 `SET LOCAL statement_timeout`(`57014`) 예외를 `catch`한 뒤 동일 트랜잭션에서 `pg_class.reltuples`를 조회 → PostgreSQL `ABORTED` 상태에서 **`25P02`** 오류 발생 위험.
+  2. `JdbcAnalysisJobOutboxAdapter`(`CL-JOB-AOU-001`): `claimReadyOutboxEvents()`가 `outbox_events`를 `PUBLISHED`로 먼저 커밋한 뒤 `acquireLease()` 직전 워커 크래시 시 `analysis_jobs`가 `PENDING` 상태로 영구 방치됨(`recoverExpiredLeases()`가 `PROCESSING`/`FAILED`만 회수).
+  3. `DailyBudgetTracker`(`CL-ING-DOM-002`): `ADR-004`·SRS §5.5는 Redis `citelens:budget:openalex:{yyyyMMdd}` 원자 집계를 명시하나, 실제 코드는 JVM 인메모리 `AtomicLong`이라 재시작·다중 레플리카 시 예산 하드캡이 깨짐.
+  4. `RedisJobShortLockAdapter`·`RedisFilterAssistCacheAdapter`: 락 값으로 고정 상수 `"1"`을 저장하고 `finally`에서 무조건 `redisTemplate.delete()`를 호출해, TTL 만료 후 타 워커가 획득한 락을 삭제할 위험이 있음.
+- **검토 선택지:** (A) 개별 버그만 일회성 패치 (B) 런타임 수정 + **실장애 `Testcontainers` 회귀 테스트 6종** + 상시 규칙(`runtime-safety-and-resilience.md`) + `zero-trust-stage-audit.md` 9대 확장 + `validate_code_rules.py` 정적 차단 가드 2종 동시 도입.
+- **결정 이유:** 방어 `catch`/복구 분기는 해피패스 테스트로는 단 한 번도 실행되지 않아 재발 가능성이 높음. 따라서 코드 수정(`TransactionTemplate(REQUIRES_NEW)` 롤백 경계 분리 + `DryRunPaperRowMapper` 분리, 60초 고아 `PENDING` 회수, `ExternalBudgetGuardPort` + `RedisDailyBudgetGuardAdapter` Lua 스크립트·폴백 합성, UUID 토큰 + Lua `GET == ARGV[1]`/`DEL`)과 정적·거버넌스 강제 장치(`UNSAFE_REDIS_LOCK_DELETE`, `TRANSACTIONAL_DATA_ACCESS_CATCH`)를 한 번에 고정함.
+- **정량 결과:** Backend 클린 빌드 **`25 suites / 93 tests` (`fail=0`, `err=0`, `app.jar 66M`)** — `LOCK TABLE papers IN ACCESS EXCLUSIVE MODE`로 실 `57014` 유도 시 `25P02` 없이 `APPROXIMATE` 반환 및 풀 커넥션 재사용 검증, `+59s` 미회수 / `+61s` 고아 `PENDING` 정확히 `1건` 회수·완료, 2개 `RedisDailyBudgetGuardAdapter` 공유·8스레드 동시 경합 `1건 허용 / 7건 차단`(`950000` 유지)·Redis 장애 시 로컬 폴백 검증, 두 락 어댑터 모두 타 소유자 토큰 보존 검증, 거버넌스 **`192/192` 위반 0건**.
+- **한계 / AI 실수 교정:** `ADR-004`가 `Accepted`로 표기되어 있었음에도 초기 구현에서 인메모리 `AtomicLong`과 고정 `"1"` 락이 그대로 통과된 원인은 해피패스 편중 테스트와 ADR↔코드 대조 부재였으며, `zero-trust-stage-audit.md` #8·#9 및 `runtime-safety-and-resilience.md` 5대 불변식으로 상시 차단함.

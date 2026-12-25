@@ -6,7 +6,7 @@
  * @citelens-role: statement_timeout·LIMIT 1001 상한 집계·부분 인덱스·제외 논문 건수 Dry-Run 어댑터
  * @citelens-reqs: FR-202, NFR-01, NFR-04
  * @citelens-doc: docs/code-map/modules/filterassist/CL-FLT-AOU-002.md
- * @citelens-depends-on: CL-FLT-DOM-002, CL-FLT-DOM-003, CL-FLT-DOM-005, CL-FLT-POU-002, CL-PPR-DOM-004, CL-PPR-DOM-007, CL-PPR-DOM-010, CL-PPR-DOM-012, CL-PPR-DOM-013, CL-PPR-DOM-014, CL-SHR-CFG-003, CL-SHR-DOM-001
+ * @citelens-depends-on: CL-FLT-AOU-004, CL-FLT-DOM-002, CL-FLT-DOM-003, CL-FLT-DOM-005, CL-FLT-POU-002, CL-PPR-DOM-007, CL-PPR-DOM-010, CL-PPR-DOM-012, CL-SHR-CFG-003
  * @citelens-db-tables: papers
  */
 package com.citelens.filterassist.adapter.out.persistence;
@@ -15,19 +15,11 @@ import com.citelens.filterassist.application.port.out.FilterDryRunPort;
 import com.citelens.filterassist.domain.CountMode;
 import com.citelens.filterassist.domain.FilterAssistPreview;
 import com.citelens.filterassist.domain.FilterPresetAst;
-import com.citelens.paper.domain.DocumentType;
 import com.citelens.paper.domain.DomainProfile;
 import com.citelens.paper.domain.PaperSortBy;
 import com.citelens.paper.domain.PaperSummaryView;
-import com.citelens.paper.domain.ReviewStatus;
-import com.citelens.paper.domain.VenueTier;
 import com.citelens.shared.config.CiteLensRuntimeProperties;
-import com.citelens.shared.domain.PaperId;
-import java.sql.Array;
-import java.sql.Date;
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -36,7 +28,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
+import org.springframework.transaction.support.TransactionTemplate;
 
 @Repository
 public class JdbcFilterDryRunAdapter implements FilterDryRunPort {
@@ -46,43 +40,67 @@ public class JdbcFilterDryRunAdapter implements FilterDryRunPort {
 
     private final JdbcClient jdbcClient;
     private final CiteLensRuntimeProperties properties;
+    private final DryRunPaperRowMapper rowMapper;
+    private final TransactionTemplate readOnlyTxTemplate;
 
-    public JdbcFilterDryRunAdapter(JdbcClient jdbcClient, CiteLensRuntimeProperties properties) {
+    public JdbcFilterDryRunAdapter(
+            JdbcClient jdbcClient,
+            CiteLensRuntimeProperties properties,
+            DryRunPaperRowMapper rowMapper,
+            PlatformTransactionManager transactionManager
+    ) {
         this.jdbcClient = jdbcClient;
         this.properties = properties;
+        this.rowMapper = rowMapper;
+        TransactionTemplate template = new TransactionTemplate(transactionManager);
+        template.setReadOnly(true);
+        template.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
+        this.readOnlyTxTemplate = template;
     }
 
     @Override
-    @Transactional(readOnly = true)
     public FilterAssistPreview.DryRunMetrics executeDryRun(
             FilterPresetAst criteria,
             DomainProfile domainProfile,
             boolean peerReviewedOnly
     ) {
         int timeoutMs = Math.max(50, Math.min(5_000, properties.dryRun().statementTimeoutMs()));
-        jdbcClient.sql("SET LOCAL statement_timeout = " + timeoutMs).update();
         try {
-            Map<String, Object> params = new HashMap<>();
-            StringBuilder where = buildMatchWhere(criteria, domainProfile, peerReviewedOnly, params);
-            List<FilterAssistPreview.YearlyCount> yearly = queryYearly(where, params);
-            int total = yearly.stream().mapToInt(FilterAssistPreview.YearlyCount::count).sum();
-            boolean capped = total > CAP_LIMIT;
-            int estimated = capped ? CAP_LIMIT : total;
-            CountMode mode = capped ? CountMode.CAPPED : CountMode.EXACT;
-
-            ExcludedCounts excluded = queryExcludedCounts(criteria, domainProfile, peerReviewedOnly);
-            List<PaperSummaryView> samples = estimated == 0 ? List.of() : querySamples(where, params, criteria.sortBy());
-            return new FilterAssistPreview.DryRunMetrics(
-                    estimated, excluded.preprint(), excluded.retracted(), mode, false, yearly, samples
+            return readOnlyTxTemplate.execute(
+                    status -> runTimedDryRun(criteria, domainProfile, peerReviewedOnly, timeoutMs)
             );
         } catch (DataAccessException ex) {
             if (isTimeout(ex)) {
                 log.warn("Dry-Run query timed out after {}ms; returning APPROXIMATE fallback", timeoutMs);
                 int approx = queryApproximateTotal();
-                return new FilterAssistPreview.DryRunMetrics(approx, 0, 0, CountMode.APPROXIMATE, false, List.of(), List.of());
+                return new FilterAssistPreview.DryRunMetrics(
+                        approx, 0, 0, CountMode.APPROXIMATE, false, List.of(), List.of()
+                );
             }
             throw ex;
         }
+    }
+
+    private FilterAssistPreview.DryRunMetrics runTimedDryRun(
+            FilterPresetAst criteria,
+            DomainProfile domainProfile,
+            boolean peerReviewedOnly,
+            int timeoutMs
+    ) {
+        jdbcClient.sql("SET LOCAL statement_timeout = " + timeoutMs).update();
+        Map<String, Object> params = new HashMap<>();
+        StringBuilder where = buildMatchWhere(criteria, domainProfile, peerReviewedOnly, params);
+        List<FilterAssistPreview.YearlyCount> yearly = queryYearly(where, params);
+        int total = yearly.stream().mapToInt(FilterAssistPreview.YearlyCount::count).sum();
+        boolean capped = total > CAP_LIMIT;
+        int estimated = capped ? CAP_LIMIT : total;
+        CountMode mode = capped ? CountMode.CAPPED : CountMode.EXACT;
+
+        ExcludedCounts excluded = queryExcludedCounts(criteria, domainProfile, peerReviewedOnly);
+        List<PaperSummaryView> samples = estimated == 0 ? List.of() : querySamples(where, params, criteria.sortBy());
+        return new FilterAssistPreview.DryRunMetrics(
+                estimated, excluded.preprint(), excluded.retracted(), mode, false, yearly, samples
+        );
     }
 
     private StringBuilder buildMatchWhere(
@@ -182,7 +200,7 @@ public class JdbcFilterDryRunAdapter implements FilterDryRunPort {
                        topics, retraction_reason, categories, has_code, primary_repo_url,
                        is_open_access, citation_count, influential_citation_count, citation_acceleration
                 FROM papers""" + where + " ORDER BY " + orderByClause(sortBy) + " LIMIT 2";
-        return bind(sql, params).query(this::mapRow).list();
+        return bind(sql, params).query(rowMapper).list();
     }
 
     private int queryApproximateTotal() {
@@ -209,29 +227,6 @@ public class JdbcFilterDryRunAdapter implements FilterDryRunPort {
             case PUBLISHED_DATE -> "COALESCE(published_date, DATE '1900-01-01') DESC, id DESC";
             case FWCI -> "COALESCE(fwci, -1.0) DESC, id DESC";
         };
-    }
-
-    private PaperSummaryView mapRow(ResultSet rs, int rowNum) throws SQLException {
-        Date pubDate = rs.getDate("published_date");
-        int pctRaw = rs.getInt("cited_by_percentile");
-        Integer pct = rs.wasNull() ? null : pctRaw;
-        return new PaperSummaryView(
-                new PaperId(rs.getLong("id")), rs.getString("title"),
-                pubDate != null ? pubDate.toLocalDate() : null, rs.getInt("published_year"),
-                rs.getString("venue_raw"), VenueTier.valueOf(rs.getString("venue_tier")),
-                DomainProfile.valueOf(rs.getString("domain_profile")),
-                DocumentType.valueOf(rs.getString("document_type")),
-                ReviewStatus.valueOf(rs.getString("review_status")),
-                rs.getBigDecimal("fwci"), pct, toList(rs.getArray("topics")),
-                rs.getString("retraction_reason"), toList(rs.getArray("categories")),
-                rs.getBoolean("has_code"), rs.getString("primary_repo_url"),
-                rs.getBoolean("is_open_access"), rs.getInt("citation_count"),
-                rs.getInt("influential_citation_count"), rs.getBigDecimal("citation_acceleration")
-        );
-    }
-
-    private List<String> toList(Array sqlArray) throws SQLException {
-        return sqlArray == null ? List.of() : Arrays.asList((String[]) sqlArray.getArray());
     }
 
     private boolean isTimeout(Throwable ex) {

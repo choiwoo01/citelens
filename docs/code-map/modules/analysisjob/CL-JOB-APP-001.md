@@ -23,16 +23,17 @@ pattern: UseCaseHandler
 - `AnalysisJobRepositoryPort`, `JobShortLockPort` 사용.
 
 ## 5. 수정 시 에이전트 주의사항
-- 락 해제는 `finally`에서 실행.
+- 락 해제는 `finally`에서 `lockToken.ifPresent(token -> shortLockPort.release(lockKey, token))`으로 실행.
 
 ## 6. 변경 이력
+- `2026-12-26`: Short-Lock 획득·해제를 `Optional<String>` 소유자 토큰 기반으로 변경
 - `2026-12-23`: 최초 작성 (`FR-502`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-JOB-APP-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/analysisjob/application/service/EnqueueLensAnalysisJobHandler.java`](../../../../backend/src/main/java/com/citelens/analysisjob/application/service/EnqueueLensAnalysisJobHandler.java) (`82줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/analysisjob/application/service/EnqueueLensAnalysisJobHandler.java`](../../../../backend/src/main/java/com/citelens/analysisjob/application/service/EnqueueLensAnalysisJobHandler.java) (`81줄`, `java`)
 - **Bounded Context / Layer:** `analysisjob` / `application`
 - **요구사항:** `FR-502`, `NFR-03`
 

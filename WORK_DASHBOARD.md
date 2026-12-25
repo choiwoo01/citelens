@@ -7,7 +7,7 @@
 ## 1. 프로젝트 스냅샷
 
 - **프로젝트:** CiteLens — 논문 의존성 트리 및 저자 관점 분석 플랫폼
-- **현재 마일스톤:** **`CiteLens v2.1 (Stage 2)` 완료 · `v2.2 → v2.6` 진행 중** (`189개` 컴포넌트, Backend **87/87** + `Vitest` **8 files / 18 tests**, **`EXP-08` 500K 실데이터 완료**, Track C 클라우드 배포 보류)
+- **현재 마일스톤:** **`CiteLens v2.1 (Stage 2)` 완료 · 런타임 안전성 4대 결함 감사 보강 완료 · `v2.2 → v2.6` 진행 중** (`192개` 컴포넌트, Backend **93/93** + `Vitest` **8 files / 18 tests**, **`EXP-08` 500K 실데이터 완료**, Track C 클라우드 배포 보류)
 - **핵심 엔지니어링 초점:** **대규모 복합·하이브리드 검색 · 인용 그래프 탐색 최적화 · LLM 비용/장애 제어 · 재현 가능한 쿼리/적재 튜닝**의 정량 검증
 - **목표 기술 스택:** `Java 21 + Spring Boot 3.3+`, `PostgreSQL 16` (`pg_trgm`/`tsvector`/`CYCLE`), `Redis 7`, `React 18 + TypeScript + React Flow`, `GROBID`, `Resilience4j`, `OpenTelemetry`, `Testcontainers`, `k6 + WireMock`
 - **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`)
@@ -21,9 +21,9 @@
 
 | 지표 | 현재 값 | 비고 |
 | --- | --- | --- |
-| 아키텍처 상태 | `활성 컴포넌트 189개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
-| 등록 컴포넌트 / Feature | `189` / `7` | 목표 Bounded Context 7개 |
-| 정방향·크로스스택 엣지 | `642` | DB 테이블 `12` · 엔드포인트 `10` |
+| 아키텍처 상태 | `활성 컴포넌트 192개 인덱싱 완료` | [코드 맵 인덱스](docs/code-map/INDEX.md) |
+| 등록 컴포넌트 / Feature | `192` / `7` | 목표 Bounded Context 7개 |
+| 정방향·크로스스택 엣지 | `649` | DB 테이블 `12` · 엔드포인트 `10` |
 | 자동 매칭 테스트 파일 | `34` | `backend/src/test`, `frontend/src/**/*.test.*` |
 <!-- AUTO-DASHBOARD-METRICS:END -->
 
@@ -47,7 +47,7 @@
 | `FR-502` | 중복 분석 방지(Short-Lock+Lease)·비동기 상태 관리 | `v1.2` | **구현·`EXP-05` 실측 완료** (`202 Accepted`, Outbox `SKIP LOCKED`, Fencing, 백오프, DLQ) | `CL-JOB-DOM-001~004`, `CL-JOB-PIN-001~003`, `CL-JOB-APP-001~003`, `CL-JOB-AOU-001~002`, `CL-JOB-AIN-001~003` | [EXP-05 리포트](docs/benchmarks/2026-12-23-04-exp05-v1-2-async-evidence-fault.md) |
 | `NFR-01` | 응답 지연 (Dry-Run p95 200ms / E2E 2.5s) | `v1.1` | **실측 달성** (Dry-Run `0.801ms`, Redis `4.310ms`, Hybrid HNSW `0.331ms`) | `CL-PPR-AOU-001/003`, `CL-FLT-AOU-002/003` | [EXP-02 리포트](docs/benchmarks/2026-12-23-03-exp02-exp03-v1-1-stage-b.md) · [EXP-07 리포트](docs/benchmarks/2026-12-24-01-exp04-exp07-v2-hybrid-loadtest.md) |
 | `NFR-02` | 응답 지연 (3홉 트리 p95 500ms / 캐시 50ms) | `v1.1` | **실측 달성** (`17.56→1.03ms`, `0.130ms`/`hit=40`) | `CL-TRE-AOU-001/002` | [EXP-03 리포트](docs/benchmarks/2026-12-23-03-exp02-exp03-v1-1-stage-b.md) |
-| `NFR-03` | 비용·호출 안전성 (429 0건, 일 \$0.95 하드캡) | `v1.1` | **검증 완료** (Redis Lua + 예산 가드 + 20스레드 중복 `0건`) | `CL-ING-AOU-008`, `CL-ING-DOM-002`, `CL-JOB-AOU-001` | [EXP-05 리포트](docs/benchmarks/2026-12-23-04-exp05-v1-2-async-evidence-fault.md) |
+| `NFR-03` | 비용·호출 안전성 (429 0건, 일 \$0.95 하드캡) | `v1.1`→`v2.1` | **분산 검증 완료** (Redis Lua Rate Limit + **Redis Lua 일일 예산 가드** + 20스레드 중복 `0건`) | `CL-ING-AOU-008`, `CL-ING-AOU-012`, `CL-ING-POU-005`, `CL-ING-DOM-002`, `CL-JOB-AOU-001` | [개발 일지 26-01](docs/devlog/2026-12-26-01-v2-1-runtime-safety-audit-fixes.md) · [EXP-05 리포트](docs/benchmarks/2026-12-23-04-exp05-v1-2-async-evidence-fault.md) |
 | `NFR-04` | 정합성·환각 방어 (0건율 0%, 검증률 100%) | `v1.1~v1.2` | **검증 완료** (자동 완화 + `EvidenceVerifier >=0.90`, 환각 `0건`) | `CL-FLT-DOM-008`, `CL-LNS-DOM-008` | [EXP-05 리포트](docs/benchmarks/2026-12-23-04-exp05-v1-2-async-evidence-fault.md) |
 | `NFR-05` | 장애 격리·가용성 (20% 장애 시 99%+ 유지) | `v1.2` | **WireMock 검증 완료** (Toxiproxy 카오스는 `EXP-10` 예정) | `CL-FLT-AOU-001`, `CL-LNS-AOU-002~004` | [EXP-05 리포트](docs/benchmarks/2026-12-23-04-exp05-v1-2-async-evidence-fault.md) |
 | `NFR-06` | 관측성·진화 추적 (자동 기록 + 거버넌스 + 인덱싱) | `Phase 0~v2.0` | **스캐폴딩·CI 완료** (`Tempo`/Grafana 자동 프로비저닝 `EXP-10` 예정) | `CL-SHR-CFG-003`, `CL-SHR-AIN-002`, `CL-SHR-API-001` | [ci.yml](.github/workflows/ci.yml) · [회고 문서](docs/architecture/DECISION_RETROSPECTIVE.md) |
@@ -103,6 +103,19 @@
 ---
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
+
+### [2026-12-26 (27차)] `v2.1` 런타임 안전성·분산 상태·ADR 정합성 4대 결함 수정 및 거버넌스 보강
+- **무엇을 왜 했는가:** `v2.1` 코드 실사에서 식별된 4대 결함(`JdbcFilterDryRunAdapter` `25P02` 위험, `JdbcAnalysisJobOutboxAdapter` 고아 `PENDING` 방치, `DailyBudgetTracker` 인메모리 주 저장소, Redis 락 고정 `"1"`/무조건 `delete`)을 수정하고 재발 방지 규칙·정적 가드를 반영함 (`FR-202`, `FR-501`, `FR-502`, `NFR-01`, `NFR-03`, `NFR-05`).
+- **적용한 OOP 패턴·설계 선택:**
+  - `DryRunPaperRowMapper`(`CL-FLT-AOU-004`) 분리 + `TransactionTemplate(readOnly=true, REQUIRES_NEW)`로 `57014` 롤백 경계 분리 (`JdbcFilterDryRunAdapter` `244/250줄`)
+  - `recoverExpiredLeases()`에 60초 임계 고아 `PENDING` + `NOT EXISTS READY` 회수 조건 추가 (`231/250줄`)
+  - `ExternalBudgetGuardPort`(`CL-ING-POU-005`) + `RedisDailyBudgetGuardAdapter`(`CL-ING-AOU-012`) Lua 원자 스크립트(`citelens:budget:{source}:{yyyyMMdd}`, `EXPIRE 48h`) + `DailyBudgetTracker` 폴백 합성
+  - `JobShortLockPort`/`FilterAssistCachePort` UUID 소유자 토큰(`Optional<String>`) + Lua `GET == ARGV[1]`/`DEL` 원자 해제
+  - `.agents/rules/runtime-safety-and-resilience.md` 신설, `zero-trust-stage-audit.md` 9대 확장, `validate_code_rules.py` 정적 가드(`UNSAFE_REDIS_LOCK_DELETE`, `TRANSACTIONAL_DATA_ACCESS_CATCH`) 추가
+- **변경 파일 및 코드 문서 링크:** `CL-FLT-AOU-002/003/004`, `CL-FLT-POU-003`, `CL-FLT-APP-001`, `CL-JOB-AOU-001/002`, `CL-JOB-POU-002`, `CL-JOB-APP-001`, `CL-ING-DOM-002`, `CL-ING-POU-005`, `CL-ING-AOU-002/012`, [`runtime-safety-and-resilience.md`](.agents/rules/runtime-safety-and-resilience.md), [`zero-trust-stage-audit.md`](.agents/rules/zero-trust-stage-audit.md), [`DECISION_RETROSPECTIVE.md`](docs/architecture/DECISION_RETROSPECTIVE.md) (`사례 7`), [개발 일지 26-01](docs/devlog/2026-12-26-01-v2-1-runtime-safety-audit-fixes.md)
+- **연관 모듈 영향 범위:** `filterassist`(Dry-Run 트랜잭션·스탬피드 락), `analysisjob`(고아 `PENDING` 회수·Short-Lock), `ingestion`(분산 예산 가드·OpenAlex 어댑터), 거버넌스 규칙·검증기.
+- **검증 결과:** 거버넌스 **`192/192` 위반 `0건` / 드리프트 `0건`** · 정적 가드 자체 회귀 **`5/5` 기대 일치** · Backend `clean bootJar test --no-daemon` **`25 suites / 93 tests` (`fail=0`, `err=0`, `app.jar 66M`)** (신규 `Testcontainers` 실장애 회귀 6건 전부 통과).
+- **사용자 확인 포인트 및 다음 작업:** 다음 단계는 **`Stage 3 (v2.2)`** — `App.tsx` 사전 분리, `V9` 인용 문맥·입장, `MainPath` (SPC), `RelatedWorks`, `RetractionBlastRadius`, Evidence Jump Drawer.
 
 ### [2026-12-24 (26차)] 문서 톤·단계 표기 표준화 (`Week` → `Stage`, 자연스러운 기술 프로젝트 서술)
 - **무엇을 왜 했는가:** 사용자 피드백에 따라 시간 의존적 라벨(`Week N`, `주차`, `N주`)을 마일스톤 단계(`Stage 1`~`8`)로 일원화하고, 특정 평가·지원 목적을 노골적으로 드러내는 문구 및 타 프로젝트 비교 표현을 제거해 자연스러운 기술 문서 어조로 통일함.

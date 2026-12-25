@@ -11,6 +11,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.citelens.filterassist.application.port.out.FilterAssistCachePort;
 import com.citelens.filterassist.application.port.out.FilterDryRunPort;
 import com.citelens.filterassist.domain.CountMode;
 import com.citelens.filterassist.domain.FilterAssistPreview;
@@ -23,8 +24,17 @@ import com.citelens.support.AbstractIntegrationTest;
 import com.github.tomakehurst.wiremock.WireMockServer;
 import com.github.tomakehurst.wiremock.client.WireMock;
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration;
+import java.sql.Connection;
+import java.sql.Statement;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import javax.sql.DataSource;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.MethodOrderer;
@@ -68,16 +78,21 @@ class FilterAssistAndExp02IntegrationTest extends AbstractIntegrationTest {
     private final JdbcTemplate jdbcTemplate;
     private final StringRedisTemplate redisTemplate;
     private final FilterDryRunPort dryRunPort;
+    private final FilterAssistCachePort cachePort;
+    private final DataSource dataSource;
 
     @Autowired
     FilterAssistAndExp02IntegrationTest(
             MockMvc mockMvc, JdbcTemplate jdbcTemplate,
-            StringRedisTemplate redisTemplate, FilterDryRunPort dryRunPort
+            StringRedisTemplate redisTemplate, FilterDryRunPort dryRunPort,
+            FilterAssistCachePort cachePort, DataSource dataSource
     ) {
         this.mockMvc = mockMvc;
         this.jdbcTemplate = jdbcTemplate;
         this.redisTemplate = redisTemplate;
         this.dryRunPort = dryRunPort;
+        this.cachePort = cachePort;
+        this.dataSource = dataSource;
     }
 
     @BeforeEach
@@ -293,6 +308,65 @@ class FilterAssistAndExp02IntegrationTest extends AbstractIntegrationTest {
                 .andReturn();
 
         assertThat(result.getResponse().getContentAsString()).doesNotContain("test-secret-gemini-key");
+    }
+
+    @Test
+    @Order(6)
+    void fallsBackToApproximateCountWithout25P02WhenStatementTimeoutOccurs() throws Exception {
+        FilterPresetAst ast = new FilterPresetAst(
+                PresetType.FOUNDATIONAL_LINEAGE, "timeout-fallback", List.of("retrieval"), List.of(),
+                null, null, List.of(VenueTier.TOP_CONF, VenueTier.TOP_JOURNAL, VenueTier.OTHER_VENUE),
+                null, 0, PaperSortBy.CITATION_COUNT
+        );
+        CountDownLatch locked = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        Future<?> lockHolder = executor.submit(() -> {
+            try (Connection conn = dataSource.getConnection()) {
+                conn.setAutoCommit(false);
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.execute("LOCK TABLE papers IN ACCESS EXCLUSIVE MODE");
+                }
+                locked.countDown();
+                release.await(5, TimeUnit.SECONDS);
+                conn.rollback();
+            }
+            return null;
+        });
+
+        try {
+            assertThat(locked.await(5, TimeUnit.SECONDS)).isTrue();
+            FilterAssistPreview.DryRunMetrics metrics = dryRunPort.executeDryRun(ast, DomainProfile.CS_AI, true);
+            assertThat(metrics.countMode()).isEqualTo(CountMode.APPROXIMATE);
+            assertThat(metrics.estimatedCount()).isGreaterThanOrEqualTo(10_000);
+        } finally {
+            release.countDown();
+            lockHolder.get(5, TimeUnit.SECONDS);
+            executor.shutdownNow();
+        }
+
+        // Subsequent call proves the pooled JDBC connection was cleanly rolled back and is reusable.
+        FilterAssistPreview.DryRunMetrics recovered = dryRunPort.executeDryRun(ast, DomainProfile.CS_AI, true);
+        assertThat(recovered.countMode()).isEqualTo(CountMode.CAPPED);
+        assertThat(recovered.estimatedCount()).isEqualTo(1000);
+    }
+
+    @Test
+    @Order(7)
+    void dryRunLockReleaseRejectsForeignOwnerToken() {
+        String hash = "owner-token-test-hash";
+        String lockKey = "citelens:fa:lock:" + hash;
+        Optional<String> tokenA = cachePort.tryAcquireDryRunLock(hash);
+        assertThat(tokenA).isPresent();
+        assertThat(redisTemplate.opsForValue().get(lockKey)).isEqualTo(tokenA.get());
+
+        // Simulate TTL expiry and another worker acquiring the same lock key.
+        redisTemplate.opsForValue().set(lockKey, "foreign-owner-token");
+        assertThat(cachePort.releaseDryRunLock(hash, tokenA.get())).isFalse();
+        assertThat(redisTemplate.opsForValue().get(lockKey)).isEqualTo("foreign-owner-token");
+
+        assertThat(cachePort.releaseDryRunLock(hash, "foreign-owner-token")).isTrue();
+        assertThat(redisTemplate.opsForValue().get(lockKey)).isNull();
     }
 
     private void stubGeminiPresets(String responseBody) {

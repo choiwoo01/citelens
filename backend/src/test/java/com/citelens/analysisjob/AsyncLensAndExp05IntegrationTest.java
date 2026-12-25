@@ -10,6 +10,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.citelens.analysisjob.application.port.in.ProcessOutboxBatchUseCase;
+import com.citelens.analysisjob.application.port.out.AnalysisJobRepositoryPort;
+import com.citelens.analysisjob.application.port.out.JobShortLockPort;
+import com.citelens.analysisjob.domain.JobStatus;
+import com.citelens.analysisjob.domain.OutboxEvent;
+import com.citelens.analysisjob.domain.TargetMode;
+import com.citelens.shared.domain.PaperId;
 import com.citelens.support.AbstractIntegrationTest;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.tomakehurst.wiremock.WireMockServer;
@@ -17,10 +23,16 @@ import com.github.tomakehurst.wiremock.client.WireMock;
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration;
 import com.github.tomakehurst.wiremock.stubbing.Scenario;
 import java.nio.charset.StandardCharsets;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
@@ -31,6 +43,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
@@ -67,16 +80,26 @@ class AsyncLensAndExp05IntegrationTest extends AbstractIntegrationTest {
     private final MockMvc mockMvc;
     private final JdbcTemplate jdbcTemplate;
     private final ProcessOutboxBatchUseCase outboxProcessor;
+    private final AnalysisJobRepositoryPort repositoryPort;
+    private final JobShortLockPort jobShortLockPort;
+    private final StringRedisTemplate redisTemplate;
     private final ObjectMapper objectMapper;
 
     @Autowired
     AsyncLensAndExp05IntegrationTest(
             MockMvc mockMvc, JdbcTemplate jdbcTemplate,
-            ProcessOutboxBatchUseCase outboxProcessor, ObjectMapper objectMapper
+            ProcessOutboxBatchUseCase outboxProcessor,
+            AnalysisJobRepositoryPort repositoryPort,
+            JobShortLockPort jobShortLockPort,
+            StringRedisTemplate redisTemplate,
+            ObjectMapper objectMapper
     ) {
         this.mockMvc = mockMvc;
         this.jdbcTemplate = jdbcTemplate;
         this.outboxProcessor = outboxProcessor;
+        this.repositoryPort = repositoryPort;
+        this.jobShortLockPort = jobShortLockPort;
+        this.redisTemplate = redisTemplate;
         this.objectMapper = objectMapper;
     }
 
@@ -288,6 +311,73 @@ class AsyncLensAndExp05IntegrationTest extends AbstractIntegrationTest {
         System.out.printf("[EXP-05] sync_avg_ms=%.2f | async_enqueue_p95_ms=%.2f | concurrent_20_dup=0 | tokens_in=850 tokens_out=240 | est_usd_per_1k=%.4f%n",
                 syncAvg, asyncP95, estCostPer1000Usd);
         assertThat(asyncP95).isLessThan(syncAvg);
+    }
+
+    @Test
+    void recoversOrphanPendingJobAfterOutboxClaimCrashWhenClockAdvances61Seconds() {
+        long orphanPaperId = insertOaPaper("CS_AI", "cc-by", null, null);
+        long healthyPaperId = insertOaPaper("CS_AI", "cc-by", null, null);
+        stubValidAbstractGemini();
+
+        Clock baseClock = Clock.fixed(Instant.parse("2026-12-25T22:00:00Z"), ZoneOffset.UTC);
+        UUID orphanJobId = UUID.randomUUID();
+        UUID healthyJobId = UUID.randomUUID();
+        repositoryPort.enqueueJobAndOutboxAtomic(
+                orphanJobId, new PaperId(orphanPaperId), TargetMode.ABSTRACT_FALLBACK, 1, "lens-v1.0", baseClock.instant()
+        );
+        repositoryPort.enqueueJobAndOutboxAtomic(
+                healthyJobId, new PaperId(healthyPaperId), TargetMode.ABSTRACT_FALLBACK, 1, "lens-v1.0", baseClock.instant()
+        );
+
+        // Simulate worker claiming the first outbox event (PUBLISHED) and crashing before acquireLease().
+        List<OutboxEvent> claimed = repositoryPort.claimReadyOutboxEvents(1, baseClock.instant());
+        assertThat(claimed).hasSize(1);
+        assertThat(claimed.get(0).aggregateId()).isEqualTo(orphanJobId.toString());
+        assertThat(jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM outbox_events WHERE aggregate_id = ? AND status = 'READY'",
+                Integer.class, orphanJobId.toString()
+        )).isZero();
+
+        // At +59s, orphan PENDING is below the 60s threshold and must not be recovered yet.
+        assertThat(repositoryPort.recoverExpiredLeases(Clock.offset(baseClock, Duration.ofSeconds(59)).instant())).isZero();
+
+        // At +61s, only the orphan PENDING job is recovered; healthy job with READY event stays untouched.
+        assertThat(repositoryPort.recoverExpiredLeases(Clock.offset(baseClock, Duration.ofSeconds(61)).instant())).isEqualTo(1);
+        assertThat(jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM outbox_events WHERE aggregate_id = ? AND status = 'READY'",
+                Integer.class, orphanJobId.toString()
+        )).isEqualTo(1);
+        assertThat(jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM outbox_events WHERE aggregate_id = ? AND status = 'READY'",
+                Integer.class, healthyJobId.toString()
+        )).isEqualTo(1);
+
+        outboxProcessor.processNextBatch(5);
+        assertThat(repositoryPort.findById(orphanJobId))
+                .isPresent()
+                .get()
+                .extracting(job -> job.status())
+                .isIn(JobStatus.PARTIAL, JobStatus.DONE);
+    }
+
+    @Test
+    void jobShortLockReleasePreservesForeignOwnerToken() {
+        String key = "citelens:job:enq:test-owner-token";
+        redisTemplate.delete(key);
+        try {
+            Optional<String> tokenA = jobShortLockPort.tryAcquire(key, Duration.ofSeconds(10));
+            assertThat(tokenA).isPresent();
+            assertThat(redisTemplate.opsForValue().get(key)).isEqualTo(tokenA.get());
+
+            redisTemplate.opsForValue().set(key, "foreign-worker-token");
+            assertThat(jobShortLockPort.release(key, tokenA.get())).isFalse();
+            assertThat(redisTemplate.opsForValue().get(key)).isEqualTo("foreign-worker-token");
+
+            assertThat(jobShortLockPort.release(key, "foreign-worker-token")).isTrue();
+            assertThat(redisTemplate.opsForValue().get(key)).isNull();
+        } finally {
+            redisTemplate.delete(key);
+        }
     }
 
     private long insertOaPaper(String profile, String license, String pdfUrl, String pmcid) {

@@ -26,16 +26,17 @@ pattern: UseCaseHandler
 - `FilterPresetLlmPort`, `FilterDryRunPort`, `FilterAssistCachePort`, `RuleBasedPresetFallback`, `AutoRelaxationEngine`, `NormalizedFilterHash`를 조합한다.
 
 ## 5. 수정 시 에이전트 주의사항 (Agent Change Guardrails)
-- 공개 메서드를 2개 이상 추가하지 않는다. `tryAcquireDryRunLock` 해제(`releaseDryRunLock`)는 항상 `finally`에서 실행한다.
+- 공개 메서드를 2개 이상 추가하지 않는다. `tryAcquireDryRunLock`으로 받은 `Optional<String>` 토큰의 해제(`releaseDryRunLock(hash, token)`)는 항상 `finally`에서 `ifPresent`로 실행한다.
 
 ## 6. 변경 이력 (Change Log)
+- `2026-12-26`: Dry-Run 락 획득·해제를 `Optional<String>` 소유자 토큰 기반으로 변경
 - `2026-12-23`: 최초 작성 (`FR-201`, `FR-202`, `FR-203`, `NFR-01`, `NFR-04`, `NFR-05`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-FLT-APP-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/filterassist/application/service/PreviewFilterPresetsHandler.java`](../../../../backend/src/main/java/com/citelens/filterassist/application/service/PreviewFilterPresetsHandler.java) (`156줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/filterassist/application/service/PreviewFilterPresetsHandler.java`](../../../../backend/src/main/java/com/citelens/filterassist/application/service/PreviewFilterPresetsHandler.java) (`154줄`, `java`)
 - **Bounded Context / Layer:** `filterassist` / `application`
 - **요구사항:** `FR-201`, `FR-202`, `FR-203`, `NFR-01`, `NFR-04`, `NFR-05`
 

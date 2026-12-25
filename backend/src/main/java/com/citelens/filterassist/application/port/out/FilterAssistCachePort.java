@@ -24,7 +24,7 @@ public interface FilterAssistCachePort {
 
     void putDryRun(String dryRunHash, FilterAssistPreview.DryRunMetrics metrics);
 
-    boolean tryAcquireDryRunLock(String dryRunHash);
+    Optional<String> tryAcquireDryRunLock(String dryRunHash);
 
-    void releaseDryRunLock(String dryRunHash);
+    boolean releaseDryRunLock(String dryRunHash, String ownerToken);
 }

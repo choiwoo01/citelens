@@ -65,6 +65,14 @@ public final class DailyBudgetTracker {
         return spentMicroUsd.get();
     }
 
+    public long warnMicroUsd() {
+        return warnMicroUsd;
+    }
+
+    public long hardCapMicroUsd() {
+        return hardCapMicroUsd;
+    }
+
     private void rollDayIfNeeded() {
         LocalDate today = LocalDate.now(clock);
         if (!today.equals(activeDay.get())) {

@@ -548,6 +548,83 @@ def validate_java(
                 f"1-UseCase-1-Handler 위반: Application Service 공개 메서드는 1개만 허용됩니다 (발견: {detail}).",
             )
 
+    # 5. Runtime safety guards: unsafe Redis lock delete & @Transactional DataAccessException/SQLException catch
+    file_name = Path(rel_posix).name
+    is_lock_file = "Lock" in file_name
+    is_cache_adapter = file_name.endswith("CacheAdapter.java")
+    method_decl_re = re.compile(
+        r"^\s*(?:(?:public|private|protected|static|final|synchronized|default)\s+)*"
+        r"(?:<[^>]+>\s+)?"
+        r"[A-Za-z_][\w<>,\s\[\]?]*?\s+"
+        r"([a-zA-Z_]\w*)\s*\("
+    )
+    depth = 0
+    class_transactional = False
+    pending_tx = False
+    in_tx_method = False
+    tx_start_depth = 1
+    in_lock_method = False
+    lock_start_depth = 1
+    pending_lock_method = False
+
+    for line_no, raw, code in code_lines:
+        if depth == 0 and re.search(r"@Transactional\b", code):
+            class_transactional = True
+        if depth == 1:
+            if re.search(r"@Transactional\b", code):
+                pending_tx = True
+            mm = method_decl_re.match(code)
+            if mm and mm.group(1) not in ("if", "for", "while", "switch", "catch"):
+                if "lock" in mm.group(1).lower():
+                    pending_lock_method = True
+            if "{" in code:
+                if class_transactional or pending_tx:
+                    in_tx_method = True
+                    tx_start_depth = 1
+                pending_tx = False
+                if pending_lock_method:
+                    in_lock_method = True
+                    lock_start_depth = 1
+                pending_lock_method = False
+            elif ";" in code:
+                pending_tx = False
+                pending_lock_method = False
+
+        if (
+            in_tx_method
+            and re.search(r"\bcatch\s*\([^)]*\b(?:DataAccessException|SQLException)\b", code)
+            and "@citelens-allow-tx-catch:" not in raw
+        ):
+            add_violation(
+                violations,
+                "TRANSACTIONAL_DATA_ACCESS_CATCH",
+                rel_posix,
+                line_no,
+                "@Transactional 블록 내 DataAccessException/SQLException catch 금지: "
+                "PostgreSQL 트랜잭션이 ABORTED(25P02) 상태가 됩니다. "
+                "TransactionTemplate으로 롤백 경계를 분리하거나 SAVEPOINT를 사용하세요.",
+            )
+
+        if (
+            re.search(r"\bredisTemplate\s*\.\s*delete\s*\(", code)
+            and "@citelens-allow-redis-delete:" not in raw
+            and (is_lock_file or (is_cache_adapter and (in_lock_method or "lock" in raw.lower())))
+        ):
+            add_violation(
+                violations,
+                "UNSAFE_REDIS_LOCK_DELETE",
+                rel_posix,
+                line_no,
+                "Redis 락 키에 redisTemplate.delete(...) 직접 호출 금지: "
+                "UUID 소유자 토큰 + Lua GET/DEL 원자 스크립트를 사용하세요.",
+            )
+
+        depth += code.count("{") - code.count("}")
+        if in_tx_method and depth <= tx_start_depth:
+            in_tx_method = False
+        if in_lock_method and depth <= lock_start_depth:
+            in_lock_method = False
+
 
 def extract_ts_import_specifiers(content: str) -> list[tuple[int, str]]:
     """Extract (1-based line_no, specifier) ignoring block/line comments."""
