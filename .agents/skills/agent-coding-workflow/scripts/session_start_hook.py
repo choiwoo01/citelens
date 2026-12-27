@@ -52,8 +52,8 @@ def build_startup_message(repo_root: Path) -> str:
                     f"줄 {c['prod_lines']}/{t['max_prod_lines']} · "
                     f"고위험 {c['high_risk_files']}/{t['max_high_risk_files']})"
                 )
-    except Exception:
-        audit_line = ""
+    except Exception as exc:
+        audit_line = f"\n- [AUDIT CHECK ERROR] 감사 상태 확인 실패: {exc.__class__.__name__}: {exc}"
 
     return (
         "[CiteLens Agent-First Governance Active]\n"

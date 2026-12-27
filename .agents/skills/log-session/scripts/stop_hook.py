@@ -35,7 +35,9 @@ TEST_OR_BENCH_RE = re.compile(
     r")\b"
 )
 
-PROD_CMD_RE = re.compile(r"(backend/src/main|frontend/src)")
+PROD_CMD_RE = re.compile(
+    r"(backend/src/main|frontend/src|scripts/|\.agents/rules/|\.agents/hooks\.json|\.githooks/|\.github/workflows/|docs/api/openapi\.yaml|docker-compose|compose\.yml)"
+)
 MAX_REMINDERS_PER_TURN = 2
 
 
@@ -53,18 +55,18 @@ def load_code_validator(repo_root: Path) -> Any | None:
         return None
 
 
-def load_audit_tracker(repo_root: Path) -> Any | None:
+def load_audit_tracker(repo_root: Path) -> tuple[Any | None, str | None]:
     tracker_scripts = repo_root / ".agents" / "skills" / "adversarial-audit" / "scripts"
     if not tracker_scripts.is_dir():
-        return None
+        return None, f"감사 추적기 경로가 없습니다: {tracker_scripts}"
     if str(tracker_scripts) not in sys.path:
         sys.path.insert(0, str(tracker_scripts))
     try:
         import audit_tracker  # noqa: E402
 
-        return audit_tracker
-    except Exception:
-        return None
+        return audit_tracker, None
+    except Exception as exc:
+        return None, f"audit_tracker 로드 실패: {exc.__class__.__name__}: {exc}"
 
 
 def resolve_transcript_file(payload: dict) -> tuple[str, Path | None]:
@@ -166,6 +168,7 @@ def current_turn_analysis(
     work_performed = False
     prod_code_touched = False
     high_risk_touched = False
+    ledger_touched = False
     audit_updated = False
     devlog_updated = False
     dashboard_updated = False
@@ -181,6 +184,7 @@ def current_turn_analysis(
                     "work_performed": False,
                     "prod_code_touched": False,
                     "high_risk_touched": False,
+                    "ledger_touched": False,
                     "audit_updated": False,
                     "devlog_updated": False,
                     "dashboard_updated": False,
@@ -204,13 +208,18 @@ def current_turn_analysis(
                 elif is_within(target, audits_dir):
                     audit_updated = True
                     work_performed = True
+                    if target.name == "AUDIT_LEDGER.json":
+                        ledger_touched = True
                 elif is_within(target, repo_root) and not is_within(target, chat_raw_dir):
                     work_performed = True
                     try:
                         rel_posix = target.relative_to(repo_root.resolve()).as_posix()
                     except ValueError:
                         rel_posix = ""
-                    if vcr is not None and rel_posix and vcr.classify_production_file(rel_posix) is not None:
+                    if rel_posix and (
+                        (vcr is not None and vcr.classify_production_file(rel_posix) is not None)
+                        or (audit_tracker is not None and audit_tracker.is_production_code(rel_posix))
+                    ):
                         prod_code_touched = True
                     if audit_tracker is not None and rel_posix and audit_tracker.is_high_risk_file(rel_posix):
                         high_risk_touched = True
@@ -220,13 +229,16 @@ def current_turn_analysis(
                 if TEST_OR_BENCH_RE.search(cmd):
                     work_performed = True
                 if PROD_CMD_RE.search(cmd):
+                    work_performed = True
                     prod_code_touched = True
+                    high_risk_touched = True
 
     return {
         "paused_for_question": False,
         "work_performed": work_performed,
         "prod_code_touched": prod_code_touched,
         "high_risk_touched": high_risk_touched,
+        "ledger_touched": ledger_touched,
         "audit_updated": audit_updated,
         "devlog_updated": devlog_updated,
         "dashboard_updated": dashboard_updated,
@@ -287,7 +299,7 @@ def handle_stop(payload: dict, repo_root: Path) -> dict:
         return {"decision": "stop"}
 
     vcr = load_code_validator(repo_root)
-    audit_tracker = load_audit_tracker(repo_root)
+    audit_tracker, tracker_load_err = load_audit_tracker(repo_root)
     analysis = current_turn_analysis(
         repo_root=repo_root,
         entries=entries,
@@ -327,19 +339,21 @@ def handle_stop(payload: dict, repo_root: Path) -> dict:
             issues.append(f"코드 규칙 검증 실행 오류: {exc}")
 
     # 3b. Periodic adversarial (Assume-Broken) audit gate
-    if audit_tracker is not None and (analysis["prod_code_touched"] or analysis["high_risk_touched"]):
+    if tracker_load_err is not None:
+        issues.append(f"주기적 감사 추적기 로드 오류: {tracker_load_err}")
+    elif analysis["prod_code_touched"] or analysis["high_risk_touched"] or analysis["ledger_touched"]:
         try:
             audit_status = audit_tracker.evaluate_audit_status(repo_root)
             if audit_status.get("ledger_errors"):
                 err_lines = "\n".join(f"  - {e}" for e in audit_status["ledger_errors"])
                 issues.append(f"감사 원장(`docs/audits/AUDIT_LEDGER.json`) 무결성 오류:\n{err_lines}")
-            elif audit_status.get("audit_due") and not analysis["audit_updated"]:
+            elif audit_status.get("audit_due"):
                 reasons = ", ".join(audit_status["due_reasons"])
                 issues.append(
                     f"주기적 적대적(Assume-Broken) 감사 임계점 도달 ({reasons}). "
                     "`python3 .agents/skills/adversarial-audit/scripts/audit_tracker.py scope`와 "
                     "`.agents/skills/adversarial-audit/SKILL.md` 절차로 전면 불신 감사를 수행하고 "
-                    "`docs/audits/` 리포트 작성 및 `audit_tracker.py record`로 원장을 갱신하세요."
+                    "`docs/audits/` 리포트 작성 후 `audit_tracker.py record`로 원장을 갱신해 `audit_due=false` 상태를 만드세요."
                 )
         except Exception as exc:
             issues.append(f"주기적 감사 상태 확인 오류: {exc}")

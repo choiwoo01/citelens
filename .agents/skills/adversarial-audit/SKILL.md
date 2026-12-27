@@ -9,7 +9,7 @@ description: 변동된 모든 코드·SQL·설정·계약·문서에 대해 '전
 
 ## 발동 조건
 
-- `python3 .agents/skills/adversarial-audit/scripts/audit_tracker.py check`가 `AUDIT_DUE`를 보고할 때
+- `python3 .agents/skills/adversarial-audit/scripts/audit_tracker.py check --validate-ledger`가 `[AUDIT DUE]`를 보고할 때
 - 프로덕션 변경 커밋 `>= 3`개, 변경 프로덕션 파일 `>= 6`개, 프로덕션 변경량(추가+삭제) `>= 250`줄, 또는 **고위험 경로 `>= 1`개**가 변경되었을 때
 - 마일스톤 단계 전환(`Phase 0`, `Stage A~D`, `Stage 1~8`) 직전 또는 사용자가 강도 높은 검토·감사를 요청할 때
 

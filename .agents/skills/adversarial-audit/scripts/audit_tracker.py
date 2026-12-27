@@ -3,8 +3,8 @@
 
 Tracks changed commits, production files, line churn, and high-risk surfaces since
 `docs/audits/AUDIT_LEDGER.json`'s `last_audited_commit`, validates ledger/report
-integrity, prints 100% diff scopes mapped to 7 adversarial attack axes, and records
-completed audits.
+integrity (fail-closed), prints 100% diff scopes mapped to 7 adversarial attack
+axes, and records completed audits atomically.
 """
 
 from __future__ import annotations
@@ -12,10 +12,12 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 from pathlib import Path
+import posixpath
 import re
 import subprocess
-import sys
+import tempfile
 from typing import Any
 
 LEDGER_REL = "docs/audits/AUDIT_LEDGER.json"
@@ -40,6 +42,7 @@ REQUIRED_LEDGER_KEYS = (
 REQUIRED_REPORT_MARKERS = (
     "## 1. 감사 범위",
     "## 2. 전면 불신 공격 매트릭스",
+    "## 3. 발견 결함 및 수정 재검증",
     "## 4. 독립 실행 증거",
     "## 5. 최종 판정",
 )
@@ -59,45 +62,95 @@ AUDIT_METADATA_EXACT = {
 
 TS_EXEMPT_SUFFIXES = (".test.ts", ".test.tsx", ".spec.ts", ".spec.tsx", ".d.ts")
 
-HIGH_RISK_BASENAME_RE = re.compile(
-    r"(?i)(lock|cache|outbox|budget|ratelimit|transaction|security|auth|dryrun|lease|retry|dlq)"
-)
+HIGH_RISK_TOKENS = {
+    "lock",
+    "cache",
+    "outbox",
+    "budget",
+    "ratelimit",
+    "ratelimiter",
+    "transaction",
+    "transactional",
+    "security",
+    "auth",
+    "authn",
+    "authz",
+    "dryrun",
+    "lease",
+    "retry",
+    "dlq",
+}
+
+HIGH_RISK_BIGRAMS = {
+    ("rate", "limit"),
+    ("rate", "limiter"),
+    ("dry", "run"),
+}
 
 
 def normalize_rel_path(rel_path: str) -> str:
     cleaned = rel_path.replace("\\", "/")
-    while cleaned.startswith("./"):
-        cleaned = cleaned[2:]
-    return cleaned.lstrip("/")
+    norm = posixpath.normpath(cleaned)
+    if norm == ".":
+        return ""
+    return norm.lstrip("/")
+
+
+def _is_strict_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _basename_tokens(filename: str) -> list[str]:
+    stem = Path(filename).stem
+    spaced = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", stem)
+    spaced = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", spaced)
+    return [tok.lower() for tok in re.split(r"[^A-Za-z0-9]+", spaced) if tok]
+
+
+def _matches_high_risk_name(filename: str) -> bool:
+    tokens = _basename_tokens(filename)
+    if any(tok in HIGH_RISK_TOKENS for tok in tokens):
+        return True
+    return any((tokens[i], tokens[i + 1]) in HIGH_RISK_BIGRAMS for i in range(len(tokens) - 1))
 
 
 def is_audit_metadata_only(rel_path: str) -> bool:
     rel = normalize_rel_path(rel_path)
+    if not rel or rel.startswith("../"):
+        return False
     if rel in AUDIT_METADATA_EXACT:
         return True
     return any(rel.startswith(prefix) for prefix in AUDIT_METADATA_PREFIXES)
 
 
-def is_production_code(rel_path: str) -> bool:
+def is_test_file(rel_path: str) -> bool:
     rel = normalize_rel_path(rel_path)
-    if rel.startswith("backend/src/main/java/") and rel.endswith(".java"):
+    name = Path(rel).name
+    lower_name = name.lower()
+    if rel.startswith("backend/src/test/"):
         return True
-    if rel.startswith("backend/src/main/resources/db/migration/"):
+    if rel.startswith("frontend/src/") and any(
+        rel.endswith(suf) for suf in (".test.ts", ".test.tsx", ".spec.ts", ".spec.tsx")
+    ):
         return True
-    if rel.startswith("frontend/src/") and (rel.endswith(".ts") or rel.endswith(".tsx")):
-        return not any(rel.endswith(suf) for suf in TS_EXEMPT_SUFFIXES)
-    if rel.startswith("scripts/") and (rel.endswith(".py") or rel.endswith(".sh")):
+    if rel.startswith("scripts/") and (
+        lower_name.startswith("test_") or lower_name.endswith("_test.py") or lower_name.endswith("_test.sh")
+    ):
         return True
     return False
 
 
-def is_test_file(rel_path: str) -> bool:
+def is_production_code(rel_path: str) -> bool:
     rel = normalize_rel_path(rel_path)
-    if rel.startswith("backend/src/test/"):
+    if is_test_file(rel):
+        return False
+    if rel.startswith("backend/src/main/java/") and rel.endswith(".java"):
         return True
-    if rel.startswith("frontend/src/") and any(rel.endswith(suf) for suf in (".test.ts", ".test.tsx", ".spec.ts", ".spec.tsx")):
+    if rel.startswith("backend/src/main/resources/db/migration/") and (rel.endswith(".sql") or rel.endswith(".conf")):
         return True
-    if rel.startswith("scripts/") and "test" in Path(rel).name.lower():
+    if rel.startswith("frontend/src/") and (rel.endswith(".ts") or rel.endswith(".tsx")):
+        return not any(rel.endswith(suf) for suf in TS_EXEMPT_SUFFIXES)
+    if rel.startswith("scripts/") and (rel.endswith(".py") or rel.endswith(".sh") or rel.endswith(".sql")):
         return True
     return False
 
@@ -105,21 +158,29 @@ def is_test_file(rel_path: str) -> bool:
 def is_high_risk_file(rel_path: str) -> bool:
     rel = normalize_rel_path(rel_path)
     name = Path(rel).name
+    if rel in (
+        "docs/api/openapi.yaml",
+        ".agents/hooks.json",
+        "backend/build.gradle.kts",
+        "backend/settings.gradle.kts",
+        "frontend/package.json",
+    ):
+        return True
     if rel.startswith("backend/src/main/resources/db/migration/") and (name.endswith(".sql") or name.endswith(".conf")):
         return True
-    if rel == "docs/api/openapi.yaml":
+    if rel.startswith("backend/src/main/resources/application") and name.endswith((".yml", ".yaml", ".properties")):
         return True
-    if rel.startswith("backend/src/main/resources/application") and (name.endswith(".yml") or name.endswith(".yaml")):
-        return True
-    if re.match(r"^docker-compose.*\.ya?ml$", name):
+    if re.match(r"^(?:docker-)?compose.*\.ya?ml$", name):
         return True
     if rel.startswith(".agents/rules/") and name.endswith(".md"):
         return True
-    if rel.startswith(".agents/skills/") and "/scripts/" in rel and name.endswith(".py"):
+    if rel.startswith(".agents/skills/") and "/scripts/" in rel and name.endswith((".py", ".sh")):
         return True
     if rel.startswith(".githooks/") or rel.startswith(".github/workflows/"):
         return True
-    if is_production_code(rel) and HIGH_RISK_BASENAME_RE.search(name):
+    if rel.startswith("scripts/") and name.endswith(".sql"):
+        return True
+    if is_production_code(rel) and _matches_high_risk_name(name):
         return True
     return False
 
@@ -149,7 +210,7 @@ def suggest_attack_axes(rel_path: str) -> list[str]:
 
 def _run_git(repo_root: Path, args: list[str]) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        ["git", *args],
+        ["git", "-c", "core.quotepath=false", *args],
         cwd=repo_root,
         text=True,
         capture_output=True,
@@ -165,24 +226,36 @@ def _commit_exists(repo_root: Path, commit_ref: str) -> bool:
 
 
 def _resolve_commit(repo_root: Path, commit_ref: str) -> str | None:
+    if not commit_ref or commit_ref.startswith("-"):
+        return None
     res = _run_git(repo_root, ["rev-parse", "--verify", f"{commit_ref}^{{commit}}"])
     if res.returncode != 0:
         return None
     return res.stdout.strip()
 
 
+def _is_ancestor(repo_root: Path, ancestor: str, descendant: str) -> bool:
+    if not ancestor or not descendant:
+        return False
+    res = _run_git(repo_root, ["merge-base", "--is-ancestor", ancestor, descendant])
+    return res.returncode == 0
+
+
 def _count_file_lines(abs_path: Path) -> int:
     try:
+        if abs_path.is_symlink() or not abs_path.is_file():
+            return 0
         raw = abs_path.read_bytes()
     except OSError:
         return 0
     if b"\x00" in raw:
         return 0
-    text = raw.decode("utf-8", errors="replace")
-    return len(text.splitlines())
+    return len(raw.decode("utf-8", errors="replace").splitlines())
 
 
 def _load_ledger_raw(repo_root: Path) -> tuple[dict[str, Any] | None, list[str]]:
+    if not repo_root.is_dir():
+        return None, [f"저장소 디렉터리가 존재하지 않습니다: '{repo_root}'"]
     ledger_path = repo_root / LEDGER_REL
     if not ledger_path.is_file():
         return None, [f"감사 원장이 없습니다: '{LEDGER_REL}'"]
@@ -200,6 +273,9 @@ def _validate_report_file(repo_root: Path, report_rel: str, label: str) -> list[
     norm = normalize_rel_path(report_rel)
     if not norm.startswith(AUDITS_DIR_REL + "/"):
         errors.append(f"{label} 경로는 '{AUDITS_DIR_REL}/' 하위여야 합니다: '{norm}'")
+        return errors
+    if not norm.endswith(".md"):
+        errors.append(f"{label} 리포트는 Markdown(.md) 파일이어야 합니다: '{norm}'")
         return errors
     audits_root = (repo_root / AUDITS_DIR_REL).resolve()
     report_path = (repo_root / norm).resolve()
@@ -222,6 +298,28 @@ def _validate_report_file(repo_root: Path, report_rel: str, label: str) -> list[
     return errors
 
 
+def _validate_thresholds(data: dict[str, Any]) -> tuple[dict[str, int], list[str]]:
+    errors: list[str] = []
+    merged = dict(DEFAULT_THRESHOLDS)
+    raw = data.get("thresholds")
+    if not isinstance(raw, dict):
+        errors.append("감사 원장 'thresholds'는 JSON 객체여야 합니다.")
+        return merged, errors
+    for key, max_allowed in DEFAULT_THRESHOLDS.items():
+        if key not in raw:
+            errors.append(f"감사 원장 thresholds 필수 키 누락: '{key}'")
+            continue
+        val = raw[key]
+        if not _is_strict_int(val):
+            errors.append(f"thresholds.{key}는 정수여야 합니다: {val!r}")
+            continue
+        if val < 1 or val > max_allowed:
+            errors.append(f"thresholds.{key} 허용 범위(1..{max_allowed}) 위반: {val}")
+            continue
+        merged[key] = val
+    return merged, errors
+
+
 def validate_ledger(repo_root: Path) -> list[str]:
     data, load_errors = _load_ledger_raw(repo_root)
     if load_errors or data is None:
@@ -232,6 +330,21 @@ def validate_ledger(repo_root: Path) -> list[str]:
     if missing_keys:
         errors.append(f"감사 원장 필수 키 누락: {', '.join(missing_keys)}")
         return errors
+
+    if not _is_strict_int(data.get("schema_version")) or data.get("schema_version") != 1:
+        errors.append(f"지원하지 않는 schema_version: {data.get('schema_version')!r} (기대값: 1)")
+
+    last_audited_at = data.get("last_audited_at")
+    if not isinstance(last_audited_at, str) or not last_audited_at.strip():
+        errors.append("last_audited_at은 ISO-8601 문자열이어야 합니다.")
+    else:
+        try:
+            dt.datetime.fromisoformat(last_audited_at.strip())
+        except ValueError:
+            errors.append(f"유효하지 않은 last_audited_at ISO-8601 형식: '{last_audited_at}'")
+
+    _, th_errors = _validate_thresholds(data)
+    errors.extend(th_errors)
 
     last_commit = str(data.get("last_audited_commit") or "").strip()
     if not last_commit or not _commit_exists(repo_root, last_commit):
@@ -262,98 +375,170 @@ def validate_ledger(repo_root: Path) -> list[str]:
         else:
             errors.extend(_validate_report_file(repo_root, rep, f"{label}.report"))
         entry_commit = str(entry.get("commit") or "").strip()
-        if entry_commit and not _commit_exists(repo_root, entry_commit):
-            errors.append(f"{label}.commit이 유효하지 않습니다: '{entry_commit}'")
+        if not entry_commit or not _commit_exists(repo_root, entry_commit):
+            errors.append(f"{label}.commit이 비어 있거나 유효하지 않습니다: '{entry_commit}'")
+        found = entry.get("findings_found")
+        fixed = entry.get("findings_fixed")
+        if not _is_strict_int(found) or not _is_strict_int(fixed) or fixed < 0 or found < fixed:
+            errors.append(f"{label} findings 수치가 유효하지 않습니다 (0 <= fixed <= found): found={found!r}, fixed={fixed!r}")
+
+    if history and isinstance(history[-1], dict):
+        tail_commit = str(history[-1].get("commit") or "").strip()
+        tail_report = history[-1].get("report")
+        if last_commit and tail_commit and tail_commit != last_commit:
+            errors.append("history[-1].commit이 last_audited_commit과 일치하지 않습니다.")
+        if isinstance(tail_report, str) and isinstance(last_report, str):
+            if normalize_rel_path(tail_report) != normalize_rel_path(last_report):
+                errors.append("history[-1].report가 last_audit_report와 일치하지 않습니다.")
 
     return errors
 
 
-def _parse_thresholds(data: dict[str, Any] | None) -> dict[str, int]:
-    merged = dict(DEFAULT_THRESHOLDS)
-    raw = (data or {}).get("thresholds")
-    if isinstance(raw, dict):
-        for key in DEFAULT_THRESHOLDS:
-            if key in raw:
-                try:
-                    merged[key] = max(1, int(raw[key]))
-                except (TypeError, ValueError):
-                    pass
-    return merged
-
-
-def _parse_numstat(output: str) -> dict[str, tuple[int, int]]:
+def _parse_numstat_z(output: str) -> dict[str, tuple[int, int]]:
     stats: dict[str, tuple[int, int]] = {}
-    for line in output.splitlines():
-        parts = line.split("\t")
-        if len(parts) < 3:
+    tokens = output.split("\0")
+    i = 0
+    while i < len(tokens):
+        tok = tokens[i]
+        if not tok:
+            i += 1
             continue
-        add_s, del_s, path_raw = parts[0], parts[1], parts[-1]
-        if "=>" in path_raw:
-            path_raw = path_raw.split("=>")[-1].strip().strip("}")
-        rel = normalize_rel_path(path_raw.strip())
+        parts = tok.split("\t", 2)
+        if len(parts) < 3:
+            i += 1
+            continue
+        add_s, del_s, path_field = parts[0], parts[1], parts[2]
         added = int(add_s) if add_s.isdigit() else 0
         deleted = int(del_s) if del_s.isdigit() else 0
+        if path_field == "":
+            # Rename/copy record: "<add>\t<del>\t\0<old_path>\0<new_path>\0"
+            if i + 2 < len(tokens):
+                rel = normalize_rel_path(tokens[i + 2])
+                i += 3
+            else:
+                i += 1
+                continue
+        else:
+            rel = normalize_rel_path(path_field)
+            i += 1
+        if not rel:
+            continue
         prev_a, prev_d = stats.get(rel, (0, 0))
         stats[rel] = (prev_a + added, prev_d + deleted)
     return stats
 
 
+def _parse_log_name_only_z(output: str) -> tuple[set[str], set[str]]:
+    prod_commits: set[str] = set()
+    committed_files: set[str] = set()
+    current_commit = ""
+    for raw in output.split("\0"):
+        tok = raw.lstrip("\n")
+        if not tok:
+            continue
+        if tok.startswith("__COMMIT__:"):
+            current_commit = tok.split(":", 1)[1].strip()
+            continue
+        rel = normalize_rel_path(tok)
+        if not rel:
+            continue
+        committed_files.add(rel)
+        if current_commit and not is_audit_metadata_only(rel) and (is_production_code(rel) or is_high_risk_file(rel)):
+            prod_commits.add(current_commit)
+    return prod_commits, committed_files
+
+
 def evaluate_audit_status(repo_root: Path, base_override: str | None = None) -> dict[str, Any]:
     repo_root = repo_root.resolve()
+    empty_counts = {"prod_commits": 0, "prod_files": 0, "prod_lines": 0, "high_risk_files": 0}
+    empty_files: dict[str, list[str]] = {"high_risk": [], "production": [], "tests": [], "docs_config": []}
+
+    if not repo_root.is_dir():
+        return {
+            "ok": False,
+            "ledger_errors": [f"저장소 디렉터리가 존재하지 않습니다: '{repo_root}'"],
+            "audit_due": False,
+            "due_reasons": [],
+            "last_audited_commit": "",
+            "head_commit": "",
+            "counts": empty_counts,
+            "thresholds": dict(DEFAULT_THRESHOLDS),
+            "files": empty_files,
+            "file_stats": {},
+        }
+
     ledger, load_errors = _load_ledger_raw(repo_root)
-    ledger_errors = load_errors if load_errors else validate_ledger(repo_root)
-    thresholds = _parse_thresholds(ledger)
+    ledger_errors = [] if base_override else (load_errors if load_errors else validate_ledger(repo_root))
+    thresholds, _ = _validate_thresholds(ledger) if ledger is not None else (dict(DEFAULT_THRESHOLDS), [])
 
     head_commit = _resolve_commit(repo_root, "HEAD") or ""
-    base_commit = (
-        _resolve_commit(repo_root, base_override)
-        if base_override
-        else str((ledger or {}).get("last_audited_commit") or "").strip()
-    )
+    if base_override is not None:
+        resolved_base = _resolve_commit(repo_root, base_override)
+        if not resolved_base:
+            return {
+                "ok": False,
+                "ledger_errors": [f"유효하지 않은 기준 커밋(--base): '{base_override}'"],
+                "audit_due": False,
+                "due_reasons": [],
+                "last_audited_commit": base_override,
+                "head_commit": head_commit,
+                "counts": empty_counts,
+                "thresholds": thresholds,
+                "files": empty_files,
+                "file_stats": {},
+            }
+        base_commit = resolved_base
+    else:
+        base_commit = str((ledger or {}).get("last_audited_commit") or "").strip()
+
     if not base_commit or not _commit_exists(repo_root, base_commit):
         return {
             "ok": False,
             "ledger_errors": ledger_errors or [f"유효한 기준 커밋을 찾을 수 없습니다: '{base_commit}'"],
             "audit_due": False,
             "due_reasons": [],
-            "last_audited_commit": base_commit or "",
+            "last_audited_commit": base_commit,
             "head_commit": head_commit,
-            "counts": {"prod_commits": 0, "prod_files": 0, "prod_lines": 0, "high_risk_files": 0},
+            "counts": empty_counts,
             "thresholds": thresholds,
-            "files": {"high_risk": [], "production": [], "tests": [], "docs_config": []},
+            "files": empty_files,
             "file_stats": {},
         }
 
-    # 1. Committed history since base_commit
-    log_res = _run_git(repo_root, ["log", "--name-only", "--pretty=format:__COMMIT__:%H", f"{base_commit}..HEAD"])
-    prod_commits_set: set[str] = set()
-    committed_files: set[str] = set()
-    current_commit = ""
-    for line in log_res.stdout.splitlines():
-        s = line.strip()
-        if not s:
-            continue
-        if s.startswith("__COMMIT__:"):
-            current_commit = s.split(":", 1)[1].strip()
-            continue
-        rel = normalize_rel_path(s)
-        committed_files.add(rel)
-        if current_commit and not is_audit_metadata_only(rel) and (is_production_code(rel) or is_high_risk_file(rel)):
-            prod_commits_set.add(current_commit)
+    if head_commit and not _is_ancestor(repo_root, base_commit, head_commit):
+        ledger_errors.append(
+            f"기준 커밋('{base_commit[:7]}')이 현재 HEAD('{head_commit[:7]}')의 조상이 아닙니다."
+        )
 
-    # 2. Net line churn vs base_commit (covers committed + staged + unstaged without double-counting)
-    numstat_res = _run_git(repo_root, ["diff", "--numstat", base_commit])
-    file_stats = _parse_numstat(numstat_res.stdout)
+    git_errors: list[str] = []
+    log_res = _run_git(repo_root, ["log", "-m", "--name-only", "-z", "--pretty=format:__COMMIT__:%H%x00", f"{base_commit}..HEAD"])
+    if log_res.returncode != 0:
+        git_errors.append(f"git log 실패: {log_res.stderr.strip()}")
+    prod_commits_set, committed_files = _parse_log_name_only_z(log_res.stdout) if log_res.returncode == 0 else (set(), set())
 
-    # 3. Working-tree tracked changes (vs HEAD) + untracked non-ignored files
-    wt_res = _run_git(repo_root, ["diff", "--name-only", "HEAD"])
-    wt_files = {normalize_rel_path(line.strip()) for line in wt_res.stdout.splitlines() if line.strip()}
-    untracked_res = _run_git(repo_root, ["ls-files", "--others", "--exclude-standard"])
-    untracked_files = {normalize_rel_path(line.strip()) for line in untracked_res.stdout.splitlines() if line.strip()}
+    numstat_res = _run_git(repo_root, ["diff", "-z", "--numstat", base_commit])
+    if numstat_res.returncode != 0:
+        git_errors.append(f"git diff --numstat 실패: {numstat_res.stderr.strip()}")
+    file_stats = _parse_numstat_z(numstat_res.stdout) if numstat_res.returncode == 0 else {}
+
+    wt_res = _run_git(repo_root, ["diff", "-z", "--name-only", "HEAD"])
+    if wt_res.returncode != 0:
+        git_errors.append(f"git diff --name-only 실패: {wt_res.stderr.strip()}")
+    wt_files = {normalize_rel_path(p) for p in wt_res.stdout.split("\0") if p} if wt_res.returncode == 0 else set()
+
+    untracked_res = _run_git(repo_root, ["ls-files", "-z", "--others", "--exclude-standard"])
+    if untracked_res.returncode != 0:
+        git_errors.append(f"git ls-files 실패: {untracked_res.stderr.strip()}")
+    untracked_files = (
+        {normalize_rel_path(p) for p in untracked_res.stdout.split("\0") if p}
+        if untracked_res.returncode == 0
+        else set()
+    )
     for rel in untracked_files:
         file_stats[rel] = (_count_file_lines(repo_root / rel), 0)
 
-    all_changed = sorted((committed_files | wt_files | untracked_files | set(file_stats.keys())))
+    ledger_errors.extend(git_errors)
+    all_changed = sorted(p for p in (committed_files | wt_files | untracked_files | set(file_stats.keys())) if p)
 
     high_risk: list[str] = []
     production: list[str] = []
@@ -416,7 +601,11 @@ def evaluate_audit_status(repo_root: Path, base_override: str | None = None) -> 
             "tests": tests,
             "docs_config": docs_config,
         },
-        "file_stats": {rel: {"added": a, "deleted": d} for rel, (a, d) in sorted(file_stats.items()) if not is_audit_metadata_only(rel)},
+        "file_stats": {
+            rel: {"added": a, "deleted": d}
+            for rel, (a, d) in sorted(file_stats.items())
+            if rel and not is_audit_metadata_only(rel)
+        },
     }
 
 
@@ -424,9 +613,10 @@ def cmd_check(args: argparse.Namespace, repo_root: Path) -> int:
     status = evaluate_audit_status(repo_root)
     if args.json:
         print(json.dumps(status, ensure_ascii=False, indent=2))
-    if args.validate_ledger and status["ledger_errors"]:
+    # Fail closed on missing/corrupt ledger or git errors regardless of --validate-ledger flag.
+    if status["ledger_errors"]:
         if not args.json:
-            print("[FAIL] AUDIT_LEDGER 검증 실패:")
+            print("[FAIL] AUDIT_LEDGER / 감사 추적 검증 실패:")
             for err in status["ledger_errors"]:
                 print(f"  - {err}")
         return 1
@@ -459,13 +649,13 @@ def cmd_check(args: argparse.Namespace, repo_root: Path) -> int:
 
 def cmd_scope(args: argparse.Namespace, repo_root: Path) -> int:
     status = evaluate_audit_status(repo_root, base_override=args.base)
-    if status["ledger_errors"] and not args.base:
-        print("[FAIL] AUDIT_LEDGER 오류:")
+    if not status["ok"]:
+        print("[FAIL] AUDIT_LEDGER / scope 오류:")
         for err in status["ledger_errors"]:
             print(f"  - {err}")
         return 1
 
-    print(f"# Adversarial Audit Scope (100% Diff Coverage)")
+    print("# Adversarial Audit Scope (100% Diff Coverage)")
     print(f"- Base Commit: `{status['last_audited_commit']}`")
     print(f"- Head Commit: `{status['head_commit']}`")
     print(f"- Audit Due: `{status['audit_due']}` ({', '.join(status['due_reasons']) or 'below threshold'})")
@@ -490,10 +680,37 @@ def cmd_scope(args: argparse.Namespace, repo_root: Path) -> int:
     return 0
 
 
+def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=".ledger_", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp_name, path)
+    except Exception:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+
+
 def cmd_record(args: argparse.Namespace, repo_root: Path) -> int:
     data, load_errors = _load_ledger_raw(repo_root)
     if load_errors or data is None:
         print("[FAIL] " + "; ".join(load_errors))
+        return 1
+
+    history = data.get("history")
+    if not isinstance(history, list):
+        print("[FAIL] 감사 원장 'history'가 배열이 아니므로 기록을 중단합니다.")
+        return 1
+
+    summary = args.summary.strip()
+    if not summary:
+        print("[FAIL] --summary는 비어 있을 수 없습니다.")
         return 1
 
     report_rel = normalize_rel_path(args.report)
@@ -507,6 +724,39 @@ def cmd_record(args: argparse.Namespace, repo_root: Path) -> int:
         print(f"[FAIL] 유효하지 않은 커밋 참조입니다: '{args.commit}'")
         return 1
 
+    prev_commit = str(data.get("last_audited_commit") or "").strip()
+    if prev_commit and _commit_exists(repo_root, prev_commit) and not _is_ancestor(repo_root, prev_commit, commit_sha):
+        print(
+            f"[FAIL] 새 커밋('{commit_sha[:7]}')이 기존 last_audited_commit('{prev_commit[:7]}')의 자손이 아닙니다."
+        )
+        return 1
+
+    if not args.allow_dirty:
+        st_res = _run_git(repo_root, ["status", "-z", "--porcelain", "--untracked-files=all"])
+        if st_res.returncode != 0:
+            print(f"[FAIL] git status 확인 실패: {st_res.stderr.strip()}")
+            return 1
+        dirty_non_meta: list[str] = []
+        tokens = st_res.stdout.split("\0")
+        i = 0
+        while i < len(tokens):
+            tok = tokens[i]
+            if len(tok) < 4:
+                i += 1
+                continue
+            status_code = tok[:2]
+            rel_path = normalize_rel_path(tok[3:])
+            if "R" in status_code or "C" in status_code:
+                i += 2
+            else:
+                i += 1
+            if rel_path and not is_audit_metadata_only(rel_path):
+                dirty_non_meta.append(rel_path)
+        if dirty_non_meta:
+            preview = ", ".join(dirty_non_meta[:5])
+            print(f"[FAIL] 미커밋 변경 파일이 남아 있습니다 ({len(dirty_non_meta)}건: {preview}). 먼저 커밋하거나 --allow-dirty를 지정하세요.")
+            return 1
+
     found = int(args.findings_found)
     fixed = int(args.findings_fixed)
     if found < 0 or fixed < 0 or fixed > found:
@@ -519,24 +769,19 @@ def cmd_record(args: argparse.Namespace, repo_root: Path) -> int:
     now_iso = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="seconds")
     entry = {
         "audited_at": now_iso,
-        "base_commit": data.get("last_audited_commit"),
+        "base_commit": prev_commit,
         "commit": commit_sha,
         "report": report_rel,
         "findings_found": found,
         "findings_fixed": fixed,
-        "summary": args.summary.strip(),
+        "summary": summary,
     }
-    history = data.setdefault("history", [])
-    if not isinstance(history, list):
-        history = []
-        data["history"] = history
     history.append(entry)
     data["last_audited_commit"] = commit_sha
     data["last_audited_at"] = now_iso
     data["last_audit_report"] = report_rel
 
-    ledger_path = repo_root / LEDGER_REL
-    ledger_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    _atomic_write_json(repo_root / LEDGER_REL, data)
     print(f"[OK] 감사 원장 갱신 완료: {LEDGER_REL} (commit={commit_sha[:7]}, report={report_rel})")
     return 0
 
@@ -561,6 +806,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rec.add_argument("--summary", required=True)
     p_rec.add_argument("--commit", default="HEAD")
     p_rec.add_argument("--allow-open", action="store_true")
+    p_rec.add_argument("--allow-dirty", action="store_true")
     return parser
 
 
