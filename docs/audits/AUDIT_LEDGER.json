@@ -1,13 +1,23 @@
 {
   "schema_version": 1,
-  "last_audited_commit": "db6d52ea5e0036506d6427f7c785f11d59aaa9d5",
-  "last_audited_at": "2026-12-26T07:36:00+09:00",
-  "last_audit_report": null,
+  "last_audited_commit": "8b753333465a3a846efa7c1d83aa531c1489ef6a",
+  "last_audited_at": "2026-12-27T11:29:33+09:00",
+  "last_audit_report": "docs/audits/2026-12-27-01-periodic-adversarial-audit-policy.md",
   "thresholds": {
     "max_prod_commits": 3,
     "max_prod_files": 6,
     "max_prod_lines": 250,
     "max_high_risk_files": 1
   },
-  "history": []
+  "history": [
+    {
+      "audited_at": "2026-12-27T11:29:33+09:00",
+      "base_commit": "db6d52ea5e0036506d6427f7c785f11d59aaa9d5",
+      "commit": "8b753333465a3a846efa7c1d83aa531c1489ef6a",
+      "report": "docs/audits/2026-12-27-01-periodic-adversarial-audit-policy.md",
+      "findings_found": 18,
+      "findings_fixed": 18,
+      "summary": "Periodic Assume-Broken adversarial audit policy, skill, hooks, CI, and tracker verification (F-01..F-18 fixed)"
+    }
+  ]
 }

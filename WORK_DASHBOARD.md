@@ -10,7 +10,7 @@
 - **현재 마일스톤:** **`CiteLens v2.1 (Stage 2)` 완료 · 런타임 안전성 4대 결함 감사 보강 완료 · `v2.2 → v2.6` 진행 중** (`192개` 컴포넌트, Backend **93/93** + `Vitest` **8 files / 18 tests**, **`EXP-08` 500K 실데이터 완료**, Track C 클라우드 배포 보류)
 - **핵심 엔지니어링 초점:** **대규모 복합·하이브리드 검색 · 인용 그래프 탐색 최적화 · LLM 비용/장애 제어 · 재현 가능한 쿼리/적재 튜닝**의 정량 검증
 - **목표 기술 스택:** `Java 21 + Spring Boot 3.3+`, `PostgreSQL 16` (`pg_trgm`/`tsvector`/`CYCLE`), `Redis 7`, `React 18 + TypeScript + React Flow`, `GROBID`, `Resilience4j`, `OpenTelemetry`, `Testcontainers`, `k6 + WireMock`
-- **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`)
+- **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`) + **주기적 전면 불신(`Assume-Broken`) 적대적 차분 감사**([`AUDIT_LEDGER.json`](docs/audits/AUDIT_LEDGER.json))
 
 ---
 
@@ -103,6 +103,16 @@
 ---
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
+
+### [2026-12-27 (28차)] 주기적 전면 불신(`Assume-Broken`) 적대적 감사 정책 · 추적기 · 훅 · CI 구축 및 자체 감사(`18/18` 수정)
+- **무엇을 왜 했는가:** 변동된 모든 코드·SQL·설정·계약·문서를 "신뢰할 수 없고 결함이 숨어 있다"는 전제로 주기적으로 반증·실증하도록 상시 거버넌스 규칙·스킬·원장 추적기·훅·CI 게이트를 구축함 (`NFR-06`).
+- **적용한 설계·도구:**
+  - `.agents/skills/adversarial-audit/` (`SKILL.md`, `audit-report-template.md`, `audit_tracker.py`): 직전 감사 커밋 이후 100% Diff 범위(`scope`), 원장 검증(`--validate-ledger` fail-closed), 원자적 기록(`record`), 임계점(`커밋 3 / 파일 6 / 줄 250 / 고위험 1`) 자동 감지.
+  - `.agents/rules/zero-trust-stage-audit.md`, `GEMINI.md`, `session_start_hook.py`, `stop_hook.py`, `.githooks/pre-commit`, `.github/workflows/ci.yml`(`fetch-depth: 0`) 연동.
+- **변경 파일 및 문서 링크:** [`zero-trust-stage-audit.md`](.agents/rules/zero-trust-stage-audit.md), [`adversarial-audit/SKILL.md`](.agents/skills/adversarial-audit/SKILL.md), [`audit_tracker.py`](.agents/skills/adversarial-audit/scripts/audit_tracker.py), [`AUDIT_LEDGER.json`](docs/audits/AUDIT_LEDGER.json), [`감사 리포트 27-01`](docs/audits/2026-12-27-01-periodic-adversarial-audit-policy.md), [개발 일지 27-01](docs/devlog/2026-12-27-01-periodic-adversarial-audit-governance.md)
+- **연관 모듈 영향 범위:** 거버넌스·훅·CI·감사 원장 전용(프로덕션 Java/TS/SQL 변경 `0줄`).
+- **검증 결과 (자체 도그푸딩 감사):** 독립 읽기 전용 서브에이전트 반증 감사 + 자체 회귀 테스트로 결함 **`18건`(`F-01`~`F-18`)** 식별·전량 수정(`8b75333`, 미해결 `0건`) · `18종` 적대적 검증 통과 · `validate_code_rules.py --strict` **`192/192` 위반 `0건`** · `index_codebase.py --check` 통과.
+- **사용자 확인 포인트 및 다음 작업:** 다음 **`Stage 3 (v2.2)`** 구현부터 `audit_tracker.py`가 고위험 경로(`V9`, 어댑터 등) 및 누적 변경량을 자동 감지해 주기적 적대적 감사를 강제함.
 
 ### [2026-12-26 (27차)] `v2.1` 런타임 안전성·분산 상태·ADR 정합성 4대 결함 수정 및 거버넌스 보강
 - **무엇을 왜 했는가:** `v2.1` 코드 실사에서 식별된 4대 결함(`JdbcFilterDryRunAdapter` `25P02` 위험, `JdbcAnalysisJobOutboxAdapter` 고아 `PENDING` 방치, `DailyBudgetTracker` 인메모리 주 저장소, Redis 락 고정 `"1"`/무조건 `delete`)을 수정하고 재발 방지 규칙·정적 가드를 반영함 (`FR-202`, `FR-501`, `FR-502`, `NFR-01`, `NFR-03`, `NFR-05`).
