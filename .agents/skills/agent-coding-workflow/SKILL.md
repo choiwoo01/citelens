@@ -73,11 +73,12 @@ python3 .agents/skills/agent-coding-workflow/scripts/index_codebase.py --sync
 
 ```bash
 python3 .agents/skills/agent-coding-workflow/scripts/validate_code_rules.py --strict
+python3 .agents/skills/adversarial-audit/scripts/audit_tracker.py check
 ```
 
 - 백엔드/프론트엔드 코드가 추가된 이후에는 해당 테스트(`./gradlew test`, `ArchUnit`, `npm test` 등)를 함께 실행한다.
 - 실패 항목(`UNDECLARED_DEPENDENCY`, `MISSING_CODE_DOC`, `STALE_INDEX`, OOP/계층 위반 등)을 **0건**으로 해결한 뒤 다음 단계로 넘어간다.
-- 주요 단계 전환 및 마일스톤 커밋 직전에는 반드시 [`.agents/rules/zero-trust-stage-audit.md`](../../rules/zero-trust-stage-audit.md)의 **9대 Zero-Trust Stage-Gate Audit**(`clean bootJar test`, 실DB/Redis/HTTP 검증, OpenAPI 일치, 시크릿/H2 스캔, ADR-코드 일치, 장애·폴백 실실행, Git 위생)을 독립 수행한다.
+- `audit_tracker.py check`가 **`AUDIT_DUE`**를 보고하거나 주요 단계 전환·마일스톤 커밋 직전에는 반드시 [`.agents/skills/adversarial-audit/SKILL.md`](../adversarial-audit/SKILL.md)의 **전면 불신(Assume-Broken) 적대적 차분 감사**와 [`.agents/rules/zero-trust-stage-audit.md`](../../rules/zero-trust-stage-audit.md)의 **9대 Zero-Trust Stage-Gate Audit**(`clean bootJar test`, 실DB/Redis/HTTP 검증, OpenAPI 일치, 시크릿/H2 스캔, ADR-코드 일치, 장애·폴백 실실행, Git 위생)을 독립 수행하고 `docs/audits/AUDIT_LEDGER.json`을 갱신한다.
 
 ## 6단계: 인간 확인 대시보드(`WORK_DASHBOARD.md`) 및 개발 일지(`log-session`) 갱신
 

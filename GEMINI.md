@@ -5,6 +5,7 @@
 - 설계 변경이나 성능 개선을 제안할 때는 반드시 전후 검증 방법(`k6` 부하 테스트, PostgreSQL `EXPLAIN (ANALYZE, BUFFERS)`, `WireMock` 장애 주입, 단위·통합 테스트 코드)을 함께 제시한다.
 - 복잡한 작업은 반드시 Planning 모드(`/plan`)로 `Implementation Plan`을 먼저 제시하고 승인 후 구현한다.
 - **단계별 커밋·푸시 원칙:** 테스트·정적 검증(주요 전환 시 Zero-Trust 감사)을 통과한 논리적 작업 단위는 롤백과 안전 보관을 위해 항상 즉시 커밋하고 원격(`origin`)에 푸시한다(`.env`·시크릿·`backend/bin/`·`docs/chat-raw/` 제외 확인 필수).
+- **주기적 전면 불신(Assume-Broken) 감사 원칙:** 변동이 있는 모든 코드·SQL·설정·계약·문서는 신뢰할 수 없고 틀리다는 가정으로 7대 적대적 공격 축에 따라 반증·실증하며, 주기적 감사 임계점(`audit_tracker.py`: 프로덕션 커밋 `3`개 / 파일 `6`개 / `250`줄 / 고위험 경로 `1`개) 도달 시 [`.agents/skills/adversarial-audit/SKILL.md`](.agents/skills/adversarial-audit/SKILL.md) 절차를 의무 수행한다.
 
 ## 2. Agent-First OOP · 강응집 · 약결합 코딩 규칙 (Always-On)
 - 모든 코딩 작업은 인간 편의가 아닌 **AI 에이전트가 기계적으로 탐색·수정·검증하기 좋은 OOP 구조**로 수행한다.
@@ -24,9 +25,9 @@
 
 ## 4. 4중 물리 강제 메커니즘
 1. **Always-On 규칙:** `GEMINI.md` + `.agents/rules/*.md` (OOP · 문서/인덱싱 · 엔지니어링 성능/검증 · **런타임 안전성·분산 상태·ADR 일치** [`.agents/rules/runtime-safety-and-resilience.md`](.agents/rules/runtime-safety-and-resilience.md) · **Zero-Trust 단계 감사** [`.agents/rules/zero-trust-stage-audit.md`](.agents/rules/zero-trust-stage-audit.md))
-2. **표준 스킬:** `.agents/skills/agent-coding-workflow/SKILL.md` + `.agents/skills/log-session/SKILL.md`
-3. **Antigravity 라이프사이클 훅 (`.agents/hooks.json`):** `SessionStart`(규칙·인덱스 컨텍스트 주입), `PreToolUse`(`write_file`/`edit_file` 위반 즉시 `deny` 차단), `Stop`(원문 백업 + 코드 규칙/인덱스 드리프트/`WORK_DASHBOARD.md`/`docs/devlog/` 누락 시 자동 보완 강제)
-4. **Git 훅 (`.githooks/pre-commit`):** 커밋 시 `validate_code_rules.py --strict` 및 `index_codebase.py --check` 통과 필수
+2. **표준 스킬:** `.agents/skills/agent-coding-workflow/SKILL.md` + `.agents/skills/adversarial-audit/SKILL.md` + `.agents/skills/log-session/SKILL.md`
+3. **Antigravity 라이프사이클 훅 (`.agents/hooks.json`):** `SessionStart`(규칙·인덱스·**주기적 감사 상태** 주입), `PreToolUse`(`write_file`/`edit_file` 위반 즉시 `deny` 차단), `Stop`(원문 백업 + 코드 규칙/인덱스 드리프트/**주기적 적대적 감사 누락**/`WORK_DASHBOARD.md`/`docs/devlog/` 누락 시 자동 보완 강제)
+4. **Git 훅 (`.githooks/pre-commit`):** 커밋 시 `validate_code_rules.py --strict`, `index_codebase.py --check`, `audit_tracker.py check --validate-ledger` 통과 필수
 
 ## 5. 엔지니어링 근거 및 테스트 자동 기록 규칙 (Always-On)
 - **수동 호출 없이 상시 자동 기록:** 사용자가 `/log-session`을 직접 입력하지 않더라도, **코드·스키마·설정·문서 변경이나 테스트·벤치마크 실행이 포함된 작업을 완료할 때마다** 최종 응답 전에 `.agents/skills/log-session/SKILL.md` 절차에 따라 반드시 기록 문서를 자동 생성 또는 갱신한다.

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "last_audited_commit": "db6d52ea5e0036506d6427f7c785f11d59aaa9d5",
+  "last_audited_at": "2026-12-26T07:36:00+09:00",
+  "last_audit_report": null,
+  "thresholds": {
+    "max_prod_commits": 3,
+    "max_prod_files": 6,
+    "max_prod_lines": 250,
+    "max_high_risk_files": 1
+  },
+  "history": []
+}

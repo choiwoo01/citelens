@@ -7,4 +7,5 @@ cd "$REPO_ROOT"
 echo "[CiteLens pre-commit] 정적 OOP·계층·문서·인덱스 검증 실행..."
 python3 .agents/skills/agent-coding-workflow/scripts/validate_code_rules.py --strict
 python3 .agents/skills/agent-coding-workflow/scripts/index_codebase.py --check
+python3 .agents/skills/adversarial-audit/scripts/audit_tracker.py check --validate-ledger
 echo "[CiteLens pre-commit] 통과!"

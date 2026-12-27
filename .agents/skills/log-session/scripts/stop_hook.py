@@ -53,6 +53,20 @@ def load_code_validator(repo_root: Path) -> Any | None:
         return None
 
 
+def load_audit_tracker(repo_root: Path) -> Any | None:
+    tracker_scripts = repo_root / ".agents" / "skills" / "adversarial-audit" / "scripts"
+    if not tracker_scripts.is_dir():
+        return None
+    if str(tracker_scripts) not in sys.path:
+        sys.path.insert(0, str(tracker_scripts))
+    try:
+        import audit_tracker  # noqa: E402
+
+        return audit_tracker
+    except Exception:
+        return None
+
+
 def resolve_transcript_file(payload: dict) -> tuple[str, Path | None]:
     conv_id = str(payload.get("conversationId") or "").strip()
     transcript_hint = str(payload.get("transcriptPath") or "").strip()
@@ -130,7 +144,12 @@ def is_within(path: Path, parent: Path) -> bool:
         return False
 
 
-def current_turn_analysis(repo_root: Path, entries: list[dict], vcr: Any | None) -> dict[str, Any]:
+def current_turn_analysis(
+    repo_root: Path,
+    entries: list[dict],
+    vcr: Any | None,
+    audit_tracker: Any | None = None,
+) -> dict[str, Any]:
     last_user_idx = -1
     last_user_step = -1
     for idx, entry in enumerate(entries):
@@ -140,11 +159,14 @@ def current_turn_analysis(repo_root: Path, entries: list[dict], vcr: Any | None)
 
     turn_entries = entries[last_user_idx + 1 :] if last_user_idx >= 0 else entries
     devlog_dir = repo_root / "docs" / "devlog"
+    audits_dir = repo_root / "docs" / "audits"
     chat_raw_dir = repo_root / "docs" / "chat-raw"
     dashboard_path = (repo_root / "WORK_DASHBOARD.md").resolve()
 
     work_performed = False
     prod_code_touched = False
+    high_risk_touched = False
+    audit_updated = False
     devlog_updated = False
     dashboard_updated = False
 
@@ -158,6 +180,8 @@ def current_turn_analysis(repo_root: Path, entries: list[dict], vcr: Any | None)
                     "paused_for_question": True,
                     "work_performed": False,
                     "prod_code_touched": False,
+                    "high_risk_touched": False,
+                    "audit_updated": False,
                     "devlog_updated": False,
                     "dashboard_updated": False,
                     "user_step": last_user_step,
@@ -177,6 +201,9 @@ def current_turn_analysis(repo_root: Path, entries: list[dict], vcr: Any | None)
                     devlog_updated = True
                 elif target == dashboard_path:
                     dashboard_updated = True
+                elif is_within(target, audits_dir):
+                    audit_updated = True
+                    work_performed = True
                 elif is_within(target, repo_root) and not is_within(target, chat_raw_dir):
                     work_performed = True
                     try:
@@ -185,6 +212,8 @@ def current_turn_analysis(repo_root: Path, entries: list[dict], vcr: Any | None)
                         rel_posix = ""
                     if vcr is not None and rel_posix and vcr.classify_production_file(rel_posix) is not None:
                         prod_code_touched = True
+                    if audit_tracker is not None and rel_posix and audit_tracker.is_high_risk_file(rel_posix):
+                        high_risk_touched = True
 
             elif name == "run_command":
                 cmd = str(args.get("CommandLine") or "")
@@ -197,6 +226,8 @@ def current_turn_analysis(repo_root: Path, entries: list[dict], vcr: Any | None)
         "paused_for_question": False,
         "work_performed": work_performed,
         "prod_code_touched": prod_code_touched,
+        "high_risk_touched": high_risk_touched,
+        "audit_updated": audit_updated,
         "devlog_updated": devlog_updated,
         "dashboard_updated": dashboard_updated,
         "user_step": last_user_step,
@@ -256,7 +287,13 @@ def handle_stop(payload: dict, repo_root: Path) -> dict:
         return {"decision": "stop"}
 
     vcr = load_code_validator(repo_root)
-    analysis = current_turn_analysis(repo_root=repo_root, entries=entries, vcr=vcr)
+    audit_tracker = load_audit_tracker(repo_root)
+    analysis = current_turn_analysis(
+        repo_root=repo_root,
+        entries=entries,
+        vcr=vcr,
+        audit_tracker=audit_tracker,
+    )
     if analysis["paused_for_question"] or not analysis["work_performed"]:
         return {"decision": "stop"}
 
@@ -288,6 +325,24 @@ def handle_stop(payload: dict, repo_root: Path) -> dict:
                 )
         except Exception as exc:
             issues.append(f"코드 규칙 검증 실행 오류: {exc}")
+
+    # 3b. Periodic adversarial (Assume-Broken) audit gate
+    if audit_tracker is not None and (analysis["prod_code_touched"] or analysis["high_risk_touched"]):
+        try:
+            audit_status = audit_tracker.evaluate_audit_status(repo_root)
+            if audit_status.get("ledger_errors"):
+                err_lines = "\n".join(f"  - {e}" for e in audit_status["ledger_errors"])
+                issues.append(f"감사 원장(`docs/audits/AUDIT_LEDGER.json`) 무결성 오류:\n{err_lines}")
+            elif audit_status.get("audit_due") and not analysis["audit_updated"]:
+                reasons = ", ".join(audit_status["due_reasons"])
+                issues.append(
+                    f"주기적 적대적(Assume-Broken) 감사 임계점 도달 ({reasons}). "
+                    "`python3 .agents/skills/adversarial-audit/scripts/audit_tracker.py scope`와 "
+                    "`.agents/skills/adversarial-audit/SKILL.md` 절차로 전면 불신 감사를 수행하고 "
+                    "`docs/audits/` 리포트 작성 및 `audit_tracker.py record`로 원장을 갱신하세요."
+                )
+        except Exception as exc:
+            issues.append(f"주기적 감사 상태 확인 오류: {exc}")
 
     # 4. Require root WORK_DASHBOARD.md update
     if not analysis["dashboard_updated"]:

@@ -17,6 +17,7 @@ jobs:
           python-version: "3.12"
       - run: python3 .agents/skills/agent-coding-workflow/scripts/validate_code_rules.py --strict
       - run: python3 .agents/skills/agent-coding-workflow/scripts/index_codebase.py --check
+      - run: python3 .agents/skills/adversarial-audit/scripts/audit_tracker.py check --validate-ledger
 
   backend:
     name: Backend Test (ArchUnit + Testcontainers)
