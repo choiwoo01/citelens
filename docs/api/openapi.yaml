@@ -368,6 +368,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
         "422":
           $ref: "#/components/responses/UnprocessableEntity"
         "502":
@@ -452,6 +454,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
         "422":
           $ref: "#/components/responses/UnprocessableEntity"
         "502":
@@ -516,7 +520,7 @@ components:
         application/problem+json:
           schema: { $ref: "#/components/schemas/ProblemDetail" }
     Conflict:
-      description: 리소스 상태 충돌 또는 Materialized View 리프레시 advisory lock 경합
+      description: 리소스 상태 충돌, Materialized View 리프레시 advisory lock 경합 또는 Diff Lens/저자 궤적 single-flight 락 경합
       content:
         application/problem+json:
           schema: { $ref: "#/components/schemas/ProblemDetail" }

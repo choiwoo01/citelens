@@ -128,6 +128,14 @@ describe('App', () => {
           )
         );
       }
+      if (url.includes('/api/v1/papers/4/authors')) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({ paperId: 4, authors: [] }),
+            { status: 200, headers: { 'Content-Type': 'application/json' } }
+          )
+        );
+      }
       if (url.includes('/api/v1/papers/4/lens')) {
         return Promise.resolve(
           new Response(
@@ -235,6 +243,7 @@ describe('App', () => {
       args.some((arg) => String(arg).includes('Maximum update depth exceeded'))
     );
     expect(maxDepthCalls).toHaveLength(0);
+    expect(screen.queryByRole('alert')).toBeNull();
     const s2Link = screen.getByRole('link', { name: 'Semantic Scholar' }) as HTMLAnchorElement;
     expect(s2Link.getAttribute('href')).toBe('https://www.semanticscholar.org/?utm_source=api');
     expect(window.location.search).toBe('?paperId=4');

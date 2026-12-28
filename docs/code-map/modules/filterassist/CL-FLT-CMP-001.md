@@ -45,7 +45,7 @@ pattern: PresentationalComponent
 - [`CL-PPR-MDL-001`](../paper/CL-PPR-MDL-001.md) — 논문 검색·요약 응답, 분야 프로파일, 동료심사 신뢰 등급 도메인 타입 정의 (`paper/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v2.2 통합 워크벤치 셸(헤더 + 프리셋 + 검색/관점 + 트리/연관/철회반경 + 노트 + 푸터) (`shared/components`)
+- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v2.3 통합 워크벤치 셸(헤더 + Import + 프리셋 + 검색/관점 + Diff/저자궤적 + 트리 + 노트 + 푸터) (`shared/components`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

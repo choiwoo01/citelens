@@ -67,7 +67,7 @@ describe('dependencytree data hooks', () => {
     rerender({ id: 77, dir: 'BACKWARD' });
     rerender({ id: null, dir: 'BACKWARD' });
     resolveLate(treeJson(77, 'BACKWARD'));
-    await Promise.resolve();
+    await new Promise((r) => setTimeout(r, 0));
     expect(result.current.data).toBeNull();
   });
 
@@ -82,7 +82,7 @@ describe('dependencytree data hooks', () => {
     const rel = renderHook(({ id }: { id: number | null }) => useRelatedWorks(id, 10), { initialProps: { id: 1 as number | null } });
     rel.rerender({ id: null });
     resolveRel(new Response(JSON.stringify({ seedPaperId: 1, cacheHit: false, timedOutFallback: false, priorWorks: [], derivativeWorks: [] }), { status: 200 }));
-    await Promise.resolve();
+    await new Promise((r) => setTimeout(r, 0));
     expect(rel.result.current.data).toBeNull();
 
     rel.rerender({ id: 2 });
@@ -94,7 +94,7 @@ describe('dependencytree data hooks', () => {
     const imp = renderHook(({ id }: { id: number | null }) => useRetractionImpact(id, 3), { initialProps: { id: 1 as number | null } });
     imp.rerender({ id: null });
     resolveImp(new Response(JSON.stringify({ seedPaperId: 1 }), { status: 200 }));
-    await Promise.resolve();
+    await new Promise((r) => setTimeout(r, 0));
     expect(imp.result.current.data).toBeNull();
 
     imp.rerender({ id: 2 });

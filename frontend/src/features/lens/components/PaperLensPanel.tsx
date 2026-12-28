@@ -8,7 +8,7 @@
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-CMP-001.md
  * @citelens-depends-on: CL-LNS-CMP-002, CL-LNS-HOK-001, CL-LNS-MDL-001
  */
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { EvidenceJumpDrawer } from '@/features/lens/components/EvidenceJumpDrawer';
 import { usePaperLens } from '@/features/lens/hooks/usePaperLens';
 import type { EvidenceSnippet, LensAxisEntry, PaperLensResponse } from '@/features/lens/model/lensTypes';
@@ -60,6 +60,10 @@ export function PaperLensPanel({
   useEffect(() => {
     setJumpTarget(null);
   }, [paperId]);
+
+  const handleCloseDrawer = useCallback(() => {
+    setJumpTarget(null);
+  }, []);
 
   useEffect(() => {
     if (lens && onLensLoaded && lastNotifiedRef.current !== lens) {
@@ -174,7 +178,7 @@ export function PaperLensPanel({
       <EvidenceJumpDrawer
         axisLabel={jumpTarget?.axisLabel ?? ''}
         evidence={jumpTarget?.evidence ?? null}
-        onClose={() => setJumpTarget(null)}
+        onClose={handleCloseDrawer}
       />
     </section>
   );

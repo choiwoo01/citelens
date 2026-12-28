@@ -3,17 +3,20 @@
  * @citelens-feature: shared
  * @citelens-layer: components
  * @citelens-pattern: PresentationalComponent
- * @citelens-role: CiteLens v2.2 통합 워크벤치 셸(헤더 + 프리셋 + 검색/관점 + 트리/연관/철회반경 + 노트 + 푸터)
- * @citelens-reqs: NFR-06, FR-101, FR-201, FR-301, FR-303, FR-304, FR-401
+ * @citelens-role: CiteLens v2.3 통합 워크벤치 셸(헤더 + Import + 프리셋 + 검색/관점 + Diff/저자궤적 + 트리 + 노트 + 푸터)
+ * @citelens-reqs: NFR-06, FR-101, FR-103, FR-201, FR-301, FR-303, FR-304, FR-401, FR-403, FR-404
  * @citelens-doc: docs/code-map/modules/shared/CL-SHR-CMP-001.md
- * @citelens-depends-on: CL-FLT-CMP-001, CL-LNS-CMP-001, CL-PPR-CMP-001, CL-PPR-MDL-001, CL-SHR-CMP-002, CL-SHR-CMP-003, CL-SHR-CMP-004, CL-SHR-HOK-001, CL-SHR-HOK-002, CL-SHR-HOK-003, CL-SHR-MDL-003, CL-TRE-CMP-001, CL-TRE-CMP-005, CL-TRE-CMP-006, CL-TRE-MDL-001
+ * @citelens-depends-on: CL-FLT-CMP-001, CL-ING-CMP-001, CL-LNS-CMP-001, CL-LNS-CMP-003, CL-LNS-CMP-004, CL-PPR-CMP-001, CL-PPR-MDL-001, CL-SHR-CMP-002, CL-SHR-CMP-003, CL-SHR-CMP-004, CL-SHR-HOK-001, CL-SHR-HOK-002, CL-SHR-HOK-003, CL-SHR-MDL-003, CL-TRE-CMP-001, CL-TRE-CMP-005, CL-TRE-CMP-006, CL-TRE-MDL-001
  */
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { DependencyTreePanel } from '@/features/dependencytree/components/DependencyTreePanel';
 import { RelatedWorksPanel } from '@/features/dependencytree/components/RelatedWorksPanel';
 import { RetractionImpactPanel } from '@/features/dependencytree/components/RetractionImpactPanel';
 import type { TreeNode } from '@/features/dependencytree/model/treeTypes';
 import { FilterAssistPanel } from '@/features/filterassist/components/FilterAssistPanel';
+import { PaperImportBar } from '@/features/ingestion/components/PaperImportBar';
+import { AuthorTrajectoryPanel } from '@/features/lens/components/AuthorTrajectoryPanel';
+import { DiffLensPanel } from '@/features/lens/components/DiffLensPanel';
 import { PaperLensPanel } from '@/features/lens/components/PaperLensPanel';
 import { PaperSearchPanel } from '@/features/paper/components/PaperSearchPanel';
 import type {
@@ -29,10 +32,16 @@ import { useSystemMeta } from '@/shared/hooks/useSystemMeta';
 import { useUrlDeepLink } from '@/shared/hooks/useUrlDeepLink';
 import { formatSingleNoteAsMarkdown } from '@/shared/model/researchNotebookExport';
 
+interface ComparePaperRef {
+  readonly paperId: number;
+  readonly title: string;
+}
+
 export function App() {
   const { data, loading, errorMessage } = useSystemMeta();
   const { selectedPaperId, setSelectedPaperId } = useUrlDeepLink();
   const [appliedPreset, setAppliedPreset] = useState<AppliedFilterPreset | null>(null);
+  const [compareItems, setCompareItems] = useState<readonly ComparePaperRef[]>([]);
   const {
     notes,
     bookmarkedCount,
@@ -49,6 +58,34 @@ export function App() {
     clearUnbookmarked,
     clearAll,
   } = useResearchNotebook();
+
+  const comparePaperIds = useMemo(() => compareItems.map((i) => i.paperId), [compareItems]);
+
+  const handleToggleComparePaper = useCallback((paper: PaperSummary) => {
+    setCompareItems((prev) => {
+      if (prev.some((i) => i.paperId === paper.paperId)) {
+        return prev.filter((i) => i.paperId !== paper.paperId);
+      }
+      if (prev.length >= 5) return prev;
+      return [...prev, { paperId: paper.paperId, title: paper.title }];
+    });
+  }, []);
+
+  const handleAddCurrentToCompare = useCallback(() => {
+    if (selectedPaperId === null) return;
+    const matched = notes.find((n) => n.paperId === selectedPaperId);
+    const title = matched?.title ?? `Paper #${selectedPaperId}`;
+    setCompareItems((prev) => {
+      if (prev.some((i) => i.paperId === selectedPaperId) || prev.length >= 5) return prev;
+      return [...prev, { paperId: selectedPaperId, title }];
+    });
+  }, [selectedPaperId, notes]);
+
+  const handleRemoveComparePaper = useCallback((paperId: number) => {
+    setCompareItems((prev) => prev.filter((i) => i.paperId !== paperId));
+  }, []);
+
+  const handleClearCompare = useCallback(() => setCompareItems([]), []);
 
   const handleApplyPreset = useCallback((preset: AppliedFilterPreset) => {
     setAppliedPreset(preset);
@@ -99,7 +136,7 @@ export function App() {
   return (
     <main className="cl-shell">
       <AppHeader data={data} loading={loading} errorMessage={errorMessage} />
-
+      <PaperImportBar onSelectPaper={setSelectedPaperId} />
       <FilterAssistPanel
         onSelectPaper={setSelectedPaperId}
         onApplyPreset={handleApplyPreset}
@@ -114,6 +151,8 @@ export function App() {
           onSelectPaperSummary={handleSearchPaperSelect}
           isBookmarked={isBookmarked}
           onToggleBookmark={toggleBookmarkPaper}
+          comparePaperIds={comparePaperIds}
+          onToggleComparePaper={handleToggleComparePaper}
         />
         <PaperLensPanel
           paperId={selectedPaperId}
@@ -124,6 +163,16 @@ export function App() {
         />
       </div>
 
+      <DiffLensPanel
+        compareItems={compareItems}
+        selectedPaperId={selectedPaperId}
+        onAddCurrentPaper={handleAddCurrentToCompare}
+        onRemovePaper={handleRemoveComparePaper}
+        onClear={handleClearCompare}
+        onSelectPaper={setSelectedPaperId}
+      />
+      <AuthorTrajectoryPanel paperId={selectedPaperId} onSelectPaper={setSelectedPaperId} />
+
       <DependencyTreePanel
         paperId={selectedPaperId}
         onSelectPaper={setSelectedPaperId}
@@ -132,7 +181,6 @@ export function App() {
         onToggleBookmarkNode={handleToggleBookmarkNode}
         onInspectLens={handleInspectLensFromTree}
       />
-
       <RelatedWorksPanel paperId={selectedPaperId} onSelectPaper={setSelectedPaperId} />
       <RetractionImpactPanel paperId={selectedPaperId} onSelectPaper={setSelectedPaperId} />
 
@@ -146,7 +194,6 @@ export function App() {
         onClearUnbookmarked={clearUnbookmarked}
         onClearAll={clearAll}
       />
-
       <AppFooter />
     </main>
   );

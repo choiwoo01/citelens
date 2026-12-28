@@ -38,6 +38,7 @@ flowchart LR
     F_paper --> F_shared
     F_shared --> F_dependencytree
     F_shared --> F_filterassist
+    F_shared --> F_ingestion
     F_shared --> F_lens
     F_shared --> F_paper
 ```
@@ -95,16 +96,20 @@ flowchart LR
     CL_ING_AOU_018["CL-ING-AOU-018 (ingestion/adapter-out)"]
     CL_ING_AOU_019["CL-ING-AOU-019 (ingestion/adapter-out)"]
     CL_ING_AOU_020["CL-ING-AOU-020 (ingestion/adapter-out)"]
+    CL_ING_API_001["CL-ING-API-001 (ingestion/api)"]
     CL_ING_APP_001["CL-ING-APP-001 (ingestion/application)"]
     CL_ING_APP_002["CL-ING-APP-002 (ingestion/application)"]
     CL_ING_APP_003["CL-ING-APP-003 (ingestion/application)"]
     CL_ING_CFG_001["CL-ING-CFG-001 (ingestion/config)"]
+    CL_ING_CMP_001["CL-ING-CMP-001 (ingestion/components)"]
     CL_ING_DOM_001["CL-ING-DOM-001 (ingestion/domain)"]
     CL_ING_DOM_002["CL-ING-DOM-002 (ingestion/domain)"]
     CL_ING_DOM_003["CL-ING-DOM-003 (ingestion/domain)"]
     CL_ING_DOM_004["CL-ING-DOM-004 (ingestion/domain)"]
     CL_ING_DOM_005["CL-ING-DOM-005 (ingestion/domain)"]
     CL_ING_DOM_006["CL-ING-DOM-006 (ingestion/domain)"]
+    CL_ING_HOK_001["CL-ING-HOK-001 (ingestion/hooks)"]
+    CL_ING_MDL_001["CL-ING-MDL-001 (ingestion/model)"]
     CL_ING_PIN_001["CL-ING-PIN-001 (ingestion/port-in)"]
     CL_ING_PIN_002["CL-ING-PIN-002 (ingestion/port-in)"]
     CL_ING_PIN_003["CL-ING-PIN-003 (ingestion/port-in)"]
@@ -154,6 +159,7 @@ flowchart LR
     CL_LNS_AOU_009["CL-LNS-AOU-009 (lens/adapter-out)"]
     CL_LNS_AOU_010["CL-LNS-AOU-010 (lens/adapter-out)"]
     CL_LNS_API_001["CL-LNS-API-001 (lens/api)"]
+    CL_LNS_API_002["CL-LNS-API-002 (lens/api)"]
     CL_LNS_APP_001["CL-LNS-APP-001 (lens/application)"]
     CL_LNS_APP_002["CL-LNS-APP-002 (lens/application)"]
     CL_LNS_APP_003["CL-LNS-APP-003 (lens/application)"]
@@ -164,6 +170,8 @@ flowchart LR
     CL_LNS_CFG_001["CL-LNS-CFG-001 (lens/config)"]
     CL_LNS_CMP_001["CL-LNS-CMP-001 (lens/components)"]
     CL_LNS_CMP_002["CL-LNS-CMP-002 (lens/components)"]
+    CL_LNS_CMP_003["CL-LNS-CMP-003 (lens/components)"]
+    CL_LNS_CMP_004["CL-LNS-CMP-004 (lens/components)"]
     CL_LNS_DOM_001["CL-LNS-DOM-001 (lens/domain)"]
     CL_LNS_DOM_002["CL-LNS-DOM-002 (lens/domain)"]
     CL_LNS_DOM_003["CL-LNS-DOM-003 (lens/domain)"]
@@ -177,7 +185,10 @@ flowchart LR
     CL_LNS_DOM_011["CL-LNS-DOM-011 (lens/domain)"]
     CL_LNS_DOM_012["CL-LNS-DOM-012 (lens/domain)"]
     CL_LNS_HOK_001["CL-LNS-HOK-001 (lens/hooks)"]
+    CL_LNS_HOK_002["CL-LNS-HOK-002 (lens/hooks)"]
+    CL_LNS_HOK_003["CL-LNS-HOK-003 (lens/hooks)"]
     CL_LNS_MDL_001["CL-LNS-MDL-001 (lens/model)"]
+    CL_LNS_MDL_002["CL-LNS-MDL-002 (lens/model)"]
     CL_LNS_PIN_001["CL-LNS-PIN-001 (lens/port-in)"]
     CL_LNS_PIN_002["CL-LNS-PIN-002 (lens/port-in)"]
     CL_LNS_PIN_003["CL-LNS-PIN-003 (lens/port-in)"]
@@ -437,6 +448,7 @@ flowchart LR
     CL_ING_AIN_003 --> CL_ING_PIN_001
     CL_ING_AIN_004 --> CL_ING_DOM_006
     CL_ING_AIN_005 --> CL_ING_AIN_004
+    CL_ING_AIN_005 -.->|"endpoint"| CL_ING_API_001
     CL_ING_AIN_005 --> CL_ING_DOM_006
     CL_ING_AIN_005 --> CL_ING_PIN_003
     CL_ING_AOU_001 --> CL_ING_AOU_005
@@ -597,6 +609,8 @@ flowchart LR
     CL_ING_AOU_019 -.->|"table"| CL_TRE_AOU_003
     CL_ING_AOU_019 -.->|"table"| CL_TRE_AOU_005
     CL_ING_AOU_019 -.->|"table"| CL_TRE_SQL_002
+    CL_ING_API_001 --> CL_ING_MDL_001
+    CL_ING_API_001 --> CL_SHR_API_001
     CL_ING_APP_001 --> CL_ING_DOM_001
     CL_ING_APP_001 --> CL_ING_PIN_001
     CL_ING_APP_001 --> CL_ING_POU_001
@@ -630,6 +644,7 @@ flowchart LR
     CL_ING_CFG_001 --> CL_ING_DOM_004
     CL_ING_CFG_001 --> CL_SHR_CFG_003
     CL_ING_CFG_001 --> CL_SHR_DOM_004
+    CL_ING_CMP_001 --> CL_ING_HOK_001
     CL_ING_DOM_002 --> CL_SHR_DOM_002
     CL_ING_DOM_002 --> CL_SHR_DOM_003
     CL_ING_DOM_004 --> CL_TRE_DOM_007
@@ -643,6 +658,10 @@ flowchart LR
     CL_ING_DOM_006 --> CL_PPR_DOM_012
     CL_ING_DOM_006 --> CL_PPR_DOM_013
     CL_ING_DOM_006 --> CL_PPR_DOM_014
+    CL_ING_HOK_001 --> CL_ING_API_001
+    CL_ING_HOK_001 --> CL_ING_MDL_001
+    CL_ING_HOK_001 --> CL_SHR_API_001
+    CL_ING_MDL_001 --> CL_PPR_MDL_001
     CL_ING_PIN_001 --> CL_ING_DOM_001
     CL_ING_PIN_002 --> CL_SHR_DOM_001
     CL_ING_PIN_003 --> CL_ING_DOM_006
@@ -739,9 +758,11 @@ flowchart LR
     CL_LNS_AIN_004 --> CL_LNS_DOM_004
     CL_LNS_AIN_004 --> CL_LNS_DOM_010
     CL_LNS_AIN_005 --> CL_LNS_AIN_004
+    CL_LNS_AIN_005 -.->|"endpoint"| CL_LNS_API_002
     CL_LNS_AIN_005 --> CL_LNS_PIN_004
     CL_LNS_AIN_006 --> CL_LNS_DOM_011
     CL_LNS_AIN_007 --> CL_LNS_AIN_006
+    CL_LNS_AIN_007 -.->|"endpoint"| CL_LNS_API_002
     CL_LNS_AIN_007 --> CL_LNS_DOM_011
     CL_LNS_AIN_007 --> CL_LNS_PIN_005
     CL_LNS_AIN_007 --> CL_LNS_PIN_006
@@ -856,6 +877,8 @@ flowchart LR
     CL_LNS_AOU_010 --> CL_SHR_DOM_003
     CL_LNS_API_001 --> CL_LNS_MDL_001
     CL_LNS_API_001 --> CL_SHR_API_001
+    CL_LNS_API_002 --> CL_LNS_MDL_002
+    CL_LNS_API_002 --> CL_SHR_API_001
     CL_LNS_APP_001 --> CL_LNS_DOM_004
     CL_LNS_APP_001 --> CL_LNS_PIN_001
     CL_LNS_APP_001 --> CL_LNS_POU_001
@@ -929,6 +952,9 @@ flowchart LR
     CL_LNS_CMP_001 --> CL_LNS_HOK_001
     CL_LNS_CMP_001 --> CL_LNS_MDL_001
     CL_LNS_CMP_002 --> CL_LNS_MDL_001
+    CL_LNS_CMP_003 --> CL_LNS_HOK_002
+    CL_LNS_CMP_003 --> CL_LNS_MDL_002
+    CL_LNS_CMP_004 --> CL_LNS_HOK_003
     CL_LNS_DOM_004 --> CL_LNS_DOM_001
     CL_LNS_DOM_004 --> CL_LNS_DOM_003
     CL_LNS_DOM_004 --> CL_SHR_DOM_001
@@ -955,6 +981,14 @@ flowchart LR
     CL_LNS_HOK_001 --> CL_LNS_API_001
     CL_LNS_HOK_001 --> CL_LNS_MDL_001
     CL_LNS_HOK_001 --> CL_SHR_API_001
+    CL_LNS_HOK_002 --> CL_LNS_API_002
+    CL_LNS_HOK_002 --> CL_LNS_MDL_002
+    CL_LNS_HOK_002 --> CL_SHR_API_001
+    CL_LNS_HOK_003 --> CL_LNS_API_002
+    CL_LNS_HOK_003 --> CL_LNS_MDL_002
+    CL_LNS_HOK_003 --> CL_SHR_API_001
+    CL_LNS_MDL_002 --> CL_LNS_MDL_001
+    CL_LNS_MDL_002 --> CL_PPR_MDL_001
     CL_LNS_PIN_001 --> CL_LNS_DOM_004
     CL_LNS_PIN_001 --> CL_SHR_DOM_001
     CL_LNS_PIN_002 --> CL_SHR_DOM_001
@@ -1179,7 +1213,10 @@ flowchart LR
     CL_SHR_API_001 --> CL_SHR_MDL_001
     CL_SHR_CFG_004 --> CL_SHR_CMP_001
     CL_SHR_CMP_001 --> CL_FLT_CMP_001
+    CL_SHR_CMP_001 --> CL_ING_CMP_001
     CL_SHR_CMP_001 --> CL_LNS_CMP_001
+    CL_SHR_CMP_001 --> CL_LNS_CMP_003
+    CL_SHR_CMP_001 --> CL_LNS_CMP_004
     CL_SHR_CMP_001 --> CL_PPR_CMP_001
     CL_SHR_CMP_001 --> CL_PPR_MDL_001
     CL_SHR_CMP_001 --> CL_SHR_CMP_002
@@ -1369,8 +1406,8 @@ flowchart LR
 | `CL-LNS-DOM-004` | `lens/domain` | `25` | `0` | `2` |
 | `CL-PPR-DOM-004` | `paper/domain` | `24` | `0` | `10` |
 | `CL-PPR-DOM-011` | `paper/domain` | `18` | `0` | `4` |
+| `CL-PPR-MDL-001` | `paper/model` | `16` | `0` | `1` |
 | `CL-LNS-DOM-001` | `lens/domain` | `15` | `0` | `2` |
-| `CL-PPR-MDL-001` | `paper/model` | `14` | `0` | `1` |
 | `CL-LNS-DOM-011` | `lens/domain` | `13` | `0` | `0` |
 | `CL-PPR-DOM-010` | `paper/domain` | `13` | `0` | `1` |
 | `CL-PPR-DOM-013` | `paper/domain` | `13` | `0` | `8` |

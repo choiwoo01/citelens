@@ -560,3 +560,123 @@ body {
 .cl-footer-link:hover {
   text-decoration: underline;
 }
+
+.cl-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cl-import-bar {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.cl-import-result {
+  margin-top: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #80ccff;
+  background: #f0f7ff;
+  border-radius: var(--cl-radius-sm);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cl-alert-info {
+  color: #0550ae;
+  background: #ddf4ff;
+  border-color: #80ccff;
+}
+
+.cl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--cl-border);
+  border-radius: 999px;
+  background: var(--cl-bg-subtle);
+  color: var(--cl-text);
+  font-size: 0.76rem;
+  line-height: 1.3;
+}
+
+.cl-chip-remove {
+  border: none;
+  background: transparent;
+  color: var(--cl-text-muted);
+  cursor: pointer;
+  padding: 0 0.15rem;
+  font-size: 0.9rem;
+  line-height: 1;
+  border-radius: 999px;
+}
+
+.cl-chip-remove:hover,
+.cl-chip-remove:focus-visible {
+  color: #82071e;
+  background: #ffebe9;
+}
+
+.cl-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-sm);
+}
+
+.cl-diff-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  background: var(--cl-bg-card);
+}
+
+.cl-diff-table th,
+.cl-diff-table td {
+  border-bottom: 1px solid var(--cl-border);
+  border-right: 1px solid var(--cl-border);
+  padding: 0.6rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.cl-diff-table thead th {
+  background: var(--cl-bg-subtle);
+  color: var(--cl-text);
+  font-weight: 600;
+}
+
+.cl-diff-table tbody th {
+  width: 155px;
+  background: #f8fafc;
+  color: var(--cl-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cl-diff-table tr:last-child th,
+.cl-diff-table tr:last-child td {
+  border-bottom: none;
+}
+
+.cl-diff-table th:last-child,
+.cl-diff-table td:last-child {
+  border-right: none;
+}
+
+.cl-synthesis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.65rem;
+}

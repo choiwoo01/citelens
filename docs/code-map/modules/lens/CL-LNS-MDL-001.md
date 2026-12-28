@@ -46,6 +46,7 @@ pattern: Model
 - [`CL-LNS-CMP-001`](CL-LNS-CMP-001.md) — 5축 저자 관점 카드·미분석 액션 카드·Evidence Jump 드로어 연동 패널 (`lens/components`)
 - [`CL-LNS-CMP-002`](CL-LNS-CMP-002.md) — 원문 문장 전후 문맥 하이라이트 및 안전 OA 링크를 표시하는 Evidence Jump 드로어 (`lens/components`)
 - [`CL-LNS-HOK-001`](CL-LNS-HOK-001.md) — 저자 관점 5축 조회(204 무소음)·선택형 자동 초록 분석·본문 비동기 폴링 훅 (`lens/hooks`)
+- [`CL-LNS-MDL-002`](CL-LNS-MDL-002.md) — Diff Lens 5축 비교 매트릭스·종합 및 저자 관점 진화 궤적 OpenAPI 1:1 타입 정의 (`lens/model`)
 - [`CL-SHR-HOK-002`](../shared/CL-SHR-HOK-002.md) — localStorage 기반 열람 기록·스크랩·메모·관점/트리 자동 병합 상태 관리 훅 (`shared/hooks`)
 - [`CL-SHR-MDL-002`](../shared/CL-SHR-MDL-002.md) — 연구 노트 기록(필터 맥락·5축 관점·읽기 순서·메모·스크랩) 순수 타입 및 불변 병합기 (`shared/model`)
 

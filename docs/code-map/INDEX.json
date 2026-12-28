@@ -90,7 +90,8 @@
   },
   "by_endpoint": {
     "GET /api/v1/authors/{param}/trajectory": [
-      "CL-LNS-AIN-007"
+      "CL-LNS-AIN-007",
+      "CL-LNS-API-002"
     ],
     "GET /api/v1/jobs/{param}": [
       "CL-JOB-AIN-002",
@@ -101,7 +102,8 @@
       "CL-PPR-API-001"
     ],
     "GET /api/v1/papers/{param}/authors": [
-      "CL-LNS-AIN-007"
+      "CL-LNS-AIN-007",
+      "CL-LNS-API-002"
     ],
     "GET /api/v1/papers/{param}/dependency-tree": [
       "CL-TRE-AIN-002",
@@ -133,17 +135,20 @@
       "CL-PPR-AIN-004"
     ],
     "POST /api/v1/authors/{param}/trajectory/jobs": [
-      "CL-LNS-AIN-007"
+      "CL-LNS-AIN-007",
+      "CL-LNS-API-002"
     ],
     "POST /api/v1/filter-assist/preview": [
       "CL-FLT-AIN-002",
       "CL-FLT-API-001"
     ],
     "POST /api/v1/lenses/compare": [
-      "CL-LNS-AIN-005"
+      "CL-LNS-AIN-005",
+      "CL-LNS-API-002"
     ],
     "POST /api/v1/papers/import": [
-      "CL-ING-AIN-005"
+      "CL-ING-AIN-005",
+      "CL-ING-API-001"
     ],
     "POST /api/v1/papers/{param}/lens/jobs": [
       "CL-LNS-AIN-003",
@@ -275,16 +280,20 @@
       "CL-ING-AOU-018",
       "CL-ING-AOU-019",
       "CL-ING-AOU-020",
+      "CL-ING-API-001",
       "CL-ING-APP-001",
       "CL-ING-APP-002",
       "CL-ING-APP-003",
       "CL-ING-CFG-001",
+      "CL-ING-CMP-001",
       "CL-ING-DOM-001",
       "CL-ING-DOM-002",
       "CL-ING-DOM-003",
       "CL-ING-DOM-004",
       "CL-ING-DOM-005",
       "CL-ING-DOM-006",
+      "CL-ING-HOK-001",
+      "CL-ING-MDL-001",
       "CL-ING-PIN-001",
       "CL-ING-PIN-002",
       "CL-ING-PIN-003",
@@ -317,6 +326,7 @@
       "CL-LNS-AOU-009",
       "CL-LNS-AOU-010",
       "CL-LNS-API-001",
+      "CL-LNS-API-002",
       "CL-LNS-APP-001",
       "CL-LNS-APP-002",
       "CL-LNS-APP-003",
@@ -327,6 +337,8 @@
       "CL-LNS-CFG-001",
       "CL-LNS-CMP-001",
       "CL-LNS-CMP-002",
+      "CL-LNS-CMP-003",
+      "CL-LNS-CMP-004",
       "CL-LNS-DOM-001",
       "CL-LNS-DOM-002",
       "CL-LNS-DOM-003",
@@ -340,7 +352,10 @@
       "CL-LNS-DOM-011",
       "CL-LNS-DOM-012",
       "CL-LNS-HOK-001",
+      "CL-LNS-HOK-002",
+      "CL-LNS-HOK-003",
       "CL-LNS-MDL-001",
+      "CL-LNS-MDL-002",
       "CL-LNS-PIN-001",
       "CL-LNS-PIN-002",
       "CL-LNS-PIN-003",
@@ -524,7 +539,9 @@
     ],
     "api": [
       "CL-FLT-API-001",
+      "CL-ING-API-001",
       "CL-LNS-API-001",
+      "CL-LNS-API-002",
       "CL-PPR-API-001",
       "CL-SHR-API-001",
       "CL-TRE-API-001"
@@ -554,8 +571,11 @@
     ],
     "components": [
       "CL-FLT-CMP-001",
+      "CL-ING-CMP-001",
       "CL-LNS-CMP-001",
       "CL-LNS-CMP-002",
+      "CL-LNS-CMP-003",
+      "CL-LNS-CMP-004",
       "CL-PPR-CMP-001",
       "CL-PPR-CMP-002",
       "CL-SHR-CMP-001",
@@ -652,7 +672,10 @@
     ],
     "hooks": [
       "CL-FLT-HOK-001",
+      "CL-ING-HOK-001",
       "CL-LNS-HOK-001",
+      "CL-LNS-HOK-002",
+      "CL-LNS-HOK-003",
       "CL-PPR-HOK-001",
       "CL-SHR-HOK-001",
       "CL-SHR-HOK-002",
@@ -676,7 +699,9 @@
     ],
     "model": [
       "CL-FLT-MDL-001",
+      "CL-ING-MDL-001",
       "CL-LNS-MDL-001",
+      "CL-LNS-MDL-002",
       "CL-PPR-MDL-001",
       "CL-SHR-MDL-001",
       "CL-SHR-MDL-002",
@@ -846,15 +871,20 @@
       "CL-ING-AOU-018",
       "CL-ING-AOU-019",
       "CL-ING-AOU-020",
+      "CL-ING-API-001",
       "CL-ING-APP-003",
+      "CL-ING-CMP-001",
       "CL-ING-DOM-005",
       "CL-ING-DOM-006",
+      "CL-ING-HOK-001",
+      "CL-ING-MDL-001",
       "CL-ING-PIN-003",
       "CL-ING-POU-008",
       "CL-ING-POU-009",
       "CL-PPR-APP-004",
       "CL-PPR-DOM-021",
       "CL-PPR-PIN-004",
+      "CL-SHR-CMP-001",
       "CL-SHR-DOM-004"
     ],
     "FR-104": [
@@ -1095,14 +1125,19 @@
       "CL-LNS-AOU-006",
       "CL-LNS-AOU-009",
       "CL-LNS-AOU-010",
+      "CL-LNS-API-002",
       "CL-LNS-APP-004",
+      "CL-LNS-CMP-003",
       "CL-LNS-DOM-010",
+      "CL-LNS-HOK-002",
+      "CL-LNS-MDL-002",
       "CL-LNS-PIN-004",
       "CL-LNS-POU-005",
       "CL-LNS-POU-006",
       "CL-LNS-POU-009",
       "CL-LNS-POU-010",
-      "CL-LNS-SQL-002"
+      "CL-LNS-SQL-002",
+      "CL-SHR-CMP-001"
     ],
     "FR-404": [
       "CL-ING-AOU-015",
@@ -1113,11 +1148,15 @@
       "CL-LNS-AOU-008",
       "CL-LNS-AOU-009",
       "CL-LNS-AOU-010",
+      "CL-LNS-API-002",
       "CL-LNS-APP-005",
       "CL-LNS-APP-006",
       "CL-LNS-APP-007",
+      "CL-LNS-CMP-004",
       "CL-LNS-DOM-011",
       "CL-LNS-DOM-012",
+      "CL-LNS-HOK-003",
+      "CL-LNS-MDL-002",
       "CL-LNS-PIN-005",
       "CL-LNS-PIN-006",
       "CL-LNS-PIN-007",
@@ -1127,7 +1166,8 @@
       "CL-LNS-POU-010",
       "CL-LNS-SQL-002",
       "CL-PPR-DOM-021",
-      "CL-PPR-SQL-004"
+      "CL-PPR-SQL-004",
+      "CL-SHR-CMP-001"
     ],
     "FR-501": [
       "CL-ING-AIN-001",
@@ -1417,8 +1457,12 @@
       "CL-ING-AOU-003",
       "CL-ING-AOU-017",
       "CL-ING-AOU-018",
+      "CL-ING-API-001",
       "CL-ING-APP-003",
+      "CL-ING-CMP-001",
       "CL-ING-DOM-005",
+      "CL-ING-HOK-001",
+      "CL-ING-MDL-001",
       "CL-ING-PIN-003",
       "CL-SHR-DOM-004"
     ],
@@ -1488,6 +1532,9 @@
     "ArxivMetadataAdapter": [
       "CL-ING-AOU-003"
     ],
+    "AuthorProfile": [
+      "CL-LNS-MDL-002"
+    ],
     "AuthorTrajectory": [
       "CL-LNS-DOM-011"
     ],
@@ -1497,8 +1544,17 @@
     "AuthorTrajectoryLlmPort": [
       "CL-LNS-POU-008"
     ],
+    "AuthorTrajectoryPanel": [
+      "CL-LNS-CMP-004"
+    ],
+    "AuthorTrajectoryPanelProps": [
+      "CL-LNS-CMP-004"
+    ],
     "AuthorTrajectoryRepositoryPort": [
       "CL-LNS-POU-007"
+    ],
+    "AuthorTrajectoryResponse": [
+      "CL-LNS-MDL-002"
     ],
     "AuthorTrajectoryResponseDto": [
       "CL-LNS-AIN-006"
@@ -1607,17 +1663,47 @@
     "DependencyTreeResponseDto": [
       "CL-TRE-AIN-001"
     ],
+    "DiffEnqueuedJob": [
+      "CL-LNS-MDL-002"
+    ],
     "DiffLensComparison": [
       "CL-LNS-DOM-010"
     ],
     "DiffLensController": [
       "CL-LNS-AIN-005"
     ],
+    "DiffLensPanel": [
+      "CL-LNS-CMP-003"
+    ],
+    "DiffLensPanelProps": [
+      "CL-LNS-CMP-003"
+    ],
     "DiffLensRepositoryPort": [
       "CL-LNS-POU-005"
     ],
+    "DiffLensRequest": [
+      "CL-LNS-MDL-002"
+    ],
+    "DiffLensResponse": [
+      "CL-LNS-MDL-002"
+    ],
     "DiffLensResponseDto": [
       "CL-LNS-AIN-004"
+    ],
+    "DiffMatrixCell": [
+      "CL-LNS-MDL-002"
+    ],
+    "DiffMatrixRow": [
+      "CL-LNS-MDL-002"
+    ],
+    "DiffPaperDescriptor": [
+      "CL-LNS-MDL-002"
+    ],
+    "DiffSynthesis": [
+      "CL-LNS-MDL-002"
+    ],
+    "DiffSynthesisItem": [
+      "CL-LNS-MDL-002"
     ],
     "DiffSynthesisLlmPort": [
       "CL-LNS-POU-006"
@@ -1826,6 +1912,9 @@
     "ImpactedPaper": [
       "CL-TRE-MDL-001"
     ],
+    "ImportIdentifierType": [
+      "CL-ING-MDL-001"
+    ],
     "ImportPaperByIdentifierHandler": [
       "CL-ING-APP-003"
     ],
@@ -1907,6 +1996,9 @@
     "LensAxisEntry": [
       "CL-LNS-MDL-001"
     ],
+    "LensAxisName": [
+      "CL-LNS-MDL-002"
+    ],
     "LensAxisType": [
       "CL-LNS-DOM-001"
     ],
@@ -1927,6 +2019,9 @@
     ],
     "LensVerificationStatus": [
       "CL-LNS-MDL-001"
+    ],
+    "MAX_COMPARE_PAPERS": [
+      "CL-LNS-HOK-002"
     ],
     "MainPathAnalyzer": [
       "CL-TRE-DOM-010"
@@ -1973,6 +2068,12 @@
     "PaperAuthorDraft": [
       "CL-PPR-DOM-021"
     ],
+    "PaperAuthorItem": [
+      "CL-LNS-MDL-002"
+    ],
+    "PaperAuthorsResponse": [
+      "CL-LNS-MDL-002"
+    ],
     "PaperDomainConfig": [
       "CL-PPR-CFG-001"
     ],
@@ -1991,6 +2092,12 @@
     "PaperId": [
       "CL-SHR-DOM-001"
     ],
+    "PaperImportBar": [
+      "CL-ING-CMP-001"
+    ],
+    "PaperImportBarProps": [
+      "CL-ING-CMP-001"
+    ],
     "PaperImportController": [
       "CL-ING-AIN-005"
     ],
@@ -1999,6 +2106,12 @@
     ],
     "PaperImportLookupPort": [
       "CL-ING-POU-008"
+    ],
+    "PaperImportRequest": [
+      "CL-ING-MDL-001"
+    ],
+    "PaperImportResponse": [
+      "CL-ING-MDL-001"
     ],
     "PaperImportResponseDto": [
       "CL-ING-AIN-004"
@@ -2268,6 +2381,15 @@
     ],
     "TextEmbeddingPort": [
       "CL-PPR-POU-002"
+    ],
+    "TrajectoryEvidenceRef": [
+      "CL-LNS-MDL-002"
+    ],
+    "TrajectoryPaper": [
+      "CL-LNS-MDL-002"
+    ],
+    "TrajectoryShift": [
+      "CL-LNS-MDL-002"
     ],
     "TreeDirection": [
       "CL-TRE-DOM-006",
@@ -3057,14 +3179,29 @@
     "com.citelens.shared.domain.SsrfUrlPolicy": [
       "CL-SHR-DOM-004"
     ],
+    "comparePaperLenses": [
+      "CL-LNS-API-002"
+    ],
     "describeFilterSnapshot": [
       "CL-SHR-MDL-002"
+    ],
+    "diffAndTrajectoryTypes": [
+      "CL-LNS-MDL-002"
+    ],
+    "diffTrajectoryApi": [
+      "CL-LNS-API-002"
     ],
     "fetchAnalysisJobStatus": [
       "CL-LNS-API-001"
     ],
+    "fetchAuthorTrajectoryOptional": [
+      "CL-LNS-API-002"
+    ],
     "fetchDependencyTree": [
       "CL-TRE-API-001"
+    ],
+    "fetchPaperAuthors": [
+      "CL-LNS-API-002"
     ],
     "fetchPaperLens": [
       "CL-LNS-API-001"
@@ -3105,8 +3242,20 @@
     "formatSingleNoteAsMarkdown": [
       "CL-SHR-MDL-003"
     ],
+    "generateAuthorTrajectory": [
+      "CL-LNS-API-002"
+    ],
     "httpClient": [
       "CL-SHR-API-001"
+    ],
+    "importPaperByIdentifier": [
+      "CL-ING-API-001"
+    ],
+    "ingestionApi": [
+      "CL-ING-API-001"
+    ],
+    "ingestionTypes": [
+      "CL-ING-MDL-001"
     ],
     "ingestion_sync_watermarks": [
       "CL-PPR-SQL-004"
@@ -3192,11 +3341,20 @@
     "upsertViewedPaper": [
       "CL-SHR-MDL-002"
     ],
+    "useAuthorTrajectory": [
+      "CL-LNS-HOK-003"
+    ],
     "useDependencyTree": [
       "CL-TRE-HOK-001"
     ],
+    "useDiffLens": [
+      "CL-LNS-HOK-002"
+    ],
     "useFilterAssist": [
       "CL-FLT-HOK-001"
+    ],
+    "usePaperImport": [
+      "CL-ING-HOK-001"
     ],
     "usePaperLens": [
       "CL-LNS-HOK-001"
@@ -3803,6 +3961,11 @@
       "from": "CL-ING-AIN-005",
       "to": "CL-ING-AIN-004",
       "type": "declared"
+    },
+    {
+      "from": "CL-ING-AIN-005",
+      "to": "CL-ING-API-001",
+      "type": "shared_endpoint"
     },
     {
       "from": "CL-ING-AIN-005",
@@ -4605,6 +4768,16 @@
       "type": "shared_db_table"
     },
     {
+      "from": "CL-ING-API-001",
+      "to": "CL-ING-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-API-001",
+      "to": "CL-SHR-API-001",
+      "type": "code_import"
+    },
+    {
       "from": "CL-ING-APP-001",
       "to": "CL-ING-DOM-001",
       "type": "code_import"
@@ -4770,6 +4943,11 @@
       "type": "code_import"
     },
     {
+      "from": "CL-ING-CMP-001",
+      "to": "CL-ING-HOK-001",
+      "type": "code_import"
+    },
+    {
       "from": "CL-ING-DOM-002",
       "to": "CL-SHR-DOM-002",
       "type": "code_import"
@@ -4832,6 +5010,26 @@
     {
       "from": "CL-ING-DOM-006",
       "to": "CL-PPR-DOM-014",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-HOK-001",
+      "to": "CL-ING-API-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-HOK-001",
+      "to": "CL-ING-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-HOK-001",
+      "to": "CL-SHR-API-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-MDL-001",
+      "to": "CL-PPR-MDL-001",
       "type": "code_import"
     },
     {
@@ -5316,6 +5514,11 @@
     },
     {
       "from": "CL-LNS-AIN-005",
+      "to": "CL-LNS-API-002",
+      "type": "shared_endpoint"
+    },
+    {
+      "from": "CL-LNS-AIN-005",
       "to": "CL-LNS-PIN-004",
       "type": "code_import"
     },
@@ -5328,6 +5531,11 @@
       "from": "CL-LNS-AIN-007",
       "to": "CL-LNS-AIN-006",
       "type": "declared"
+    },
+    {
+      "from": "CL-LNS-AIN-007",
+      "to": "CL-LNS-API-002",
+      "type": "shared_endpoint"
     },
     {
       "from": "CL-LNS-AIN-007",
@@ -5900,6 +6108,16 @@
       "type": "code_import"
     },
     {
+      "from": "CL-LNS-API-002",
+      "to": "CL-LNS-MDL-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-API-002",
+      "to": "CL-SHR-API-001",
+      "type": "code_import"
+    },
+    {
       "from": "CL-LNS-APP-001",
       "to": "CL-LNS-DOM-004",
       "type": "code_import"
@@ -6265,6 +6483,21 @@
       "type": "code_import"
     },
     {
+      "from": "CL-LNS-CMP-003",
+      "to": "CL-LNS-HOK-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-CMP-003",
+      "to": "CL-LNS-MDL-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-CMP-004",
+      "to": "CL-LNS-HOK-003",
+      "type": "code_import"
+    },
+    {
       "from": "CL-LNS-DOM-004",
       "to": "CL-LNS-DOM-001",
       "type": "declared"
@@ -6392,6 +6625,46 @@
     {
       "from": "CL-LNS-HOK-001",
       "to": "CL-SHR-API-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-HOK-002",
+      "to": "CL-LNS-API-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-HOK-002",
+      "to": "CL-LNS-MDL-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-HOK-002",
+      "to": "CL-SHR-API-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-HOK-003",
+      "to": "CL-LNS-API-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-HOK-003",
+      "to": "CL-LNS-MDL-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-HOK-003",
+      "to": "CL-SHR-API-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-MDL-002",
+      "to": "CL-LNS-MDL-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-LNS-MDL-002",
+      "to": "CL-PPR-MDL-001",
       "type": "code_import"
     },
     {
@@ -7516,7 +7789,22 @@
     },
     {
       "from": "CL-SHR-CMP-001",
+      "to": "CL-ING-CMP-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-CMP-001",
       "to": "CL-LNS-CMP-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-CMP-001",
+      "to": "CL-LNS-CMP-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-SHR-CMP-001",
+      "to": "CL-LNS-CMP-004",
       "type": "code_import"
     },
     {
@@ -8390,7 +8678,7 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-28T23:29:25+09:00",
+  "generated_at": "2026-12-28T23:36:07+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -9792,7 +10080,13 @@
       ]
     },
     "CL-ING-AIN-005": {
-      "cross_stack_links": [],
+      "cross_stack_links": [
+        {
+          "detail": "POST /api/v1/papers/import",
+          "id": "CL-ING-API-001",
+          "reason": "shared_endpoint"
+        }
+      ],
       "db_tables": [],
       "declared_depends_on": [
         "CL-ING-AIN-004",
@@ -11239,6 +11533,56 @@
         "CL-ING-AOU-004"
       ]
     },
+    "CL-ING-API-001": {
+      "cross_stack_links": [
+        {
+          "detail": "POST /api/v1/papers/import",
+          "id": "CL-ING-AIN-005",
+          "reason": "shared_endpoint"
+        }
+      ],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-ING-MDL-001",
+        "CL-SHR-API-001"
+      ],
+      "depends_on": [
+        "CL-ING-MDL-001",
+        "CL-SHR-API-001"
+      ],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-API-001.md",
+      "endpoints": [
+        "POST /api/v1/papers/import"
+      ],
+      "feature": "ingestion",
+      "file": "frontend/src/features/ingestion/api/ingestionApi.ts",
+      "id": "CL-ING-API-001",
+      "imported_depends_on": [
+        "CL-ING-MDL-001",
+        "CL-SHR-API-001"
+      ],
+      "language": "ts",
+      "layer": "api",
+      "line_count": 23,
+      "normalized_endpoints": [
+        "POST /api/v1/papers/import"
+      ],
+      "pattern": "ApiClient",
+      "reqs": [
+        "FR-103",
+        "NFR-09"
+      ],
+      "role": "실시간 DOI/arXiv/OpenAlex 논문 Import REST API 클라이언트",
+      "sha256": "8d9363f91f4a1503c03e2ee1132eb468f01a6179acde4738599ef07611529ab4",
+      "symbols": [
+        "importPaperByIdentifier",
+        "ingestionApi"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-ING-HOK-001"
+      ]
+    },
     "CL-ING-APP-001": {
       "cross_stack_links": [],
       "db_tables": [],
@@ -11470,6 +11814,45 @@
       ],
       "tests": [],
       "used_by": []
+    },
+    "CL-ING-CMP-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-ING-HOK-001"
+      ],
+      "depends_on": [
+        "CL-ING-HOK-001"
+      ],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-CMP-001.md",
+      "endpoints": [],
+      "feature": "ingestion",
+      "file": "frontend/src/features/ingestion/components/PaperImportBar.tsx",
+      "id": "CL-ING-CMP-001",
+      "imported_depends_on": [
+        "CL-ING-HOK-001"
+      ],
+      "language": "ts",
+      "layer": "components",
+      "line_count": 99,
+      "normalized_endpoints": [],
+      "pattern": "PresentationalComponent",
+      "reqs": [
+        "FR-103",
+        "NFR-09"
+      ],
+      "role": "실시간 DOI/arXiv/OpenAlex 논문 유입 입력 바 및 SSRF 차단·결과 배너 컴포넌트",
+      "sha256": "784fd12c3db8622bfe63b5017cc91473971039d99a7be37d6540077e8014a49a",
+      "symbols": [
+        "PaperImportBar",
+        "PaperImportBarProps"
+      ],
+      "tests": [
+        "frontend/src/features/ingestion/components/PaperImportBar.test.tsx"
+      ],
+      "used_by": [
+        "CL-SHR-CMP-001"
+      ]
     },
     "CL-ING-DOM-001": {
       "cross_stack_links": [],
@@ -11728,6 +12111,88 @@
         "CL-ING-APP-003",
         "CL-ING-PIN-003",
         "CL-ING-POU-008"
+      ]
+    },
+    "CL-ING-HOK-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-ING-API-001",
+        "CL-ING-MDL-001",
+        "CL-SHR-API-001"
+      ],
+      "depends_on": [
+        "CL-ING-API-001",
+        "CL-ING-MDL-001",
+        "CL-SHR-API-001"
+      ],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-HOK-001.md",
+      "endpoints": [],
+      "feature": "ingestion",
+      "file": "frontend/src/features/ingestion/hooks/usePaperImport.ts",
+      "id": "CL-ING-HOK-001",
+      "imported_depends_on": [
+        "CL-ING-API-001",
+        "CL-ING-MDL-001",
+        "CL-SHR-API-001"
+      ],
+      "language": "ts",
+      "layer": "hooks",
+      "line_count": 84,
+      "normalized_endpoints": [],
+      "pattern": "CustomHook",
+      "reqs": [
+        "FR-103",
+        "NFR-09"
+      ],
+      "role": "실시간 논문 Import 상태·AbortController·SSRF 오류 안내 관리 훅",
+      "sha256": "791792342623d6c7461b6eaa107c43d8d4886a3e5df024c38a49279752a790b1",
+      "symbols": [
+        "usePaperImport"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-ING-CMP-001"
+      ]
+    },
+    "CL-ING-MDL-001": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-PPR-MDL-001"
+      ],
+      "depends_on": [
+        "CL-PPR-MDL-001"
+      ],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-MDL-001.md",
+      "endpoints": [],
+      "feature": "ingestion",
+      "file": "frontend/src/features/ingestion/model/ingestionTypes.ts",
+      "id": "CL-ING-MDL-001",
+      "imported_depends_on": [
+        "CL-PPR-MDL-001"
+      ],
+      "language": "ts",
+      "layer": "model",
+      "line_count": 39,
+      "normalized_endpoints": [],
+      "pattern": "Model",
+      "reqs": [
+        "FR-103",
+        "NFR-09"
+      ],
+      "role": "실시간 DOI/arXiv/OpenAlex 논문 Import 요청·응답 타입 정의",
+      "sha256": "0fddf5265a589d430f3adce0fddaed36d6faf025ea30494209f0b241d8624013",
+      "symbols": [
+        "ImportIdentifierType",
+        "PaperImportRequest",
+        "PaperImportResponse",
+        "ingestionTypes"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-ING-API-001",
+        "CL-ING-HOK-001"
       ]
     },
     "CL-ING-PIN-001": {
@@ -13324,7 +13789,13 @@
       ]
     },
     "CL-LNS-AIN-005": {
-      "cross_stack_links": [],
+      "cross_stack_links": [
+        {
+          "detail": "POST /api/v1/lenses/compare",
+          "id": "CL-LNS-API-002",
+          "reason": "shared_endpoint"
+        }
+      ],
       "db_tables": [],
       "declared_depends_on": [
         "CL-LNS-AIN-004",
@@ -13400,7 +13871,23 @@
       ]
     },
     "CL-LNS-AIN-007": {
-      "cross_stack_links": [],
+      "cross_stack_links": [
+        {
+          "detail": "GET /api/v1/authors/{param}/trajectory",
+          "id": "CL-LNS-API-002",
+          "reason": "shared_endpoint"
+        },
+        {
+          "detail": "GET /api/v1/papers/{param}/authors",
+          "id": "CL-LNS-API-002",
+          "reason": "shared_endpoint"
+        },
+        {
+          "detail": "POST /api/v1/authors/{param}/trajectory/jobs",
+          "id": "CL-LNS-API-002",
+          "reason": "shared_endpoint"
+        }
+      ],
       "db_tables": [],
       "declared_depends_on": [
         "CL-LNS-AIN-006",
@@ -14442,6 +14929,81 @@
         "CL-LNS-HOK-001"
       ]
     },
+    "CL-LNS-API-002": {
+      "cross_stack_links": [
+        {
+          "detail": "POST /api/v1/lenses/compare",
+          "id": "CL-LNS-AIN-005",
+          "reason": "shared_endpoint"
+        },
+        {
+          "detail": "GET /api/v1/authors/{param}/trajectory",
+          "id": "CL-LNS-AIN-007",
+          "reason": "shared_endpoint"
+        },
+        {
+          "detail": "GET /api/v1/papers/{param}/authors",
+          "id": "CL-LNS-AIN-007",
+          "reason": "shared_endpoint"
+        },
+        {
+          "detail": "POST /api/v1/authors/{param}/trajectory/jobs",
+          "id": "CL-LNS-AIN-007",
+          "reason": "shared_endpoint"
+        }
+      ],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-LNS-MDL-002",
+        "CL-SHR-API-001"
+      ],
+      "depends_on": [
+        "CL-LNS-MDL-002",
+        "CL-SHR-API-001"
+      ],
+      "doc": "docs/code-map/modules/lens/CL-LNS-API-002.md",
+      "endpoints": [
+        "GET /api/v1/authors/{authorId}/trajectory",
+        "GET /api/v1/papers/{paperId}/authors",
+        "POST /api/v1/authors/{authorId}/trajectory/jobs",
+        "POST /api/v1/lenses/compare"
+      ],
+      "feature": "lens",
+      "file": "frontend/src/features/lens/api/diffTrajectoryApi.ts",
+      "id": "CL-LNS-API-002",
+      "imported_depends_on": [
+        "CL-LNS-MDL-002",
+        "CL-SHR-API-001"
+      ],
+      "language": "ts",
+      "layer": "api",
+      "line_count": 54,
+      "normalized_endpoints": [
+        "GET /api/v1/authors/{param}/trajectory",
+        "GET /api/v1/papers/{param}/authors",
+        "POST /api/v1/authors/{param}/trajectory/jobs",
+        "POST /api/v1/lenses/compare"
+      ],
+      "pattern": "ApiClient",
+      "reqs": [
+        "FR-403",
+        "FR-404"
+      ],
+      "role": "Diff Lens 비교·종합 및 저자 목록·관점 진화 궤적 REST API 클라이언트",
+      "sha256": "a2e9ef42f12743ad0426ff222725001f2956f7ab394be8c494e1b4c1a936c13a",
+      "symbols": [
+        "comparePaperLenses",
+        "diffTrajectoryApi",
+        "fetchAuthorTrajectoryOptional",
+        "fetchPaperAuthors",
+        "generateAuthorTrajectory"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-LNS-HOK-002",
+        "CL-LNS-HOK-003"
+      ]
+    },
     "CL-LNS-APP-001": {
       "cross_stack_links": [],
       "db_tables": [],
@@ -14939,7 +15501,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 181,
+      "line_count": 185,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -14949,7 +15511,7 @@
         "NFR-07"
       ],
       "role": "5축 저자 관점 카드·미분석 액션 카드·Evidence Jump 드로어 연동 패널",
-      "sha256": "47e4132e743522f50ee8becdd34f2950c2449395c8cb4cb4bd0590eb6f0ca576",
+      "sha256": "e6d6cec55151313ebf58a40e84b0f88ad9897c25ccea4b816663a4f95e9e81dd",
       "symbols": [
         "PaperLensPanel",
         "PaperLensPanelProps"
@@ -14999,6 +15561,85 @@
       ],
       "used_by": [
         "CL-LNS-CMP-001"
+      ]
+    },
+    "CL-LNS-CMP-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-LNS-HOK-002",
+        "CL-LNS-MDL-002"
+      ],
+      "depends_on": [
+        "CL-LNS-HOK-002",
+        "CL-LNS-MDL-002"
+      ],
+      "doc": "docs/code-map/modules/lens/CL-LNS-CMP-003.md",
+      "endpoints": [],
+      "feature": "lens",
+      "file": "frontend/src/features/lens/components/DiffLensPanel.tsx",
+      "id": "CL-LNS-CMP-003",
+      "imported_depends_on": [
+        "CL-LNS-HOK-002",
+        "CL-LNS-MDL-002"
+      ],
+      "language": "ts",
+      "layer": "components",
+      "line_count": 192,
+      "normalized_endpoints": [],
+      "pattern": "PresentationalComponent",
+      "reqs": [
+        "FR-403"
+      ],
+      "role": "다중 논문(2~5편) 5축 비교 매트릭스·합의/상충/연구 공백 종합·Outbox 일괄 큐잉 패널",
+      "sha256": "7eb26dae6954412df986c370ee193753cc5a5cdf471541f79d1255d015ea6d86",
+      "symbols": [
+        "DiffLensPanel",
+        "DiffLensPanelProps"
+      ],
+      "tests": [
+        "frontend/src/features/lens/components/DiffLensPanel.test.tsx"
+      ],
+      "used_by": [
+        "CL-SHR-CMP-001"
+      ]
+    },
+    "CL-LNS-CMP-004": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-LNS-HOK-003"
+      ],
+      "depends_on": [
+        "CL-LNS-HOK-003"
+      ],
+      "doc": "docs/code-map/modules/lens/CL-LNS-CMP-004.md",
+      "endpoints": [],
+      "feature": "lens",
+      "file": "frontend/src/features/lens/components/AuthorTrajectoryPanel.tsx",
+      "id": "CL-LNS-CMP-004",
+      "imported_depends_on": [
+        "CL-LNS-HOK-003"
+      ],
+      "language": "ts",
+      "layer": "components",
+      "line_count": 150,
+      "normalized_endpoints": [],
+      "pattern": "PresentationalComponent",
+      "reqs": [
+        "FR-404"
+      ],
+      "role": "저자 관점 진화 궤적(AUTHOR_TRAJECTORY) 저자 선택·연대기 타임라인·검증 근거 패널",
+      "sha256": "284acbb98d5fcff8ce58e19657c82824ffd8639b7b09692100108ff5b7e7cab6",
+      "symbols": [
+        "AuthorTrajectoryPanel",
+        "AuthorTrajectoryPanelProps"
+      ],
+      "tests": [
+        "frontend/src/features/lens/components/AuthorTrajectoryPanel.test.tsx"
+      ],
+      "used_by": [
+        "CL-SHR-CMP-001"
       ]
     },
     "CL-LNS-DOM-001": {
@@ -15600,6 +16241,89 @@
         "CL-LNS-CMP-001"
       ]
     },
+    "CL-LNS-HOK-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-LNS-API-002",
+        "CL-LNS-MDL-002",
+        "CL-SHR-API-001"
+      ],
+      "depends_on": [
+        "CL-LNS-API-002",
+        "CL-LNS-MDL-002",
+        "CL-SHR-API-001"
+      ],
+      "doc": "docs/code-map/modules/lens/CL-LNS-HOK-002.md",
+      "endpoints": [],
+      "feature": "lens",
+      "file": "frontend/src/features/lens/hooks/useDiffLens.ts",
+      "id": "CL-LNS-HOK-002",
+      "imported_depends_on": [
+        "CL-LNS-API-002",
+        "CL-LNS-MDL-002",
+        "CL-SHR-API-001"
+      ],
+      "language": "ts",
+      "layer": "hooks",
+      "line_count": 81,
+      "normalized_endpoints": [],
+      "pattern": "CustomHook",
+      "reqs": [
+        "FR-403"
+      ],
+      "role": "Diff Lens 비교 바구니(2~5편)·0-LLM 매트릭스·종합·Outbox 일괄 큐잉 훅",
+      "sha256": "447aff7065d339abc987f5468ae1aab1ce1893f6dedf22f57bdbcfa9aee8fb65",
+      "symbols": [
+        "MAX_COMPARE_PAPERS",
+        "useDiffLens"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-LNS-CMP-003"
+      ]
+    },
+    "CL-LNS-HOK-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-LNS-API-002",
+        "CL-LNS-MDL-002",
+        "CL-SHR-API-001"
+      ],
+      "depends_on": [
+        "CL-LNS-API-002",
+        "CL-LNS-MDL-002",
+        "CL-SHR-API-001"
+      ],
+      "doc": "docs/code-map/modules/lens/CL-LNS-HOK-003.md",
+      "endpoints": [],
+      "feature": "lens",
+      "file": "frontend/src/features/lens/hooks/useAuthorTrajectory.ts",
+      "id": "CL-LNS-HOK-003",
+      "imported_depends_on": [
+        "CL-LNS-API-002",
+        "CL-LNS-MDL-002",
+        "CL-SHR-API-001"
+      ],
+      "language": "ts",
+      "layer": "hooks",
+      "line_count": 170,
+      "normalized_endpoints": [],
+      "pattern": "CustomHook",
+      "reqs": [
+        "FR-404"
+      ],
+      "role": "논문 소속 저자 조회 및 저자 관점 진화 궤적 조회(204 무소음)·생성 훅",
+      "sha256": "f5837b9117962a0f76e759c41d5aad5de613fdef32541f2740de5934685e6bb3",
+      "symbols": [
+        "useAuthorTrajectory"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-LNS-CMP-004"
+      ]
+    },
     "CL-LNS-MDL-001": {
       "cross_stack_links": [],
       "db_tables": [],
@@ -15640,8 +16364,67 @@
         "CL-LNS-CMP-001",
         "CL-LNS-CMP-002",
         "CL-LNS-HOK-001",
+        "CL-LNS-MDL-002",
         "CL-SHR-HOK-002",
         "CL-SHR-MDL-002"
+      ]
+    },
+    "CL-LNS-MDL-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-LNS-MDL-001",
+        "CL-PPR-MDL-001"
+      ],
+      "depends_on": [
+        "CL-LNS-MDL-001",
+        "CL-PPR-MDL-001"
+      ],
+      "doc": "docs/code-map/modules/lens/CL-LNS-MDL-002.md",
+      "endpoints": [],
+      "feature": "lens",
+      "file": "frontend/src/features/lens/model/diffAndTrajectoryTypes.ts",
+      "id": "CL-LNS-MDL-002",
+      "imported_depends_on": [
+        "CL-LNS-MDL-001",
+        "CL-PPR-MDL-001"
+      ],
+      "language": "ts",
+      "layer": "model",
+      "line_count": 149,
+      "normalized_endpoints": [],
+      "pattern": "Model",
+      "reqs": [
+        "FR-403",
+        "FR-404"
+      ],
+      "role": "Diff Lens 5축 비교 매트릭스·종합 및 저자 관점 진화 궤적 OpenAPI 1:1 타입 정의",
+      "sha256": "ceb6f7297ad405e1593734812bd3a2580af9b6ea0fd7f796ae4ef3dc360a6da9",
+      "symbols": [
+        "AuthorProfile",
+        "AuthorTrajectoryResponse",
+        "DiffEnqueuedJob",
+        "DiffLensRequest",
+        "DiffLensResponse",
+        "DiffMatrixCell",
+        "DiffMatrixRow",
+        "DiffPaperDescriptor",
+        "DiffSynthesis",
+        "DiffSynthesisItem",
+        "LensAxisName",
+        "PaperAuthorItem",
+        "PaperAuthorsResponse",
+        "TrajectoryEvidenceRef",
+        "TrajectoryPaper",
+        "TrajectoryShift",
+        "diffAndTrajectoryTypes"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-LNS-API-002",
+        "CL-LNS-CMP-003",
+        "CL-LNS-HOK-002",
+        "CL-LNS-HOK-003"
       ]
     },
     "CL-LNS-PIN-001": {
@@ -17500,7 +18283,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 152,
+      "line_count": 172,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -17508,7 +18291,7 @@
         "FR-201"
       ],
       "role": "분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지·스크랩 목록 UI 패널",
-      "sha256": "3cb85190fc8de3c26630801635972f859f57ab46eb5db22ca09941757a7df3d1",
+      "sha256": "d4647111fd8b86a408c7d3765a3212aaccaaaa6c9eb1039e5e257a3935545e66",
       "symbols": [
         "PaperSearchPanel",
         "PaperSearchPanelProps"
@@ -18617,6 +19400,8 @@
         "CL-FLT-CMP-001",
         "CL-FLT-HOK-001",
         "CL-FLT-MDL-001",
+        "CL-ING-MDL-001",
+        "CL-LNS-MDL-002",
         "CL-PPR-API-001",
         "CL-PPR-CMP-001",
         "CL-PPR-CMP-002",
@@ -19881,8 +20666,13 @@
       ],
       "used_by": [
         "CL-FLT-API-001",
+        "CL-ING-API-001",
+        "CL-ING-HOK-001",
         "CL-LNS-API-001",
+        "CL-LNS-API-002",
         "CL-LNS-HOK-001",
+        "CL-LNS-HOK-002",
+        "CL-LNS-HOK-003",
         "CL-PPR-API-001",
         "CL-SHR-HOK-001",
         "CL-TRE-API-001"
@@ -20051,7 +20841,10 @@
       "db_tables": [],
       "declared_depends_on": [
         "CL-FLT-CMP-001",
+        "CL-ING-CMP-001",
         "CL-LNS-CMP-001",
+        "CL-LNS-CMP-003",
+        "CL-LNS-CMP-004",
         "CL-PPR-CMP-001",
         "CL-PPR-MDL-001",
         "CL-SHR-CMP-002",
@@ -20068,7 +20861,10 @@
       ],
       "depends_on": [
         "CL-FLT-CMP-001",
+        "CL-ING-CMP-001",
         "CL-LNS-CMP-001",
+        "CL-LNS-CMP-003",
+        "CL-LNS-CMP-004",
         "CL-PPR-CMP-001",
         "CL-PPR-MDL-001",
         "CL-SHR-CMP-002",
@@ -20090,7 +20886,10 @@
       "id": "CL-SHR-CMP-001",
       "imported_depends_on": [
         "CL-FLT-CMP-001",
+        "CL-ING-CMP-001",
         "CL-LNS-CMP-001",
+        "CL-LNS-CMP-003",
+        "CL-LNS-CMP-004",
         "CL-PPR-CMP-001",
         "CL-PPR-MDL-001",
         "CL-SHR-CMP-002",
@@ -20107,20 +20906,23 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 153,
+      "line_count": 200,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
         "FR-101",
+        "FR-103",
         "FR-201",
         "FR-301",
         "FR-303",
         "FR-304",
         "FR-401",
+        "FR-403",
+        "FR-404",
         "NFR-06"
       ],
-      "role": "CiteLens v2.2 통합 워크벤치 셸(헤더 + 프리셋 + 검색/관점 + 트리/연관/철회반경 + 노트 + 푸터)",
-      "sha256": "921d858db3ccda684e872dbbc48860173185c6aca4b271e36e895f07148efb54",
+      "role": "CiteLens v2.3 통합 워크벤치 셸(헤더 + Import + 프리셋 + 검색/관점 + Diff/저자궤적 + 트리 + 노트 + 푸터)",
+      "sha256": "1d71be213325771105d9cb0eeba1aeb6cec588c94b9051b57635592d027798f4",
       "symbols": [
         "App"
       ],
@@ -20198,8 +21000,8 @@
       "reqs": [
         "NFR-06"
       ],
-      "role": "CiteLens v2.2 상단 브랜드 헤더 및 백엔드 런타임 메타 상태 카드",
-      "sha256": "5017ed19a4cbe2e5a9125342d38e7fd3ad69793a1d3dd0411f3876f4057d97bb",
+      "role": "CiteLens v2.3 상단 브랜드 헤더 및 백엔드 런타임 메타 상태 카드",
+      "sha256": "4a6a6e65d04d5a3e06f64c2085f4a1ceb9afcda4026e3d3cf657e1bb039ba793",
       "symbols": [
         "AppHeader",
         "AppHeaderProps"
@@ -23446,35 +24248,35 @@
       "analysisjob": 19,
       "dependencytree": 49,
       "filterassist": 24,
-      "ingestion": 47,
-      "lens": 61,
+      "ingestion": 51,
+      "lens": 67,
       "paper": 53,
       "shared": 22
     },
     "by_language": {
       "java": 227,
       "sql": 10,
-      "ts": 38
+      "ts": 48
     },
     "by_layer": {
       "adapter-in": 30,
       "adapter-out": 46,
-      "api": 5,
+      "api": 7,
       "application": 21,
-      "components": 15,
+      "components": 18,
       "config": 10,
       "domain": 67,
-      "hooks": 10,
+      "hooks": 13,
       "migration": 10,
-      "model": 7,
+      "model": 9,
       "port-in": 21,
       "port-out": 33
     },
-    "component_count": 275,
+    "component_count": 285,
     "db_table_count": 14,
-    "edge_count": 1033,
+    "edge_count": 1059,
     "endpoint_count": 17,
     "feature_count": 7,
-    "test_file_count": 50
+    "test_file_count": 53
   }
 }

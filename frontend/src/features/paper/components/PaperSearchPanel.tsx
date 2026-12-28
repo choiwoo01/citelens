@@ -24,6 +24,8 @@ export interface PaperSearchPanelProps {
   readonly onSelectPaperSummary?: (paper: PaperSummary, ctx: ActivePaperFilterSnapshot) => void;
   readonly isBookmarked?: (paperId: number) => boolean;
   readonly onToggleBookmark?: (paper: PaperSummary, ctx: ActivePaperFilterSnapshot) => void;
+  readonly comparePaperIds?: readonly number[];
+  readonly onToggleComparePaper?: (paper: PaperSummary) => void;
 }
 
 const REVIEW_BADGE: Readonly<Record<ReviewStatus, { readonly label: string; readonly cls: string }>> = {
@@ -42,6 +44,8 @@ export function PaperSearchPanel({
   onSelectPaperSummary,
   isBookmarked,
   onToggleBookmark,
+  comparePaperIds,
+  onToggleComparePaper,
 }: PaperSearchPanelProps) {
   const s = usePaperSearch(appliedPreset);
 
@@ -103,6 +107,8 @@ export function PaperSearchPanel({
           const badge = REVIEW_BADGE[paper.reviewStatus];
           const starred = isBookmarked ? isBookmarked(paper.paperId) : false;
           const selected = selectedPaperId === paper.paperId;
+          const inCompare = comparePaperIds?.includes(paper.paperId) ?? false;
+          const compareFull = !inCompare && (comparePaperIds?.length ?? 0) >= 5;
           return (
             <li key={paper.paperId} className={`cl-subcard${selected ? ' cl-subcard-selected' : ''}`}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6, alignItems: 'flex-start' }}>
@@ -120,17 +126,31 @@ export function PaperSearchPanel({
                   </button>
                   <span className={`cl-badge ${badge.cls}`}>{badge.label}</span>
                 </div>
-                {onToggleBookmark && (
-                  <button
-                    type="button"
-                    className="cl-btn cl-btn-sm"
-                    aria-label={starred ? '스크랩 해제' : '노트에 스크랩'}
-                    onClick={() => onToggleBookmark(paper, s.filterSnapshot)}
-                    style={{ border: 'none', background: 'transparent', fontSize: 16, padding: '0 4px', color: starred ? '#bf8700' : '#8c959f' }}
-                  >
-                    {starred ? '★' : '☆'}
-                  </button>
-                )}
+                <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+                  {onToggleComparePaper && (
+                    <button
+                      type="button"
+                      className="cl-btn cl-btn-sm cl-btn-tab"
+                      aria-pressed={inCompare}
+                      disabled={compareFull}
+                      title={compareFull ? '최대 5편까지 비교할 수 있습니다' : undefined}
+                      onClick={() => onToggleComparePaper(paper)}
+                    >
+                      {inCompare ? '비교 중' : '+ 비교'}
+                    </button>
+                  )}
+                  {onToggleBookmark && (
+                    <button
+                      type="button"
+                      className="cl-btn cl-btn-sm"
+                      aria-label={starred ? '스크랩 해제' : '노트에 스크랩'}
+                      onClick={() => onToggleBookmark(paper, s.filterSnapshot)}
+                      style={{ border: 'none', background: 'transparent', fontSize: 16, padding: '0 4px', color: starred ? '#bf8700' : '#8c959f' }}
+                    >
+                      {starred ? '★' : '☆'}
+                    </button>
+                  )}
+                </div>
               </div>
               <div className="cl-meta" style={{ marginTop: 4 }}>
                 {paper.publishedYear} · {paper.venueTier} · {paper.documentType}

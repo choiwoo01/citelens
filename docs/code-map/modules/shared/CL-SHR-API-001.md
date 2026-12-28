@@ -43,8 +43,13 @@ pattern: ApiClient
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-FLT-API-001`](../filterassist/CL-FLT-API-001.md) — 자연어 필터 프리셋 추천 및 Dry-Run 미리보기 POST API 클라이언트 (`filterassist/api`)
+- [`CL-ING-API-001`](../ingestion/CL-ING-API-001.md) — 실시간 DOI/arXiv/OpenAlex 논문 Import REST API 클라이언트 (`ingestion/api`)
+- [`CL-ING-HOK-001`](../ingestion/CL-ING-HOK-001.md) — 실시간 논문 Import 상태·AbortController·SSRF 오류 안내 관리 훅 (`ingestion/hooks`)
 - [`CL-LNS-API-001`](../lens/CL-LNS-API-001.md) — 5축 저자 관점 조회·비동기 본문 분석 등록·초록 동기 분석·작업 폴링 클라이언트 (`lens/api`)
+- [`CL-LNS-API-002`](../lens/CL-LNS-API-002.md) — Diff Lens 비교·종합 및 저자 목록·관점 진화 궤적 REST API 클라이언트 (`lens/api`)
 - [`CL-LNS-HOK-001`](../lens/CL-LNS-HOK-001.md) — 저자 관점 5축 조회(204 무소음)·선택형 자동 초록 분석·본문 비동기 폴링 훅 (`lens/hooks`)
+- [`CL-LNS-HOK-002`](../lens/CL-LNS-HOK-002.md) — Diff Lens 비교 바구니(2~5편)·0-LLM 매트릭스·종합·Outbox 일괄 큐잉 훅 (`lens/hooks`)
+- [`CL-LNS-HOK-003`](../lens/CL-LNS-HOK-003.md) — 논문 소속 저자 조회 및 저자 관점 진화 궤적 조회(204 무소음)·생성 훅 (`lens/hooks`)
 - [`CL-PPR-API-001`](../paper/CL-PPR-API-001.md) — 고급 필터·분야 프로파일·동료심사·Keyset 페이징 논문 검색 REST 클라이언트 (`paper/api`)
 - [`CL-SHR-HOK-001`](CL-SHR-HOK-001.md) — 시스템 메타 정보 조회 상태(loading/data/error) 관리 React 훅 (`shared/hooks`)
 - [`CL-TRE-API-001`](../dependencytree/CL-TRE-API-001.md) — 의존성 트리 DAG·연관 논문·철회 폭발 반경 조회 REST 클라이언트 (`dependencytree/api`)

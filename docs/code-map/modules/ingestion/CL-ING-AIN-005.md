@@ -49,7 +49,7 @@ pattern: RestController
 - 없음 (진입점 또는 리프 컴포넌트)
 
 ### 크로스스택 / 공유 리소스 연관 문서
-- 없음
+- [`CL-ING-API-001`](CL-ING-API-001.md) — 공유 엔드포인트 `POST /api/v1/papers/import` (`ingestion/api`)
 
 ### 연관 테스트 파일
 - 자동 매칭된 테스트 파일 없음

@@ -30,12 +30,13 @@ pattern: PresentationalComponent
 ## 6. 변경 이력 (Change Log)
 - `2026-12-23`: `v1.0` 핵심 기능 구현 최초 작성 (`FR-401, FR-402`)
 - `2026-12-28`: Stage 3 (`v2.2`) 근거 문장 클릭 시 `EvidenceJumpDrawer` 오픈 및 `paperId` 전환 시 자동 닫힘 추가 (`NFR-07`)
+- `2026-12-28`: Stage 4 (`v2.3`) `handleCloseDrawer` `useCallback` 메모이제이션 적용
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-CMP-001`
-- **소스 파일:** [`frontend/src/features/lens/components/PaperLensPanel.tsx`](../../../../frontend/src/features/lens/components/PaperLensPanel.tsx) (`181줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/lens/components/PaperLensPanel.tsx`](../../../../frontend/src/features/lens/components/PaperLensPanel.tsx) (`185줄`, `ts`)
 - **Bounded Context / Layer:** `lens` / `components`
 - **요구사항:** `FR-401`, `FR-402`, `FR-502`, `NFR-07`
 
@@ -45,7 +46,7 @@ pattern: PresentationalComponent
 - [`CL-LNS-MDL-001`](CL-LNS-MDL-001.md) — 저자 관점 5축, 원문 문장 근거 검증(Evidence Jump 문맥·OA URL 포함), 작업 상태 타입 (`lens/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v2.2 통합 워크벤치 셸(헤더 + 프리셋 + 검색/관점 + 트리/연관/철회반경 + 노트 + 푸터) (`shared/components`)
+- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v2.3 통합 워크벤치 셸(헤더 + Import + 프리셋 + 검색/관점 + Diff/저자궤적 + 트리 + 노트 + 푸터) (`shared/components`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

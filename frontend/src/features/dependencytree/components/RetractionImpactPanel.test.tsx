@@ -30,6 +30,7 @@ describe('RetractionImpactPanel', () => {
             countsByHop: { '1': 30, '2': 70 },
             impactedPapers: [
               { paperId: 9, title: 'Downstream Method Paper', publishedYear: 2024, venueTier: 'TOP_CONF', reviewStatus: 'VERIFIED_HIGH', hop: 1, intentType: 'METHODOLOGY', citationStance: 'CONTRASTING', isInfluential: true, criticalDependency: false },
+              { paperId: 10, title: 'Critical Result Paper', publishedYear: 2024, venueTier: 'TOP_CONF', reviewStatus: 'PEER_REVIEWED', hop: 2, intentType: 'RESULT', citationStance: 'SUPPORTING', isInfluential: true, criticalDependency: true },
             ],
           }),
           { status: 200, headers: { 'Content-Type': 'application/json' } }
@@ -74,6 +75,8 @@ describe('RetractionImpactPanel', () => {
       expect(screen.getByText('1홉 30편')).toBeTruthy();
       expect(screen.getByText('2홉 70편')).toBeTruthy();
       expect(screen.getByText('CONTRASTING')).toBeTruthy();
+      expect(screen.getByText('Critical Result Paper')).toBeTruthy();
+      expect(screen.getAllByText('핵심 의존')).toHaveLength(1);
     });
     fireEvent.click(screen.getByRole('button', { name: 'Downstream Method Paper' }));
     expect(onSelect).toHaveBeenCalledWith(9);

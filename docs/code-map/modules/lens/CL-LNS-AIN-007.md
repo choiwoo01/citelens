@@ -54,7 +54,9 @@ pattern: RestController
 - 없음 (진입점 또는 리프 컴포넌트)
 
 ### 크로스스택 / 공유 리소스 연관 문서
-- 없음
+- [`CL-LNS-API-002`](CL-LNS-API-002.md) — 공유 엔드포인트 `GET /api/v1/authors/{param}/trajectory` (`lens/api`)
+- [`CL-LNS-API-002`](CL-LNS-API-002.md) — 공유 엔드포인트 `GET /api/v1/papers/{param}/authors` (`lens/api`)
+- [`CL-LNS-API-002`](CL-LNS-API-002.md) — 공유 엔드포인트 `POST /api/v1/authors/{param}/trajectory/jobs` (`lens/api`)
 
 ### 연관 테스트 파일
 - 자동 매칭된 테스트 파일 없음

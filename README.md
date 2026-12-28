@@ -1,6 +1,6 @@
-# CiteLens (`v2.2`) — 논문 의존성 트리 및 저자 관점 분석 플랫폼
+# CiteLens (`v2.3`) — 논문 의존성 트리 및 저자 관점 분석 플랫폼
 
-> **동료심사 검증된 학술 논문**의 선행·후속 연구 계보(Dependency Tree)와 저자의 핵심 관점(5축 Lens)을 **원문 문장 근거 검증 · `pgvector` `halfvec` RRF 하이브리드 검색 · 비동기 Outbox 격리**와 함께 탐색하는 학술 분석 백엔드 플랫폼입니다.
+> **동료심사 검증된 학술 논문**의 선행·후속 연구 계보(Dependency Tree), **다중 논문 5축 비교(`Diff Lens`)·저자 관점 진화 궤적(`AUTHOR_TRAJECTORY`)**, **실시간 DOI/arXiv 유입(OWASP API7 SSRF 방어)**을 원문 문장 근거 검증 · `pgvector` `halfvec` RRF 하이브리드 검색 · 비동기 Outbox 격리와 함께 제공하는 학술 분석 플랫폼입니다.
 
 ---
 
@@ -29,29 +29,30 @@
 
 ## 2. 아키텍처 & 품질 게이트
 
-- **7개 Bounded Context:** `shared`, `paper`, `filterassist`, `dependencytree`, `lens`, `ingestion`, `analysisjob` (**`229개`** 등록 컴포넌트, **`Backend 108/108`** [`ArchUnit 10/10`] + **`Frontend 15 files / 32 passed`** + `validate_code_rules.py --strict` 이중 게이트 + 주기적 `Assume-Broken` 적대적 감사 원장 `AUDIT_LEDGER.json`)
-- **외부 API 11종 ACL 통합:** Gemini(`gemini-3.5-flash-lite` 필터 추천 / `gemini-helium` 5축 Lens / `gemini-embedding-2` 임베딩), OpenAlex(일 \$0.95 하드캡), Semantic Scholar(`x-api-key` 배치), arXiv, DBLP(`CS_AI`, 비-JSON 방어), Europe PMC(`BIOMED_HEALTH` + JATS XML), GROBID(TEI XML, XXE 방어), Retraction Watch/DOAJ/ICORE 로컬 권위 사전
-- **관측성 · 운영 위생:** Spring Boot 3.3.6 `OTEL_TRACING_ENDPOINT=false` 기본 비활성(인프로세스 `traceId` 유지, Collector 연결 시 `http://localhost:4318/v1/traces`), `MANUAL_INGESTION_ENABLED` 토글(Cloud Run `"false"` → `403`)
+- **7개 Bounded Context:** `shared`, `paper`, `filterassist`, `dependencytree`, `lens`, `ingestion`, `analysisjob` (**`285개`** 등록 컴포넌트, **`Backend 173/173`** [`34 suites`, `ArchUnit` 포함] + **`Frontend 18 files / 42 passed`** + `validate_code_rules.py --strict` 이중 게이트 + 주기적 `Assume-Broken` 적대적 감사 원장 `AUDIT_LEDGER.json`)
+- **외부 API 11종 ACL · 보안·예산 가드:** Gemini(`gemini-3.5-flash-lite` 필터 추천 / `gemini-helium` 5축·Diff·저자 궤적 / `gemini-embedding-2` 임베딩, 월간 Redis Lua 원자 예산 가드), OpenAlex(일 \$0.95 하드캡), Semantic Scholar(`x-api-key` 배치), arXiv, DBLP(`CS_AI`, 비-JSON 방어), Europe PMC(`BIOMED_HEALTH` + JATS XML), GROBID(TEI XML, XXE 방어), Retraction Watch/DOAJ/ICORE 로컬 권위 사전, **단건 유입 `SsrfUrlPolicy` + `SsrfSafeHttpClient`** (`Redirect.NEVER`, IPv4/IPv6 전환 대역 차단, `BoundedByteSubscriber`)
+- **분산 Single-Flight · 관측성 · 운영 위생:** Redis UUID 토큰 + Lua 해제 락(`LockResult`: `Acquired`/`Busy`/`Unavailable`), Spring Boot 3.3.6 `OTEL_TRACING_ENDPOINT=false` 기본 비활성(인프로세스 `traceId` 유지, Collector 연결 시 `http://localhost:4318/v1/traces`), `MANUAL_INGESTION_ENABLED` 토글(Cloud Run `"false"` → `403`)
 
 ```mermaid
 flowchart LR
-    Client["React 18 + React Flow UI (v2.2)"] --> API["Spring Boot 3.3 Core API (Java 21, VT)"]
+    Client["React 18 + React Flow UI (v2.3)"] --> API["Spring Boot 3.3 Core API (Java 21, VT)"]
     subgraph Storage["영속 및 인메모리 제어 계층"]
-        PG[("PostgreSQL 16 + pgvector\n(pg_trgm / tsvector / Partial HNSW / CYCLE / Outbox)")]
-        RD[("Redis 7\n(Cache / Lua Rate Limit / Short-Lock)")]
+        PG[("PostgreSQL 16 + pgvector\n(pg_trgm / tsvector / halfvec HNSW / CYCLE / Outbox)")]
+        RD[("Redis 7\n(Cache / Lua Rate Limit / Budget / Single-Flight Lock)")]
     end
     subgraph Async["비동기 분석 · 파싱 계층"]
         Worker["Outbox Worker (SKIP LOCKED / Lease / DLQ)"]
         Parser["Europe PMC JATS + GROBID TEI (XXE 방어)"]
         Verifier["EvidenceVerifier (>= 0.90 원문 치환)"]
     end
-    subgraph External["외부 의존성 (Resilience4j 격리)"]
-        LLM["Gemini API (Filter / Lens / Embedding 2)"]
+    subgraph External["외부 의존성 (Resilience4j + SSRF 방어 격리)"]
+        LLM["Gemini API (Filter / Lens / Diff / Trajectory / Embedding 2)"]
         Academic["OpenAlex / S2 / arXiv / DBLP / Europe PMC"]
     end
     API --> PG
     API --> RD
-    API -->|"FR-201 / EXP-07 (Tx 외부, Fallback)"| LLM
+    API -->|"FR-201 / FR-403 / FR-404 / EXP-07 (Tx 외부, Fallback)"| LLM
+    API -->|"FR-103 DOI/arXiv 유입 (SsrfSafeHttpClient)"| Academic
     PG --> Worker
     Worker --> RD
     Worker --> Academic
@@ -65,12 +66,15 @@ flowchart LR
 
 ## 3. 핵심 사용자 워크플로우 (UI — `citelens.css` 디자인 시스템)
 
-1. **자연어 필터 프리셋 추천 & Dry-Run (`FR-201`~`203`):** 연구 질문 1회 입력 → AI(장애 시 규칙 폴백)가 3종 전략(기초 계보·최신 급상승·실전 구현)과 예상 편수·제외 통계·연도 분포를 미리보기 → **`이 조건을 검색에 적용`** 클릭으로 `FR-101` 검색창에 즉시 반영
-2. **논문 신뢰성 & 하이브리드 RRF 검색 (`FR-101`):** 분야 프로파일(`CS_AI`/`BIOMED_HEALTH`), 동료심사 기본 ON(프리프린트·철회 차단), `FWCI`/인용 가속도 정렬, 연도/최소 인용/코드 공개, **의미 하이브리드 (RRF)** 토글, Keyset 커서 페이징
-3. **선행(`BACKWARD`) ↔ 후속(`FORWARD`) 의존성 트리 · 인용 문맥 · SPC 주경로 (`FR-301`·`302`·`303`):** 방향별 핵심 설명·접이식 가이드, **SPC 주경로(`1~5편`) 강조**, **절삭 사유 배지**(`HUB_PRUNED`/`DEPTH_LIMIT`/`MAX_NODES_CAP`/`CYCLE_REMOVED`/`COMPLETE`), 간선 클릭 시 **인용 입장(`SUPPORTING`/`CONTRASTING`/`MENTIONING`)·문맥 스니펫 카드**, 단일 클릭 노드 인스펙터, 브라우저형 이전/다음 히스토리
-4. **연관 논문 & 철회 폭발 반경 분석 (`FR-304`):** Co-citation(`Prior Works`)·Bibliographic Coupling(`Derivative Works`, 400ms 벽시계 예산 + Redis 30분 캐시), 기준 논문 하위 1~3홉 철회 영향 반경(`LIMIT 101` `truncated` 가드, `METHODOLOGY`/`RESULT` 핵심 의존 수 집계, `CONTRASTING` 반박 인용 비위험 처리)
-5. **5축 저자 관점 & Evidence Jump 원문 근거 검증 (`FR-401`·`402`·`502`·`NFR-07`):** 미분석 논문 `204 No Content`(`?allowEmpty=true`) 무소음 처리, 원문 매칭(`>= 0.90`) 치환, 근거 문장 클릭 시 **`EvidenceJumpDrawer`**(동일 섹션 전후 문맥 + `<mark>` 하이라이트 + 엄격 검증된 OA 외부 링크), 미검증 축 `OMITTED_UNVERIFIED` 격리
-6. **내 연구 노트 & 딥링크 (`ResearchNotebook`):** `?paperId=` URL 딥링크 동기화, 열람·스크랩 논문, 필터 맥락, 관점·읽기 순서, 메모를 `localStorage`에 보관하고 **Markdown · BibTeX 복사** 및 **`.md` / `.csv` / `.json` 다운로드** 지원
+1. **실시간 DOI/arXiv/OpenAlex 논문 유입 (`FR-103` · `POST /api/v1/papers/import`):** 허용 HTTPS 호스트(`doi.org`/`arxiv.org`) 화이트리스트·IPv4/IPv6 전환 대역 SSRF 차단(`422 SSRF_BLOCKED`), `pg_advisory_xact_lock` 직렬화 멱등 적재(`201 Created` / `200 OK`), 선택적 즉시 768d 임베딩 생성
+2. **자연어 필터 프리셋 추천 & Dry-Run (`FR-201`~`203`):** 연구 질문 1회 입력 → AI(장애 시 규칙 폴백)가 3종 전략(기초 계보·최신 급상승·실전 구현)과 예상 편수·제외 통계·연도 분포를 미리보기 → **`이 조건을 검색에 적용`** 클릭으로 `FR-101` 검색창에 즉시 반영
+3. **논문 신뢰성 & 하이브리드 RRF 검색 (`FR-101`):** 분야 프로파일(`CS_AI`/`BIOMED_HEALTH`), 동료심사 기본 ON(프리프린트·철회 차단), `FWCI`/인용 가속도 정렬, 연도/최소 인용/코드 공개, **의미 하이브리드 (RRF)** 토글, Keyset 커서 페이징, **`+ 비교` 바구니(2~5편)** 선택
+4. **5축 저자 관점 & Evidence Jump 원문 근거 검증 (`FR-401`·`402`·`502`·`NFR-07`):** 미분석 논문 `204 No Content`(`?allowEmpty=true`) 무소음 처리, 원문 매칭(`>= 0.90`) 치환, 근거 문장 클릭 시 **`EvidenceJumpDrawer`**(동일 섹션 전후 문맥 + `<mark>` 하이라이트 + 엄격 검증된 OA 외부 링크), 미검증 축 `OMITTED_UNVERIFIED` 격리
+5. **다중 논문 5축 비교 매트릭스 · Diff Lens (`FR-403` · `POST /api/v1/lenses/compare`):** 2~5편 **0-LLM 비교 매트릭스**, 미분석 논문 Outbox 일괄 큐잉(`skippedEnqueuePaperIds` 분리), 버전 해시 SHA-256 캐시 기반 **합의점·상충점·연구 공백 종합**(single-flight 락 경합 `409 Conflict`, 철회 논문 `422`)
+6. **저자 관점 진화 궤적 · `AUTHOR_TRAJECTORY` (`FR-404` · `GET /api/v1/papers/{paperId}/authors`, `GET /api/v1/authors/{authorId}/trajectory`, `POST /api/v1/authors/{authorId}/trajectory/jobs`):** 동료심사 분석 논문 2~6편 연대기 관점 변화 추출, 원문 문장 ID·인용구 검증(`VERIFIED`/`OMITTED_UNVERIFIED`), `stale` 지문 감지 및 수동 OpenAlex ID 조회(`allowEmpty=true` `204` 무소음)
+7. **선행(`BACKWARD`) ↔ 후속(`FORWARD`) 의존성 트리 · 인용 문맥 · SPC 주경로 (`FR-301`·`302`·`303`):** 방향별 핵심 설명·접이식 가이드, **SPC 주경로(`1~5편`) 강조**, **절삭 사유 배지**(`HUB_PRUNED`/`DEPTH_LIMIT`/`MAX_NODES_CAP`/`CYCLE_REMOVED`/`COMPLETE`), 간선 클릭 시 **인용 입장(`SUPPORTING`/`CONTRASTING`/`MENTIONING`)·문맥 스니펫 카드**, 단일 클릭 노드 인스펙터, 브라우저형 이전/다음 히스토리
+8. **연관 논문 & 철회 폭발 반경 분석 (`FR-304`):** Co-citation(`Prior Works`)·Bibliographic Coupling(`Derivative Works`, 400ms 벽시계 예산 + Redis 30분 캐시), 기준 논문 하위 1~3홉 철회 영향 반경(`LIMIT 101` `truncated` 가드, `METHODOLOGY`/`RESULT` 핵심 의존 수 집계, `CONTRASTING` 반박 인용 비위험 처리)
+9. **내 연구 노트 & 딥링크 (`ResearchNotebook`):** `?paperId=` URL 딥링크 동기화, 열람·스크랩 논문, 필터 맥락, 관점·읽기 순서, 메모를 `localStorage`에 보관하고 **Markdown · BibTeX 복사** 및 **`.md` / `.csv` / `.json` 다운로드** 지원
 
 ---
 
