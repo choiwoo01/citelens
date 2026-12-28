@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "last_audited_commit": "86abaf0f4fd56b6a5870c16034f9deb567d0c608",
-  "last_audited_at": "2026-12-28T23:31:24+09:00",
-  "last_audit_report": "docs/audits/2026-12-28-03-stage4-checkpoint1-backend.md",
+  "last_audited_commit": "c7e833c31a5ce87f0e175212d18f79bd4fd962c9",
+  "last_audited_at": "2026-12-28T23:43:44+09:00",
+  "last_audit_report": "docs/audits/2026-12-28-04-stage4-v2-3-zero-trust-gate3.md",
   "thresholds": {
     "max_prod_commits": 3,
     "max_prod_files": 6,
@@ -45,6 +45,15 @@
       "findings_found": 23,
       "findings_fixed": 23,
       "summary": "Stage 4 (v2.3) CP1 backend audit (V10, Diff Lens, Author Trajectory, DOI/arXiv Import & SSRF): 23/23 resolved, SUITES=34 TESTS=173 PASS"
+    },
+    {
+      "audited_at": "2026-12-28T23:43:44+09:00",
+      "base_commit": "86abaf0f4fd56b6a5870c16034f9deb567d0c608",
+      "commit": "c7e833c31a5ce87f0e175212d18f79bd4fd962c9",
+      "report": "docs/audits/2026-12-28-04-stage4-v2-3-zero-trust-gate3.md",
+      "findings_found": 8,
+      "findings_fixed": 8,
+      "summary": "Stage 4 (v2.3) CP2 Frontend, OpenAPI 409, README & Zero-Trust Gate #3 audit: 8/8 resolved (F-01..F-08), 18/18 Vitest (42/42), 285/285 rules PASS"
     }
   ]
 }
