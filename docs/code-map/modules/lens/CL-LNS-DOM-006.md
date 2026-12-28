@@ -27,12 +27,13 @@ pattern: ValueObject
 
 ## 6. 변경 이력
 - `2026-12-23`: 최초 작성 (`FR-402`)
+- `2026-12-28`: Stage 3 (`v2.2`) 동일 섹션 전후 문맥 조회(`SentenceNeighbors`, `findNeighbors`) 추가 (`NFR-07`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-DOM-006`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/domain/IndexedDocument.java`](../../../../backend/src/main/java/com/citelens/lens/domain/IndexedDocument.java) (`107줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/domain/IndexedDocument.java`](../../../../backend/src/main/java/com/citelens/lens/domain/IndexedDocument.java) (`132줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `domain`
 - **요구사항:** `FR-402`, `NFR-04`
 

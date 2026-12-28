@@ -27,12 +27,13 @@ pattern: UseCaseHandler
 
 ## 6. 변경 이력
 - `2026-12-23`: Stage B 최초 작성
+- `2026-12-28`: Stage 3 (`v2.2`) `MainPathAnalyzer` 주입 및 CTE 절삭 사유 전달 연결 (`FR-303`, `FR-304`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-APP-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/application/service/GetDependencyTreeHandler.java`](../../../../backend/src/main/java/com/citelens/dependencytree/application/service/GetDependencyTreeHandler.java) (`67줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/application/service/GetDependencyTreeHandler.java`](../../../../backend/src/main/java/com/citelens/dependencytree/application/service/GetDependencyTreeHandler.java) (`73줄`, `java`)
 - **Bounded Context / Layer:** `dependencytree` / `application`
 - **요구사항:** `FR-301`, `FR-302`, `NFR-02`
 
@@ -43,6 +44,7 @@ pattern: UseCaseHandler
 - [`CL-TRE-DOM-004`](CL-TRE-DOM-004.md) — 선행 의존성 트리 DAG 결과(조상 철회·우려·프리프린트 집계 포함) 불변 record (`dependencytree/domain`, `code_import`)
 - [`CL-TRE-DOM-005`](CL-TRE-DOM-005.md) — 시드 맥락 재가중치·전순서 사이클 제거·PRIMARY/CROSS_LINK 투영·오염 집계기 (`dependencytree/domain`, `code_import`)
 - [`CL-TRE-DOM-006`](CL-TRE-DOM-006.md) — 의존성 트리 탐색 방향(BACKWARD 선행 근거, FORWARD 후속 인용) 열거형 (`dependencytree/domain`, `code_import`)
+- [`CL-TRE-DOM-010`](CL-TRE-DOM-010.md) — 가지치기 DAG 대상 Search Path Count(SPC) 위상 DP 주경로(3~5편) 추출기 (`dependencytree/domain`, `code_import`)
 - [`CL-TRE-PIN-001`](CL-TRE-PIN-001.md) — 선행 의존성 트리 DAG 조회 유스케이스 인바운드 포트 (`dependencytree/port-in`, `code_import`)
 - [`CL-TRE-POU-001`](CL-TRE-POU-001.md) — WITH RECURSIVE ... CYCLE 기반 후보 서브그래프·공통 인용 조회 포트 (`dependencytree/port-out`, `code_import`)
 - [`CL-TRE-POU-002`](CL-TRE-POU-002.md) — 의존성 트리 서브그래프 Redis 캐시 아웃바운드 포트 (`dependencytree/port-out`, `code_import`)

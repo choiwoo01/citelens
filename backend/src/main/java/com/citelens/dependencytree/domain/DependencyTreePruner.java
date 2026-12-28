@@ -6,7 +6,7 @@
  * @citelens-role: 시드 맥락 재가중치·전순서 사이클 제거·PRIMARY/CROSS_LINK 투영·오염 집계기
  * @citelens-reqs: FR-301, FR-302, NFR-02, NFR-04
  * @citelens-doc: docs/code-map/modules/dependencytree/CL-TRE-DOM-005.md
- * @citelens-depends-on: CL-PPR-DOM-014, CL-TRE-DOM-001, CL-TRE-DOM-002, CL-TRE-DOM-003, CL-TRE-DOM-004, CL-TRE-DOM-006
+ * @citelens-depends-on: CL-PPR-DOM-014, CL-TRE-DOM-001, CL-TRE-DOM-002, CL-TRE-DOM-003, CL-TRE-DOM-004, CL-TRE-DOM-006, CL-TRE-DOM-009
  */
 package com.citelens.dependencytree.domain;
 
@@ -30,24 +30,23 @@ public final class DependencyTreePruner {
             .thenComparingLong(CandidateNode::paperId);
 
     public DependencyTreeGraph prune(
-            CandidateNode seed,
-            Map<Long, CandidateNode> candidates,
-            List<CandidateEdge> rawEdges,
-            Map<Long, Integer> coCitationCounts,
-            int requestedHops,
-            int maxNodes
+            CandidateNode seed, Map<Long, CandidateNode> candidates, List<CandidateEdge> rawEdges,
+            Map<Long, Integer> coCitationCounts, int requestedHops, int maxNodes
     ) {
-        return prune(seed, candidates, rawEdges, coCitationCounts, requestedHops, maxNodes, TreeDirection.BACKWARD);
+        return prune(seed, candidates, rawEdges, coCitationCounts, requestedHops, maxNodes, TreeDirection.BACKWARD, false, false);
     }
 
     public DependencyTreeGraph prune(
-            CandidateNode seed,
-            Map<Long, CandidateNode> candidates,
-            List<CandidateEdge> rawEdges,
-            Map<Long, Integer> coCitationCounts,
-            int requestedHops,
-            int maxNodes,
-            TreeDirection direction
+            CandidateNode seed, Map<Long, CandidateNode> candidates, List<CandidateEdge> rawEdges,
+            Map<Long, Integer> coCitationCounts, int requestedHops, int maxNodes, TreeDirection direction
+    ) {
+        return prune(seed, candidates, rawEdges, coCitationCounts, requestedHops, maxNodes, direction, false, false);
+    }
+
+    public DependencyTreeGraph prune(
+            CandidateNode seed, Map<Long, CandidateNode> candidates, List<CandidateEdge> rawEdges,
+            Map<Long, Integer> coCitationCounts, int requestedHops, int maxNodes,
+            TreeDirection direction, boolean hubPruned, boolean depthLimitReached
     ) {
         TreeDirection dir = direction == null ? TreeDirection.BACKWARD : direction;
         Map<Long, CandidateNode> allNodes = new HashMap<>(candidates);
@@ -91,11 +90,23 @@ public final class DependencyTreePruner {
                 preprint++;
             }
         }
+        boolean maxNodesCapped = allNodes.size() > treeNodes.size();
+        List<String> reasons = buildReasons(hubPruned, maxNodesCapped, cyclesRemoved > 0, depthLimitReached);
         var meta = new DependencyTreeGraph.TreeMeta(
                 requestedHops, maxNodes, treeNodes.size(), cyclesRemoved,
-                retracted, concern, preprint, false, false, dir
+                retracted, concern, preprint, hubPruned || maxNodesCapped, false, dir, reasons, List.of()
         );
         return new DependencyTreeGraph(seed.paperId(), meta, treeNodes, treeEdges);
+    }
+
+    private List<String> buildReasons(boolean hubPruned, boolean maxNodesCap, boolean cycleRemoved, boolean depthLimit) {
+        List<String> out = new ArrayList<>();
+        if (hubPruned) out.add(GraphTruncationReason.HUB_PRUNED.name());
+        if (maxNodesCap) out.add(GraphTruncationReason.MAX_NODES_CAP.name());
+        if (cycleRemoved) out.add(GraphTruncationReason.CYCLE_REMOVED.name());
+        if (depthLimit) out.add(GraphTruncationReason.DEPTH_LIMIT.name());
+        if (out.isEmpty()) out.add(GraphTruncationReason.COMPLETE.name());
+        return out;
     }
 
     private Map<Long, Integer> buildTotalOrderRank(Map<Long, CandidateNode> allNodes) {
@@ -171,7 +182,8 @@ public final class DependencyTreePruner {
                     out.add(new DependencyTreeGraph.TreeEdge(
                             se.edge().citingPaperId(), se.edge().citedPaperId(),
                             i == 0 ? TreeEdgeRole.PRIMARY : TreeEdgeRole.CROSS_LINK,
-                            se.weight(), se.reason(), se.edge().isInfluential()
+                            se.weight(), se.reason(), se.edge().isInfluential(),
+                            se.edge().citationStance(), se.edge().citationContexts()
                     ));
                 }
             }

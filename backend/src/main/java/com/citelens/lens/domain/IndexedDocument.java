@@ -79,6 +79,31 @@ public record IndexedDocument(
         return Optional.ofNullable(byId.get(sentenceId.trim()));
     }
 
+    public SentenceNeighbors findNeighbors(String sentenceId) {
+        if (sentenceId == null) {
+            return SentenceNeighbors.EMPTY;
+        }
+        String key = sentenceId.trim();
+        for (int i = 0; i < sentences.size(); i++) {
+            Sentence cur = sentences.get(i);
+            if (!cur.sentenceId().equals(key)) {
+                continue;
+            }
+            String before = (i > 0 && sentences.get(i - 1).sectionTitle().equals(cur.sectionTitle()))
+                    ? sentences.get(i - 1).text()
+                    : null;
+            String after = (i + 1 < sentences.size() && sentences.get(i + 1).sectionTitle().equals(cur.sectionTitle()))
+                    ? sentences.get(i + 1).text()
+                    : null;
+            return new SentenceNeighbors(before, after);
+        }
+        return SentenceNeighbors.EMPTY;
+    }
+
+    public record SentenceNeighbors(String before, String after) {
+        public static final SentenceNeighbors EMPTY = new SentenceNeighbors(null, null);
+    }
+
     public String toPromptText() {
         StringBuilder sb = new StringBuilder();
         sb.append("Title: ").append(title).append('\n');

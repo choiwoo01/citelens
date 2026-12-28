@@ -6,7 +6,7 @@
  * @citelens-role: 선행 의존성 트리 DAG 결과(조상 철회·우려·프리프린트 집계 포함) 불변 record
  * @citelens-reqs: FR-301, FR-302, NFR-02
  * @citelens-doc: docs/code-map/modules/dependencytree/CL-TRE-DOM-004.md
- * @citelens-depends-on: CL-PPR-DOM-004, CL-PPR-DOM-013, CL-PPR-DOM-014, CL-TRE-DOM-001, CL-TRE-DOM-006
+ * @citelens-depends-on: CL-PPR-DOM-004, CL-PPR-DOM-013, CL-PPR-DOM-014, CL-TRE-DOM-001, CL-TRE-DOM-006, CL-TRE-DOM-007
  */
 package com.citelens.dependencytree.domain;
 
@@ -31,7 +31,16 @@ public record DependencyTreeGraph(
         TreeMeta updated = new TreeMeta(
                 meta.requestedHops(), meta.maxNodes(), meta.totalNodes(), meta.cycleRemovedCount(),
                 meta.retractedAncestorCount(), meta.concernAncestorCount(), meta.preprintAncestorCount(),
-                meta.partialGraph(), hit, meta.direction()
+                meta.partialGraph(), hit, meta.direction(), meta.truncationReasons(), meta.mainPathPaperIds()
+        );
+        return new DependencyTreeGraph(seedPaperId, updated, nodes, edges);
+    }
+
+    public DependencyTreeGraph withMainPath(List<Long> mainPathPaperIds) {
+        TreeMeta updated = new TreeMeta(
+                meta.requestedHops(), meta.maxNodes(), meta.totalNodes(), meta.cycleRemovedCount(),
+                meta.retractedAncestorCount(), meta.concernAncestorCount(), meta.preprintAncestorCount(),
+                meta.partialGraph(), meta.cacheHit(), meta.direction(), meta.truncationReasons(), mainPathPaperIds
         );
         return new DependencyTreeGraph(seedPaperId, updated, nodes, edges);
     }
@@ -46,10 +55,24 @@ public record DependencyTreeGraph(
             int preprintAncestorCount,
             boolean partialGraph,
             boolean cacheHit,
-            TreeDirection direction
+            TreeDirection direction,
+            List<String> truncationReasons,
+            List<Long> mainPathPaperIds
     ) {
         public TreeMeta {
             direction = direction == null ? TreeDirection.BACKWARD : direction;
+            truncationReasons = truncationReasons == null ? List.of() : List.copyOf(truncationReasons);
+            mainPathPaperIds = mainPathPaperIds == null ? List.of() : List.copyOf(mainPathPaperIds);
+        }
+
+        public TreeMeta(
+                int requestedHops, int maxNodes, int totalNodes, int cycleRemovedCount,
+                int retractedAncestorCount, int concernAncestorCount, int preprintAncestorCount,
+                boolean partialGraph, boolean cacheHit, TreeDirection direction
+        ) {
+            this(requestedHops, maxNodes, totalNodes, cycleRemovedCount, retractedAncestorCount,
+                    concernAncestorCount, preprintAncestorCount, partialGraph, cacheHit, direction,
+                    List.of(), List.of());
         }
     }
 
@@ -73,6 +96,21 @@ public record DependencyTreeGraph(
             TreeEdgeRole edgeRole,
             double weight,
             String dependencyReason,
-            boolean isInfluential
-    ) {}
+            boolean isInfluential,
+            CitationStance citationStance,
+            List<String> citationContexts
+    ) {
+        public TreeEdge {
+            citationStance = citationStance == null ? CitationStance.UNCLASSIFIED : citationStance;
+            citationContexts = citationContexts == null ? List.of() : List.copyOf(citationContexts);
+        }
+
+        public TreeEdge(
+                long citingPaperId, long citedPaperId, TreeEdgeRole edgeRole,
+                double weight, String dependencyReason, boolean isInfluential
+        ) {
+            this(citingPaperId, citedPaperId, edgeRole, weight, dependencyReason, isInfluential,
+                    CitationStance.UNCLASSIFIED, List.of());
+        }
+    }
 }

@@ -51,6 +51,10 @@ class DependencyTreeAndExp03IntegrationTest extends AbstractIntegrationTest {
 
         // Seed cites high-scoring bridge + verified hop1 + mutual cycle
         insertEdge(seedId, bridgePreprint, true, "METHODOLOGY", 0.98f);
+        jdbcTemplate.update(
+                "UPDATE citation_edges SET citation_stance = 'CONTRASTING', citation_contexts = CAST(? AS jsonb) WHERE citing_paper_id = ? AND cited_paper_id = ?",
+                "[\"Unlike the bridge baseline, our method reduces latency.\"]", seedId, bridgePreprint
+        );
         insertEdge(seedId, h1Verified, true, "RESULT", 0.97f);
         insertEdge(bridgePreprint, seedId, false, "BACKGROUND", 0.99f); // cycle edge
         insertEdge(bridgePreprint, retractedAnc, true, "METHODOLOGY", 0.96f);
@@ -67,8 +71,8 @@ class DependencyTreeAndExp03IntegrationTest extends AbstractIntegrationTest {
             }
         }
         jdbcTemplate.execute("ANALYZE papers, citation_edges");
-        redisTemplate.delete("citelens:tree:v2:" + seedId + ":BACKWARD:3:30");
-        redisTemplate.delete("citelens:tree:v2:" + rootCoreId + ":FORWARD:3:30");
+        redisTemplate.delete("citelens:tree:v3:" + seedId + ":BACKWARD:3:30");
+        redisTemplate.delete("citelens:tree:v3:" + rootCoreId + ":FORWARD:3:30");
     }
 
     @Test
@@ -128,6 +132,14 @@ class DependencyTreeAndExp03IntegrationTest extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.meta.concernAncestorCount").value(1))
                 .andExpect(jsonPath("$.meta.preprintAncestorCount").value(1))
                 .andExpect(jsonPath("$.meta.totalNodes").value(org.hamcrest.Matchers.lessThanOrEqualTo(30)))
+                .andExpect(jsonPath("$.meta.truncationReasons").isArray())
+                .andExpect(jsonPath("$.meta.truncationReasons", org.hamcrest.Matchers.hasItem("HUB_PRUNED")))
+                .andExpect(jsonPath("$.meta.mainPathPaperIds").isArray())
+                .andExpect(jsonPath("$.meta.mainPathPaperIds.length()").value(org.hamcrest.Matchers.greaterThanOrEqualTo(2)))
+                .andExpect(jsonPath("$.edges[?(@.citationStance == 'CONTRASTING')].citationContexts",
+                        org.hamcrest.Matchers.contains(
+                                org.hamcrest.Matchers.contains("Unlike the bridge baseline, our method reduces latency.")
+                        )))
                 .andReturn().getResponse().getContentAsString();
 
         long hitStart = System.nanoTime();

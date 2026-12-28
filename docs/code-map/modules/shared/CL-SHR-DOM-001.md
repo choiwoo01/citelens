@@ -41,6 +41,10 @@ pattern: ValueObject
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-FLT-AOU-004`](../filterassist/CL-FLT-AOU-004.md) — Dry-Run 샘플 논문 ResultSet을 PaperSummaryView로 명시적 매핑하는 행 매퍼 (`filterassist/adapter-out`)
+- [`CL-ING-AOU-014`](../ingestion/CL-ING-AOU-014.md) — paper_external_ids 기반 peer 논문 매칭 및 citation_edges 문맥·입장 배치 갱신 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-APP-002`](../ingestion/CL-ING-APP-002.md) — 외부 S2 문맥 조회(트랜잭션 분리)·입장 분류·citation_edges 갱신 오케스트레이션 핸들러 (`ingestion/application`)
+- [`CL-ING-PIN-002`](../ingestion/CL-ING-PIN-002.md) — 단일 논문 대상 Semantic Scholar 인용 문맥·입장 보강 유스케이스 포트 (`ingestion/port-in`)
+- [`CL-ING-POU-007`](../ingestion/CL-ING-POU-007.md) — 논문 식별자 조회 및 citation_edges 문맥·입장 배치 갱신 영속 포트 (`ingestion/port-out`)
 - [`CL-JOB-AOU-001`](../analysisjob/CL-JOB-AOU-001.md) — analysis_jobs·outbox_events 원자 등록·SKIP LOCKED·Lease 회수·Fencing 어댑터 (`analysisjob/adapter-out`)
 - [`CL-JOB-DOM-003`](../analysisjob/CL-JOB-DOM-003.md) — Short-Lock/Lease 분석 작업 상태 머신 및 지수 백오프(10s→30s→90s)·DLQ 전이 모델 (`analysisjob/domain`)
 - [`CL-JOB-PIN-001`](../analysisjob/CL-JOB-PIN-001.md) — 저자 관점 비동기 분석 작업 멱등 등록(Outbox) 인바운드 포트 (`analysisjob/port-in`)
@@ -63,10 +67,20 @@ pattern: ValueObject
 - [`CL-PPR-DOM-010`](../paper/CL-PPR-DOM-010.md) — 논문 검색 결과 요약 읽기 모델 불변 record (동료심사·FWCI·Topics 포함) (`paper/domain`)
 - [`CL-PPR-POU-003`](../paper/CL-PPR-POU-003.md) — pgvector 코사인 유사도 Top-K 조회 및 임베딩 저장 아웃바운드 포트 (`paper/port-out`)
 - [`CL-TRE-AIN-002`](../dependencytree/CL-TRE-AIN-002.md) — 선행 의존성 트리 DAG 및 오염 경고 조회 REST 컨트롤러 (`dependencytree/adapter-in`)
+- [`CL-TRE-AIN-004`](../dependencytree/CL-TRE-AIN-004.md) — Co-citation(Prior) 및 Bibliographic Coupling(Derivative) 연관 논문 조회 REST 컨트롤러 (`dependencytree/adapter-in`)
+- [`CL-TRE-AIN-006`](../dependencytree/CL-TRE-AIN-006.md) — 철회·우려 논문 하위 1~3홉 폭발 반경 조회 REST 컨트롤러 (`dependencytree/adapter-in`)
 - [`CL-TRE-AOU-001`](../dependencytree/CL-TRE-AOU-001.md) — PostgreSQL 16 WITH RECURSIVE ... CYCLE + LATERAL + 역방향 커버링 인덱스 조회 어댑터 (`dependencytree/adapter-out`)
+- [`CL-TRE-AOU-003`](../dependencytree/CL-TRE-AOU-003.md) — statement_timeout(400ms) 가드 기반 Co-citation·Bibliographic Coupling 연관 논문 어댑터 (`dependencytree/adapter-out`)
+- [`CL-TRE-AOU-005`](../dependencytree/CL-TRE-AOU-005.md) — 역방향 Top-M 인덱스 기반 FORWARD 1~3홉 철회 영향 반경(<=100편) 집계 어댑터 (`dependencytree/adapter-out`)
 - [`CL-TRE-APP-001`](../dependencytree/CL-TRE-APP-001.md) — 캐시 조회·재귀 CTE 추출·2단계 가지치기·DAG 투영 유스케이스 핸들러 (`dependencytree/application`)
+- [`CL-TRE-APP-002`](../dependencytree/CL-TRE-APP-002.md) — Redis 30분 캐시 및 타임아웃 가드 기반 연관 논문 추천 핸들러 (`dependencytree/application`)
+- [`CL-TRE-APP-003`](../dependencytree/CL-TRE-APP-003.md) — 철회·우려 논문 하위 1~3홉 폭발 반경 분석 핸들러 (`dependencytree/application`)
 - [`CL-TRE-PIN-001`](../dependencytree/CL-TRE-PIN-001.md) — 선행 의존성 트리 DAG 조회 유스케이스 인바운드 포트 (`dependencytree/port-in`)
+- [`CL-TRE-PIN-002`](../dependencytree/CL-TRE-PIN-002.md) — Co-citation 및 Bibliographic Coupling 연관 논문 조회 유스케이스 포트 (`dependencytree/port-in`)
+- [`CL-TRE-PIN-003`](../dependencytree/CL-TRE-PIN-003.md) — 철회·우려 논문 하위 영향 반경 조회 유스케이스 포트 (`dependencytree/port-in`)
 - [`CL-TRE-POU-001`](../dependencytree/CL-TRE-POU-001.md) — WITH RECURSIVE ... CYCLE 기반 후보 서브그래프·공통 인용 조회 포트 (`dependencytree/port-out`)
+- [`CL-TRE-POU-003`](../dependencytree/CL-TRE-POU-003.md) — Co-citation 및 Bibliographic Coupling 연관 논문 조회 포트 (`dependencytree/port-out`)
+- [`CL-TRE-POU-005`](../dependencytree/CL-TRE-POU-005.md) — 철회·우려 논문 하위 1~3홉 폭발 반경(FORWARD CTE) 조회 포트 (`dependencytree/port-out`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음
@@ -74,6 +88,8 @@ pattern: ValueObject
 ### 연관 테스트 파일
 - [`backend/src/test/java/com/citelens/analysisjob/AsyncLensAndExp05IntegrationTest.java`](../../../../backend/src/test/java/com/citelens/analysisjob/AsyncLensAndExp05IntegrationTest.java)
 - [`backend/src/test/java/com/citelens/analysisjob/domain/AnalysisJobDomainUnitTest.java`](../../../../backend/src/test/java/com/citelens/analysisjob/domain/AnalysisJobDomainUnitTest.java)
+- [`backend/src/test/java/com/citelens/dependencytree/GraphDeepeningIntegrationTest.java`](../../../../backend/src/test/java/com/citelens/dependencytree/GraphDeepeningIntegrationTest.java)
+- [`backend/src/test/java/com/citelens/ingestion/SemanticScholarCitationContextIntegrationTest.java`](../../../../backend/src/test/java/com/citelens/ingestion/SemanticScholarCitationContextIntegrationTest.java)
 - [`backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java`](../../../../backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java)
 - [`backend/src/test/java/com/citelens/lens/domain/PaperLensUnitTest.java`](../../../../backend/src/test/java/com/citelens/lens/domain/PaperLensUnitTest.java)
 - [`backend/src/test/java/com/citelens/paper/domain/HybridSearchDomainUnitTest.java`](../../../../backend/src/test/java/com/citelens/paper/domain/HybridSearchDomainUnitTest.java)

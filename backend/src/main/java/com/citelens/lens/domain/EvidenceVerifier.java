@@ -86,6 +86,15 @@ public class EvidenceVerifier {
     }
 
     public AxisVerificationResult verifyAxis(LensAxisType axis, PaperLens.AxisContent rawAxis, IndexedDocument doc) {
+        return verifyAxis(axis, rawAxis, doc, null);
+    }
+
+    public AxisVerificationResult verifyAxis(
+            LensAxisType axis,
+            PaperLens.AxisContent rawAxis,
+            IndexedDocument doc,
+            String oaSourceUrl
+    ) {
         if (rawAxis == null || rawAxis.evidence().isEmpty()) {
             return omitted(axis, "No evidence citations supplied for axis " + axis.name());
         }
@@ -103,12 +112,16 @@ public class EvidenceVerifier {
             String normSentence = normalize(sentence.text());
             double score = computeMatchScore(normQuote, normSentence);
             if (score >= threshold) {
-                // Always persist the server's exact original sentence rather than the LLM string (ADR-005).
+                IndexedDocument.SentenceNeighbors neighbors = doc.findNeighbors(sentence.sentenceId());
+                // Always persist the server's exact original sentence and bounded NFR-07 neighbors (ADR-005, M-03).
                 verified.add(new PaperLens.Evidence(
                         sentence.sectionTitle(),
                         sentence.sentenceId(),
                         sentence.text(),
-                        Math.round(score * 1000.0) / 1000.0
+                        Math.round(score * 1000.0) / 1000.0,
+                        neighbors.before(),
+                        neighbors.after(),
+                        oaSourceUrl
                 ));
                 if (score > bestScore) {
                     bestScore = score;

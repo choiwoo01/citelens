@@ -27,12 +27,13 @@ pattern: ResponseDtoRecord
 
 ## 6. 변경 이력
 - `2026-12-23`: Stage B 최초 작성
+- `2026-12-28`: Stage 3 (`v2.2`) `TreeMeta.{truncationReasons,mainPathPaperIds}` 및 `TreeEdge.{citationStance,citationContexts}` 응답 필드 추가 (`FR-303`, `FR-304`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-AIN-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/adapter/in/web/DependencyTreeResponseDto.java`](../../../../backend/src/main/java/com/citelens/dependencytree/adapter/in/web/DependencyTreeResponseDto.java) (`87줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/adapter/in/web/DependencyTreeResponseDto.java`](../../../../backend/src/main/java/com/citelens/dependencytree/adapter/in/web/DependencyTreeResponseDto.java) (`93줄`, `java`)
 - **Bounded Context / Layer:** `dependencytree` / `adapter-in`
 - **요구사항:** `FR-301`, `FR-302`
 

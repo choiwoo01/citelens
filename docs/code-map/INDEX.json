@@ -10,9 +10,13 @@
     ],
     "citation_edges": [
       "CL-ING-AOU-001",
+      "CL-ING-AOU-014",
       "CL-PPR-SQL-005",
       "CL-TRE-AOU-001",
-      "CL-TRE-SQL-001"
+      "CL-TRE-AOU-003",
+      "CL-TRE-AOU-005",
+      "CL-TRE-SQL-001",
+      "CL-TRE-SQL-002"
     ],
     "ingestion_sync_watermarks": [
       "CL-PPR-SQL-004"
@@ -34,6 +38,7 @@
     ],
     "paper_external_ids": [
       "CL-ING-AOU-001",
+      "CL-ING-AOU-014",
       "CL-LNS-AOU-001",
       "CL-PPR-SQL-001",
       "CL-PPR-SQL-002"
@@ -58,7 +63,9 @@
       "CL-PPR-SQL-003",
       "CL-PPR-SQL-004",
       "CL-PPR-SQL-005",
-      "CL-TRE-AOU-001"
+      "CL-TRE-AOU-001",
+      "CL-TRE-AOU-003",
+      "CL-TRE-AOU-005"
     ]
   },
   "by_endpoint": {
@@ -77,6 +84,12 @@
     "GET /api/v1/papers/{param}/lens": [
       "CL-LNS-AIN-003",
       "CL-LNS-API-001"
+    ],
+    "GET /api/v1/papers/{param}/related-works": [
+      "CL-TRE-AIN-004"
+    ],
+    "GET /api/v1/papers/{param}/retraction-impact": [
+      "CL-TRE-AIN-006"
     ],
     "GET /api/v1/system/meta": [
       "CL-SHR-AIN-002",
@@ -125,10 +138,19 @@
     "dependencytree": [
       "CL-TRE-AIN-001",
       "CL-TRE-AIN-002",
+      "CL-TRE-AIN-003",
+      "CL-TRE-AIN-004",
+      "CL-TRE-AIN-005",
+      "CL-TRE-AIN-006",
       "CL-TRE-AOU-001",
       "CL-TRE-AOU-002",
+      "CL-TRE-AOU-003",
+      "CL-TRE-AOU-004",
+      "CL-TRE-AOU-005",
       "CL-TRE-API-001",
       "CL-TRE-APP-001",
+      "CL-TRE-APP-002",
+      "CL-TRE-APP-003",
       "CL-TRE-CFG-001",
       "CL-TRE-CMP-001",
       "CL-TRE-CMP-002",
@@ -139,13 +161,25 @@
       "CL-TRE-DOM-004",
       "CL-TRE-DOM-005",
       "CL-TRE-DOM-006",
+      "CL-TRE-DOM-007",
+      "CL-TRE-DOM-008",
+      "CL-TRE-DOM-009",
+      "CL-TRE-DOM-010",
+      "CL-TRE-DOM-011",
+      "CL-TRE-DOM-012",
       "CL-TRE-HOK-001",
       "CL-TRE-HOK-002",
       "CL-TRE-MDL-001",
       "CL-TRE-PIN-001",
+      "CL-TRE-PIN-002",
+      "CL-TRE-PIN-003",
       "CL-TRE-POU-001",
       "CL-TRE-POU-002",
-      "CL-TRE-SQL-001"
+      "CL-TRE-POU-003",
+      "CL-TRE-POU-004",
+      "CL-TRE-POU-005",
+      "CL-TRE-SQL-001",
+      "CL-TRE-SQL-002"
     ],
     "filterassist": [
       "CL-FLT-AIN-001",
@@ -189,17 +223,24 @@
       "CL-ING-AOU-010",
       "CL-ING-AOU-011",
       "CL-ING-AOU-012",
+      "CL-ING-AOU-013",
+      "CL-ING-AOU-014",
       "CL-ING-APP-001",
+      "CL-ING-APP-002",
       "CL-ING-CFG-001",
       "CL-ING-DOM-001",
       "CL-ING-DOM-002",
       "CL-ING-DOM-003",
+      "CL-ING-DOM-004",
       "CL-ING-PIN-001",
+      "CL-ING-PIN-002",
       "CL-ING-POU-001",
       "CL-ING-POU-002",
       "CL-ING-POU-003",
       "CL-ING-POU-004",
-      "CL-ING-POU-005"
+      "CL-ING-POU-005",
+      "CL-ING-POU-006",
+      "CL-ING-POU-007"
     ],
     "lens": [
       "CL-LNS-AIN-001",
@@ -329,7 +370,11 @@
       "CL-SHR-AIN-002",
       "CL-SHR-AIN-003",
       "CL-TRE-AIN-001",
-      "CL-TRE-AIN-002"
+      "CL-TRE-AIN-002",
+      "CL-TRE-AIN-003",
+      "CL-TRE-AIN-004",
+      "CL-TRE-AIN-005",
+      "CL-TRE-AIN-006"
     ],
     "adapter-out": [
       "CL-FLT-AOU-001",
@@ -348,6 +393,8 @@
       "CL-ING-AOU-010",
       "CL-ING-AOU-011",
       "CL-ING-AOU-012",
+      "CL-ING-AOU-013",
+      "CL-ING-AOU-014",
       "CL-JOB-AOU-001",
       "CL-JOB-AOU-002",
       "CL-LNS-AOU-001",
@@ -360,7 +407,10 @@
       "CL-PPR-AOU-004",
       "CL-PPR-AOU-005",
       "CL-TRE-AOU-001",
-      "CL-TRE-AOU-002"
+      "CL-TRE-AOU-002",
+      "CL-TRE-AOU-003",
+      "CL-TRE-AOU-004",
+      "CL-TRE-AOU-005"
     ],
     "api": [
       "CL-FLT-API-001",
@@ -372,6 +422,7 @@
     "application": [
       "CL-FLT-APP-001",
       "CL-ING-APP-001",
+      "CL-ING-APP-002",
       "CL-JOB-APP-001",
       "CL-JOB-APP-002",
       "CL-JOB-APP-003",
@@ -381,7 +432,9 @@
       "CL-PPR-APP-001",
       "CL-PPR-APP-002",
       "CL-PPR-APP-003",
-      "CL-TRE-APP-001"
+      "CL-TRE-APP-001",
+      "CL-TRE-APP-002",
+      "CL-TRE-APP-003"
     ],
     "components": [
       "CL-FLT-CMP-001",
@@ -418,6 +471,7 @@
       "CL-ING-DOM-001",
       "CL-ING-DOM-002",
       "CL-ING-DOM-003",
+      "CL-ING-DOM-004",
       "CL-JOB-DOM-001",
       "CL-JOB-DOM-002",
       "CL-JOB-DOM-003",
@@ -459,7 +513,13 @@
       "CL-TRE-DOM-003",
       "CL-TRE-DOM-004",
       "CL-TRE-DOM-005",
-      "CL-TRE-DOM-006"
+      "CL-TRE-DOM-006",
+      "CL-TRE-DOM-007",
+      "CL-TRE-DOM-008",
+      "CL-TRE-DOM-009",
+      "CL-TRE-DOM-010",
+      "CL-TRE-DOM-011",
+      "CL-TRE-DOM-012"
     ],
     "hooks": [
       "CL-FLT-HOK-001",
@@ -478,7 +538,8 @@
       "CL-PPR-SQL-003",
       "CL-PPR-SQL-004",
       "CL-PPR-SQL-005",
-      "CL-TRE-SQL-001"
+      "CL-TRE-SQL-001",
+      "CL-TRE-SQL-002"
     ],
     "model": [
       "CL-FLT-MDL-001",
@@ -492,6 +553,7 @@
     "port-in": [
       "CL-FLT-PIN-001",
       "CL-ING-PIN-001",
+      "CL-ING-PIN-002",
       "CL-JOB-PIN-001",
       "CL-JOB-PIN-002",
       "CL-JOB-PIN-003",
@@ -501,7 +563,9 @@
       "CL-PPR-PIN-001",
       "CL-PPR-PIN-002",
       "CL-PPR-PIN-003",
-      "CL-TRE-PIN-001"
+      "CL-TRE-PIN-001",
+      "CL-TRE-PIN-002",
+      "CL-TRE-PIN-003"
     ],
     "port-out": [
       "CL-FLT-POU-001",
@@ -512,6 +576,8 @@
       "CL-ING-POU-003",
       "CL-ING-POU-004",
       "CL-ING-POU-005",
+      "CL-ING-POU-006",
+      "CL-ING-POU-007",
       "CL-JOB-POU-001",
       "CL-JOB-POU-002",
       "CL-LNS-POU-001",
@@ -523,7 +589,10 @@
       "CL-PPR-POU-003",
       "CL-PPR-POU-004",
       "CL-TRE-POU-001",
-      "CL-TRE-POU-002"
+      "CL-TRE-POU-002",
+      "CL-TRE-POU-003",
+      "CL-TRE-POU-004",
+      "CL-TRE-POU-005"
     ]
   },
   "by_requirement": {
@@ -703,6 +772,7 @@
       "CL-TRE-DOM-004",
       "CL-TRE-DOM-005",
       "CL-TRE-DOM-006",
+      "CL-TRE-DOM-009",
       "CL-TRE-HOK-001",
       "CL-TRE-HOK-002",
       "CL-TRE-MDL-001",
@@ -729,12 +799,46 @@
       "CL-TRE-DOM-004",
       "CL-TRE-DOM-005",
       "CL-TRE-DOM-006",
+      "CL-TRE-DOM-009",
       "CL-TRE-HOK-001",
       "CL-TRE-HOK-002",
       "CL-TRE-MDL-001",
       "CL-TRE-PIN-001",
       "CL-TRE-POU-001",
       "CL-TRE-SQL-001"
+    ],
+    "FR-303": [
+      "CL-ING-AOU-013",
+      "CL-ING-AOU-014",
+      "CL-ING-APP-002",
+      "CL-ING-DOM-004",
+      "CL-ING-PIN-002",
+      "CL-ING-POU-006",
+      "CL-ING-POU-007",
+      "CL-TRE-DOM-007",
+      "CL-TRE-DOM-008",
+      "CL-TRE-DOM-009",
+      "CL-TRE-DOM-010",
+      "CL-TRE-SQL-002"
+    ],
+    "FR-304": [
+      "CL-TRE-AIN-003",
+      "CL-TRE-AIN-004",
+      "CL-TRE-AIN-005",
+      "CL-TRE-AIN-006",
+      "CL-TRE-AOU-003",
+      "CL-TRE-AOU-004",
+      "CL-TRE-AOU-005",
+      "CL-TRE-APP-002",
+      "CL-TRE-APP-003",
+      "CL-TRE-DOM-011",
+      "CL-TRE-DOM-012",
+      "CL-TRE-PIN-002",
+      "CL-TRE-PIN-003",
+      "CL-TRE-POU-003",
+      "CL-TRE-POU-004",
+      "CL-TRE-POU-005",
+      "CL-TRE-SQL-002"
     ],
     "FR-401": [
       "CL-LNS-AIN-001",
@@ -811,6 +915,7 @@
       "CL-ING-AOU-010",
       "CL-ING-AOU-011",
       "CL-ING-AOU-012",
+      "CL-ING-AOU-013",
       "CL-ING-APP-001",
       "CL-ING-CFG-001",
       "CL-ING-DOM-001",
@@ -893,14 +998,20 @@
       "CL-TRE-AIN-002",
       "CL-TRE-AOU-001",
       "CL-TRE-AOU-002",
+      "CL-TRE-AOU-003",
+      "CL-TRE-AOU-004",
+      "CL-TRE-AOU-005",
       "CL-TRE-API-001",
       "CL-TRE-APP-001",
+      "CL-TRE-APP-002",
       "CL-TRE-DOM-004",
       "CL-TRE-DOM-005",
+      "CL-TRE-DOM-010",
       "CL-TRE-HOK-001",
       "CL-TRE-PIN-001",
       "CL-TRE-POU-001",
       "CL-TRE-POU-002",
+      "CL-TRE-POU-004",
       "CL-TRE-SQL-001"
     ],
     "NFR-03": [
@@ -916,6 +1027,7 @@
       "CL-ING-AOU-010",
       "CL-ING-AOU-011",
       "CL-ING-AOU-012",
+      "CL-ING-AOU-013",
       "CL-ING-CFG-001",
       "CL-ING-DOM-002",
       "CL-ING-POU-002",
@@ -975,6 +1087,9 @@
       "CL-ING-AOU-010",
       "CL-ING-AOU-011",
       "CL-ING-AOU-012",
+      "CL-ING-AOU-013",
+      "CL-ING-APP-002",
+      "CL-ING-POU-006",
       "CL-JOB-AIN-003",
       "CL-JOB-AOU-001",
       "CL-JOB-AOU-002",
@@ -993,7 +1108,9 @@
       "CL-PPR-DOM-020",
       "CL-PPR-POU-002",
       "CL-SHR-AIN-001",
-      "CL-TRE-AOU-002"
+      "CL-TRE-AOU-002",
+      "CL-TRE-AOU-003",
+      "CL-TRE-AOU-004"
     ],
     "NFR-06": [
       "CL-LNS-DOM-003",
@@ -1008,6 +1125,11 @@
     "NFR-07": [
       "CL-ING-AOU-002",
       "CL-ING-AOU-004",
+      "CL-ING-AOU-014",
+      "CL-ING-APP-002",
+      "CL-ING-DOM-004",
+      "CL-ING-PIN-002",
+      "CL-ING-POU-007",
       "CL-LNS-AOU-003",
       "CL-LNS-AOU-004",
       "CL-LNS-APP-003",
@@ -1016,7 +1138,9 @@
       "CL-LNS-DOM-009",
       "CL-LNS-POU-004",
       "CL-LNS-SQL-001",
-      "CL-PPR-SQL-001"
+      "CL-PPR-SQL-001",
+      "CL-TRE-DOM-008",
+      "CL-TRE-SQL-002"
     ],
     "NFR-08": [
       "CL-PPR-AIN-004",
@@ -1098,6 +1222,21 @@
     ],
     "CitationAccelerationCalculator": [
       "CL-PPR-DOM-006"
+    ],
+    "CitationContextSnippet": [
+      "CL-TRE-DOM-008"
+    ],
+    "CitationContextSourcePort": [
+      "CL-ING-POU-006"
+    ],
+    "CitationEdgeContextUpdatePort": [
+      "CL-ING-POU-007"
+    ],
+    "CitationStance": [
+      "CL-TRE-DOM-007"
+    ],
+    "CitationStanceClassifier": [
+      "CL-ING-DOM-004"
     ],
     "CitationSubgraphQueryPort": [
       "CL-TRE-POU-001"
@@ -1182,6 +1321,12 @@
     ],
     "EnqueueLensAnalysisJobUseCase": [
       "CL-JOB-PIN-001"
+    ],
+    "EnrichCitationContextsHandler": [
+      "CL-ING-APP-002"
+    ],
+    "EnrichCitationContextsUseCase": [
+      "CL-ING-PIN-002"
     ],
     "ErrorCode": [
       "CL-SHR-DOM-002"
@@ -1288,8 +1433,23 @@
     "GetPaperLensUseCase": [
       "CL-LNS-PIN-001"
     ],
+    "GetRelatedWorksHandler": [
+      "CL-TRE-APP-002"
+    ],
+    "GetRelatedWorksUseCase": [
+      "CL-TRE-PIN-002"
+    ],
+    "GetRetractionImpactHandler": [
+      "CL-TRE-APP-003"
+    ],
+    "GetRetractionImpactUseCase": [
+      "CL-TRE-PIN-003"
+    ],
     "GlobalProblemExceptionHandler": [
       "CL-SHR-AIN-001"
+    ],
+    "GraphTruncationReason": [
+      "CL-TRE-DOM-009"
     ],
     "GrobidFullTextAdapter": [
       "CL-LNS-AOU-003"
@@ -1315,6 +1475,9 @@
     "JdbcBulkPaperUpsertAdapter": [
       "CL-ING-AOU-001"
     ],
+    "JdbcCitationEdgeContextAdapter": [
+      "CL-ING-AOU-014"
+    ],
     "JdbcCitationSubgraphAdapter": [
       "CL-TRE-AOU-001"
     ],
@@ -1332,6 +1495,12 @@
     ],
     "JdbcPaperVectorSearchAdapter": [
       "CL-PPR-AOU-003"
+    ],
+    "JdbcRelatedWorksAdapter": [
+      "CL-TRE-AOU-003"
+    ],
+    "JdbcRetractionImpactAdapter": [
+      "CL-TRE-AOU-005"
     ],
     "JobShortLockPort": [
       "CL-JOB-POU-002"
@@ -1365,6 +1534,9 @@
     ],
     "LensVerificationStatus": [
       "CL-LNS-MDL-001"
+    ],
+    "MainPathAnalyzer": [
+      "CL-TRE-DOM-010"
     ],
     "MaterializedViewAdminController": [
       "CL-PPR-AIN-004"
@@ -1540,11 +1712,29 @@
     "RedisLuaRateLimiterAdapter": [
       "CL-ING-AOU-008"
     ],
+    "RedisRelatedWorksCacheAdapter": [
+      "CL-TRE-AOU-004"
+    ],
     "RefreshMaterializedViewsHandler": [
       "CL-PPR-APP-003"
     ],
     "RefreshMaterializedViewsUseCase": [
       "CL-PPR-PIN-003"
+    ],
+    "RelatedWorksCachePort": [
+      "CL-TRE-POU-004"
+    ],
+    "RelatedWorksController": [
+      "CL-TRE-AIN-004"
+    ],
+    "RelatedWorksQueryPort": [
+      "CL-TRE-POU-003"
+    ],
+    "RelatedWorksResponseDto": [
+      "CL-TRE-AIN-003"
+    ],
+    "RelatedWorksResult": [
+      "CL-TRE-DOM-011"
     ],
     "RelaxationEvent": [
       "CL-FLT-DOM-004",
@@ -1558,6 +1748,18 @@
     ],
     "ResearchNotebookPanelProps": [
       "CL-SHR-CMP-002"
+    ],
+    "RetractionImpactController": [
+      "CL-TRE-AIN-006"
+    ],
+    "RetractionImpactQueryPort": [
+      "CL-TRE-POU-005"
+    ],
+    "RetractionImpactReport": [
+      "CL-TRE-DOM-012"
+    ],
+    "RetractionImpactResponseDto": [
+      "CL-TRE-AIN-005"
     ],
     "RetractionWatchCatalogAdapter": [
       "CL-ING-AOU-006"
@@ -1592,6 +1794,9 @@
     ],
     "SeedIngestionResponseDto": [
       "CL-ING-AIN-001"
+    ],
+    "SemanticScholarCitationContextAdapter": [
+      "CL-ING-AOU-013"
     ],
     "SemanticScholarEnrichmentAdapter": [
       "CL-ING-AOU-011"
@@ -1667,6 +1872,9 @@
     "V8__halfvec_hnsw_and_facet_materialized_views": [
       "CL-PPR-SQL-005"
     ],
+    "V9__enrich_citation_contexts_stance_and_cocitation": [
+      "CL-TRE-SQL-002"
+    ],
     "VenueClassifier": [
       "CL-PPR-DOM-005"
     ],
@@ -1703,7 +1911,8 @@
     ],
     "citation_edges": [
       "CL-PPR-SQL-005",
-      "CL-TRE-SQL-001"
+      "CL-TRE-SQL-001",
+      "CL-TRE-SQL-002"
     ],
     "com.citelens.analysisjob.adapter.in.web.AnalysisJobController": [
       "CL-JOB-AIN-002"
@@ -1765,14 +1974,41 @@
     "com.citelens.dependencytree.adapter.in.web.DependencyTreeResponseDto": [
       "CL-TRE-AIN-001"
     ],
+    "com.citelens.dependencytree.adapter.in.web.RelatedWorksController": [
+      "CL-TRE-AIN-004"
+    ],
+    "com.citelens.dependencytree.adapter.in.web.RelatedWorksResponseDto": [
+      "CL-TRE-AIN-003"
+    ],
+    "com.citelens.dependencytree.adapter.in.web.RetractionImpactController": [
+      "CL-TRE-AIN-006"
+    ],
+    "com.citelens.dependencytree.adapter.in.web.RetractionImpactResponseDto": [
+      "CL-TRE-AIN-005"
+    ],
     "com.citelens.dependencytree.adapter.out.cache.RedisDependencyTreeCacheAdapter": [
       "CL-TRE-AOU-002"
+    ],
+    "com.citelens.dependencytree.adapter.out.cache.RedisRelatedWorksCacheAdapter": [
+      "CL-TRE-AOU-004"
     ],
     "com.citelens.dependencytree.adapter.out.persistence.JdbcCitationSubgraphAdapter": [
       "CL-TRE-AOU-001"
     ],
+    "com.citelens.dependencytree.adapter.out.persistence.JdbcRelatedWorksAdapter": [
+      "CL-TRE-AOU-003"
+    ],
+    "com.citelens.dependencytree.adapter.out.persistence.JdbcRetractionImpactAdapter": [
+      "CL-TRE-AOU-005"
+    ],
     "com.citelens.dependencytree.application.port.in.GetDependencyTreeUseCase": [
       "CL-TRE-PIN-001"
+    ],
+    "com.citelens.dependencytree.application.port.in.GetRelatedWorksUseCase": [
+      "CL-TRE-PIN-002"
+    ],
+    "com.citelens.dependencytree.application.port.in.GetRetractionImpactUseCase": [
+      "CL-TRE-PIN-003"
     ],
     "com.citelens.dependencytree.application.port.out.CitationSubgraphQueryPort": [
       "CL-TRE-POU-001"
@@ -1780,8 +2016,23 @@
     "com.citelens.dependencytree.application.port.out.DependencyTreeCachePort": [
       "CL-TRE-POU-002"
     ],
+    "com.citelens.dependencytree.application.port.out.RelatedWorksCachePort": [
+      "CL-TRE-POU-004"
+    ],
+    "com.citelens.dependencytree.application.port.out.RelatedWorksQueryPort": [
+      "CL-TRE-POU-003"
+    ],
+    "com.citelens.dependencytree.application.port.out.RetractionImpactQueryPort": [
+      "CL-TRE-POU-005"
+    ],
     "com.citelens.dependencytree.application.service.GetDependencyTreeHandler": [
       "CL-TRE-APP-001"
+    ],
+    "com.citelens.dependencytree.application.service.GetRelatedWorksHandler": [
+      "CL-TRE-APP-002"
+    ],
+    "com.citelens.dependencytree.application.service.GetRetractionImpactHandler": [
+      "CL-TRE-APP-003"
     ],
     "com.citelens.dependencytree.config.DependencyTreeConfig": [
       "CL-TRE-CFG-001"
@@ -1792,11 +2043,29 @@
     "com.citelens.dependencytree.domain.CandidateNode": [
       "CL-TRE-DOM-003"
     ],
+    "com.citelens.dependencytree.domain.CitationContextSnippet": [
+      "CL-TRE-DOM-008"
+    ],
+    "com.citelens.dependencytree.domain.CitationStance": [
+      "CL-TRE-DOM-007"
+    ],
     "com.citelens.dependencytree.domain.DependencyTreeGraph": [
       "CL-TRE-DOM-004"
     ],
     "com.citelens.dependencytree.domain.DependencyTreePruner": [
       "CL-TRE-DOM-005"
+    ],
+    "com.citelens.dependencytree.domain.GraphTruncationReason": [
+      "CL-TRE-DOM-009"
+    ],
+    "com.citelens.dependencytree.domain.MainPathAnalyzer": [
+      "CL-TRE-DOM-010"
+    ],
+    "com.citelens.dependencytree.domain.RelatedWorksResult": [
+      "CL-TRE-DOM-011"
+    ],
+    "com.citelens.dependencytree.domain.RetractionImpactReport": [
+      "CL-TRE-DOM-012"
     ],
     "com.citelens.dependencytree.domain.TreeDirection": [
       "CL-TRE-DOM-006"
@@ -1900,14 +2169,23 @@
     "com.citelens.ingestion.adapter.out.external.RetractionWatchCatalogAdapter": [
       "CL-ING-AOU-006"
     ],
+    "com.citelens.ingestion.adapter.out.external.SemanticScholarCitationContextAdapter": [
+      "CL-ING-AOU-013"
+    ],
     "com.citelens.ingestion.adapter.out.external.SemanticScholarEnrichmentAdapter": [
       "CL-ING-AOU-011"
     ],
     "com.citelens.ingestion.adapter.out.persistence.JdbcBulkPaperUpsertAdapter": [
       "CL-ING-AOU-001"
     ],
+    "com.citelens.ingestion.adapter.out.persistence.JdbcCitationEdgeContextAdapter": [
+      "CL-ING-AOU-014"
+    ],
     "com.citelens.ingestion.adapter.out.persistence.PaperSqlBatchBinder": [
       "CL-ING-AOU-005"
+    ],
+    "com.citelens.ingestion.application.port.in.EnrichCitationContextsUseCase": [
+      "CL-ING-PIN-002"
     ],
     "com.citelens.ingestion.application.port.in.IngestSeedCorpusUseCase": [
       "CL-ING-PIN-001"
@@ -1918,6 +2196,12 @@
     "com.citelens.ingestion.application.port.out.BulkPaperUpsertPort": [
       "CL-ING-POU-002"
     ],
+    "com.citelens.ingestion.application.port.out.CitationContextSourcePort": [
+      "CL-ING-POU-006"
+    ],
+    "com.citelens.ingestion.application.port.out.CitationEdgeContextUpdatePort": [
+      "CL-ING-POU-007"
+    ],
     "com.citelens.ingestion.application.port.out.ExternalBudgetGuardPort": [
       "CL-ING-POU-005"
     ],
@@ -1927,11 +2211,17 @@
     "com.citelens.ingestion.application.port.out.PaperEnrichmentPort": [
       "CL-ING-POU-003"
     ],
+    "com.citelens.ingestion.application.service.EnrichCitationContextsHandler": [
+      "CL-ING-APP-002"
+    ],
     "com.citelens.ingestion.application.service.IngestSeedCorpusHandler": [
       "CL-ING-APP-001"
     ],
     "com.citelens.ingestion.config.IngestionConfig": [
       "CL-ING-CFG-001"
+    ],
+    "com.citelens.ingestion.domain.CitationStanceClassifier": [
+      "CL-ING-DOM-004"
     ],
     "com.citelens.ingestion.domain.DailyBudgetTracker": [
       "CL-ING-DOM-002"
@@ -2509,6 +2799,16 @@
       "type": "shared_db_table"
     },
     {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-TRE-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-FLT-AOU-002",
+      "to": "CL-TRE-AOU-005",
+      "type": "shared_db_table"
+    },
+    {
       "from": "CL-FLT-AOU-003",
       "to": "CL-FLT-DOM-003",
       "type": "code_import"
@@ -2870,6 +3170,11 @@
     },
     {
       "from": "CL-ING-AOU-001",
+      "to": "CL-ING-AOU-014",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-ING-AOU-001",
       "to": "CL-ING-POU-002",
       "type": "code_import"
     },
@@ -2940,7 +3245,22 @@
     },
     {
       "from": "CL-ING-AOU-001",
+      "to": "CL-TRE-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-ING-AOU-001",
+      "to": "CL-TRE-AOU-005",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-ING-AOU-001",
       "to": "CL-TRE-SQL-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-ING-AOU-001",
+      "to": "CL-TRE-SQL-002",
       "type": "shared_db_table"
     },
     {
@@ -3289,6 +3609,81 @@
       "type": "code_import"
     },
     {
+      "from": "CL-ING-AOU-013",
+      "to": "CL-ING-POU-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-013",
+      "to": "CL-ING-POU-006",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-013",
+      "to": "CL-SHR-CFG-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-014",
+      "to": "CL-ING-POU-007",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-014",
+      "to": "CL-LNS-AOU-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-ING-AOU-014",
+      "to": "CL-PPR-SQL-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-ING-AOU-014",
+      "to": "CL-PPR-SQL-002",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-ING-AOU-014",
+      "to": "CL-PPR-SQL-005",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-ING-AOU-014",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-014",
+      "to": "CL-TRE-AOU-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-ING-AOU-014",
+      "to": "CL-TRE-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-ING-AOU-014",
+      "to": "CL-TRE-AOU-005",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-ING-AOU-014",
+      "to": "CL-TRE-DOM-008",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-AOU-014",
+      "to": "CL-TRE-SQL-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-ING-AOU-014",
+      "to": "CL-TRE-SQL-002",
+      "type": "shared_db_table"
+    },
+    {
       "from": "CL-ING-APP-001",
       "to": "CL-ING-DOM-001",
       "type": "code_import"
@@ -3324,6 +3719,31 @@
       "type": "code_import"
     },
     {
+      "from": "CL-ING-APP-002",
+      "to": "CL-ING-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-APP-002",
+      "to": "CL-ING-PIN-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-APP-002",
+      "to": "CL-ING-POU-006",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-APP-002",
+      "to": "CL-ING-POU-007",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-APP-002",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
       "from": "CL-ING-CFG-001",
       "to": "CL-ING-DOM-002",
       "type": "code_import"
@@ -3331,6 +3751,11 @@
     {
       "from": "CL-ING-CFG-001",
       "to": "CL-ING-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-CFG-001",
+      "to": "CL-ING-DOM-004",
       "type": "code_import"
     },
     {
@@ -3349,8 +3774,23 @@
       "type": "code_import"
     },
     {
+      "from": "CL-ING-DOM-004",
+      "to": "CL-TRE-DOM-007",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-DOM-004",
+      "to": "CL-TRE-DOM-008",
+      "type": "code_import"
+    },
+    {
       "from": "CL-ING-PIN-001",
       "to": "CL-ING-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-PIN-002",
+      "to": "CL-SHR-DOM-001",
       "type": "code_import"
     },
     {
@@ -3371,6 +3811,16 @@
     {
       "from": "CL-ING-POU-003",
       "to": "CL-PPR-DOM-012",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-POU-007",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-ING-POU-007",
+      "to": "CL-TRE-DOM-007",
       "type": "code_import"
     },
     {
@@ -3486,6 +3936,16 @@
     {
       "from": "CL-JOB-AOU-001",
       "to": "CL-TRE-AOU-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
+      "to": "CL-TRE-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-JOB-AOU-001",
+      "to": "CL-TRE-AOU-005",
       "type": "shared_db_table"
     },
     {
@@ -3861,6 +4321,16 @@
     {
       "from": "CL-LNS-AOU-001",
       "to": "CL-TRE-AOU-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-LNS-AOU-001",
+      "to": "CL-TRE-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-LNS-AOU-001",
+      "to": "CL-TRE-AOU-005",
       "type": "shared_db_table"
     },
     {
@@ -4474,6 +4944,16 @@
       "type": "shared_db_table"
     },
     {
+      "from": "CL-PPR-AOU-001",
+      "to": "CL-TRE-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-AOU-001",
+      "to": "CL-TRE-AOU-005",
+      "type": "shared_db_table"
+    },
+    {
       "from": "CL-PPR-AOU-002",
       "to": "CL-PPR-DOM-019",
       "type": "code_import"
@@ -4554,6 +5034,16 @@
       "type": "shared_db_table"
     },
     {
+      "from": "CL-PPR-AOU-003",
+      "to": "CL-TRE-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-AOU-003",
+      "to": "CL-TRE-AOU-005",
+      "type": "shared_db_table"
+    },
+    {
       "from": "CL-PPR-AOU-004",
       "to": "CL-PPR-DOM-004",
       "type": "code_import"
@@ -4616,6 +5106,16 @@
     {
       "from": "CL-PPR-AOU-004",
       "to": "CL-TRE-AOU-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-AOU-004",
+      "to": "CL-TRE-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-AOU-004",
+      "to": "CL-TRE-AOU-005",
       "type": "shared_db_table"
     },
     {
@@ -4994,6 +5494,16 @@
       "type": "shared_db_table"
     },
     {
+      "from": "CL-PPR-SQL-001",
+      "to": "CL-TRE-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-SQL-001",
+      "to": "CL-TRE-AOU-005",
+      "type": "shared_db_table"
+    },
+    {
       "from": "CL-PPR-SQL-002",
       "to": "CL-PPR-SQL-001",
       "type": "declared"
@@ -5019,6 +5529,16 @@
       "type": "shared_db_table"
     },
     {
+      "from": "CL-PPR-SQL-002",
+      "to": "CL-TRE-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-SQL-002",
+      "to": "CL-TRE-AOU-005",
+      "type": "shared_db_table"
+    },
+    {
       "from": "CL-PPR-SQL-003",
       "to": "CL-PPR-SQL-002",
       "type": "declared"
@@ -5039,6 +5559,16 @@
       "type": "shared_db_table"
     },
     {
+      "from": "CL-PPR-SQL-003",
+      "to": "CL-TRE-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-SQL-003",
+      "to": "CL-TRE-AOU-005",
+      "type": "shared_db_table"
+    },
+    {
       "from": "CL-PPR-SQL-004",
       "to": "CL-PPR-SQL-003",
       "type": "declared"
@@ -5054,6 +5584,16 @@
       "type": "shared_db_table"
     },
     {
+      "from": "CL-PPR-SQL-004",
+      "to": "CL-TRE-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-SQL-004",
+      "to": "CL-TRE-AOU-005",
+      "type": "shared_db_table"
+    },
+    {
       "from": "CL-PPR-SQL-005",
       "to": "CL-PPR-SQL-004",
       "type": "declared"
@@ -5065,12 +5605,27 @@
     },
     {
       "from": "CL-PPR-SQL-005",
+      "to": "CL-TRE-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-SQL-005",
+      "to": "CL-TRE-AOU-005",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-SQL-005",
       "to": "CL-TRE-SQL-001",
       "type": "declared"
     },
     {
       "from": "CL-PPR-SQL-005",
       "to": "CL-TRE-SQL-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-SQL-005",
+      "to": "CL-TRE-SQL-002",
       "type": "shared_db_table"
     },
     {
@@ -5254,6 +5809,46 @@
       "type": "code_import"
     },
     {
+      "from": "CL-TRE-AIN-003",
+      "to": "CL-TRE-DOM-011",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AIN-004",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AIN-004",
+      "to": "CL-TRE-AIN-003",
+      "type": "declared"
+    },
+    {
+      "from": "CL-TRE-AIN-004",
+      "to": "CL-TRE-PIN-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AIN-005",
+      "to": "CL-TRE-DOM-012",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AIN-006",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AIN-006",
+      "to": "CL-TRE-AIN-005",
+      "type": "declared"
+    },
+    {
+      "from": "CL-TRE-AIN-006",
+      "to": "CL-TRE-PIN-003",
+      "type": "code_import"
+    },
+    {
       "from": "CL-TRE-AOU-001",
       "to": "CL-PPR-DOM-004",
       "type": "code_import"
@@ -5275,6 +5870,16 @@
     },
     {
       "from": "CL-TRE-AOU-001",
+      "to": "CL-TRE-AOU-003",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-TRE-AOU-001",
+      "to": "CL-TRE-AOU-005",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-TRE-AOU-001",
       "to": "CL-TRE-DOM-002",
       "type": "code_import"
     },
@@ -5290,12 +5895,27 @@
     },
     {
       "from": "CL-TRE-AOU-001",
+      "to": "CL-TRE-DOM-007",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AOU-001",
+      "to": "CL-TRE-DOM-008",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AOU-001",
       "to": "CL-TRE-POU-001",
       "type": "code_import"
     },
     {
       "from": "CL-TRE-AOU-001",
       "to": "CL-TRE-SQL-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-TRE-AOU-001",
+      "to": "CL-TRE-SQL-002",
       "type": "shared_db_table"
     },
     {
@@ -5312,6 +5932,96 @@
       "from": "CL-TRE-AOU-002",
       "to": "CL-TRE-POU-002",
       "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AOU-003",
+      "to": "CL-PPR-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AOU-003",
+      "to": "CL-PPR-DOM-014",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AOU-003",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AOU-003",
+      "to": "CL-TRE-AOU-005",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-TRE-AOU-003",
+      "to": "CL-TRE-DOM-011",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AOU-003",
+      "to": "CL-TRE-POU-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AOU-003",
+      "to": "CL-TRE-SQL-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-TRE-AOU-003",
+      "to": "CL-TRE-SQL-002",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-TRE-AOU-004",
+      "to": "CL-TRE-DOM-011",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AOU-004",
+      "to": "CL-TRE-POU-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AOU-005",
+      "to": "CL-PPR-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AOU-005",
+      "to": "CL-PPR-DOM-014",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AOU-005",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AOU-005",
+      "to": "CL-TRE-DOM-007",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AOU-005",
+      "to": "CL-TRE-DOM-012",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AOU-005",
+      "to": "CL-TRE-POU-005",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-AOU-005",
+      "to": "CL-TRE-SQL-001",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-TRE-AOU-005",
+      "to": "CL-TRE-SQL-002",
+      "type": "shared_db_table"
     },
     {
       "from": "CL-TRE-API-001",
@@ -5355,6 +6065,11 @@
     },
     {
       "from": "CL-TRE-APP-001",
+      "to": "CL-TRE-DOM-010",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-APP-001",
       "to": "CL-TRE-PIN-001",
       "type": "code_import"
     },
@@ -5369,8 +6084,78 @@
       "type": "code_import"
     },
     {
+      "from": "CL-TRE-APP-002",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-APP-002",
+      "to": "CL-SHR-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-APP-002",
+      "to": "CL-SHR-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-APP-002",
+      "to": "CL-TRE-DOM-011",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-APP-002",
+      "to": "CL-TRE-PIN-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-APP-002",
+      "to": "CL-TRE-POU-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-APP-002",
+      "to": "CL-TRE-POU-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-APP-003",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-APP-003",
+      "to": "CL-SHR-DOM-002",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-APP-003",
+      "to": "CL-SHR-DOM-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-APP-003",
+      "to": "CL-TRE-DOM-012",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-APP-003",
+      "to": "CL-TRE-PIN-003",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-APP-003",
+      "to": "CL-TRE-POU-005",
+      "type": "code_import"
+    },
+    {
       "from": "CL-TRE-CFG-001",
       "to": "CL-TRE-DOM-005",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-CFG-001",
+      "to": "CL-TRE-DOM-010",
       "type": "code_import"
     },
     {
@@ -5419,6 +6204,11 @@
       "type": "code_import"
     },
     {
+      "from": "CL-TRE-DOM-002",
+      "to": "CL-TRE-DOM-007",
+      "type": "declared"
+    },
+    {
       "from": "CL-TRE-DOM-003",
       "to": "CL-PPR-DOM-004",
       "type": "code_import"
@@ -5456,6 +6246,11 @@
     {
       "from": "CL-TRE-DOM-004",
       "to": "CL-TRE-DOM-006",
+      "type": "declared"
+    },
+    {
+      "from": "CL-TRE-DOM-004",
+      "to": "CL-TRE-DOM-007",
       "type": "declared"
     },
     {
@@ -5486,6 +6281,41 @@
     {
       "from": "CL-TRE-DOM-005",
       "to": "CL-TRE-DOM-006",
+      "type": "declared"
+    },
+    {
+      "from": "CL-TRE-DOM-005",
+      "to": "CL-TRE-DOM-009",
+      "type": "declared"
+    },
+    {
+      "from": "CL-TRE-DOM-010",
+      "to": "CL-TRE-DOM-004",
+      "type": "declared"
+    },
+    {
+      "from": "CL-TRE-DOM-011",
+      "to": "CL-PPR-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-DOM-011",
+      "to": "CL-PPR-DOM-014",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-DOM-012",
+      "to": "CL-PPR-DOM-004",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-DOM-012",
+      "to": "CL-PPR-DOM-014",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-DOM-012",
+      "to": "CL-TRE-DOM-007",
       "type": "declared"
     },
     {
@@ -5529,6 +6359,26 @@
       "type": "code_import"
     },
     {
+      "from": "CL-TRE-PIN-002",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-PIN-002",
+      "to": "CL-TRE-DOM-011",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-PIN-003",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-PIN-003",
+      "to": "CL-TRE-DOM-012",
+      "type": "code_import"
+    },
+    {
       "from": "CL-TRE-POU-001",
       "to": "CL-SHR-DOM-001",
       "type": "code_import"
@@ -5559,12 +6409,47 @@
       "type": "code_import"
     },
     {
+      "from": "CL-TRE-POU-003",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-POU-003",
+      "to": "CL-TRE-DOM-011",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-POU-004",
+      "to": "CL-TRE-DOM-011",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-POU-005",
+      "to": "CL-SHR-DOM-001",
+      "type": "code_import"
+    },
+    {
+      "from": "CL-TRE-POU-005",
+      "to": "CL-TRE-DOM-012",
+      "type": "code_import"
+    },
+    {
       "from": "CL-TRE-SQL-001",
       "to": "CL-PPR-SQL-001",
       "type": "declared"
+    },
+    {
+      "from": "CL-TRE-SQL-001",
+      "to": "CL-TRE-SQL-002",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-TRE-SQL-002",
+      "to": "CL-TRE-SQL-001",
+      "type": "declared"
     }
   ],
-  "generated_at": "2026-12-26T07:35:14+09:00",
+  "generated_at": "2026-12-28T22:23:46+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -5786,6 +6671,16 @@
         {
           "detail": "papers",
           "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-005",
           "reason": "shared_db_table"
         }
       ],
@@ -6912,6 +7807,16 @@
           "reason": "shared_db_table"
         },
         {
+          "detail": "citation_edges",
+          "id": "CL-ING-AOU-014",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "paper_external_ids",
+          "id": "CL-ING-AOU-014",
+          "reason": "shared_db_table"
+        },
+        {
           "detail": "papers",
           "id": "CL-JOB-AOU-001",
           "reason": "shared_db_table"
@@ -6993,7 +7898,32 @@
         },
         {
           "detail": "citation_edges",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-AOU-005",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-005",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
           "id": "CL-TRE-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-SQL-002",
           "reason": "shared_db_table"
         }
       ],
@@ -7634,6 +8564,149 @@
       ],
       "used_by": []
     },
+    "CL-ING-AOU-013": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-ING-POU-004",
+        "CL-ING-POU-006",
+        "CL-SHR-CFG-003"
+      ],
+      "depends_on": [
+        "CL-ING-POU-004",
+        "CL-ING-POU-006",
+        "CL-SHR-CFG-003"
+      ],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-AOU-013.md",
+      "endpoints": [],
+      "feature": "ingestion",
+      "file": "backend/src/main/java/com/citelens/ingestion/adapter/out/external/SemanticScholarCitationContextAdapter.java",
+      "id": "CL-ING-AOU-013",
+      "imported_depends_on": [
+        "CL-ING-POU-004",
+        "CL-ING-POU-006",
+        "CL-SHR-CFG-003"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 160,
+      "normalized_endpoints": [],
+      "pattern": "AntiCorruptionAdapter",
+      "reqs": [
+        "FR-303",
+        "FR-501",
+        "NFR-03",
+        "NFR-05"
+      ],
+      "role": "Semantic Scholar /references·/citations 인용 문맥 조회 어댑터(1 RPS Lua·Bulkhead·CircuitBreaker)",
+      "sha256": "5113c7340c3c66be8d899d24331943da654cb094d71caa6611205c1396e47165",
+      "symbols": [
+        "SemanticScholarCitationContextAdapter",
+        "com.citelens.ingestion.adapter.out.external.SemanticScholarCitationContextAdapter"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-ING-AOU-014": {
+      "cross_stack_links": [
+        {
+          "detail": "citation_edges",
+          "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "paper_external_ids",
+          "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "paper_external_ids",
+          "id": "CL-LNS-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "paper_external_ids",
+          "id": "CL-PPR-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "paper_external_ids",
+          "id": "CL-PPR-SQL-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-PPR-SQL-005",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-AOU-005",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-SQL-002",
+          "reason": "shared_db_table"
+        }
+      ],
+      "db_tables": [
+        "citation_edges",
+        "paper_external_ids"
+      ],
+      "declared_depends_on": [
+        "CL-ING-POU-007",
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-008"
+      ],
+      "depends_on": [
+        "CL-ING-POU-007",
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-008"
+      ],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-AOU-014.md",
+      "endpoints": [],
+      "feature": "ingestion",
+      "file": "backend/src/main/java/com/citelens/ingestion/adapter/out/persistence/JdbcCitationEdgeContextAdapter.java",
+      "id": "CL-ING-AOU-014",
+      "imported_depends_on": [
+        "CL-ING-POU-007",
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-008"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 144,
+      "normalized_endpoints": [],
+      "pattern": "JdbcRepositoryAdapter",
+      "reqs": [
+        "FR-303",
+        "NFR-07"
+      ],
+      "role": "paper_external_ids 기반 peer 논문 매칭 및 citation_edges 문맥·입장 배치 갱신 어댑터",
+      "sha256": "9357183c031549abd83c3d8d965a0b3de486995c9e60011609fde3490d926fb2",
+      "symbols": [
+        "JdbcCitationEdgeContextAdapter",
+        "com.citelens.ingestion.adapter.out.persistence.JdbcCitationEdgeContextAdapter"
+      ],
+      "tests": [],
+      "used_by": []
+    },
     "CL-ING-APP-001": {
       "cross_stack_links": [],
       "db_tables": [],
@@ -7687,17 +8760,67 @@
       "tests": [],
       "used_by": []
     },
+    "CL-ING-APP-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-ING-DOM-004",
+        "CL-ING-PIN-002",
+        "CL-ING-POU-006",
+        "CL-ING-POU-007",
+        "CL-SHR-DOM-001"
+      ],
+      "depends_on": [
+        "CL-ING-DOM-004",
+        "CL-ING-PIN-002",
+        "CL-ING-POU-006",
+        "CL-ING-POU-007",
+        "CL-SHR-DOM-001"
+      ],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-APP-002.md",
+      "endpoints": [],
+      "feature": "ingestion",
+      "file": "backend/src/main/java/com/citelens/ingestion/application/service/EnrichCitationContextsHandler.java",
+      "id": "CL-ING-APP-002",
+      "imported_depends_on": [
+        "CL-ING-DOM-004",
+        "CL-ING-PIN-002",
+        "CL-ING-POU-006",
+        "CL-ING-POU-007",
+        "CL-SHR-DOM-001"
+      ],
+      "language": "java",
+      "layer": "application",
+      "line_count": 68,
+      "normalized_endpoints": [],
+      "pattern": "UseCaseHandler",
+      "reqs": [
+        "FR-303",
+        "NFR-05",
+        "NFR-07"
+      ],
+      "role": "외부 S2 문맥 조회(트랜잭션 분리)·입장 분류·citation_edges 갱신 오케스트레이션 핸들러",
+      "sha256": "3f347ad5af5a62f285760bfd5dbb9fef4ed5309cf70bfbba75fe4a223d7beee5",
+      "symbols": [
+        "EnrichCitationContextsHandler",
+        "com.citelens.ingestion.application.service.EnrichCitationContextsHandler"
+      ],
+      "tests": [],
+      "used_by": []
+    },
     "CL-ING-CFG-001": {
       "cross_stack_links": [],
       "db_tables": [],
       "declared_depends_on": [
         "CL-ING-DOM-002",
         "CL-ING-DOM-003",
+        "CL-ING-DOM-004",
         "CL-SHR-CFG-003"
       ],
       "depends_on": [
         "CL-ING-DOM-002",
         "CL-ING-DOM-003",
+        "CL-ING-DOM-004",
         "CL-SHR-CFG-003"
       ],
       "doc": "docs/code-map/modules/ingestion/CL-ING-CFG-001.md",
@@ -7708,11 +8831,12 @@
       "imported_depends_on": [
         "CL-ING-DOM-002",
         "CL-ING-DOM-003",
+        "CL-ING-DOM-004",
         "CL-SHR-CFG-003"
       ],
       "language": "java",
       "layer": "config",
-      "line_count": 70,
+      "line_count": 76,
       "normalized_endpoints": [],
       "pattern": "BeanConfig",
       "reqs": [
@@ -7721,7 +8845,7 @@
         "NFR-03"
       ],
       "role": "학술 API RestClient 타임아웃 설정, 일일 예산 추적기 및 seed-60-papers.json 카탈로그 빈 등록",
-      "sha256": "63217c25a4a14ad5cf0449e1c5e726a108c4ee3421f8d8365669e738c54a6033",
+      "sha256": "85ddba3e0646a6cd2377881f0083b6ce239888ce99cfd52134b587389a3de120",
       "symbols": [
         "IngestionConfig",
         "com.citelens.ingestion.config.IngestionConfig"
@@ -7846,6 +8970,49 @@
         "CL-ING-CFG-001"
       ]
     },
+    "CL-ING-DOM-004": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-TRE-DOM-007",
+        "CL-TRE-DOM-008"
+      ],
+      "depends_on": [
+        "CL-TRE-DOM-007",
+        "CL-TRE-DOM-008"
+      ],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-DOM-004.md",
+      "endpoints": [],
+      "feature": "ingestion",
+      "file": "backend/src/main/java/com/citelens/ingestion/domain/CitationStanceClassifier.java",
+      "id": "CL-ING-DOM-004",
+      "imported_depends_on": [
+        "CL-TRE-DOM-007",
+        "CL-TRE-DOM-008"
+      ],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 90,
+      "normalized_endpoints": [],
+      "pattern": "DomainPolicy",
+      "reqs": [
+        "FR-303",
+        "NFR-07"
+      ],
+      "role": "Semantic Scholar intents 및 인용 문맥 어휘 신호 기반 지지·반박·언급 결정론적 분류기",
+      "sha256": "9867abc5bf73e402d3c01987f938b34e61f52bc6d9dc67c7c67ed6730b41872a",
+      "symbols": [
+        "CitationStanceClassifier",
+        "com.citelens.ingestion.domain.CitationStanceClassifier"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/ingestion/domain/CitationStanceClassifierUnitTest.java"
+      ],
+      "used_by": [
+        "CL-ING-APP-002",
+        "CL-ING-CFG-001"
+      ]
+    },
     "CL-ING-PIN-001": {
       "cross_stack_links": [],
       "db_tables": [],
@@ -7885,6 +9052,45 @@
         "CL-ING-AIN-002",
         "CL-ING-AIN-003",
         "CL-ING-APP-001"
+      ]
+    },
+    "CL-ING-PIN-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-DOM-001"
+      ],
+      "depends_on": [
+        "CL-SHR-DOM-001"
+      ],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-PIN-002.md",
+      "endpoints": [],
+      "feature": "ingestion",
+      "file": "backend/src/main/java/com/citelens/ingestion/application/port/in/EnrichCitationContextsUseCase.java",
+      "id": "CL-ING-PIN-002",
+      "imported_depends_on": [
+        "CL-SHR-DOM-001"
+      ],
+      "language": "java",
+      "layer": "port-in",
+      "line_count": 19,
+      "normalized_endpoints": [],
+      "pattern": "InboundPort",
+      "reqs": [
+        "FR-303",
+        "NFR-07"
+      ],
+      "role": "단일 논문 대상 Semantic Scholar 인용 문맥·입장 보강 유스케이스 포트",
+      "sha256": "b56527bf2f6f447c9be5d3de1fc37aa6e3e650facd9c6e4c57ab94e8d13b4803",
+      "symbols": [
+        "EnrichCitationContextsUseCase",
+        "com.citelens.ingestion.application.port.in.EnrichCitationContextsUseCase"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/ingestion/SemanticScholarCitationContextIntegrationTest.java"
+      ],
+      "used_by": [
+        "CL-ING-APP-002"
       ]
     },
     "CL-ING-POU-001": {
@@ -8047,7 +9253,8 @@
         "CL-ING-AOU-008",
         "CL-ING-AOU-009",
         "CL-ING-AOU-010",
-        "CL-ING-AOU-011"
+        "CL-ING-AOU-011",
+        "CL-ING-AOU-013"
       ]
     },
     "CL-ING-POU-005": {
@@ -8082,6 +9289,79 @@
       "used_by": [
         "CL-ING-AOU-002",
         "CL-ING-AOU-012"
+      ]
+    },
+    "CL-ING-POU-006": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-POU-006.md",
+      "endpoints": [],
+      "feature": "ingestion",
+      "file": "backend/src/main/java/com/citelens/ingestion/application/port/out/CitationContextSourcePort.java",
+      "id": "CL-ING-POU-006",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "port-out",
+      "line_count": 36,
+      "normalized_endpoints": [],
+      "pattern": "OutboundPort",
+      "reqs": [
+        "FR-303",
+        "NFR-05"
+      ],
+      "role": "외부 학술 API(Semantic Scholar) 인용·참조 문맥 조회 반부패 포트",
+      "sha256": "d90a3469d1ca3ee437f50005420374d46e861605d3f500265d918f01121b64cf",
+      "symbols": [
+        "CitationContextSourcePort",
+        "com.citelens.ingestion.application.port.out.CitationContextSourcePort"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-ING-AOU-013",
+        "CL-ING-APP-002"
+      ]
+    },
+    "CL-ING-POU-007": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-007"
+      ],
+      "depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-007"
+      ],
+      "doc": "docs/code-map/modules/ingestion/CL-ING-POU-007.md",
+      "endpoints": [],
+      "feature": "ingestion",
+      "file": "backend/src/main/java/com/citelens/ingestion/application/port/out/CitationEdgeContextUpdatePort.java",
+      "id": "CL-ING-POU-007",
+      "imported_depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-007"
+      ],
+      "language": "java",
+      "layer": "port-out",
+      "line_count": 54,
+      "normalized_endpoints": [],
+      "pattern": "OutboundPort",
+      "reqs": [
+        "FR-303",
+        "NFR-07"
+      ],
+      "role": "논문 식별자 조회 및 citation_edges 문맥·입장 배치 갱신 영속 포트",
+      "sha256": "2629f6451b7dbd3af902d1b31d2251904f14f9693530f02c715478db26bca007",
+      "symbols": [
+        "CitationEdgeContextUpdatePort",
+        "com.citelens.ingestion.application.port.out.CitationEdgeContextUpdatePort"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-ING-AOU-014",
+        "CL-ING-APP-002"
       ]
     },
     "CL-JOB-AIN-001": {
@@ -8276,6 +9556,16 @@
         {
           "detail": "papers",
           "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-005",
           "reason": "shared_db_table"
         }
       ],
@@ -9160,6 +10450,11 @@
           "reason": "shared_db_table"
         },
         {
+          "detail": "paper_external_ids",
+          "id": "CL-ING-AOU-014",
+          "reason": "shared_db_table"
+        },
+        {
           "detail": "analysis_jobs",
           "id": "CL-JOB-AOU-001",
           "reason": "shared_db_table"
@@ -9232,6 +10527,16 @@
         {
           "detail": "papers",
           "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-005",
           "reason": "shared_db_table"
         }
       ],
@@ -9703,7 +11008,7 @@
       ],
       "language": "java",
       "layer": "application",
-      "line_count": 147,
+      "line_count": 162,
       "normalized_endpoints": [],
       "pattern": "UseCaseHandler",
       "reqs": [
@@ -9714,7 +11019,7 @@
         "NFR-07"
       ],
       "role": "OA 정책 판정·본문 파싱(JATS/GROBID)·원문 검증(>=0.90)·단일 축 1회 재시도 핸들러",
-      "sha256": "fe5d727e835d33b2df6e86564f86f9fcad32403aad207085e28e4f7bc21d85e6",
+      "sha256": "14f3443cbcc73cff9fa585156d9b8518d4a1c163d21bfec9ab28e4cba3f56e71",
       "symbols": [
         "RunFullTextLensHandler",
         "com.citelens.lens.application.service.RunFullTextLensHandler"
@@ -9939,7 +11244,7 @@
       ],
       "language": "java",
       "layer": "domain",
-      "line_count": 62,
+      "line_count": 123,
       "normalized_endpoints": [],
       "pattern": "DomainAggregate",
       "reqs": [
@@ -9948,7 +11253,7 @@
         "NFR-04"
       ],
       "role": "5축 저자 관점 분석 결과 불변 도메인 모델",
-      "sha256": "ca356fdc046ad07579bb8d778d83fbd420e5603b6c54f70b762da27f10c11c49",
+      "sha256": "ef836c34d1993fc6f421fc4f6cebf7570b8f3038f21f6f017367e3559d03fdb8",
       "symbols": [
         "PaperLens",
         "com.citelens.lens.domain.PaperLens"
@@ -10037,7 +11342,7 @@
       ],
       "language": "java",
       "layer": "domain",
-      "line_count": 107,
+      "line_count": 132,
       "normalized_endpoints": [],
       "pattern": "ValueObject",
       "reqs": [
@@ -10045,7 +11350,7 @@
         "NFR-04"
       ],
       "role": "문장 ID(sec{N}_s{M}) 앵커링된 원문 문서 및 초록 분할 불변 모델",
-      "sha256": "4e5dcb4f7073ce001966d47eddabb50565119242795ae0142e07e909d3516638",
+      "sha256": "b581c1e26e5346430a726d04c9fd6161c207c1b11dd33f8d8ab7d6b2f2c8666c",
       "symbols": [
         "IndexedDocument",
         "com.citelens.lens.domain.IndexedDocument"
@@ -10121,7 +11426,7 @@
       "imported_depends_on": [],
       "language": "java",
       "layer": "domain",
-      "line_count": 170,
+      "line_count": 183,
       "normalized_endpoints": [],
       "pattern": "DomainPolicy",
       "reqs": [
@@ -10129,7 +11434,7 @@
         "NFR-04"
       ],
       "role": "NFKC·합자·하이픈·인용괄호 정규화 기반 문장 ID 원문 근거 검증기(>=0.90 치환)",
-      "sha256": "70409bfd650fe1a0a8ea743cc74b6d78ae2da68a4838c0c26f856717321e93ed",
+      "sha256": "be4117192af1d465c4574de40db64643e0e13474c382b804541b68642d51d959",
       "symbols": [
         "EvidenceVerifier",
         "com.citelens.lens.domain.EvidenceVerifier"
@@ -10887,6 +12192,16 @@
           "detail": "papers",
           "id": "CL-TRE-AOU-001",
           "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-005",
+          "reason": "shared_db_table"
         }
       ],
       "db_tables": [
@@ -11041,6 +12356,16 @@
           "detail": "papers",
           "id": "CL-TRE-AOU-001",
           "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-005",
+          "reason": "shared_db_table"
         }
       ],
       "db_tables": [
@@ -11152,6 +12477,16 @@
         {
           "detail": "papers",
           "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-005",
           "reason": "shared_db_table"
         }
       ],
@@ -11739,6 +13074,7 @@
       ],
       "tests": [
         "backend/src/test/java/com/citelens/dependencytree/domain/DependencyTreePrunerUnitTest.java",
+        "backend/src/test/java/com/citelens/dependencytree/domain/MainPathAnalyzerUnitTest.java",
         "backend/src/test/java/com/citelens/filterassist/FilterAssistAndExp02IntegrationTest.java",
         "backend/src/test/java/com/citelens/filterassist/domain/FilterAssistDomainUnitTest.java",
         "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
@@ -11764,8 +13100,12 @@
         "CL-PPR-DOM-011",
         "CL-PPR-DOM-017",
         "CL-TRE-AOU-001",
+        "CL-TRE-AOU-003",
+        "CL-TRE-AOU-005",
         "CL-TRE-DOM-003",
-        "CL-TRE-DOM-004"
+        "CL-TRE-DOM-004",
+        "CL-TRE-DOM-011",
+        "CL-TRE-DOM-012"
       ]
     },
     "CL-PPR-DOM-005": {
@@ -12171,6 +13511,7 @@
       ],
       "tests": [
         "backend/src/test/java/com/citelens/dependencytree/domain/DependencyTreePrunerUnitTest.java",
+        "backend/src/test/java/com/citelens/dependencytree/domain/MainPathAnalyzerUnitTest.java",
         "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
@@ -12222,6 +13563,7 @@
       ],
       "tests": [
         "backend/src/test/java/com/citelens/dependencytree/domain/DependencyTreePrunerUnitTest.java",
+        "backend/src/test/java/com/citelens/dependencytree/domain/MainPathAnalyzerUnitTest.java",
         "backend/src/test/java/com/citelens/ingestion/EuropePmcEnrichmentIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
@@ -12244,9 +13586,13 @@
         "CL-PPR-DOM-016",
         "CL-PPR-DOM-017",
         "CL-TRE-AOU-001",
+        "CL-TRE-AOU-003",
+        "CL-TRE-AOU-005",
         "CL-TRE-DOM-003",
         "CL-TRE-DOM-004",
-        "CL-TRE-DOM-005"
+        "CL-TRE-DOM-005",
+        "CL-TRE-DOM-011",
+        "CL-TRE-DOM-012"
       ]
     },
     "CL-PPR-DOM-015": {
@@ -12885,6 +14231,11 @@
           "reason": "shared_db_table"
         },
         {
+          "detail": "paper_external_ids",
+          "id": "CL-ING-AOU-014",
+          "reason": "shared_db_table"
+        },
+        {
           "detail": "papers",
           "id": "CL-JOB-AOU-001",
           "reason": "shared_db_table"
@@ -12942,6 +14293,16 @@
         {
           "detail": "papers",
           "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-005",
           "reason": "shared_db_table"
         }
       ],
@@ -13001,6 +14362,11 @@
           "reason": "shared_db_table"
         },
         {
+          "detail": "paper_external_ids",
+          "id": "CL-ING-AOU-014",
+          "reason": "shared_db_table"
+        },
+        {
           "detail": "papers",
           "id": "CL-JOB-AOU-001",
           "reason": "shared_db_table"
@@ -13058,6 +14424,16 @@
         {
           "detail": "papers",
           "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-005",
           "reason": "shared_db_table"
         }
       ],
@@ -13163,6 +14539,16 @@
           "detail": "papers",
           "id": "CL-TRE-AOU-001",
           "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-005",
+          "reason": "shared_db_table"
         }
       ],
       "db_tables": [
@@ -13261,6 +14647,16 @@
           "detail": "papers",
           "id": "CL-TRE-AOU-001",
           "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-005",
+          "reason": "shared_db_table"
         }
       ],
       "db_tables": [
@@ -13322,6 +14718,11 @@
         {
           "detail": "papers",
           "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-ING-AOU-014",
           "reason": "shared_db_table"
         },
         {
@@ -13391,7 +14792,32 @@
         },
         {
           "detail": "citation_edges",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-AOU-005",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-005",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
           "id": "CL-TRE-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-SQL-002",
           "reason": "shared_db_table"
         }
       ],
@@ -13716,6 +15142,7 @@
         "CL-ING-AOU-009",
         "CL-ING-AOU-010",
         "CL-ING-AOU-011",
+        "CL-ING-AOU-013",
         "CL-ING-CFG-001",
         "CL-JOB-APP-001",
         "CL-JOB-APP-003",
@@ -13904,6 +15331,8 @@
       "tests": [
         "backend/src/test/java/com/citelens/analysisjob/AsyncLensAndExp05IntegrationTest.java",
         "backend/src/test/java/com/citelens/analysisjob/domain/AnalysisJobDomainUnitTest.java",
+        "backend/src/test/java/com/citelens/dependencytree/GraphDeepeningIntegrationTest.java",
+        "backend/src/test/java/com/citelens/ingestion/SemanticScholarCitationContextIntegrationTest.java",
         "backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java",
         "backend/src/test/java/com/citelens/lens/domain/PaperLensUnitTest.java",
         "backend/src/test/java/com/citelens/paper/domain/HybridSearchDomainUnitTest.java",
@@ -13911,6 +15340,10 @@
       ],
       "used_by": [
         "CL-FLT-AOU-004",
+        "CL-ING-AOU-014",
+        "CL-ING-APP-002",
+        "CL-ING-PIN-002",
+        "CL-ING-POU-007",
         "CL-JOB-AOU-001",
         "CL-JOB-DOM-003",
         "CL-JOB-PIN-001",
@@ -13933,10 +15366,20 @@
         "CL-PPR-DOM-010",
         "CL-PPR-POU-003",
         "CL-TRE-AIN-002",
+        "CL-TRE-AIN-004",
+        "CL-TRE-AIN-006",
         "CL-TRE-AOU-001",
+        "CL-TRE-AOU-003",
+        "CL-TRE-AOU-005",
         "CL-TRE-APP-001",
+        "CL-TRE-APP-002",
+        "CL-TRE-APP-003",
         "CL-TRE-PIN-001",
-        "CL-TRE-POU-001"
+        "CL-TRE-PIN-002",
+        "CL-TRE-PIN-003",
+        "CL-TRE-POU-001",
+        "CL-TRE-POU-003",
+        "CL-TRE-POU-005"
       ]
     },
     "CL-SHR-DOM-002": {
@@ -13992,7 +15435,9 @@
         "CL-PPR-APP-003",
         "CL-SHR-AIN-001",
         "CL-SHR-DOM-003",
-        "CL-TRE-APP-001"
+        "CL-TRE-APP-001",
+        "CL-TRE-APP-002",
+        "CL-TRE-APP-003"
       ]
     },
     "CL-SHR-DOM-003": {
@@ -14052,7 +15497,9 @@
         "CL-PPR-APP-002",
         "CL-PPR-APP-003",
         "CL-SHR-AIN-001",
-        "CL-TRE-APP-001"
+        "CL-TRE-APP-001",
+        "CL-TRE-APP-002",
+        "CL-TRE-APP-003"
       ]
     },
     "CL-SHR-HOK-001": {
@@ -14298,7 +15745,7 @@
       ],
       "language": "java",
       "layer": "adapter-in",
-      "line_count": 87,
+      "line_count": 93,
       "normalized_endpoints": [],
       "pattern": "ResponseDtoRecord",
       "reqs": [
@@ -14306,7 +15753,7 @@
         "FR-302"
       ],
       "role": "DependencyTreeResponse OpenAPI 1:1 매핑 응답 DTO 및 명시적 Mapper",
-      "sha256": "e0d9a9d5f9a91aaaab664cfd5eea75c0718fa91e3a6ee3b990ef79d4f8e08dbf",
+      "sha256": "a30028b11a8fc7291bceaede0b61abeec1d4d1657389dd0f3abc3a1cf3ca088f",
       "symbols": [
         "DependencyTreeResponseDto",
         "com.citelens.dependencytree.adapter.in.web.DependencyTreeResponseDto"
@@ -14370,6 +15817,164 @@
       "tests": [],
       "used_by": []
     },
+    "CL-TRE-AIN-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-TRE-DOM-011"
+      ],
+      "depends_on": [
+        "CL-TRE-DOM-011"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-AIN-003.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/adapter/in/web/RelatedWorksResponseDto.java",
+      "id": "CL-TRE-AIN-003",
+      "imported_depends_on": [
+        "CL-TRE-DOM-011"
+      ],
+      "language": "java",
+      "layer": "adapter-in",
+      "line_count": 52,
+      "normalized_endpoints": [],
+      "pattern": "ResponseDtoRecord",
+      "reqs": [
+        "FR-304"
+      ],
+      "role": "RelatedWorksResponse OpenAPI 1:1 매핑 응답 DTO",
+      "sha256": "8b20e17d2af6bbba149893f7ef5692df8bfc36690448c08c5a781ea2b19afbc9",
+      "symbols": [
+        "RelatedWorksResponseDto",
+        "com.citelens.dependencytree.adapter.in.web.RelatedWorksResponseDto"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-TRE-AIN-004"
+      ]
+    },
+    "CL-TRE-AIN-004": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-AIN-003",
+        "CL-TRE-PIN-002"
+      ],
+      "depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-AIN-003",
+        "CL-TRE-PIN-002"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-AIN-004.md",
+      "endpoints": [
+        "GET /api/v1/papers/{paperId}/related-works"
+      ],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/adapter/in/web/RelatedWorksController.java",
+      "id": "CL-TRE-AIN-004",
+      "imported_depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-PIN-002"
+      ],
+      "language": "java",
+      "layer": "adapter-in",
+      "line_count": 38,
+      "normalized_endpoints": [
+        "GET /api/v1/papers/{param}/related-works"
+      ],
+      "pattern": "RestController",
+      "reqs": [
+        "FR-304"
+      ],
+      "role": "Co-citation(Prior) 및 Bibliographic Coupling(Derivative) 연관 논문 조회 REST 컨트롤러",
+      "sha256": "10ada3591874fba250d7d89e5e1b1749492bd13afb2c3869e190f688a9099f71",
+      "symbols": [
+        "RelatedWorksController",
+        "com.citelens.dependencytree.adapter.in.web.RelatedWorksController"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-TRE-AIN-005": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-TRE-DOM-012"
+      ],
+      "depends_on": [
+        "CL-TRE-DOM-012"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-AIN-005.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/adapter/in/web/RetractionImpactResponseDto.java",
+      "id": "CL-TRE-AIN-005",
+      "imported_depends_on": [
+        "CL-TRE-DOM-012"
+      ],
+      "language": "java",
+      "layer": "adapter-in",
+      "line_count": 64,
+      "normalized_endpoints": [],
+      "pattern": "ResponseDtoRecord",
+      "reqs": [
+        "FR-304"
+      ],
+      "role": "RetractionImpactResponse OpenAPI 1:1 매핑 응답 DTO",
+      "sha256": "2f41847109c929ed8252feecf044c5e7f10caef0a78b18e6c6fa31d332985ab2",
+      "symbols": [
+        "RetractionImpactResponseDto",
+        "com.citelens.dependencytree.adapter.in.web.RetractionImpactResponseDto"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-TRE-AIN-006"
+      ]
+    },
+    "CL-TRE-AIN-006": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-AIN-005",
+        "CL-TRE-PIN-003"
+      ],
+      "depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-AIN-005",
+        "CL-TRE-PIN-003"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-AIN-006.md",
+      "endpoints": [
+        "GET /api/v1/papers/{paperId}/retraction-impact"
+      ],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/adapter/in/web/RetractionImpactController.java",
+      "id": "CL-TRE-AIN-006",
+      "imported_depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-PIN-003"
+      ],
+      "language": "java",
+      "layer": "adapter-in",
+      "line_count": 38,
+      "normalized_endpoints": [
+        "GET /api/v1/papers/{param}/retraction-impact"
+      ],
+      "pattern": "RestController",
+      "reqs": [
+        "FR-304"
+      ],
+      "role": "철회·우려 논문 하위 1~3홉 폭발 반경 조회 REST 컨트롤러",
+      "sha256": "cc634b788be82e94e603a1120e203c52b76908576afa48dff7f15d0debf6f0f3",
+      "symbols": [
+        "RetractionImpactController",
+        "com.citelens.dependencytree.adapter.in.web.RetractionImpactController"
+      ],
+      "tests": [],
+      "used_by": []
+    },
     "CL-TRE-AOU-001": {
       "cross_stack_links": [
         {
@@ -14385,6 +15990,11 @@
         {
           "detail": "papers",
           "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-ING-AOU-014",
           "reason": "shared_db_table"
         },
         {
@@ -14444,7 +16054,32 @@
         },
         {
           "detail": "citation_edges",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-AOU-005",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-005",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
           "id": "CL-TRE-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-SQL-002",
           "reason": "shared_db_table"
         }
       ],
@@ -14460,6 +16095,8 @@
         "CL-TRE-DOM-002",
         "CL-TRE-DOM-003",
         "CL-TRE-DOM-006",
+        "CL-TRE-DOM-007",
+        "CL-TRE-DOM-008",
         "CL-TRE-POU-001"
       ],
       "depends_on": [
@@ -14470,6 +16107,8 @@
         "CL-TRE-DOM-002",
         "CL-TRE-DOM-003",
         "CL-TRE-DOM-006",
+        "CL-TRE-DOM-007",
+        "CL-TRE-DOM-008",
         "CL-TRE-POU-001"
       ],
       "doc": "docs/code-map/modules/dependencytree/CL-TRE-AOU-001.md",
@@ -14485,11 +16124,13 @@
         "CL-TRE-DOM-002",
         "CL-TRE-DOM-003",
         "CL-TRE-DOM-006",
+        "CL-TRE-DOM-007",
+        "CL-TRE-DOM-008",
         "CL-TRE-POU-001"
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 188,
+      "line_count": 205,
       "normalized_endpoints": [],
       "pattern": "JdbcRecursiveCteAdapter",
       "reqs": [
@@ -14498,7 +16139,7 @@
         "NFR-02"
       ],
       "role": "PostgreSQL 16 WITH RECURSIVE ... CYCLE + LATERAL + 역방향 커버링 인덱스 조회 어댑터",
-      "sha256": "727ab39d61372709323d3fdc612b5c9f613aff3a309d9f58fde1be9f0f8f0b48",
+      "sha256": "784c1c36dd673c4270adaf1843d71f8bc240efd52f7b2056ec1e87353eba982a",
       "symbols": [
         "JdbcCitationSubgraphAdapter",
         "com.citelens.dependencytree.adapter.out.persistence.JdbcCitationSubgraphAdapter"
@@ -14540,10 +16181,365 @@
         "NFR-05"
       ],
       "role": "의존성 트리 서브그래프 Redis JSON 캐시 어댑터(장애 시 Bypass)",
-      "sha256": "8d1eb3a82ae4a89b8b45602a874b585d249f297add804bda8ed78f835e34e954",
+      "sha256": "b18aa9413b93f86967f180e7bb65a0c7d0d97c7a0d00d55c68f2f631b6bba2e2",
       "symbols": [
         "RedisDependencyTreeCacheAdapter",
         "com.citelens.dependencytree.adapter.out.cache.RedisDependencyTreeCacheAdapter"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-TRE-AOU-003": {
+      "cross_stack_links": [
+        {
+          "detail": "papers",
+          "id": "CL-FLT-AOU-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-ING-AOU-014",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-JOB-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-LNS-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-004",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-004",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-PPR-SQL-005",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-005",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-AOU-005",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-005",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-SQL-002",
+          "reason": "shared_db_table"
+        }
+      ],
+      "db_tables": [
+        "citation_edges",
+        "papers"
+      ],
+      "declared_depends_on": [
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-014",
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-011",
+        "CL-TRE-POU-003"
+      ],
+      "depends_on": [
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-014",
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-011",
+        "CL-TRE-POU-003"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-AOU-003.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/adapter/out/persistence/JdbcRelatedWorksAdapter.java",
+      "id": "CL-TRE-AOU-003",
+      "imported_depends_on": [
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-014",
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-011",
+        "CL-TRE-POU-003"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 161,
+      "normalized_endpoints": [],
+      "pattern": "JdbcQueryAdapter",
+      "reqs": [
+        "FR-304",
+        "NFR-02",
+        "NFR-05"
+      ],
+      "role": "statement_timeout(400ms) 가드 기반 Co-citation·Bibliographic Coupling 연관 논문 어댑터",
+      "sha256": "ef30f1b4846b0584cb918f9f24141de1b2ec684b44a354e11c1ce6596366ffd8",
+      "symbols": [
+        "JdbcRelatedWorksAdapter",
+        "com.citelens.dependencytree.adapter.out.persistence.JdbcRelatedWorksAdapter"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-TRE-AOU-004": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-TRE-DOM-011",
+        "CL-TRE-POU-004"
+      ],
+      "depends_on": [
+        "CL-TRE-DOM-011",
+        "CL-TRE-POU-004"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-AOU-004.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/adapter/out/cache/RedisRelatedWorksCacheAdapter.java",
+      "id": "CL-TRE-AOU-004",
+      "imported_depends_on": [
+        "CL-TRE-DOM-011",
+        "CL-TRE-POU-004"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 63,
+      "normalized_endpoints": [],
+      "pattern": "RedisCacheAdapter",
+      "reqs": [
+        "FR-304",
+        "NFR-02",
+        "NFR-05"
+      ],
+      "role": "연관 논문 추천 결과 Redis JSON 캐시 어댑터(TTL 30분, 장애 시 Bypass)",
+      "sha256": "922626cc75d7c6be9c2da0b542da957571bd5257eca9aa6d813ed619df1a7fe2",
+      "symbols": [
+        "RedisRelatedWorksCacheAdapter",
+        "com.citelens.dependencytree.adapter.out.cache.RedisRelatedWorksCacheAdapter"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-TRE-AOU-005": {
+      "cross_stack_links": [
+        {
+          "detail": "papers",
+          "id": "CL-FLT-AOU-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-ING-AOU-014",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-JOB-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-LNS-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-AOU-004",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-002",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-004",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-PPR-SQL-005",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-PPR-SQL-005",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "papers",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-SQL-002",
+          "reason": "shared_db_table"
+        }
+      ],
+      "db_tables": [
+        "citation_edges",
+        "papers"
+      ],
+      "declared_depends_on": [
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-014",
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-007",
+        "CL-TRE-DOM-012",
+        "CL-TRE-POU-005"
+      ],
+      "depends_on": [
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-014",
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-007",
+        "CL-TRE-DOM-012",
+        "CL-TRE-POU-005"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-AOU-005.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/adapter/out/persistence/JdbcRetractionImpactAdapter.java",
+      "id": "CL-TRE-AOU-005",
+      "imported_depends_on": [
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-014",
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-007",
+        "CL-TRE-DOM-012",
+        "CL-TRE-POU-005"
+      ],
+      "language": "java",
+      "layer": "adapter-out",
+      "line_count": 149,
+      "normalized_endpoints": [],
+      "pattern": "JdbcRecursiveCteAdapter",
+      "reqs": [
+        "FR-304",
+        "NFR-02"
+      ],
+      "role": "역방향 Top-M 인덱스 기반 FORWARD 1~3홉 철회 영향 반경(<=100편) 집계 어댑터",
+      "sha256": "ecc98590be9e1a53e5edb30119af0e50e00a444255da7249cff2963ce8e13c7c",
+      "symbols": [
+        "JdbcRetractionImpactAdapter",
+        "com.citelens.dependencytree.adapter.out.persistence.JdbcRetractionImpactAdapter"
       ],
       "tests": [],
       "used_by": []
@@ -14609,6 +16605,7 @@
         "CL-TRE-DOM-004",
         "CL-TRE-DOM-005",
         "CL-TRE-DOM-006",
+        "CL-TRE-DOM-010",
         "CL-TRE-PIN-001",
         "CL-TRE-POU-001",
         "CL-TRE-POU-002"
@@ -14620,6 +16617,7 @@
         "CL-TRE-DOM-004",
         "CL-TRE-DOM-005",
         "CL-TRE-DOM-006",
+        "CL-TRE-DOM-010",
         "CL-TRE-PIN-001",
         "CL-TRE-POU-001",
         "CL-TRE-POU-002"
@@ -14636,13 +16634,14 @@
         "CL-TRE-DOM-004",
         "CL-TRE-DOM-005",
         "CL-TRE-DOM-006",
+        "CL-TRE-DOM-010",
         "CL-TRE-PIN-001",
         "CL-TRE-POU-001",
         "CL-TRE-POU-002"
       ],
       "language": "java",
       "layer": "application",
-      "line_count": 67,
+      "line_count": 73,
       "normalized_endpoints": [],
       "pattern": "UseCaseHandler",
       "reqs": [
@@ -14651,10 +16650,112 @@
         "NFR-02"
       ],
       "role": "캐시 조회·재귀 CTE 추출·2단계 가지치기·DAG 투영 유스케이스 핸들러",
-      "sha256": "d737c3701393aff0e1553ea703baa7b843a41fa4e8b1b746c0ff7ec7626a9256",
+      "sha256": "041df4a0b8bcb2a288caa3ef468f1625acaed92fdd038930805cf0cf936ab839",
       "symbols": [
         "GetDependencyTreeHandler",
         "com.citelens.dependencytree.application.service.GetDependencyTreeHandler"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-TRE-APP-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003",
+        "CL-TRE-DOM-011",
+        "CL-TRE-PIN-002",
+        "CL-TRE-POU-003",
+        "CL-TRE-POU-004"
+      ],
+      "depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003",
+        "CL-TRE-DOM-011",
+        "CL-TRE-PIN-002",
+        "CL-TRE-POU-003",
+        "CL-TRE-POU-004"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-APP-002.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/application/service/GetRelatedWorksHandler.java",
+      "id": "CL-TRE-APP-002",
+      "imported_depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003",
+        "CL-TRE-DOM-011",
+        "CL-TRE-PIN-002",
+        "CL-TRE-POU-003",
+        "CL-TRE-POU-004"
+      ],
+      "language": "java",
+      "layer": "application",
+      "line_count": 50,
+      "normalized_endpoints": [],
+      "pattern": "UseCaseHandler",
+      "reqs": [
+        "FR-304",
+        "NFR-02"
+      ],
+      "role": "Redis 30분 캐시 및 타임아웃 가드 기반 연관 논문 추천 핸들러",
+      "sha256": "214c61581a967e5ce141b74f4a1201bf2d4fa952fd2246e9457bb4f70e41e1d2",
+      "symbols": [
+        "GetRelatedWorksHandler",
+        "com.citelens.dependencytree.application.service.GetRelatedWorksHandler"
+      ],
+      "tests": [],
+      "used_by": []
+    },
+    "CL-TRE-APP-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003",
+        "CL-TRE-DOM-012",
+        "CL-TRE-PIN-003",
+        "CL-TRE-POU-005"
+      ],
+      "depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003",
+        "CL-TRE-DOM-012",
+        "CL-TRE-PIN-003",
+        "CL-TRE-POU-005"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-APP-003.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/application/service/GetRetractionImpactHandler.java",
+      "id": "CL-TRE-APP-003",
+      "imported_depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-SHR-DOM-002",
+        "CL-SHR-DOM-003",
+        "CL-TRE-DOM-012",
+        "CL-TRE-PIN-003",
+        "CL-TRE-POU-005"
+      ],
+      "language": "java",
+      "layer": "application",
+      "line_count": 40,
+      "normalized_endpoints": [],
+      "pattern": "UseCaseHandler",
+      "reqs": [
+        "FR-304"
+      ],
+      "role": "철회·우려 논문 하위 1~3홉 폭발 반경 분석 핸들러",
+      "sha256": "8ef2330b7aeccdc8553682f5ca3f310e3e4e9fb855cb3854795fd00b54a5acd3",
+      "symbols": [
+        "GetRetractionImpactHandler",
+        "com.citelens.dependencytree.application.service.GetRetractionImpactHandler"
       ],
       "tests": [],
       "used_by": []
@@ -14663,10 +16764,12 @@
       "cross_stack_links": [],
       "db_tables": [],
       "declared_depends_on": [
-        "CL-TRE-DOM-005"
+        "CL-TRE-DOM-005",
+        "CL-TRE-DOM-010"
       ],
       "depends_on": [
-        "CL-TRE-DOM-005"
+        "CL-TRE-DOM-005",
+        "CL-TRE-DOM-010"
       ],
       "doc": "docs/code-map/modules/dependencytree/CL-TRE-CFG-001.md",
       "endpoints": [],
@@ -14674,11 +16777,12 @@
       "file": "backend/src/main/java/com/citelens/dependencytree/config/DependencyTreeConfig.java",
       "id": "CL-TRE-CFG-001",
       "imported_depends_on": [
-        "CL-TRE-DOM-005"
+        "CL-TRE-DOM-005",
+        "CL-TRE-DOM-010"
       ],
       "language": "java",
       "layer": "config",
-      "line_count": 24,
+      "line_count": 30,
       "normalized_endpoints": [],
       "pattern": "BeanConfig",
       "reqs": [
@@ -14686,7 +16790,7 @@
         "FR-302"
       ],
       "role": "DependencyTreePruner 도메인 정책 빈 조립",
-      "sha256": "4e6a3bcfd38aa65a0ab665ce951221cecb3ba74df50a48eaafa0bf57571216db",
+      "sha256": "dc94e17d0745e80121f54dab09b0817cd5ea48c95bb8d0869db841d40d0a2dcb",
       "symbols": [
         "DependencyTreeConfig",
         "com.citelens.dependencytree.config.DependencyTreeConfig"
@@ -14852,7 +16956,8 @@
         "com.citelens.dependencytree.domain.TreeEdgeRole"
       ],
       "tests": [
-        "backend/src/test/java/com/citelens/dependencytree/domain/DependencyTreePrunerUnitTest.java"
+        "backend/src/test/java/com/citelens/dependencytree/domain/DependencyTreePrunerUnitTest.java",
+        "backend/src/test/java/com/citelens/dependencytree/domain/MainPathAnalyzerUnitTest.java"
       ],
       "used_by": [
         "CL-TRE-DOM-004",
@@ -14862,8 +16967,12 @@
     "CL-TRE-DOM-002": {
       "cross_stack_links": [],
       "db_tables": [],
-      "declared_depends_on": [],
-      "depends_on": [],
+      "declared_depends_on": [
+        "CL-TRE-DOM-007"
+      ],
+      "depends_on": [
+        "CL-TRE-DOM-007"
+      ],
       "doc": "docs/code-map/modules/dependencytree/CL-TRE-DOM-002.md",
       "endpoints": [],
       "feature": "dependencytree",
@@ -14872,14 +16981,14 @@
       "imported_depends_on": [],
       "language": "java",
       "layer": "domain",
-      "line_count": 20,
+      "line_count": 41,
       "normalized_endpoints": [],
       "pattern": "ValueObject",
       "reqs": [
         "FR-301"
       ],
       "role": "DB 재귀 CTE 1차 추출 후보 인용 간선 불변 record",
-      "sha256": "f70fcc0ce11383387e2eb7fe3e30f998624061b3fd33ac9226806d4c6d2ec855",
+      "sha256": "3dd3ce26219fdcb9a54b11a81a1681266b957b37cf6697265c9f37afe5a94fd2",
       "symbols": [
         "CandidateEdge",
         "com.citelens.dependencytree.domain.CandidateEdge"
@@ -14948,14 +17057,16 @@
         "CL-PPR-DOM-013",
         "CL-PPR-DOM-014",
         "CL-TRE-DOM-001",
-        "CL-TRE-DOM-006"
+        "CL-TRE-DOM-006",
+        "CL-TRE-DOM-007"
       ],
       "depends_on": [
         "CL-PPR-DOM-004",
         "CL-PPR-DOM-013",
         "CL-PPR-DOM-014",
         "CL-TRE-DOM-001",
-        "CL-TRE-DOM-006"
+        "CL-TRE-DOM-006",
+        "CL-TRE-DOM-007"
       ],
       "doc": "docs/code-map/modules/dependencytree/CL-TRE-DOM-004.md",
       "endpoints": [],
@@ -14969,7 +17080,7 @@
       ],
       "language": "java",
       "layer": "domain",
-      "line_count": 78,
+      "line_count": 116,
       "normalized_endpoints": [],
       "pattern": "DomainAggregate",
       "reqs": [
@@ -14978,19 +17089,21 @@
         "NFR-02"
       ],
       "role": "선행 의존성 트리 DAG 결과(조상 철회·우려·프리프린트 집계 포함) 불변 record",
-      "sha256": "a0aaad78d9563ffd24e54f13ced557bcb5d901d5a8f421e7084e42a497e69115",
+      "sha256": "3cda2a105afed438efb509019748d9bb6ff4f44e2677e820dce95d40d02ac7b3",
       "symbols": [
         "DependencyTreeGraph",
         "com.citelens.dependencytree.domain.DependencyTreeGraph"
       ],
       "tests": [
-        "backend/src/test/java/com/citelens/dependencytree/domain/DependencyTreePrunerUnitTest.java"
+        "backend/src/test/java/com/citelens/dependencytree/domain/DependencyTreePrunerUnitTest.java",
+        "backend/src/test/java/com/citelens/dependencytree/domain/MainPathAnalyzerUnitTest.java"
       ],
       "used_by": [
         "CL-TRE-AIN-001",
         "CL-TRE-AOU-002",
         "CL-TRE-APP-001",
         "CL-TRE-DOM-005",
+        "CL-TRE-DOM-010",
         "CL-TRE-PIN-001",
         "CL-TRE-POU-002"
       ]
@@ -15004,7 +17117,8 @@
         "CL-TRE-DOM-002",
         "CL-TRE-DOM-003",
         "CL-TRE-DOM-004",
-        "CL-TRE-DOM-006"
+        "CL-TRE-DOM-006",
+        "CL-TRE-DOM-009"
       ],
       "depends_on": [
         "CL-PPR-DOM-014",
@@ -15012,7 +17126,8 @@
         "CL-TRE-DOM-002",
         "CL-TRE-DOM-003",
         "CL-TRE-DOM-004",
-        "CL-TRE-DOM-006"
+        "CL-TRE-DOM-006",
+        "CL-TRE-DOM-009"
       ],
       "doc": "docs/code-map/modules/dependencytree/CL-TRE-DOM-005.md",
       "endpoints": [],
@@ -15024,7 +17139,7 @@
       ],
       "language": "java",
       "layer": "domain",
-      "line_count": 231,
+      "line_count": 243,
       "normalized_endpoints": [],
       "pattern": "DomainPolicy",
       "reqs": [
@@ -15034,7 +17149,7 @@
         "NFR-04"
       ],
       "role": "시드 맥락 재가중치·전순서 사이클 제거·PRIMARY/CROSS_LINK 투영·오염 집계기",
-      "sha256": "98ce65cd8dd000a407d5356c7c58028f94057e1f92d27f98e3fce997a95ec8ea",
+      "sha256": "402435d62fdcb1d2d544221d549782b01be18b5898f3a31c1ad38242614290bd",
       "symbols": [
         "DependencyTreePruner",
         "com.citelens.dependencytree.domain.DependencyTreePruner"
@@ -15073,7 +17188,9 @@
         "TreeDirection",
         "com.citelens.dependencytree.domain.TreeDirection"
       ],
-      "tests": [],
+      "tests": [
+        "backend/src/test/java/com/citelens/dependencytree/domain/MainPathAnalyzerUnitTest.java"
+      ],
       "used_by": [
         "CL-TRE-AIN-002",
         "CL-TRE-AOU-001",
@@ -15084,6 +17201,241 @@
         "CL-TRE-PIN-001",
         "CL-TRE-POU-001",
         "CL-TRE-POU-002"
+      ]
+    },
+    "CL-TRE-DOM-007": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-DOM-007.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/domain/CitationStance.java",
+      "id": "CL-TRE-DOM-007",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 31,
+      "normalized_endpoints": [],
+      "pattern": "ValueEnum",
+      "reqs": [
+        "FR-303"
+      ],
+      "role": "인용 간선의 지지·반박·언급·미분류 입장(Stance) 열거형",
+      "sha256": "6500f405022545d86533efb040a3278e40e37ca8ca8d6cfff124bcf1baef0492",
+      "symbols": [
+        "CitationStance",
+        "com.citelens.dependencytree.domain.CitationStance"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/ingestion/domain/CitationStanceClassifierUnitTest.java"
+      ],
+      "used_by": [
+        "CL-ING-DOM-004",
+        "CL-ING-POU-007",
+        "CL-TRE-AOU-001",
+        "CL-TRE-AOU-005",
+        "CL-TRE-DOM-002",
+        "CL-TRE-DOM-004",
+        "CL-TRE-DOM-012"
+      ]
+    },
+    "CL-TRE-DOM-008": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-DOM-008.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/domain/CitationContextSnippet.java",
+      "id": "CL-TRE-DOM-008",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 51,
+      "normalized_endpoints": [],
+      "pattern": "DomainInvariant",
+      "reqs": [
+        "FR-303",
+        "NFR-07"
+      ],
+      "role": "S2 인용 문맥 스니펫 저장 상한(간선당 최대 2개, 각 500자, 합계 1,000자) 불변식 절삭기",
+      "sha256": "e5c0d12d5e7f1056d9b9ea7b8b796d8b783e549a4f336a834b86003cd72a5981",
+      "symbols": [
+        "CitationContextSnippet",
+        "com.citelens.dependencytree.domain.CitationContextSnippet"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/ingestion/domain/CitationStanceClassifierUnitTest.java"
+      ],
+      "used_by": [
+        "CL-ING-AOU-014",
+        "CL-ING-DOM-004",
+        "CL-TRE-AOU-001"
+      ]
+    },
+    "CL-TRE-DOM-009": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [],
+      "depends_on": [],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-DOM-009.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/domain/GraphTruncationReason.java",
+      "id": "CL-TRE-DOM-009",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 19,
+      "normalized_endpoints": [],
+      "pattern": "ValueEnum",
+      "reqs": [
+        "FR-301",
+        "FR-302",
+        "FR-303"
+      ],
+      "role": "의존성 트리 CTE·가지치기 종료 및 절삭 사유 열거형",
+      "sha256": "d61450509f9359438e65a004efaed7ea0d39d31216cb280ba9b5677b18acd3dc",
+      "symbols": [
+        "GraphTruncationReason",
+        "com.citelens.dependencytree.domain.GraphTruncationReason"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-TRE-DOM-005"
+      ]
+    },
+    "CL-TRE-DOM-010": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-TRE-DOM-004"
+      ],
+      "depends_on": [
+        "CL-TRE-DOM-004"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-DOM-010.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/domain/MainPathAnalyzer.java",
+      "id": "CL-TRE-DOM-010",
+      "imported_depends_on": [],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 197,
+      "normalized_endpoints": [],
+      "pattern": "DomainService",
+      "reqs": [
+        "FR-303",
+        "NFR-02"
+      ],
+      "role": "가지치기 DAG 대상 Search Path Count(SPC) 위상 DP 주경로(3~5편) 추출기",
+      "sha256": "ce91d19437b782e44faf3f3be75f8a66acbf85456f58783a3191ea55098deb28",
+      "symbols": [
+        "MainPathAnalyzer",
+        "com.citelens.dependencytree.domain.MainPathAnalyzer"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/dependencytree/domain/MainPathAnalyzerUnitTest.java"
+      ],
+      "used_by": [
+        "CL-TRE-APP-001",
+        "CL-TRE-CFG-001"
+      ]
+    },
+    "CL-TRE-DOM-011": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-014"
+      ],
+      "depends_on": [
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-014"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-DOM-011.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/domain/RelatedWorksResult.java",
+      "id": "CL-TRE-DOM-011",
+      "imported_depends_on": [
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-014"
+      ],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 48,
+      "normalized_endpoints": [],
+      "pattern": "ValueObject",
+      "reqs": [
+        "FR-304"
+      ],
+      "role": "Co-citation(Prior) 및 Bibliographic Coupling(Derivative) 연관 논문 추천 결과 불변 record",
+      "sha256": "e0b76f24773c13cf09b09fbb09f89f0f31646c086ee742c9e5dc8374674b55f0",
+      "symbols": [
+        "RelatedWorksResult",
+        "com.citelens.dependencytree.domain.RelatedWorksResult"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/dependencytree/GraphDeepeningIntegrationTest.java"
+      ],
+      "used_by": [
+        "CL-TRE-AIN-003",
+        "CL-TRE-AOU-003",
+        "CL-TRE-AOU-004",
+        "CL-TRE-APP-002",
+        "CL-TRE-PIN-002",
+        "CL-TRE-POU-003",
+        "CL-TRE-POU-004"
+      ]
+    },
+    "CL-TRE-DOM-012": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-014",
+        "CL-TRE-DOM-007"
+      ],
+      "depends_on": [
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-014",
+        "CL-TRE-DOM-007"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-DOM-012.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/domain/RetractionImpactReport.java",
+      "id": "CL-TRE-DOM-012",
+      "imported_depends_on": [
+        "CL-PPR-DOM-004",
+        "CL-PPR-DOM-014"
+      ],
+      "language": "java",
+      "layer": "domain",
+      "line_count": 51,
+      "normalized_endpoints": [],
+      "pattern": "ValueObject",
+      "reqs": [
+        "FR-304"
+      ],
+      "role": "철회·우려 논문의 하위 1~3홉 인용 영향 반경(Blast Radius) 분석 리포트 불변 record",
+      "sha256": "fcf85f5a959c9df076f1b76800387a01cd04169c928f88b2fdc13f488a5d7476",
+      "symbols": [
+        "RetractionImpactReport",
+        "com.citelens.dependencytree.domain.RetractionImpactReport"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-TRE-AIN-005",
+        "CL-TRE-AOU-005",
+        "CL-TRE-APP-003",
+        "CL-TRE-PIN-003",
+        "CL-TRE-POU-005"
       ]
     },
     "CL-TRE-HOK-001": {
@@ -15263,6 +17615,86 @@
         "CL-TRE-APP-001"
       ]
     },
+    "CL-TRE-PIN-002": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-011"
+      ],
+      "depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-011"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-PIN-002.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/application/port/in/GetRelatedWorksUseCase.java",
+      "id": "CL-TRE-PIN-002",
+      "imported_depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-011"
+      ],
+      "language": "java",
+      "layer": "port-in",
+      "line_count": 18,
+      "normalized_endpoints": [],
+      "pattern": "InboundPort",
+      "reqs": [
+        "FR-304"
+      ],
+      "role": "Co-citation 및 Bibliographic Coupling 연관 논문 조회 유스케이스 포트",
+      "sha256": "435b45450cd45317effd40657801ea6de0efb36f81787b5f123b40cf6129dd03",
+      "symbols": [
+        "GetRelatedWorksUseCase",
+        "com.citelens.dependencytree.application.port.in.GetRelatedWorksUseCase"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-TRE-AIN-004",
+        "CL-TRE-APP-002"
+      ]
+    },
+    "CL-TRE-PIN-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-012"
+      ],
+      "depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-012"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-PIN-003.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/application/port/in/GetRetractionImpactUseCase.java",
+      "id": "CL-TRE-PIN-003",
+      "imported_depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-012"
+      ],
+      "language": "java",
+      "layer": "port-in",
+      "line_count": 18,
+      "normalized_endpoints": [],
+      "pattern": "InboundPort",
+      "reqs": [
+        "FR-304"
+      ],
+      "role": "철회·우려 논문 하위 영향 반경 조회 유스케이스 포트",
+      "sha256": "a0b90d21239b7486ff844348258df0271930663744fbc6fd818a76430c10de0e",
+      "symbols": [
+        "GetRetractionImpactUseCase",
+        "com.citelens.dependencytree.application.port.in.GetRetractionImpactUseCase"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-TRE-AIN-006",
+        "CL-TRE-APP-003"
+      ]
+    },
     "CL-TRE-POU-001": {
       "cross_stack_links": [],
       "db_tables": [],
@@ -15291,7 +17723,7 @@
       ],
       "language": "java",
       "layer": "port-out",
-      "line_count": 30,
+      "line_count": 41,
       "normalized_endpoints": [],
       "pattern": "OutboundPort",
       "reqs": [
@@ -15300,7 +17732,7 @@
         "NFR-02"
       ],
       "role": "WITH RECURSIVE ... CYCLE 기반 후보 서브그래프·공통 인용 조회 포트",
-      "sha256": "5439e346dc83d48d9285cb4e0bda545d85943e1443ea63de08eed3d72b6821c2",
+      "sha256": "d86f47b08598743cf2541cf40646c5d5b2a04a4ba80dfbc0afa4062f62cf4519",
       "symbols": [
         "CitationSubgraphQueryPort",
         "com.citelens.dependencytree.application.port.out.CitationSubgraphQueryPort"
@@ -15352,11 +17784,136 @@
         "CL-TRE-APP-001"
       ]
     },
+    "CL-TRE-POU-003": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-011"
+      ],
+      "depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-011"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-POU-003.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/application/port/out/RelatedWorksQueryPort.java",
+      "id": "CL-TRE-POU-003",
+      "imported_depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-011"
+      ],
+      "language": "java",
+      "layer": "port-out",
+      "line_count": 19,
+      "normalized_endpoints": [],
+      "pattern": "OutboundPort",
+      "reqs": [
+        "FR-304"
+      ],
+      "role": "Co-citation 및 Bibliographic Coupling 연관 논문 조회 포트",
+      "sha256": "68481026ef5f0d91810d962320368d722893fd9734b9a961b18aee6e423597f4",
+      "symbols": [
+        "RelatedWorksQueryPort",
+        "com.citelens.dependencytree.application.port.out.RelatedWorksQueryPort"
+      ],
+      "tests": [
+        "backend/src/test/java/com/citelens/dependencytree/GraphDeepeningIntegrationTest.java"
+      ],
+      "used_by": [
+        "CL-TRE-AOU-003",
+        "CL-TRE-APP-002"
+      ]
+    },
+    "CL-TRE-POU-004": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-TRE-DOM-011"
+      ],
+      "depends_on": [
+        "CL-TRE-DOM-011"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-POU-004.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/application/port/out/RelatedWorksCachePort.java",
+      "id": "CL-TRE-POU-004",
+      "imported_depends_on": [
+        "CL-TRE-DOM-011"
+      ],
+      "language": "java",
+      "layer": "port-out",
+      "line_count": 20,
+      "normalized_endpoints": [],
+      "pattern": "CachePort",
+      "reqs": [
+        "FR-304",
+        "NFR-02"
+      ],
+      "role": "연관 논문 추천 결과 Redis 캐시(30분 TTL) 포트",
+      "sha256": "caac8c2526b26da7e126f11605869a4d0f1692d7a4f4a071ad771e8ecc12c6a5",
+      "symbols": [
+        "RelatedWorksCachePort",
+        "com.citelens.dependencytree.application.port.out.RelatedWorksCachePort"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-TRE-AOU-004",
+        "CL-TRE-APP-002"
+      ]
+    },
+    "CL-TRE-POU-005": {
+      "cross_stack_links": [],
+      "db_tables": [],
+      "declared_depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-012"
+      ],
+      "depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-012"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-POU-005.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/java/com/citelens/dependencytree/application/port/out/RetractionImpactQueryPort.java",
+      "id": "CL-TRE-POU-005",
+      "imported_depends_on": [
+        "CL-SHR-DOM-001",
+        "CL-TRE-DOM-012"
+      ],
+      "language": "java",
+      "layer": "port-out",
+      "line_count": 19,
+      "normalized_endpoints": [],
+      "pattern": "OutboundPort",
+      "reqs": [
+        "FR-304"
+      ],
+      "role": "철회·우려 논문 하위 1~3홉 폭발 반경(FORWARD CTE) 조회 포트",
+      "sha256": "bb60a1041323a49187ee05cdbdc6446567579801177f25a06fb8a22b25d290ae",
+      "symbols": [
+        "RetractionImpactQueryPort",
+        "com.citelens.dependencytree.application.port.out.RetractionImpactQueryPort"
+      ],
+      "tests": [],
+      "used_by": [
+        "CL-TRE-AOU-005",
+        "CL-TRE-APP-003"
+      ]
+    },
     "CL-TRE-SQL-001": {
       "cross_stack_links": [
         {
           "detail": "citation_edges",
           "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-ING-AOU-014",
           "reason": "shared_db_table"
         },
         {
@@ -15367,6 +17924,21 @@
         {
           "detail": "citation_edges",
           "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-AOU-005",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-SQL-002",
           "reason": "shared_db_table"
         }
       ],
@@ -15403,45 +17975,118 @@
       ],
       "tests": [],
       "used_by": [
-        "CL-PPR-SQL-005"
+        "CL-PPR-SQL-005",
+        "CL-TRE-SQL-002"
       ]
+    },
+    "CL-TRE-SQL-002": {
+      "cross_stack_links": [
+        {
+          "detail": "citation_edges",
+          "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-ING-AOU-014",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-PPR-SQL-005",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-AOU-003",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-AOU-005",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "citation_edges",
+          "id": "CL-TRE-SQL-001",
+          "reason": "shared_db_table"
+        }
+      ],
+      "db_tables": [
+        "citation_edges"
+      ],
+      "declared_depends_on": [
+        "CL-TRE-SQL-001"
+      ],
+      "depends_on": [
+        "CL-TRE-SQL-001"
+      ],
+      "doc": "docs/code-map/modules/dependencytree/CL-TRE-SQL-002.md",
+      "endpoints": [],
+      "feature": "dependencytree",
+      "file": "backend/src/main/resources/db/migration/V9__enrich_citation_contexts_stance_and_cocitation.sql",
+      "id": "CL-TRE-SQL-002",
+      "imported_depends_on": [],
+      "language": "sql",
+      "layer": "migration",
+      "line_count": 29,
+      "normalized_endpoints": [],
+      "pattern": "SQL Migration",
+      "reqs": [
+        "FR-303",
+        "FR-304",
+        "NFR-07"
+      ],
+      "role": "citation_edges 인용 문맥 JSONB(상한 제약)·지지/반박 입장·S2 보강 시각 및 대기 부분 인덱스 추가",
+      "sha256": "f3f5ccec95f38678ae6bcdb83c7d7f171d300a7eb54cb7eea45ba9850e068f00",
+      "symbols": [
+        "V9__enrich_citation_contexts_stance_and_cocitation",
+        "citation_edges"
+      ],
+      "tests": [],
+      "used_by": []
     }
   },
   "schema_version": 1,
   "summary": {
     "by_feature": {
       "analysisjob": 19,
-      "dependencytree": 23,
+      "dependencytree": 44,
       "filterassist": 24,
-      "ingestion": 26,
+      "ingestion": 33,
       "lens": 32,
       "paper": 50,
       "shared": 18
     },
     "by_language": {
-      "java": 155,
-      "sql": 8,
+      "java": 182,
+      "sql": 9,
       "ts": 29
     },
     "by_layer": {
-      "adapter-in": 20,
-      "adapter-out": 29,
+      "adapter-in": 24,
+      "adapter-out": 34,
       "api": 5,
-      "application": 12,
+      "application": 15,
       "components": 9,
       "config": 10,
-      "domain": 53,
+      "domain": 60,
       "hooks": 7,
-      "migration": 8,
+      "migration": 9,
       "model": 7,
-      "port-in": 12,
-      "port-out": 20
+      "port-in": 15,
+      "port-out": 25
     },
-    "component_count": 192,
+    "component_count": 220,
     "db_table_count": 12,
-    "edge_count": 649,
-    "endpoint_count": 10,
+    "edge_count": 768,
+    "endpoint_count": 12,
     "feature_count": 7,
-    "test_file_count": 34
+    "test_file_count": 38
   }
 }

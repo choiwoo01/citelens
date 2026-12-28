@@ -41,7 +41,68 @@ public record PaperLens(
         omittedAxes = omittedAxes == null ? List.of() : List.copyOf(omittedAxes);
     }
 
-    public record Evidence(String sectionTitle, String sentenceId, String verbatimQuote, double matchScore) {}
+    public record Evidence(
+            String sectionTitle,
+            String sentenceId,
+            String verbatimQuote,
+            double matchScore,
+            String contextBefore,
+            String contextAfter,
+            String oaSourceUrl
+    ) {
+        public static final int MAX_QUOTE_CHARS = 600;
+        public static final int MAX_CONTEXT_CHARS = 300;
+        public static final int MAX_TOTAL_CHARS = 1_200;
+
+        public Evidence {
+            verbatimQuote = capText(verbatimQuote, MAX_QUOTE_CHARS);
+            contextBefore = capOptional(contextBefore, MAX_CONTEXT_CHARS);
+            contextAfter = capOptional(contextAfter, MAX_CONTEXT_CHARS);
+            int remaining = MAX_TOTAL_CHARS - (verbatimQuote == null ? 0 : verbatimQuote.length());
+            if (contextBefore != null && contextBefore.length() > remaining) {
+                contextBefore = capOptional(contextBefore, remaining);
+            }
+            remaining -= (contextBefore == null ? 0 : contextBefore.length());
+            if (contextAfter != null && contextAfter.length() > remaining) {
+                contextAfter = capOptional(contextAfter, remaining);
+            }
+            oaSourceUrl = sanitizeHttpUrl(oaSourceUrl);
+        }
+
+        public Evidence(String sectionTitle, String sentenceId, String verbatimQuote, double matchScore) {
+            this(sectionTitle, sentenceId, verbatimQuote, matchScore, null, null, null);
+        }
+
+        private static String capText(String raw, int maxChars) {
+            if (raw == null) {
+                return "";
+            }
+            String trimmed = raw.trim();
+            return trimmed.length() <= maxChars ? trimmed : trimmed.substring(0, maxChars).trim();
+        }
+
+        private static String capOptional(String raw, int maxChars) {
+            if (raw == null || maxChars <= 0) {
+                return null;
+            }
+            String trimmed = raw.trim();
+            if (trimmed.isEmpty()) {
+                return null;
+            }
+            return trimmed.length() <= maxChars ? trimmed : trimmed.substring(0, maxChars).trim();
+        }
+
+        private static String sanitizeHttpUrl(String raw) {
+            if (raw == null) {
+                return null;
+            }
+            String trimmed = raw.trim();
+            if (trimmed.startsWith("https://") || trimmed.startsWith("http://")) {
+                return trimmed;
+            }
+            return null;
+        }
+    }
 
     public record AxisContent(
             String status,

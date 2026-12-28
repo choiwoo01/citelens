@@ -29,12 +29,13 @@ pattern: DomainAggregate
 
 ## 6. 변경 이력 (Change Log)
 - `2026-12-23`: `v1.0` 핵심 기능 구현 최초 작성 (`FR-401, FR-402, NFR-04`)
+- `2026-12-28`: Stage 3 (`v2.2`) `Evidence`에 `contextBefore`/`contextAfter`/`oaSourceUrl`, `NFR-07` 길이 상한(600/300/300/총1200) 및 `http(s)` 검증 추가 (`NFR-07`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-DOM-004`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/domain/PaperLens.java`](../../../../backend/src/main/java/com/citelens/lens/domain/PaperLens.java) (`62줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/domain/PaperLens.java`](../../../../backend/src/main/java/com/citelens/lens/domain/PaperLens.java) (`123줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `domain`
 - **요구사항:** `FR-401`, `FR-402`, `NFR-04`
 

@@ -25,6 +25,17 @@ public interface CitationSubgraphQueryPort {
             CandidateNode seed,
             Map<Long, CandidateNode> candidates,
             List<CandidateEdge> edges,
-            Map<Long, Integer> coCitationCounts
-    ) {}
+            Map<Long, Integer> coCitationCounts,
+            boolean hubPruned,
+            boolean depthLimitReached
+    ) {
+        public CandidateSubgraph(
+                CandidateNode seed,
+                Map<Long, CandidateNode> candidates,
+                List<CandidateEdge> edges,
+                Map<Long, Integer> coCitationCounts
+        ) {
+            this(seed, candidates, edges, coCitationCounts, false, false);
+        }
+    }
 }

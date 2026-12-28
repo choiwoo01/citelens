@@ -46,11 +46,16 @@ pattern: SQL Migration
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-PPR-SQL-005`](../paper/CL-PPR-SQL-005.md) — 비-트랜잭션 halfvec(768) HNSW 컷오버, FORWARD 역방향 Top-M 인덱스, 패싯·허브 Materialized View 생성 (`paper/migration`)
+- [`CL-TRE-SQL-002`](CL-TRE-SQL-002.md) — citation_edges 인용 문맥 JSONB(상한 제약)·지지/반박 입장·S2 보강 시각 및 대기 부분 인덱스 추가 (`dependencytree/migration`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - [`CL-ING-AOU-001`](../ingestion/CL-ING-AOU-001.md) — 공유 DB 테이블 `citation_edges` (`ingestion/adapter-out`)
+- [`CL-ING-AOU-014`](../ingestion/CL-ING-AOU-014.md) — 공유 DB 테이블 `citation_edges` (`ingestion/adapter-out`)
 - [`CL-PPR-SQL-005`](../paper/CL-PPR-SQL-005.md) — 공유 DB 테이블 `citation_edges` (`paper/migration`)
 - [`CL-TRE-AOU-001`](CL-TRE-AOU-001.md) — 공유 DB 테이블 `citation_edges` (`dependencytree/adapter-out`)
+- [`CL-TRE-AOU-003`](CL-TRE-AOU-003.md) — 공유 DB 테이블 `citation_edges` (`dependencytree/adapter-out`)
+- [`CL-TRE-AOU-005`](CL-TRE-AOU-005.md) — 공유 DB 테이블 `citation_edges` (`dependencytree/adapter-out`)
+- [`CL-TRE-SQL-002`](CL-TRE-SQL-002.md) — 공유 DB 테이블 `citation_edges` (`dependencytree/migration`)
 
 ### 연관 테스트 파일
 - 자동 매칭된 테스트 파일 없음

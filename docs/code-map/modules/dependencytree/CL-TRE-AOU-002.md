@@ -27,6 +27,7 @@ pattern: RedisCacheAdapter
 
 ## 6. 변경 이력
 - `2026-12-23`: Stage B 최초 작성
+- `2026-12-28`: Stage 3 (`v2.2`) 스키마 확장에 따른 Redis 캐시 키 네임스페이스 `citelens:tree:v2:` → `citelens:tree:v3:` 상향 (`FR-303`, `FR-304`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.

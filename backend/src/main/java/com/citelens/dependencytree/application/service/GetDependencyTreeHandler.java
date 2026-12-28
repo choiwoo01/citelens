@@ -6,7 +6,7 @@
  * @citelens-role: 캐시 조회·재귀 CTE 추출·2단계 가지치기·DAG 투영 유스케이스 핸들러
  * @citelens-reqs: FR-301, FR-302, NFR-02
  * @citelens-doc: docs/code-map/modules/dependencytree/CL-TRE-APP-001.md
- * @citelens-depends-on: CL-SHR-DOM-001, CL-SHR-DOM-002, CL-SHR-DOM-003, CL-TRE-DOM-004, CL-TRE-DOM-005, CL-TRE-DOM-006, CL-TRE-PIN-001, CL-TRE-POU-001, CL-TRE-POU-002
+ * @citelens-depends-on: CL-SHR-DOM-001, CL-SHR-DOM-002, CL-SHR-DOM-003, CL-TRE-DOM-004, CL-TRE-DOM-005, CL-TRE-DOM-006, CL-TRE-DOM-010, CL-TRE-PIN-001, CL-TRE-POU-001, CL-TRE-POU-002
  */
 package com.citelens.dependencytree.application.service;
 
@@ -15,6 +15,7 @@ import com.citelens.dependencytree.application.port.out.CitationSubgraphQueryPor
 import com.citelens.dependencytree.application.port.out.DependencyTreeCachePort;
 import com.citelens.dependencytree.domain.DependencyTreeGraph;
 import com.citelens.dependencytree.domain.DependencyTreePruner;
+import com.citelens.dependencytree.domain.MainPathAnalyzer;
 import com.citelens.dependencytree.domain.TreeDirection;
 import com.citelens.shared.domain.DomainException;
 import com.citelens.shared.domain.ErrorCode;
@@ -28,15 +29,18 @@ public class GetDependencyTreeHandler implements GetDependencyTreeUseCase {
     private final CitationSubgraphQueryPort subgraphQueryPort;
     private final DependencyTreeCachePort cachePort;
     private final DependencyTreePruner pruner;
+    private final MainPathAnalyzer mainPathAnalyzer;
 
     public GetDependencyTreeHandler(
             CitationSubgraphQueryPort subgraphQueryPort,
             DependencyTreeCachePort cachePort,
-            DependencyTreePruner pruner
+            DependencyTreePruner pruner,
+            MainPathAnalyzer mainPathAnalyzer
     ) {
         this.subgraphQueryPort = subgraphQueryPort;
         this.cachePort = cachePort;
         this.pruner = pruner;
+        this.mainPathAnalyzer = mainPathAnalyzer;
     }
 
     @Override
@@ -58,9 +62,11 @@ public class GetDependencyTreeHandler implements GetDependencyTreeUseCase {
                         ErrorCode.PAPER_NOT_FOUND,
                         "Seed paper not found for paperId=" + seedPaperId.value()
                 ));
-        DependencyTreeGraph graph = pruner.prune(
-                sub.seed(), sub.candidates(), sub.edges(), sub.coCitationCounts(), hops, maxNodes, dir
+        DependencyTreeGraph pruned = pruner.prune(
+                sub.seed(), sub.candidates(), sub.edges(), sub.coCitationCounts(),
+                hops, maxNodes, dir, sub.hubPruned(), sub.depthLimitReached()
         );
+        DependencyTreeGraph graph = pruned.withMainPath(mainPathAnalyzer.extractMainPath(pruned));
         cachePort.put(seedPaperId.value(), hops, maxNodes, dir, graph);
         return graph;
     }

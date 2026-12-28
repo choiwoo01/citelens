@@ -27,17 +27,18 @@ pattern: ValueObject
 
 ## 6. 변경 이력
 - `2026-12-23`: Stage B 최초 작성
+- `2026-12-28`: Stage 3 (`v2.2`) `citationStance` 및 `citationContexts` 필드 확장 (`FR-303`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-DOM-002`
-- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/domain/CandidateEdge.java`](../../../../backend/src/main/java/com/citelens/dependencytree/domain/CandidateEdge.java) (`20줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/domain/CandidateEdge.java`](../../../../backend/src/main/java/com/citelens/dependencytree/domain/CandidateEdge.java) (`41줄`, `java`)
 - **Bounded Context / Layer:** `dependencytree` / `domain`
 - **요구사항:** `FR-301`
 
 ### 정방향 의존 문서 (`depends_on`)
-- 없음 (`none`)
+- [`CL-TRE-DOM-007`](CL-TRE-DOM-007.md) — 인용 간선의 지지·반박·언급·미분류 입장(Stance) 열거형 (`dependencytree/domain`, `declared`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-TRE-AOU-001`](CL-TRE-AOU-001.md) — PostgreSQL 16 WITH RECURSIVE ... CYCLE + LATERAL + 역방향 커버링 인덱스 조회 어댑터 (`dependencytree/adapter-out`)

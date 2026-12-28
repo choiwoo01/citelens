@@ -169,6 +169,44 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
 
+  /api/v1/papers/{paperId}/related-works:
+    get:
+      tags: [DependencyTree]
+      operationId: getRelatedWorks
+      summary: Co-citation(Prior) 및 Bibliographic Coupling(Derivative) 연관 논문 추천
+      parameters:
+        - $ref: "#/components/parameters/PaperId"
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 15, default: 15 }
+      responses:
+        "200":
+          description: 연관 논문 추천 목록
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RelatedWorksResponse" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /api/v1/papers/{paperId}/retraction-impact:
+    get:
+      tags: [DependencyTree]
+      operationId: getRetractionImpact
+      summary: 철회·우려 논문의 하위 1~3홉 인용 폭발 반경 분석
+      parameters:
+        - $ref: "#/components/parameters/PaperId"
+        - name: hops
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 3, default: 3 }
+      responses:
+        "200":
+          description: 철회 영향 반경 리포트
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RetractionImpactResponse" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+
   /api/v1/papers/{paperId}/lens:
     get:
       tags: [Lens]
@@ -524,6 +562,12 @@ components:
         partialGraph: { type: boolean }
         cacheHit: { type: boolean }
         direction: { type: string, enum: [BACKWARD, FORWARD] }
+        truncationReasons:
+          type: array
+          items: { type: string, enum: [COMPLETE, DEPTH_LIMIT, HUB_PRUNED, MAX_NODES_CAP, CYCLE_REMOVED] }
+        mainPathPaperIds:
+          type: array
+          items: { type: integer, format: int64 }
 
     TreeNode:
       type: object
@@ -551,6 +595,11 @@ components:
         weight: { type: number, minimum: 0, maximum: 1 }
         dependencyReason: { type: string }
         isInfluential: { type: boolean }
+        citationStance: { type: string, enum: [SUPPORTING, CONTRASTING, MENTIONING, UNCLASSIFIED] }
+        citationContexts:
+          type: array
+          maxItems: 2
+          items: { type: string, maxLength: 500 }
 
     DependencyTreeResponse:
       type: object
@@ -571,8 +620,11 @@ components:
       properties:
         sectionTitle: { type: string }
         sentenceId: { type: string, pattern: "^sec[0-9]+_s[0-9]+$" }
-        verbatimQuote: { type: string }
+        verbatimQuote: { type: string, maxLength: 600 }
         matchScore: { type: number, minimum: 0.9, maximum: 1.0 }
+        contextBefore: { type: ["string", "null"], maxLength: 300 }
+        contextAfter: { type: ["string", "null"], maxLength: 300 }
+        oaSourceUrl: { type: ["string", "null"], format: uri }
 
     LensAxisEntry:
       type: object
@@ -676,3 +728,64 @@ components:
         facetRows: { type: integer, format: int64 }
         hubRows: { type: integer, format: int64 }
         elapsedMillis: { type: integer, format: int64 }
+
+    RelatedWorkItem:
+      type: object
+      required: [paperId, title, publishedYear, venueTier, reviewStatus, sharedCitationCount, citationCount]
+      properties:
+        paperId: { type: integer, format: int64 }
+        title: { type: string }
+        publishedYear: { type: integer }
+        venueTier: { $ref: "#/components/schemas/VenueTier" }
+        reviewStatus: { $ref: "#/components/schemas/ReviewStatus" }
+        sharedCitationCount: { type: integer, minimum: 0 }
+        citationCount: { type: integer, minimum: 0 }
+        fwci: { type: ["number", "null"] }
+
+    RelatedWorksResponse:
+      type: object
+      required: [seedPaperId, cacheHit, timedOutFallback, priorWorks, derivativeWorks]
+      properties:
+        seedPaperId: { type: integer, format: int64 }
+        cacheHit: { type: boolean }
+        timedOutFallback: { type: boolean }
+        priorWorks:
+          type: array
+          items: { $ref: "#/components/schemas/RelatedWorkItem" }
+        derivativeWorks:
+          type: array
+          items: { $ref: "#/components/schemas/RelatedWorkItem" }
+
+    ImpactedPaper:
+      type: object
+      required: [paperId, title, publishedYear, venueTier, reviewStatus, hop, intentType, citationStance, isInfluential, criticalDependency]
+      properties:
+        paperId: { type: integer, format: int64 }
+        title: { type: string }
+        publishedYear: { type: integer }
+        venueTier: { $ref: "#/components/schemas/VenueTier" }
+        reviewStatus: { $ref: "#/components/schemas/ReviewStatus" }
+        hop: { type: integer, minimum: 1, maximum: 3 }
+        intentType: { type: string }
+        citationStance: { type: string, enum: [SUPPORTING, CONTRASTING, MENTIONING, UNCLASSIFIED] }
+        isInfluential: { type: boolean }
+        criticalDependency: { type: boolean }
+
+    RetractionImpactResponse:
+      type: object
+      required: [seedPaperId, seedTitle, seedReviewStatus, maxHops, totalImpactedPapers, criticalMethodOrResultCount, countsByHop, impactedPapers]
+      properties:
+        seedPaperId: { type: integer, format: int64 }
+        seedTitle: { type: string }
+        seedReviewStatus: { $ref: "#/components/schemas/ReviewStatus" }
+        retractionReason: { type: ["string", "null"] }
+        retractionNoticeDoi: { type: ["string", "null"] }
+        maxHops: { type: integer, minimum: 1, maximum: 3 }
+        totalImpactedPapers: { type: integer, minimum: 0 }
+        criticalMethodOrResultCount: { type: integer, minimum: 0 }
+        countsByHop:
+          type: object
+          additionalProperties: { type: integer }
+        impactedPapers:
+          type: array
+          items: { $ref: "#/components/schemas/ImpactedPaper" }

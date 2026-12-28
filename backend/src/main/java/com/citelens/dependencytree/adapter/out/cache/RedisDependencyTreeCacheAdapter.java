@@ -60,6 +60,6 @@ public class RedisDependencyTreeCacheAdapter implements DependencyTreeCachePort 
 
     private String cacheKey(long seedPaperId, int hops, int maxNodes, TreeDirection direction) {
         TreeDirection dir = direction == null ? TreeDirection.BACKWARD : direction;
-        return "citelens:tree:v2:" + seedPaperId + ":" + dir.name() + ":" + hops + ":" + maxNodes;
+        return "citelens:tree:v3:" + seedPaperId + ":" + dir.name() + ":" + hops + ":" + maxNodes;
     }
 }

@@ -3,6 +3,7 @@ package com.citelens.lens.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.citelens.shared.domain.PaperId;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -68,5 +69,72 @@ class EvidenceVerifierUnitTest {
         assertThat(licensePolicy.isFullTextAllowed(true, "elsevier-closed")).isFalse();
         assertThat(licensePolicy.isFullTextAllowed(false, "cc-by")).isFalse();
         assertThat(licensePolicy.isFullTextAllowed(true, "")).isFalse();
+    }
+
+    @Test
+    void attachesSameSectionNeighborsAndEnforcesNfr07BoundsAndSafeUrls() {
+        IndexedDocument doc = IndexedDocument.of(
+                new PaperId(3L),
+                "Evidence Jump Paper",
+                "FULL_TEXT_VERIFIED",
+                List.of(
+                        new IndexedDocument.Sentence("sec1_s01", "Intro", "Intro sentence should stay out."),
+                        new IndexedDocument.Sentence("sec2_s01", "Method", "Previous context sentence in method section."),
+                        new IndexedDocument.Sentence("sec2_s02", "Method", "Our sparse router cuts FLOPs by half."),
+                        new IndexedDocument.Sentence("sec2_s03", "Method", "Following context sentence explains caching."),
+                        new IndexedDocument.Sentence("sec3_s01", "Results", "Different section must not leak.")
+                )
+        );
+        PaperLens.AxisContent raw = new PaperLens.AxisContent(
+                "VERIFIED", "희소 라우터", "상세", null, null, null, null, null, null,
+                List.of(new PaperLens.Evidence("Method", "sec2_s02", "Our sparse router cuts FLOPs by half.", 1.0))
+        );
+        var verified = verifier.verifyAxis(LensAxisType.FRAMING, raw, doc, "https://arxiv.org/pdf/2401.00001.pdf");
+        PaperLens.Evidence ev = verified.content().evidence().get(0);
+        assertThat(ev.contextBefore()).isEqualTo("Previous context sentence in method section.");
+        assertThat(ev.contextAfter()).isEqualTo("Following context sentence explains caching.");
+        assertThat(ev.oaSourceUrl()).isEqualTo("https://arxiv.org/pdf/2401.00001.pdf");
+
+        var introResult = verifier.verifyAxis(
+                LensAxisType.FRAMING,
+                new PaperLens.AxisContent("VERIFIED", "h", "d", null, null, null, null, null, null,
+                        List.of(new PaperLens.Evidence("Intro", "sec1_s01", "Intro sentence should stay out.", 1.0))),
+                doc,
+                "javascript:alert(1)"
+        );
+        PaperLens.Evidence introEv = introResult.content().evidence().get(0);
+        assertThat(introEv.contextBefore()).isNull();
+        assertThat(introEv.contextAfter()).isNull();
+        assertThat(introEv.oaSourceUrl()).isNull();
+
+        PaperLens.Evidence capped = new PaperLens.Evidence(
+                "Method", "sec2_s01", "q".repeat(900), 1.0, "b".repeat(500), "a".repeat(500), "https://example.org/p.pdf"
+        );
+        assertThat(capped.verbatimQuote().length()).isLessThanOrEqualTo(600);
+        assertThat(capped.contextBefore().length()).isLessThanOrEqualTo(300);
+        assertThat(capped.contextAfter().length()).isLessThanOrEqualTo(300);
+        assertThat(capped.verbatimQuote().length() + capped.contextBefore().length() + capped.contextAfter().length())
+                .isLessThanOrEqualTo(1_200);
+    }
+
+    @Test
+    void deserializesLegacyFourFieldEvidenceJsonWithNullOptionalFields() throws Exception {
+        ObjectMapper mapper = new ObjectMapper();
+        String legacyJson = """
+                {
+                  "sectionTitle": "Abstract",
+                  "sentenceId": "sec0_s01",
+                  "verbatimQuote": "Legacy quote preserved across schema upgrade.",
+                  "matchScore": 0.97
+                }
+                """;
+        PaperLens.Evidence parsed = mapper.readValue(legacyJson, PaperLens.Evidence.class);
+        assertThat(parsed.sectionTitle()).isEqualTo("Abstract");
+        assertThat(parsed.sentenceId()).isEqualTo("sec0_s01");
+        assertThat(parsed.verbatimQuote()).isEqualTo("Legacy quote preserved across schema upgrade.");
+        assertThat(parsed.matchScore()).isEqualTo(0.97);
+        assertThat(parsed.contextBefore()).isNull();
+        assertThat(parsed.contextAfter()).isNull();
+        assertThat(parsed.oaSourceUrl()).isNull();
     }
 }

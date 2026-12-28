@@ -27,7 +27,8 @@ public record DependencyTreeResponseDto(
                 new TreeMetaDto(
                         m.requestedHops(), m.maxNodes(), m.totalNodes(), m.cycleRemovedCount(),
                         m.retractedAncestorCount(), m.concernAncestorCount(), m.preprintAncestorCount(),
-                        m.partialGraph(), m.cacheHit(), m.direction().name()
+                        m.partialGraph(), m.cacheHit(), m.direction().name(),
+                        m.truncationReasons(), m.mainPathPaperIds()
                 ),
                 g.nodes().stream().map(TreeNodeDto::from).toList(),
                 g.edges().stream().map(TreeEdgeDto::from).toList()
@@ -44,7 +45,9 @@ public record DependencyTreeResponseDto(
             int preprintAncestorCount,
             boolean partialGraph,
             boolean cacheHit,
-            String direction
+            String direction,
+            List<String> truncationReasons,
+            List<Long> mainPathPaperIds
     ) {}
 
     public record TreeNodeDto(
@@ -75,12 +78,15 @@ public record DependencyTreeResponseDto(
             String edgeRole,
             double weight,
             String dependencyReason,
-            boolean isInfluential
+            boolean isInfluential,
+            String citationStance,
+            List<String> citationContexts
     ) {
         static TreeEdgeDto from(DependencyTreeGraph.TreeEdge e) {
             return new TreeEdgeDto(
                     e.citingPaperId(), e.citedPaperId(), e.edgeRole().name(),
-                    e.weight(), e.dependencyReason(), e.isInfluential()
+                    e.weight(), e.dependencyReason(), e.isInfluential(),
+                    e.citationStance().name(), e.citationContexts()
             );
         }
     }

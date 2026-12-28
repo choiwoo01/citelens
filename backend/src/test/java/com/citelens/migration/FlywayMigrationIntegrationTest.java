@@ -100,9 +100,22 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
                 "idx_paper_lenses_upgrade_pending",
                 "idx_analysis_jobs_processing_lease",
                 "idx_outbox_events_ready",
+                "idx_citation_edges_s2_pending",
                 "idx_paper_authors_author_id",
                 "idx_paper_id_redirects_canonical"
         );
+
+        List<String> edgeCols = jdbcClient.sql(
+                        "SELECT column_name FROM information_schema.columns WHERE table_name = 'citation_edges'")
+                .query(String.class)
+                .list();
+        assertThat(edgeCols).contains("citation_contexts", "citation_stance", "s2_enriched_at");
+
+        List<String> edgeConstraints = jdbcClient.sql(
+                        "SELECT conname FROM pg_constraint WHERE conrelid = 'citation_edges'::regclass")
+                .query(String.class)
+                .list();
+        assertThat(edgeConstraints).contains("chk_citation_edges_contexts_cap", "chk_citation_edges_stance");
 
         Integer invalidIndexes = jdbcClient.sql("SELECT COUNT(*) FROM pg_index WHERE NOT indisvalid")
                 .query(Integer.class)

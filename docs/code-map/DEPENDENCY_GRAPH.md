@@ -85,17 +85,24 @@ flowchart LR
     CL_ING_AOU_010["CL-ING-AOU-010 (ingestion/adapter-out)"]
     CL_ING_AOU_011["CL-ING-AOU-011 (ingestion/adapter-out)"]
     CL_ING_AOU_012["CL-ING-AOU-012 (ingestion/adapter-out)"]
+    CL_ING_AOU_013["CL-ING-AOU-013 (ingestion/adapter-out)"]
+    CL_ING_AOU_014["CL-ING-AOU-014 (ingestion/adapter-out)"]
     CL_ING_APP_001["CL-ING-APP-001 (ingestion/application)"]
+    CL_ING_APP_002["CL-ING-APP-002 (ingestion/application)"]
     CL_ING_CFG_001["CL-ING-CFG-001 (ingestion/config)"]
     CL_ING_DOM_001["CL-ING-DOM-001 (ingestion/domain)"]
     CL_ING_DOM_002["CL-ING-DOM-002 (ingestion/domain)"]
     CL_ING_DOM_003["CL-ING-DOM-003 (ingestion/domain)"]
+    CL_ING_DOM_004["CL-ING-DOM-004 (ingestion/domain)"]
     CL_ING_PIN_001["CL-ING-PIN-001 (ingestion/port-in)"]
+    CL_ING_PIN_002["CL-ING-PIN-002 (ingestion/port-in)"]
     CL_ING_POU_001["CL-ING-POU-001 (ingestion/port-out)"]
     CL_ING_POU_002["CL-ING-POU-002 (ingestion/port-out)"]
     CL_ING_POU_003["CL-ING-POU-003 (ingestion/port-out)"]
     CL_ING_POU_004["CL-ING-POU-004 (ingestion/port-out)"]
     CL_ING_POU_005["CL-ING-POU-005 (ingestion/port-out)"]
+    CL_ING_POU_006["CL-ING-POU-006 (ingestion/port-out)"]
+    CL_ING_POU_007["CL-ING-POU-007 (ingestion/port-out)"]
     CL_JOB_AIN_001["CL-JOB-AIN-001 (analysisjob/adapter-in)"]
     CL_JOB_AIN_002["CL-JOB-AIN-002 (analysisjob/adapter-in)"]
     CL_JOB_AIN_003["CL-JOB-AIN-003 (analysisjob/adapter-in)"]
@@ -217,10 +224,19 @@ flowchart LR
     CL_SHR_MDL_003["CL-SHR-MDL-003 (shared/model)"]
     CL_TRE_AIN_001["CL-TRE-AIN-001 (dependencytree/adapter-in)"]
     CL_TRE_AIN_002["CL-TRE-AIN-002 (dependencytree/adapter-in)"]
+    CL_TRE_AIN_003["CL-TRE-AIN-003 (dependencytree/adapter-in)"]
+    CL_TRE_AIN_004["CL-TRE-AIN-004 (dependencytree/adapter-in)"]
+    CL_TRE_AIN_005["CL-TRE-AIN-005 (dependencytree/adapter-in)"]
+    CL_TRE_AIN_006["CL-TRE-AIN-006 (dependencytree/adapter-in)"]
     CL_TRE_AOU_001["CL-TRE-AOU-001 (dependencytree/adapter-out)"]
     CL_TRE_AOU_002["CL-TRE-AOU-002 (dependencytree/adapter-out)"]
+    CL_TRE_AOU_003["CL-TRE-AOU-003 (dependencytree/adapter-out)"]
+    CL_TRE_AOU_004["CL-TRE-AOU-004 (dependencytree/adapter-out)"]
+    CL_TRE_AOU_005["CL-TRE-AOU-005 (dependencytree/adapter-out)"]
     CL_TRE_API_001["CL-TRE-API-001 (dependencytree/api)"]
     CL_TRE_APP_001["CL-TRE-APP-001 (dependencytree/application)"]
+    CL_TRE_APP_002["CL-TRE-APP-002 (dependencytree/application)"]
+    CL_TRE_APP_003["CL-TRE-APP-003 (dependencytree/application)"]
     CL_TRE_CFG_001["CL-TRE-CFG-001 (dependencytree/config)"]
     CL_TRE_CMP_001["CL-TRE-CMP-001 (dependencytree/components)"]
     CL_TRE_CMP_002["CL-TRE-CMP-002 (dependencytree/components)"]
@@ -231,13 +247,25 @@ flowchart LR
     CL_TRE_DOM_004["CL-TRE-DOM-004 (dependencytree/domain)"]
     CL_TRE_DOM_005["CL-TRE-DOM-005 (dependencytree/domain)"]
     CL_TRE_DOM_006["CL-TRE-DOM-006 (dependencytree/domain)"]
+    CL_TRE_DOM_007["CL-TRE-DOM-007 (dependencytree/domain)"]
+    CL_TRE_DOM_008["CL-TRE-DOM-008 (dependencytree/domain)"]
+    CL_TRE_DOM_009["CL-TRE-DOM-009 (dependencytree/domain)"]
+    CL_TRE_DOM_010["CL-TRE-DOM-010 (dependencytree/domain)"]
+    CL_TRE_DOM_011["CL-TRE-DOM-011 (dependencytree/domain)"]
+    CL_TRE_DOM_012["CL-TRE-DOM-012 (dependencytree/domain)"]
     CL_TRE_HOK_001["CL-TRE-HOK-001 (dependencytree/hooks)"]
     CL_TRE_HOK_002["CL-TRE-HOK-002 (dependencytree/hooks)"]
     CL_TRE_MDL_001["CL-TRE-MDL-001 (dependencytree/model)"]
     CL_TRE_PIN_001["CL-TRE-PIN-001 (dependencytree/port-in)"]
+    CL_TRE_PIN_002["CL-TRE-PIN-002 (dependencytree/port-in)"]
+    CL_TRE_PIN_003["CL-TRE-PIN-003 (dependencytree/port-in)"]
     CL_TRE_POU_001["CL-TRE-POU-001 (dependencytree/port-out)"]
     CL_TRE_POU_002["CL-TRE-POU-002 (dependencytree/port-out)"]
+    CL_TRE_POU_003["CL-TRE-POU-003 (dependencytree/port-out)"]
+    CL_TRE_POU_004["CL-TRE-POU-004 (dependencytree/port-out)"]
+    CL_TRE_POU_005["CL-TRE-POU-005 (dependencytree/port-out)"]
     CL_TRE_SQL_001["CL-TRE-SQL-001 (dependencytree/migration)"]
+    CL_TRE_SQL_002["CL-TRE-SQL-002 (dependencytree/migration)"]
     CL_FLT_AIN_001 --> CL_FLT_DOM_003
     CL_FLT_AIN_001 --> CL_FLT_DOM_004
     CL_FLT_AIN_001 --> CL_FLT_DOM_005
@@ -276,6 +304,8 @@ flowchart LR
     CL_FLT_AOU_002 -.->|"table"| CL_PPR_SQL_005
     CL_FLT_AOU_002 --> CL_SHR_CFG_003
     CL_FLT_AOU_002 -.->|"table"| CL_TRE_AOU_001
+    CL_FLT_AOU_002 -.->|"table"| CL_TRE_AOU_003
+    CL_FLT_AOU_002 -.->|"table"| CL_TRE_AOU_005
     CL_FLT_AOU_003 --> CL_FLT_DOM_003
     CL_FLT_AOU_003 --> CL_FLT_DOM_005
     CL_FLT_AOU_003 --> CL_FLT_POU_003
@@ -348,6 +378,7 @@ flowchart LR
     CL_ING_AIN_003 --> CL_ING_DOM_003
     CL_ING_AIN_003 --> CL_ING_PIN_001
     CL_ING_AOU_001 --> CL_ING_AOU_005
+    CL_ING_AOU_001 -.->|"table"| CL_ING_AOU_014
     CL_ING_AOU_001 --> CL_ING_POU_002
     CL_ING_AOU_001 -.->|"table"| CL_JOB_AOU_001
     CL_ING_AOU_001 -.->|"table"| CL_LNS_AOU_001
@@ -362,7 +393,10 @@ flowchart LR
     CL_ING_AOU_001 -.->|"table"| CL_PPR_SQL_004
     CL_ING_AOU_001 -.->|"table"| CL_PPR_SQL_005
     CL_ING_AOU_001 -.->|"table"| CL_TRE_AOU_001
+    CL_ING_AOU_001 -.->|"table"| CL_TRE_AOU_003
+    CL_ING_AOU_001 -.->|"table"| CL_TRE_AOU_005
     CL_ING_AOU_001 -.->|"table"| CL_TRE_SQL_001
+    CL_ING_AOU_001 -.->|"table"| CL_TRE_SQL_002
     CL_ING_AOU_002 --> CL_ING_AOU_004
     CL_ING_AOU_002 --> CL_ING_POU_001
     CL_ING_AOU_002 --> CL_ING_POU_004
@@ -432,6 +466,21 @@ flowchart LR
     CL_ING_AOU_012 --> CL_ING_POU_005
     CL_ING_AOU_012 --> CL_SHR_DOM_002
     CL_ING_AOU_012 --> CL_SHR_DOM_003
+    CL_ING_AOU_013 --> CL_ING_POU_004
+    CL_ING_AOU_013 --> CL_ING_POU_006
+    CL_ING_AOU_013 --> CL_SHR_CFG_003
+    CL_ING_AOU_014 --> CL_ING_POU_007
+    CL_ING_AOU_014 -.->|"table"| CL_LNS_AOU_001
+    CL_ING_AOU_014 -.->|"table"| CL_PPR_SQL_001
+    CL_ING_AOU_014 -.->|"table"| CL_PPR_SQL_002
+    CL_ING_AOU_014 -.->|"table"| CL_PPR_SQL_005
+    CL_ING_AOU_014 --> CL_SHR_DOM_001
+    CL_ING_AOU_014 -.->|"table"| CL_TRE_AOU_001
+    CL_ING_AOU_014 -.->|"table"| CL_TRE_AOU_003
+    CL_ING_AOU_014 -.->|"table"| CL_TRE_AOU_005
+    CL_ING_AOU_014 --> CL_TRE_DOM_008
+    CL_ING_AOU_014 -.->|"table"| CL_TRE_SQL_001
+    CL_ING_AOU_014 -.->|"table"| CL_TRE_SQL_002
     CL_ING_APP_001 --> CL_ING_DOM_001
     CL_ING_APP_001 --> CL_ING_PIN_001
     CL_ING_APP_001 --> CL_ING_POU_001
@@ -439,16 +488,27 @@ flowchart LR
     CL_ING_APP_001 --> CL_ING_POU_003
     CL_ING_APP_001 --> CL_PPR_DOM_003
     CL_ING_APP_001 --> CL_PPR_DOM_011
+    CL_ING_APP_002 --> CL_ING_DOM_004
+    CL_ING_APP_002 --> CL_ING_PIN_002
+    CL_ING_APP_002 --> CL_ING_POU_006
+    CL_ING_APP_002 --> CL_ING_POU_007
+    CL_ING_APP_002 --> CL_SHR_DOM_001
     CL_ING_CFG_001 --> CL_ING_DOM_002
     CL_ING_CFG_001 --> CL_ING_DOM_003
+    CL_ING_CFG_001 --> CL_ING_DOM_004
     CL_ING_CFG_001 --> CL_SHR_CFG_003
     CL_ING_DOM_002 --> CL_SHR_DOM_002
     CL_ING_DOM_002 --> CL_SHR_DOM_003
+    CL_ING_DOM_004 --> CL_TRE_DOM_007
+    CL_ING_DOM_004 --> CL_TRE_DOM_008
     CL_ING_PIN_001 --> CL_ING_DOM_001
+    CL_ING_PIN_002 --> CL_SHR_DOM_001
     CL_ING_POU_001 --> CL_PPR_DOM_011
     CL_ING_POU_002 --> CL_PPR_DOM_011
     CL_ING_POU_003 --> CL_PPR_DOM_011
     CL_ING_POU_003 --> CL_PPR_DOM_012
+    CL_ING_POU_007 --> CL_SHR_DOM_001
+    CL_ING_POU_007 --> CL_TRE_DOM_007
     CL_JOB_AIN_001 --> CL_JOB_DOM_003
     CL_JOB_AIN_002 --> CL_JOB_AIN_001
     CL_JOB_AIN_002 --> CL_JOB_PIN_002
@@ -472,6 +532,8 @@ flowchart LR
     CL_JOB_AOU_001 -.->|"table"| CL_PPR_SQL_005
     CL_JOB_AOU_001 --> CL_SHR_DOM_001
     CL_JOB_AOU_001 -.->|"table"| CL_TRE_AOU_001
+    CL_JOB_AOU_001 -.->|"table"| CL_TRE_AOU_003
+    CL_JOB_AOU_001 -.->|"table"| CL_TRE_AOU_005
     CL_JOB_AOU_002 --> CL_JOB_POU_002
     CL_JOB_APP_001 --> CL_JOB_DOM_001
     CL_JOB_APP_001 --> CL_JOB_DOM_002
@@ -547,6 +609,8 @@ flowchart LR
     CL_LNS_AOU_001 -.->|"table"| CL_PPR_SQL_005
     CL_LNS_AOU_001 --> CL_SHR_DOM_001
     CL_LNS_AOU_001 -.->|"table"| CL_TRE_AOU_001
+    CL_LNS_AOU_001 -.->|"table"| CL_TRE_AOU_003
+    CL_LNS_AOU_001 -.->|"table"| CL_TRE_AOU_005
     CL_LNS_AOU_002 --> CL_LNS_DOM_001
     CL_LNS_AOU_002 --> CL_LNS_DOM_003
     CL_LNS_AOU_002 --> CL_LNS_DOM_004
@@ -669,6 +733,8 @@ flowchart LR
     CL_PPR_AOU_001 -.->|"table"| CL_PPR_SQL_004
     CL_PPR_AOU_001 -.->|"table"| CL_PPR_SQL_005
     CL_PPR_AOU_001 -.->|"table"| CL_TRE_AOU_001
+    CL_PPR_AOU_001 -.->|"table"| CL_TRE_AOU_003
+    CL_PPR_AOU_001 -.->|"table"| CL_TRE_AOU_005
     CL_PPR_AOU_002 --> CL_PPR_DOM_019
     CL_PPR_AOU_002 --> CL_PPR_POU_002
     CL_PPR_AOU_002 --> CL_SHR_CFG_003
@@ -685,6 +751,8 @@ flowchart LR
     CL_PPR_AOU_003 -.->|"table"| CL_PPR_SQL_005
     CL_PPR_AOU_003 --> CL_SHR_DOM_001
     CL_PPR_AOU_003 -.->|"table"| CL_TRE_AOU_001
+    CL_PPR_AOU_003 -.->|"table"| CL_TRE_AOU_003
+    CL_PPR_AOU_003 -.->|"table"| CL_TRE_AOU_005
     CL_PPR_AOU_004 --> CL_PPR_DOM_004
     CL_PPR_AOU_004 --> CL_PPR_DOM_009
     CL_PPR_AOU_004 --> CL_PPR_DOM_010
@@ -698,6 +766,8 @@ flowchart LR
     CL_PPR_AOU_004 -.->|"table"| CL_PPR_SQL_005
     CL_PPR_AOU_004 --> CL_SHR_DOM_001
     CL_PPR_AOU_004 -.->|"table"| CL_TRE_AOU_001
+    CL_PPR_AOU_004 -.->|"table"| CL_TRE_AOU_003
+    CL_PPR_AOU_004 -.->|"table"| CL_TRE_AOU_005
     CL_PPR_AOU_005 --> CL_PPR_POU_004
     CL_PPR_AOU_005 -.->|"table"| CL_PPR_SQL_005
     CL_PPR_API_001 --> CL_PPR_MDL_001
@@ -773,22 +843,33 @@ flowchart LR
     CL_PPR_SQL_001 -.->|"table"| CL_PPR_SQL_004
     CL_PPR_SQL_001 -.->|"table"| CL_PPR_SQL_005
     CL_PPR_SQL_001 -.->|"table"| CL_TRE_AOU_001
+    CL_PPR_SQL_001 -.->|"table"| CL_TRE_AOU_003
+    CL_PPR_SQL_001 -.->|"table"| CL_TRE_AOU_005
     CL_PPR_SQL_002 --> CL_PPR_SQL_001
     CL_PPR_SQL_002 -.->|"table"| CL_PPR_SQL_003
     CL_PPR_SQL_002 -.->|"table"| CL_PPR_SQL_004
     CL_PPR_SQL_002 -.->|"table"| CL_PPR_SQL_005
     CL_PPR_SQL_002 -.->|"table"| CL_TRE_AOU_001
+    CL_PPR_SQL_002 -.->|"table"| CL_TRE_AOU_003
+    CL_PPR_SQL_002 -.->|"table"| CL_TRE_AOU_005
     CL_PPR_SQL_003 --> CL_PPR_SQL_002
     CL_PPR_SQL_003 -.->|"table"| CL_PPR_SQL_004
     CL_PPR_SQL_003 -.->|"table"| CL_PPR_SQL_005
     CL_PPR_SQL_003 -.->|"table"| CL_TRE_AOU_001
+    CL_PPR_SQL_003 -.->|"table"| CL_TRE_AOU_003
+    CL_PPR_SQL_003 -.->|"table"| CL_TRE_AOU_005
     CL_PPR_SQL_004 --> CL_PPR_SQL_003
     CL_PPR_SQL_004 -.->|"table"| CL_PPR_SQL_005
     CL_PPR_SQL_004 -.->|"table"| CL_TRE_AOU_001
+    CL_PPR_SQL_004 -.->|"table"| CL_TRE_AOU_003
+    CL_PPR_SQL_004 -.->|"table"| CL_TRE_AOU_005
     CL_PPR_SQL_005 --> CL_PPR_SQL_004
     CL_PPR_SQL_005 -.->|"table"| CL_TRE_AOU_001
+    CL_PPR_SQL_005 -.->|"table"| CL_TRE_AOU_003
+    CL_PPR_SQL_005 -.->|"table"| CL_TRE_AOU_005
     CL_PPR_SQL_005 --> CL_TRE_SQL_001
     CL_PPR_SQL_005 -.->|"table"| CL_TRE_SQL_001
+    CL_PPR_SQL_005 -.->|"table"| CL_TRE_SQL_002
     CL_SHR_AIN_001 --> CL_SHR_DOM_002
     CL_SHR_AIN_001 --> CL_SHR_DOM_003
     CL_SHR_AIN_002 --> CL_SHR_AIN_003
@@ -825,18 +906,49 @@ flowchart LR
     CL_TRE_AIN_002 -.->|"endpoint"| CL_TRE_API_001
     CL_TRE_AIN_002 --> CL_TRE_DOM_006
     CL_TRE_AIN_002 --> CL_TRE_PIN_001
+    CL_TRE_AIN_003 --> CL_TRE_DOM_011
+    CL_TRE_AIN_004 --> CL_SHR_DOM_001
+    CL_TRE_AIN_004 --> CL_TRE_AIN_003
+    CL_TRE_AIN_004 --> CL_TRE_PIN_002
+    CL_TRE_AIN_005 --> CL_TRE_DOM_012
+    CL_TRE_AIN_006 --> CL_SHR_DOM_001
+    CL_TRE_AIN_006 --> CL_TRE_AIN_005
+    CL_TRE_AIN_006 --> CL_TRE_PIN_003
     CL_TRE_AOU_001 --> CL_PPR_DOM_004
     CL_TRE_AOU_001 --> CL_PPR_DOM_013
     CL_TRE_AOU_001 --> CL_PPR_DOM_014
     CL_TRE_AOU_001 --> CL_SHR_DOM_001
+    CL_TRE_AOU_001 -.->|"table"| CL_TRE_AOU_003
+    CL_TRE_AOU_001 -.->|"table"| CL_TRE_AOU_005
     CL_TRE_AOU_001 --> CL_TRE_DOM_002
     CL_TRE_AOU_001 --> CL_TRE_DOM_003
     CL_TRE_AOU_001 --> CL_TRE_DOM_006
+    CL_TRE_AOU_001 --> CL_TRE_DOM_007
+    CL_TRE_AOU_001 --> CL_TRE_DOM_008
     CL_TRE_AOU_001 --> CL_TRE_POU_001
     CL_TRE_AOU_001 -.->|"table"| CL_TRE_SQL_001
+    CL_TRE_AOU_001 -.->|"table"| CL_TRE_SQL_002
     CL_TRE_AOU_002 --> CL_TRE_DOM_004
     CL_TRE_AOU_002 --> CL_TRE_DOM_006
     CL_TRE_AOU_002 --> CL_TRE_POU_002
+    CL_TRE_AOU_003 --> CL_PPR_DOM_004
+    CL_TRE_AOU_003 --> CL_PPR_DOM_014
+    CL_TRE_AOU_003 --> CL_SHR_DOM_001
+    CL_TRE_AOU_003 -.->|"table"| CL_TRE_AOU_005
+    CL_TRE_AOU_003 --> CL_TRE_DOM_011
+    CL_TRE_AOU_003 --> CL_TRE_POU_003
+    CL_TRE_AOU_003 -.->|"table"| CL_TRE_SQL_001
+    CL_TRE_AOU_003 -.->|"table"| CL_TRE_SQL_002
+    CL_TRE_AOU_004 --> CL_TRE_DOM_011
+    CL_TRE_AOU_004 --> CL_TRE_POU_004
+    CL_TRE_AOU_005 --> CL_PPR_DOM_004
+    CL_TRE_AOU_005 --> CL_PPR_DOM_014
+    CL_TRE_AOU_005 --> CL_SHR_DOM_001
+    CL_TRE_AOU_005 --> CL_TRE_DOM_007
+    CL_TRE_AOU_005 --> CL_TRE_DOM_012
+    CL_TRE_AOU_005 --> CL_TRE_POU_005
+    CL_TRE_AOU_005 -.->|"table"| CL_TRE_SQL_001
+    CL_TRE_AOU_005 -.->|"table"| CL_TRE_SQL_002
     CL_TRE_API_001 --> CL_SHR_API_001
     CL_TRE_API_001 --> CL_TRE_MDL_001
     CL_TRE_APP_001 --> CL_SHR_DOM_001
@@ -845,10 +957,25 @@ flowchart LR
     CL_TRE_APP_001 --> CL_TRE_DOM_004
     CL_TRE_APP_001 --> CL_TRE_DOM_005
     CL_TRE_APP_001 --> CL_TRE_DOM_006
+    CL_TRE_APP_001 --> CL_TRE_DOM_010
     CL_TRE_APP_001 --> CL_TRE_PIN_001
     CL_TRE_APP_001 --> CL_TRE_POU_001
     CL_TRE_APP_001 --> CL_TRE_POU_002
+    CL_TRE_APP_002 --> CL_SHR_DOM_001
+    CL_TRE_APP_002 --> CL_SHR_DOM_002
+    CL_TRE_APP_002 --> CL_SHR_DOM_003
+    CL_TRE_APP_002 --> CL_TRE_DOM_011
+    CL_TRE_APP_002 --> CL_TRE_PIN_002
+    CL_TRE_APP_002 --> CL_TRE_POU_003
+    CL_TRE_APP_002 --> CL_TRE_POU_004
+    CL_TRE_APP_003 --> CL_SHR_DOM_001
+    CL_TRE_APP_003 --> CL_SHR_DOM_002
+    CL_TRE_APP_003 --> CL_SHR_DOM_003
+    CL_TRE_APP_003 --> CL_TRE_DOM_012
+    CL_TRE_APP_003 --> CL_TRE_PIN_003
+    CL_TRE_APP_003 --> CL_TRE_POU_005
     CL_TRE_CFG_001 --> CL_TRE_DOM_005
+    CL_TRE_CFG_001 --> CL_TRE_DOM_010
     CL_TRE_CMP_001 --> CL_PPR_MDL_001
     CL_TRE_CMP_001 --> CL_TRE_CMP_002
     CL_TRE_CMP_001 --> CL_TRE_CMP_003
@@ -858,6 +985,7 @@ flowchart LR
     CL_TRE_CMP_002 --> CL_TRE_MDL_001
     CL_TRE_CMP_003 --> CL_PPR_MDL_001
     CL_TRE_CMP_003 --> CL_TRE_MDL_001
+    CL_TRE_DOM_002 --> CL_TRE_DOM_007
     CL_TRE_DOM_003 --> CL_PPR_DOM_004
     CL_TRE_DOM_003 --> CL_PPR_DOM_013
     CL_TRE_DOM_003 --> CL_PPR_DOM_014
@@ -866,12 +994,20 @@ flowchart LR
     CL_TRE_DOM_004 --> CL_PPR_DOM_014
     CL_TRE_DOM_004 --> CL_TRE_DOM_001
     CL_TRE_DOM_004 --> CL_TRE_DOM_006
+    CL_TRE_DOM_004 --> CL_TRE_DOM_007
     CL_TRE_DOM_005 --> CL_PPR_DOM_014
     CL_TRE_DOM_005 --> CL_TRE_DOM_001
     CL_TRE_DOM_005 --> CL_TRE_DOM_002
     CL_TRE_DOM_005 --> CL_TRE_DOM_003
     CL_TRE_DOM_005 --> CL_TRE_DOM_004
     CL_TRE_DOM_005 --> CL_TRE_DOM_006
+    CL_TRE_DOM_005 --> CL_TRE_DOM_009
+    CL_TRE_DOM_010 --> CL_TRE_DOM_004
+    CL_TRE_DOM_011 --> CL_PPR_DOM_004
+    CL_TRE_DOM_011 --> CL_PPR_DOM_014
+    CL_TRE_DOM_012 --> CL_PPR_DOM_004
+    CL_TRE_DOM_012 --> CL_PPR_DOM_014
+    CL_TRE_DOM_012 --> CL_TRE_DOM_007
     CL_TRE_HOK_001 --> CL_PPR_MDL_001
     CL_TRE_HOK_001 --> CL_TRE_API_001
     CL_TRE_HOK_001 --> CL_TRE_MDL_001
@@ -880,31 +1016,42 @@ flowchart LR
     CL_TRE_PIN_001 --> CL_SHR_DOM_001
     CL_TRE_PIN_001 --> CL_TRE_DOM_004
     CL_TRE_PIN_001 --> CL_TRE_DOM_006
+    CL_TRE_PIN_002 --> CL_SHR_DOM_001
+    CL_TRE_PIN_002 --> CL_TRE_DOM_011
+    CL_TRE_PIN_003 --> CL_SHR_DOM_001
+    CL_TRE_PIN_003 --> CL_TRE_DOM_012
     CL_TRE_POU_001 --> CL_SHR_DOM_001
     CL_TRE_POU_001 --> CL_TRE_DOM_002
     CL_TRE_POU_001 --> CL_TRE_DOM_003
     CL_TRE_POU_001 --> CL_TRE_DOM_006
     CL_TRE_POU_002 --> CL_TRE_DOM_004
     CL_TRE_POU_002 --> CL_TRE_DOM_006
+    CL_TRE_POU_003 --> CL_SHR_DOM_001
+    CL_TRE_POU_003 --> CL_TRE_DOM_011
+    CL_TRE_POU_004 --> CL_TRE_DOM_011
+    CL_TRE_POU_005 --> CL_SHR_DOM_001
+    CL_TRE_POU_005 --> CL_TRE_DOM_012
     CL_TRE_SQL_001 --> CL_PPR_SQL_001
+    CL_TRE_SQL_001 -.->|"table"| CL_TRE_SQL_002
+    CL_TRE_SQL_002 --> CL_TRE_SQL_001
 ```
 
 ## 3. 고영향도(High Fan-In) 핵심 모듈 및 폭발 반경
 
 | Component ID | Feature / Layer | 직속 역참조 (`used_by`) | 크로스스택 링크 | 연관 테스트 |
 | --- | --- | --- | --- | --- |
-| `CL-SHR-DOM-001` | `shared/domain` | `27` | `0` | `6` |
+| `CL-SHR-DOM-001` | `shared/domain` | `41` | `0` | `8` |
 | `CL-PPR-DOM-012` | `paper/domain` | `23` | `0` | `8` |
-| `CL-SHR-CFG-003` | `shared/config` | `21` | `0` | `4` |
-| `CL-SHR-DOM-002` | `shared/domain` | `20` | `0` | `6` |
-| `CL-SHR-DOM-003` | `shared/domain` | `20` | `0` | `6` |
-| `CL-PPR-DOM-004` | `paper/domain` | `17` | `0` | `9` |
-| `CL-PPR-DOM-014` | `paper/domain` | `16` | `0` | `8` |
+| `CL-SHR-CFG-003` | `shared/config` | `22` | `0` | `4` |
+| `CL-SHR-DOM-002` | `shared/domain` | `22` | `0` | `6` |
+| `CL-SHR-DOM-003` | `shared/domain` | `22` | `0` | `6` |
+| `CL-PPR-DOM-004` | `paper/domain` | `21` | `0` | `10` |
+| `CL-PPR-DOM-014` | `paper/domain` | `20` | `0` | `9` |
 | `CL-PPR-MDL-001` | `paper/model` | `14` | `0` | `1` |
 | `CL-PPR-DOM-010` | `paper/domain` | `13` | `0` | `1` |
 | `CL-PPR-DOM-011` | `paper/domain` | `13` | `0` | `4` |
 | `CL-FLT-DOM-003` | `filterassist/domain` | `12` | `0` | `2` |
 | `CL-LNS-DOM-004` | `lens/domain` | `12` | `0` | `2` |
-| `CL-PPR-DOM-013` | `paper/domain` | `10` | `0` | `7` |
+| `CL-PPR-DOM-013` | `paper/domain` | `10` | `0` | `8` |
 | `CL-JOB-DOM-003` | `analysisjob/domain` | `9` | `0` | `1` |
-| `CL-TRE-DOM-006` | `dependencytree/domain` | `9` | `0` | `0` |
+| `CL-TRE-DOM-006` | `dependencytree/domain` | `9` | `0` | `1` |

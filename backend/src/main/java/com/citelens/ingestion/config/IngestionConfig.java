@@ -6,10 +6,11 @@
  * @citelens-role: 학술 API RestClient 타임아웃 설정, 일일 예산 추적기 및 seed-60-papers.json 카탈로그 빈 등록
  * @citelens-reqs: FR-102, FR-501, NFR-03
  * @citelens-doc: docs/code-map/modules/ingestion/CL-ING-CFG-001.md
- * @citelens-depends-on: CL-ING-DOM-002, CL-ING-DOM-003, CL-SHR-CFG-003
+ * @citelens-depends-on: CL-ING-DOM-002, CL-ING-DOM-003, CL-ING-DOM-004, CL-SHR-CFG-003
  */
 package com.citelens.ingestion.config;
 
+import com.citelens.ingestion.domain.CitationStanceClassifier;
 import com.citelens.ingestion.domain.DailyBudgetTracker;
 import com.citelens.ingestion.domain.SeedCatalog;
 import com.citelens.shared.config.CiteLensRuntimeProperties;
@@ -44,6 +45,11 @@ public class IngestionConfig {
     public DailyBudgetTracker openAlexDailyBudgetTracker(Clock clock, CiteLensRuntimeProperties properties) {
         var oa = properties.academic().openalex();
         return new DailyBudgetTracker(clock, oa.dailyBudgetWarnUsd(), oa.dailyBudgetHardCapUsd());
+    }
+
+    @Bean
+    public CitationStanceClassifier citationStanceClassifier() {
+        return new CitationStanceClassifier();
     }
 
     @Bean

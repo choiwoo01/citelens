@@ -6,7 +6,7 @@
  * @citelens-role: PostgreSQL 16 WITH RECURSIVE ... CYCLE + LATERAL + 역방향 커버링 인덱스 조회 어댑터
  * @citelens-reqs: FR-301, FR-302, NFR-02
  * @citelens-doc: docs/code-map/modules/dependencytree/CL-TRE-AOU-001.md
- * @citelens-depends-on: CL-PPR-DOM-004, CL-PPR-DOM-013, CL-PPR-DOM-014, CL-SHR-DOM-001, CL-TRE-DOM-002, CL-TRE-DOM-003, CL-TRE-DOM-006, CL-TRE-POU-001
+ * @citelens-depends-on: CL-PPR-DOM-004, CL-PPR-DOM-013, CL-PPR-DOM-014, CL-SHR-DOM-001, CL-TRE-DOM-002, CL-TRE-DOM-003, CL-TRE-DOM-006, CL-TRE-DOM-007, CL-TRE-DOM-008, CL-TRE-POU-001
  * @citelens-db-tables: papers, citation_edges
  */
 package com.citelens.dependencytree.adapter.out.persistence;
@@ -14,11 +14,15 @@ package com.citelens.dependencytree.adapter.out.persistence;
 import com.citelens.dependencytree.application.port.out.CitationSubgraphQueryPort;
 import com.citelens.dependencytree.domain.CandidateEdge;
 import com.citelens.dependencytree.domain.CandidateNode;
+import com.citelens.dependencytree.domain.CitationContextSnippet;
+import com.citelens.dependencytree.domain.CitationStance;
 import com.citelens.dependencytree.domain.TreeDirection;
 import com.citelens.paper.domain.DocumentType;
 import com.citelens.paper.domain.ReviewStatus;
 import com.citelens.paper.domain.VenueTier;
 import com.citelens.shared.domain.PaperId;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -34,58 +38,45 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class JdbcCitationSubgraphAdapter implements CitationSubgraphQueryPort {
+    private static final TypeReference<List<String>> STRING_LIST_TYPE = new TypeReference<>() {};
     private static final String RECURSIVE_SUBGRAPH_SQL = """
-            WITH RECURSIVE tree(citing_paper_id, cited_paper_id, depth, is_influential, intent_type, base_edge_score) AS (
-                SELECT e.citing_paper_id, e.cited_paper_id, 1 AS depth, e.is_influential, e.intent_type, e.base_edge_score
+            WITH RECURSIVE tree(citing_paper_id, cited_paper_id, depth, is_influential, intent_type, base_edge_score, citation_stance, citation_contexts_json) AS (
+                SELECT e.citing_paper_id, e.cited_paper_id, 1 AS depth, e.is_influential, e.intent_type, e.base_edge_score, e.citation_stance, e.citation_contexts::text
                 FROM LATERAL (
-                    SELECT citing_paper_id, cited_paper_id, is_influential, intent_type, base_edge_score
-                    FROM citation_edges
-                    WHERE citing_paper_id = ?
-                    ORDER BY base_edge_score DESC, cited_paper_id ASC
-                    LIMIT 25
+                    SELECT citing_paper_id, cited_paper_id, is_influential, intent_type, base_edge_score, citation_stance, citation_contexts
+                    FROM citation_edges WHERE citing_paper_id = ?
+                    ORDER BY base_edge_score DESC, cited_paper_id ASC LIMIT 25
                 ) e
                 UNION ALL
-                SELECT next_e.citing_paper_id, next_e.cited_paper_id, t.depth + 1, next_e.is_influential, next_e.intent_type, next_e.base_edge_score
-                FROM tree t
-                CROSS JOIN LATERAL (
-                    SELECT citing_paper_id, cited_paper_id, is_influential, intent_type, base_edge_score
-                    FROM citation_edges
-                    WHERE citing_paper_id = t.cited_paper_id
-                    ORDER BY base_edge_score DESC, cited_paper_id ASC
-                    LIMIT CASE WHEN t.depth = 1 THEN 6 ELSE 3 END
-                ) next_e
-                WHERE t.depth < ?
+                SELECT next_e.citing_paper_id, next_e.cited_paper_id, t.depth + 1, next_e.is_influential, next_e.intent_type, next_e.base_edge_score, next_e.citation_stance, next_e.citation_contexts::text
+                FROM tree t CROSS JOIN LATERAL (
+                    SELECT citing_paper_id, cited_paper_id, is_influential, intent_type, base_edge_score, citation_stance, citation_contexts
+                    FROM citation_edges WHERE citing_paper_id = t.cited_paper_id
+                    ORDER BY base_edge_score DESC, cited_paper_id ASC LIMIT CASE WHEN t.depth = 1 THEN 6 ELSE 3 END
+                ) next_e WHERE t.depth < ?
             ) CYCLE cited_paper_id SET is_cycle USING path
-            SELECT citing_paper_id, cited_paper_id, depth, is_influential, intent_type, base_edge_score
-            FROM tree
-            WHERE NOT is_cycle
+            SELECT citing_paper_id, cited_paper_id, depth, is_influential, intent_type, base_edge_score, citation_stance, citation_contexts_json
+            FROM tree WHERE NOT is_cycle
             """;
 
     private static final String FORWARD_RECURSIVE_SQL = """
-            WITH RECURSIVE tree(citing_paper_id, cited_paper_id, depth, is_influential, intent_type, base_edge_score) AS (
-                SELECT e.citing_paper_id, e.cited_paper_id, 1 AS depth, e.is_influential, e.intent_type, e.base_edge_score
+            WITH RECURSIVE tree(citing_paper_id, cited_paper_id, depth, is_influential, intent_type, base_edge_score, citation_stance, citation_contexts_json) AS (
+                SELECT e.citing_paper_id, e.cited_paper_id, 1 AS depth, e.is_influential, e.intent_type, e.base_edge_score, e.citation_stance, e.citation_contexts::text
                 FROM LATERAL (
-                    SELECT citing_paper_id, cited_paper_id, is_influential, intent_type, base_edge_score
-                    FROM citation_edges
-                    WHERE cited_paper_id = ?
-                    ORDER BY base_edge_score DESC, citing_paper_id ASC
-                    LIMIT 25
+                    SELECT citing_paper_id, cited_paper_id, is_influential, intent_type, base_edge_score, citation_stance, citation_contexts
+                    FROM citation_edges WHERE cited_paper_id = ?
+                    ORDER BY base_edge_score DESC, citing_paper_id ASC LIMIT 25
                 ) e
                 UNION ALL
-                SELECT next_e.citing_paper_id, next_e.cited_paper_id, t.depth + 1, next_e.is_influential, next_e.intent_type, next_e.base_edge_score
-                FROM tree t
-                CROSS JOIN LATERAL (
-                    SELECT citing_paper_id, cited_paper_id, is_influential, intent_type, base_edge_score
-                    FROM citation_edges
-                    WHERE cited_paper_id = t.citing_paper_id
-                    ORDER BY base_edge_score DESC, citing_paper_id ASC
-                    LIMIT CASE WHEN t.depth = 1 THEN 6 ELSE 3 END
-                ) next_e
-                WHERE t.depth < ?
+                SELECT next_e.citing_paper_id, next_e.cited_paper_id, t.depth + 1, next_e.is_influential, next_e.intent_type, next_e.base_edge_score, next_e.citation_stance, next_e.citation_contexts::text
+                FROM tree t CROSS JOIN LATERAL (
+                    SELECT citing_paper_id, cited_paper_id, is_influential, intent_type, base_edge_score, citation_stance, citation_contexts
+                    FROM citation_edges WHERE cited_paper_id = t.citing_paper_id
+                    ORDER BY base_edge_score DESC, citing_paper_id ASC LIMIT CASE WHEN t.depth = 1 THEN 6 ELSE 3 END
+                ) next_e WHERE t.depth < ?
             ) CYCLE citing_paper_id SET is_cycle USING path
-            SELECT citing_paper_id, cited_paper_id, depth, is_influential, intent_type, base_edge_score
-            FROM tree
-            WHERE NOT is_cycle
+            SELECT citing_paper_id, cited_paper_id, depth, is_influential, intent_type, base_edge_score, citation_stance, citation_contexts_json
+            FROM tree WHERE NOT is_cycle
             """;
 
     private static final String FETCH_NODES_SQL = """
@@ -103,9 +94,11 @@ public class JdbcCitationSubgraphAdapter implements CitationSubgraphQueryPort {
             """;
 
     private final JdbcTemplate jdbcTemplate;
+    private final ObjectMapper objectMapper;
 
-    public JdbcCitationSubgraphAdapter(JdbcTemplate jdbcTemplate) {
+    public JdbcCitationSubgraphAdapter(JdbcTemplate jdbcTemplate, ObjectMapper objectMapper) {
         this.jdbcTemplate = jdbcTemplate;
+        this.objectMapper = objectMapper;
     }
 
     @Override
@@ -118,20 +111,33 @@ public class JdbcCitationSubgraphAdapter implements CitationSubgraphQueryPort {
                 (rs, rn) -> new CandidateEdge(
                         rs.getLong("citing_paper_id"), rs.getLong("cited_paper_id"),
                         rs.getInt("depth"), rs.getBoolean("is_influential"),
-                        rs.getString("intent_type"), rs.getDouble("base_edge_score")
+                        rs.getString("intent_type"), rs.getDouble("base_edge_score"),
+                        CitationStance.fromString(rs.getString("citation_stance")),
+                        parseContexts(rs.getString("citation_contexts_json"))
                 ),
                 seedId, hops
         );
 
         Map<Long, Integer> minDepth = new HashMap<>();
+        Map<String, Integer> fanoutCount = new HashMap<>();
         minDepth.put(seedId, 0);
         Set<Long> hop1Ids = new HashSet<>();
+        boolean depthLimitReached = false;
+        boolean hubPruned = false;
         for (CandidateEdge e : edges) {
             long child = forward ? e.citingPaperId() : e.citedPaperId();
             long parent = forward ? e.citedPaperId() : e.citingPaperId();
             minDepth.merge(child, e.depth(), Math::min);
             if (e.depth() == 1 && parent == seedId) {
                 hop1Ids.add(child);
+            }
+            if (e.depth() == hops) {
+                depthLimitReached = true;
+            }
+            int fanout = fanoutCount.merge(parent + "@" + e.depth(), 1, Integer::sum);
+            int cap = e.depth() == 1 ? 25 : (e.depth() == 2 ? 6 : 3);
+            if (fanout >= cap) {
+                hubPruned = true;
             }
         }
         Map<Long, CandidateNode> nodes = loadNodes(minDepth);
@@ -142,7 +148,18 @@ public class JdbcCitationSubgraphAdapter implements CitationSubgraphQueryPort {
         Map<Long, Integer> coCitations = (forward || hop1Ids.isEmpty())
                 ? Map.of()
                 : loadCoCitations(nodes.keySet(), hop1Ids);
-        return Optional.of(new CandidateSubgraph(seed, nodes, edges, coCitations));
+        return Optional.of(new CandidateSubgraph(seed, nodes, edges, coCitations, hubPruned, depthLimitReached));
+    }
+
+    private List<String> parseContexts(String json) {
+        if (json == null || json.isBlank() || "[]".equals(json.trim())) {
+            return List.of();
+        }
+        try {
+            return CitationContextSnippet.truncateSnippets(objectMapper.readValue(json, STRING_LIST_TYPE));
+        } catch (Exception ex) {
+            return List.of();
+        }
     }
 
     private Map<Long, CandidateNode> loadNodes(Map<Long, Integer> minDepth) {

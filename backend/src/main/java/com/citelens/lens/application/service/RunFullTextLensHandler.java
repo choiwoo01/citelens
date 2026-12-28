@@ -74,12 +74,27 @@ public class RunFullTextLensHandler implements RunFullTextLensUseCase {
         }
 
         IndexedDocument doc = resolveDocument(candidate);
+        String oaSourceUrl = resolveOaSourceUrl(candidate);
         // Intentionally outside @Transactional so DB connections are never held during parser/LLM I/O.
         PaperLens raw = lensLlmPort.extractDocumentLens(doc, command.schemaVersion(), command.promptVersion());
-        PaperLens verified = verifyWithSingleAxisRetry(raw, doc, command.schemaVersion(), command.promptVersion());
+        PaperLens verified = verifyWithSingleAxisRetry(raw, doc, oaSourceUrl, command.schemaVersion(), command.promptVersion());
         repositoryPort.saveLens(verified);
         boolean partial = !verified.omittedAxes().isEmpty() || "ABSTRACT_ONLY".equals(verified.sourceMode());
         return new ExecutionOutcome(verified, partial);
+    }
+
+    private String resolveOaSourceUrl(FullTextCandidate candidate) {
+        if (!candidate.isOpenAccess()) {
+            return null;
+        }
+        String pdf = candidate.oaPdfUrl();
+        if (pdf != null && (pdf.startsWith("https://") || pdf.startsWith("http://"))) {
+            return pdf.trim();
+        }
+        if (candidate.pmcid() != null && !candidate.pmcid().isBlank()) {
+            return "https://pmc.ncbi.nlm.nih.gov/articles/" + candidate.pmcid().trim() + "/";
+        }
+        return null;
     }
 
     private IndexedDocument resolveDocument(FullTextCandidate candidate) {
@@ -104,18 +119,18 @@ public class RunFullTextLensHandler implements RunFullTextLensUseCase {
     }
 
     private PaperLens verifyWithSingleAxisRetry(
-            PaperLens raw, IndexedDocument doc, int schemaVersion, String promptVersion
+            PaperLens raw, IndexedDocument doc, String oaSourceUrl, int schemaVersion, String promptVersion
     ) {
         Map<LensAxisType, PaperLens.AxisContent> finalAxes = new EnumMap<>(LensAxisType.class);
         List<String> omitted = new ArrayList<>();
         for (LensAxisType axis : LensAxisType.values()) {
-            var first = evidenceVerifier.verifyAxis(axis, raw.axes().get(axis), doc);
+            var first = evidenceVerifier.verifyAxis(axis, raw.axes().get(axis), doc, oaSourceUrl);
             if (first.status() instanceof VerificationStatus.Verified) {
                 finalAxes.put(axis, first.content());
                 continue;
             }
             String reason = ((VerificationStatus.OmittedUnverified) first.status()).reason();
-            var retryResult = retryOnceSafely(doc, axis, reason, schemaVersion, promptVersion);
+            var retryResult = retryOnceSafely(doc, axis, reason, oaSourceUrl, schemaVersion, promptVersion);
             if (retryResult.isPresent()) {
                 finalAxes.put(axis, retryResult.get().content());
                 if (retryResult.get().status() instanceof VerificationStatus.OmittedUnverified) {
@@ -133,11 +148,11 @@ public class RunFullTextLensHandler implements RunFullTextLensUseCase {
     }
 
     private Optional<EvidenceVerifier.AxisVerificationResult> retryOnceSafely(
-            IndexedDocument doc, LensAxisType axis, String reason, int schemaVersion, String promptVersion
+            IndexedDocument doc, LensAxisType axis, String reason, String oaSourceUrl, int schemaVersion, String promptVersion
     ) {
         try {
             PaperLens.AxisContent retried = lensLlmPort.retryAxis(doc, axis, reason, schemaVersion, promptVersion);
-            return Optional.of(evidenceVerifier.verifyAxis(axis, retried, doc));
+            return Optional.of(evidenceVerifier.verifyAxis(axis, retried, doc, oaSourceUrl));
         } catch (RuntimeException ex) {
             log.warn("Single-axis retry failed for paper={} axis={}: {}",
                     doc.paperId().value(), axis.name(), ex.getClass().getSimpleName());
