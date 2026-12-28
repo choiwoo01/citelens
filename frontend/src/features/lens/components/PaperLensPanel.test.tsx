@@ -55,7 +55,15 @@ describe('PaperLensPanel', () => {
               FRAMING: {
                 status: 'VERIFIED',
                 headline: '원문 기반 검증 성공',
-                evidence: [{ sectionTitle: 'Method', sentenceId: 'sec2_s01', verbatimQuote: 'Our fine-tuning method improves transformer accuracy.', matchScore: 0.96 }],
+                evidence: [{
+                  sectionTitle: 'Method',
+                  sentenceId: 'sec2_s01',
+                  verbatimQuote: 'Our fine-tuning method improves transformer accuracy.',
+                  matchScore: 0.96,
+                  contextBefore: 'Baseline sentence before quote.',
+                  contextAfter: 'Detail sentence after quote.',
+                  oaSourceUrl: 'https://arxiv.org/pdf/2401.10000.pdf',
+                }],
               },
               LIMITATIONS: { status: 'OMITTED_UNVERIFIED', evidence: [] },
             },
@@ -77,6 +85,12 @@ describe('PaperLensPanel', () => {
       expect(screen.getByText(/근거 미검증 제외 축: LIMITATIONS/)).toBeTruthy();
       expect(screen.getByText('OMITTED_UNVERIFIED')).toBeTruthy();
     });
+
+    fireEvent.click(screen.getByRole('button', { name: /sec2_s01/ }));
+    expect(screen.getByRole('dialog', { name: '원문 근거 상세 보기' })).toBeTruthy();
+    expect(screen.getByText('Baseline sentence before quote.')).toBeTruthy();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: '원문 근거 상세 보기' })).toBeNull();
   });
 
   it('shows neutral prompt on initial 404 and displays lastErrorDetail on failed job', async () => {

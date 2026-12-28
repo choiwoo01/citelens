@@ -39,10 +39,10 @@ pattern: PresentationalComponent
 - **요구사항:** `FR-301`, `FR-302`
 
 ### 정방향 의존 문서 (`depends_on`)
-- [`CL-TRE-MDL-001`](CL-TRE-MDL-001.md) — 선행 의존성 트리 DAG 노드·간선·오염 경고 메타 타입 정의 (`dependencytree/model`, `code_import`)
+- [`CL-TRE-MDL-001`](CL-TRE-MDL-001.md) — 의존성 트리 DAG·인용 문맥/입장·주경로·연관 논문·철회 폭발 반경 타입 정의 (`dependencytree/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-TRE-CMP-001`](CL-TRE-CMP-001.md) — React Flow DAG·가이드·노드 인스펙터·이전/다음 히스토리·선행/후속 전환 패널 (`dependencytree/components`)
+- [`CL-TRE-CMP-001`](CL-TRE-CMP-001.md) — React Flow DAG·주경로·절삭 사유·인용 간선 문맥·노드 인스펙터 패널 (`dependencytree/components`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

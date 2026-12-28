@@ -135,6 +135,7 @@ flowchart LR
     CL_LNS_APP_003["CL-LNS-APP-003 (lens/application)"]
     CL_LNS_CFG_001["CL-LNS-CFG-001 (lens/config)"]
     CL_LNS_CMP_001["CL-LNS-CMP-001 (lens/components)"]
+    CL_LNS_CMP_002["CL-LNS-CMP-002 (lens/components)"]
     CL_LNS_DOM_001["CL-LNS-DOM-001 (lens/domain)"]
     CL_LNS_DOM_002["CL-LNS-DOM-002 (lens/domain)"]
     CL_LNS_DOM_003["CL-LNS-DOM-003 (lens/domain)"]
@@ -214,11 +215,14 @@ flowchart LR
     CL_SHR_CFG_004["CL-SHR-CFG-004 (shared/config)"]
     CL_SHR_CMP_001["CL-SHR-CMP-001 (shared/components)"]
     CL_SHR_CMP_002["CL-SHR-CMP-002 (shared/components)"]
+    CL_SHR_CMP_003["CL-SHR-CMP-003 (shared/components)"]
+    CL_SHR_CMP_004["CL-SHR-CMP-004 (shared/components)"]
     CL_SHR_DOM_001["CL-SHR-DOM-001 (shared/domain)"]
     CL_SHR_DOM_002["CL-SHR-DOM-002 (shared/domain)"]
     CL_SHR_DOM_003["CL-SHR-DOM-003 (shared/domain)"]
     CL_SHR_HOK_001["CL-SHR-HOK-001 (shared/hooks)"]
     CL_SHR_HOK_002["CL-SHR-HOK-002 (shared/hooks)"]
+    CL_SHR_HOK_003["CL-SHR-HOK-003 (shared/hooks)"]
     CL_SHR_MDL_001["CL-SHR-MDL-001 (shared/model)"]
     CL_SHR_MDL_002["CL-SHR-MDL-002 (shared/model)"]
     CL_SHR_MDL_003["CL-SHR-MDL-003 (shared/model)"]
@@ -241,6 +245,9 @@ flowchart LR
     CL_TRE_CMP_001["CL-TRE-CMP-001 (dependencytree/components)"]
     CL_TRE_CMP_002["CL-TRE-CMP-002 (dependencytree/components)"]
     CL_TRE_CMP_003["CL-TRE-CMP-003 (dependencytree/components)"]
+    CL_TRE_CMP_004["CL-TRE-CMP-004 (dependencytree/components)"]
+    CL_TRE_CMP_005["CL-TRE-CMP-005 (dependencytree/components)"]
+    CL_TRE_CMP_006["CL-TRE-CMP-006 (dependencytree/components)"]
     CL_TRE_DOM_001["CL-TRE-DOM-001 (dependencytree/domain)"]
     CL_TRE_DOM_002["CL-TRE-DOM-002 (dependencytree/domain)"]
     CL_TRE_DOM_003["CL-TRE-DOM-003 (dependencytree/domain)"]
@@ -255,6 +262,8 @@ flowchart LR
     CL_TRE_DOM_012["CL-TRE-DOM-012 (dependencytree/domain)"]
     CL_TRE_HOK_001["CL-TRE-HOK-001 (dependencytree/hooks)"]
     CL_TRE_HOK_002["CL-TRE-HOK-002 (dependencytree/hooks)"]
+    CL_TRE_HOK_003["CL-TRE-HOK-003 (dependencytree/hooks)"]
+    CL_TRE_HOK_004["CL-TRE-HOK-004 (dependencytree/hooks)"]
     CL_TRE_MDL_001["CL-TRE-MDL-001 (dependencytree/model)"]
     CL_TRE_PIN_001["CL-TRE-PIN-001 (dependencytree/port-in)"]
     CL_TRE_PIN_002["CL-TRE-PIN-002 (dependencytree/port-in)"]
@@ -665,8 +674,10 @@ flowchart LR
     CL_LNS_APP_003 --> CL_SHR_DOM_003
     CL_LNS_CFG_001 --> CL_LNS_DOM_007
     CL_LNS_CFG_001 --> CL_LNS_DOM_008
+    CL_LNS_CMP_001 --> CL_LNS_CMP_002
     CL_LNS_CMP_001 --> CL_LNS_HOK_001
     CL_LNS_CMP_001 --> CL_LNS_MDL_001
+    CL_LNS_CMP_002 --> CL_LNS_MDL_001
     CL_LNS_DOM_004 --> CL_LNS_DOM_001
     CL_LNS_DOM_004 --> CL_LNS_DOM_003
     CL_LNS_DOM_004 --> CL_SHR_DOM_001
@@ -885,13 +896,19 @@ flowchart LR
     CL_SHR_CMP_001 --> CL_PPR_CMP_001
     CL_SHR_CMP_001 --> CL_PPR_MDL_001
     CL_SHR_CMP_001 --> CL_SHR_CMP_002
+    CL_SHR_CMP_001 --> CL_SHR_CMP_003
+    CL_SHR_CMP_001 --> CL_SHR_CMP_004
     CL_SHR_CMP_001 --> CL_SHR_HOK_001
     CL_SHR_CMP_001 --> CL_SHR_HOK_002
+    CL_SHR_CMP_001 --> CL_SHR_HOK_003
     CL_SHR_CMP_001 --> CL_SHR_MDL_003
     CL_SHR_CMP_001 --> CL_TRE_CMP_001
+    CL_SHR_CMP_001 --> CL_TRE_CMP_005
+    CL_SHR_CMP_001 --> CL_TRE_CMP_006
     CL_SHR_CMP_001 --> CL_TRE_MDL_001
     CL_SHR_CMP_002 --> CL_SHR_MDL_002
     CL_SHR_CMP_002 --> CL_SHR_MDL_003
+    CL_SHR_CMP_003 --> CL_SHR_MDL_001
     CL_SHR_DOM_003 --> CL_SHR_DOM_002
     CL_SHR_HOK_001 --> CL_SHR_API_001
     CL_SHR_HOK_001 --> CL_SHR_MDL_001
@@ -912,10 +929,12 @@ flowchart LR
     CL_TRE_AIN_003 --> CL_TRE_DOM_011
     CL_TRE_AIN_004 --> CL_SHR_DOM_001
     CL_TRE_AIN_004 --> CL_TRE_AIN_003
+    CL_TRE_AIN_004 -.->|"endpoint"| CL_TRE_API_001
     CL_TRE_AIN_004 --> CL_TRE_PIN_002
     CL_TRE_AIN_005 --> CL_TRE_DOM_012
     CL_TRE_AIN_006 --> CL_SHR_DOM_001
     CL_TRE_AIN_006 --> CL_TRE_AIN_005
+    CL_TRE_AIN_006 -.->|"endpoint"| CL_TRE_API_001
     CL_TRE_AIN_006 --> CL_TRE_PIN_003
     CL_TRE_AOU_001 --> CL_PPR_DOM_004
     CL_TRE_AOU_001 --> CL_PPR_DOM_013
@@ -982,12 +1001,18 @@ flowchart LR
     CL_TRE_CMP_001 --> CL_PPR_MDL_001
     CL_TRE_CMP_001 --> CL_TRE_CMP_002
     CL_TRE_CMP_001 --> CL_TRE_CMP_003
+    CL_TRE_CMP_001 --> CL_TRE_CMP_004
     CL_TRE_CMP_001 --> CL_TRE_HOK_001
     CL_TRE_CMP_001 --> CL_TRE_HOK_002
     CL_TRE_CMP_001 --> CL_TRE_MDL_001
     CL_TRE_CMP_002 --> CL_TRE_MDL_001
     CL_TRE_CMP_003 --> CL_PPR_MDL_001
     CL_TRE_CMP_003 --> CL_TRE_MDL_001
+    CL_TRE_CMP_004 --> CL_TRE_MDL_001
+    CL_TRE_CMP_005 --> CL_TRE_HOK_003
+    CL_TRE_CMP_005 --> CL_TRE_MDL_001
+    CL_TRE_CMP_006 --> CL_TRE_HOK_004
+    CL_TRE_CMP_006 --> CL_TRE_MDL_001
     CL_TRE_DOM_002 --> CL_TRE_DOM_007
     CL_TRE_DOM_003 --> CL_PPR_DOM_004
     CL_TRE_DOM_003 --> CL_PPR_DOM_013
@@ -1015,6 +1040,10 @@ flowchart LR
     CL_TRE_HOK_001 --> CL_TRE_API_001
     CL_TRE_HOK_001 --> CL_TRE_MDL_001
     CL_TRE_HOK_002 --> CL_TRE_MDL_001
+    CL_TRE_HOK_003 --> CL_TRE_API_001
+    CL_TRE_HOK_003 --> CL_TRE_MDL_001
+    CL_TRE_HOK_004 --> CL_TRE_API_001
+    CL_TRE_HOK_004 --> CL_TRE_MDL_001
     CL_TRE_MDL_001 --> CL_PPR_MDL_001
     CL_TRE_PIN_001 --> CL_SHR_DOM_001
     CL_TRE_PIN_001 --> CL_TRE_DOM_004
@@ -1051,10 +1080,10 @@ flowchart LR
 | `CL-PPR-DOM-004` | `paper/domain` | `21` | `0` | `10` |
 | `CL-PPR-DOM-014` | `paper/domain` | `20` | `0` | `10` |
 | `CL-PPR-MDL-001` | `paper/model` | `14` | `0` | `1` |
+| `CL-TRE-MDL-001` | `dependencytree/model` | `14` | `0` | `0` |
 | `CL-PPR-DOM-010` | `paper/domain` | `13` | `0` | `1` |
 | `CL-PPR-DOM-011` | `paper/domain` | `13` | `0` | `4` |
 | `CL-FLT-DOM-003` | `filterassist/domain` | `12` | `0` | `2` |
 | `CL-LNS-DOM-004` | `lens/domain` | `12` | `0` | `2` |
 | `CL-PPR-DOM-013` | `paper/domain` | `10` | `0` | `8` |
 | `CL-JOB-DOM-003` | `analysisjob/domain` | `9` | `0` | `1` |
-| `CL-TRE-DOM-006` | `dependencytree/domain` | `9` | `0` | `1` |

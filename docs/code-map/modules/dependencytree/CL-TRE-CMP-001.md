@@ -30,25 +30,27 @@ pattern: PresentationalComponent
 
 ## 6. 변경 이력 (Change Log)
 - `2026-12-23`: 최초 작성 (`FR-301`, `FR-302`)
+- `2026-12-28`: Stage 3 (`v2.2`) `onEdgeClick`·주경로 배지·절삭 사유·`TreeEdgeContextCard` 연동 (`FR-303`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-CMP-001`
-- **소스 파일:** [`frontend/src/features/dependencytree/components/DependencyTreePanel.tsx`](../../../../frontend/src/features/dependencytree/components/DependencyTreePanel.tsx) (`216줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/dependencytree/components/DependencyTreePanel.tsx`](../../../../frontend/src/features/dependencytree/components/DependencyTreePanel.tsx) (`194줄`, `ts`)
 - **Bounded Context / Layer:** `dependencytree` / `components`
-- **요구사항:** `FR-301`, `FR-302`
+- **요구사항:** `FR-301`, `FR-302`, `FR-303`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-PPR-MDL-001`](../paper/CL-PPR-MDL-001.md) — 논문 검색·요약 응답, 분야 프로파일, 동료심사 신뢰 등급 도메인 타입 정의 (`paper/model`, `code_import`)
 - [`CL-TRE-CMP-002`](CL-TRE-CMP-002.md) — 의존성 트리 방향 설명·시각 범례·접이식 사용 가이드 컴포넌트 (`dependencytree/components`, `code_import`)
 - [`CL-TRE-CMP-003`](CL-TRE-CMP-003.md) — 선택 노드 상세 인스펙터(메타·선행/후속 연결 목록·중심 탐색·관점/스크랩 액션) (`dependencytree/components`, `code_import`)
-- [`CL-TRE-HOK-001`](CL-TRE-HOK-001.md) — 선행/후속 의존성 트리 조회 및 Dagre 좌→우 레이아웃·포커스 강조 훅 (`dependencytree/hooks`, `code_import`)
+- [`CL-TRE-CMP-004`](CL-TRE-CMP-004.md) — 선택 간선의 지지·반박·언급 입장 및 Semantic Scholar 인용 문맥 카드 (`dependencytree/components`, `code_import`)
+- [`CL-TRE-HOK-001`](CL-TRE-HOK-001.md) — 의존성 트리 조회·Dagre 레이아웃·SPC 주경로 및 선택 간선 강조 훅 (`dependencytree/hooks`, `code_import`)
 - [`CL-TRE-HOK-002`](CL-TRE-HOK-002.md) — 의존성 트리 브라우저형 이전/다음 탐색 스택 및 경로 브레드크럼 훅 (`dependencytree/hooks`, `code_import`)
-- [`CL-TRE-MDL-001`](CL-TRE-MDL-001.md) — 선행 의존성 트리 DAG 노드·간선·오염 경고 메타 타입 정의 (`dependencytree/model`, `code_import`)
+- [`CL-TRE-MDL-001`](CL-TRE-MDL-001.md) — 의존성 트리 DAG·인용 문맥/입장·주경로·연관 논문·철회 폭발 반경 타입 정의 (`dependencytree/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v2.0 통합 워크벤치 셸(헤더 + 프리셋 + 검색/관점 + 트리 + 연구 노트) (`shared/components`)
+- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v2.2 통합 워크벤치 셸(헤더 + 프리셋 + 검색/관점 + 트리/연관/철회반경 + 노트 + 푸터) (`shared/components`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

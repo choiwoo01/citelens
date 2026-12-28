@@ -47,13 +47,13 @@ pattern: Model
 - [`CL-PPR-CMP-001`](CL-PPR-CMP-001.md) — 분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지·스크랩 목록 UI 패널 (`paper/components`)
 - [`CL-PPR-CMP-002`](CL-PPR-CMP-002.md) — FR-101 고급 필터 입력 폼 및 적용된 프리셋 요약 배지 바 (`paper/components`)
 - [`CL-PPR-HOK-001`](CL-PPR-HOK-001.md) — 분야 프로파일·동료심사 기본 ON·프리셋 일괄 적용 및 Keyset 추가 로드 훅 (`paper/hooks`)
-- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v2.0 통합 워크벤치 셸(헤더 + 프리셋 + 검색/관점 + 트리 + 연구 노트) (`shared/components`)
+- [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v2.2 통합 워크벤치 셸(헤더 + 프리셋 + 검색/관점 + 트리/연관/철회반경 + 노트 + 푸터) (`shared/components`)
 - [`CL-SHR-HOK-002`](../shared/CL-SHR-HOK-002.md) — localStorage 기반 열람 기록·스크랩·메모·관점/트리 자동 병합 상태 관리 훅 (`shared/hooks`)
 - [`CL-SHR-MDL-002`](../shared/CL-SHR-MDL-002.md) — 연구 노트 기록(필터 맥락·5축 관점·읽기 순서·메모·스크랩) 순수 타입 및 불변 병합기 (`shared/model`)
-- [`CL-TRE-CMP-001`](../dependencytree/CL-TRE-CMP-001.md) — React Flow DAG·가이드·노드 인스펙터·이전/다음 히스토리·선행/후속 전환 패널 (`dependencytree/components`)
+- [`CL-TRE-CMP-001`](../dependencytree/CL-TRE-CMP-001.md) — React Flow DAG·주경로·절삭 사유·인용 간선 문맥·노드 인스펙터 패널 (`dependencytree/components`)
 - [`CL-TRE-CMP-003`](../dependencytree/CL-TRE-CMP-003.md) — 선택 노드 상세 인스펙터(메타·선행/후속 연결 목록·중심 탐색·관점/스크랩 액션) (`dependencytree/components`)
-- [`CL-TRE-HOK-001`](../dependencytree/CL-TRE-HOK-001.md) — 선행/후속 의존성 트리 조회 및 Dagre 좌→우 레이아웃·포커스 강조 훅 (`dependencytree/hooks`)
-- [`CL-TRE-MDL-001`](../dependencytree/CL-TRE-MDL-001.md) — 선행 의존성 트리 DAG 노드·간선·오염 경고 메타 타입 정의 (`dependencytree/model`)
+- [`CL-TRE-HOK-001`](../dependencytree/CL-TRE-HOK-001.md) — 의존성 트리 조회·Dagre 레이아웃·SPC 주경로 및 선택 간선 강조 훅 (`dependencytree/hooks`)
+- [`CL-TRE-MDL-001`](../dependencytree/CL-TRE-MDL-001.md) — 의존성 트리 DAG·인용 문맥/입장·주경로·연관 논문·철회 폭발 반경 타입 정의 (`dependencytree/model`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

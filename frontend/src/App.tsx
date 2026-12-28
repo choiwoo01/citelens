@@ -3,13 +3,15 @@
  * @citelens-feature: shared
  * @citelens-layer: components
  * @citelens-pattern: PresentationalComponent
- * @citelens-role: CiteLens v2.0 통합 워크벤치 셸(헤더 + 프리셋 + 검색/관점 + 트리 + 연구 노트)
- * @citelens-reqs: NFR-06, FR-101, FR-201, FR-301, FR-401
+ * @citelens-role: CiteLens v2.2 통합 워크벤치 셸(헤더 + 프리셋 + 검색/관점 + 트리/연관/철회반경 + 노트 + 푸터)
+ * @citelens-reqs: NFR-06, FR-101, FR-201, FR-301, FR-303, FR-304, FR-401
  * @citelens-doc: docs/code-map/modules/shared/CL-SHR-CMP-001.md
- * @citelens-depends-on: CL-FLT-CMP-001, CL-LNS-CMP-001, CL-PPR-CMP-001, CL-PPR-MDL-001, CL-SHR-CMP-002, CL-SHR-HOK-001, CL-SHR-HOK-002, CL-SHR-MDL-003, CL-TRE-CMP-001, CL-TRE-MDL-001
+ * @citelens-depends-on: CL-FLT-CMP-001, CL-LNS-CMP-001, CL-PPR-CMP-001, CL-PPR-MDL-001, CL-SHR-CMP-002, CL-SHR-CMP-003, CL-SHR-CMP-004, CL-SHR-HOK-001, CL-SHR-HOK-002, CL-SHR-HOK-003, CL-SHR-MDL-003, CL-TRE-CMP-001, CL-TRE-CMP-005, CL-TRE-CMP-006, CL-TRE-MDL-001
  */
 import { useCallback, useState } from 'react';
 import { DependencyTreePanel } from '@/features/dependencytree/components/DependencyTreePanel';
+import { RelatedWorksPanel } from '@/features/dependencytree/components/RelatedWorksPanel';
+import { RetractionImpactPanel } from '@/features/dependencytree/components/RetractionImpactPanel';
 import type { TreeNode } from '@/features/dependencytree/model/treeTypes';
 import { FilterAssistPanel } from '@/features/filterassist/components/FilterAssistPanel';
 import { PaperLensPanel } from '@/features/lens/components/PaperLensPanel';
@@ -19,14 +21,17 @@ import type {
   AppliedFilterPreset,
   PaperSummary,
 } from '@/features/paper/model/paperTypes';
+import { AppFooter } from '@/shared/components/AppFooter';
+import { AppHeader } from '@/shared/components/AppHeader';
 import { ResearchNotebookPanel } from '@/shared/components/ResearchNotebookPanel';
 import { useResearchNotebook } from '@/shared/hooks/useResearchNotebook';
 import { useSystemMeta } from '@/shared/hooks/useSystemMeta';
+import { useUrlDeepLink } from '@/shared/hooks/useUrlDeepLink';
 import { formatSingleNoteAsMarkdown } from '@/shared/model/researchNotebookExport';
 
 export function App() {
   const { data, loading, errorMessage } = useSystemMeta();
-  const [selectedPaperId, setSelectedPaperId] = useState<number | null>(null);
+  const { selectedPaperId, setSelectedPaperId } = useUrlDeepLink();
   const [appliedPreset, setAppliedPreset] = useState<AppliedFilterPreset | null>(null);
   const {
     notes,
@@ -72,7 +77,7 @@ export function App() {
       recordTreeNodeView(node, '의존성 트리 인스펙터');
       setSelectedPaperId(node.paperId);
     },
-    [recordTreeNodeView]
+    [recordTreeNodeView, setSelectedPaperId]
   );
 
   const handleCopyCurrentLensMarkdown = useCallback(() => {
@@ -93,38 +98,7 @@ export function App() {
 
   return (
     <main className="cl-shell">
-      <header className="cl-header">
-        <div className="cl-brand">
-          <h1>
-            CiteLens <span className="cl-brand-pill">v2.0</span>
-          </h1>
-          <p>동료심사 검증 논문 의존성 트리 · 하이브리드 RRF 검색 · 5축 저자 관점 분석 워크벤치</p>
-        </div>
-
-        <section className="cl-status-card" aria-label="백엔드 연결 상태">
-          <h2>백엔드 연결 상태</h2>
-          {loading && <p style={{ margin: 0 }}>시스템 메타 정보를 조회 중입니다...</p>}
-          {!loading && errorMessage && (
-            <p role="alert" className="cl-alert cl-alert-danger" style={{ color: '#82071e' }}>
-              연결 대기 중: {errorMessage}
-            </p>
-          )}
-          {!loading && data && (
-            <dl>
-              <dt>서비스</dt>
-              <dd>{data.service}</dd>
-              <dt>LLM 모델</dt>
-              <dd>
-                {data.llmProvider} ({data.filterModel} / {data.lensModel})
-              </dd>
-              <dt>프롬프트</dt>
-              <dd>
-                {data.filterPromptVersion} / {data.lensPromptVersion} (v{data.lensSchemaVersion})
-              </dd>
-            </dl>
-          )}
-        </section>
-      </header>
+      <AppHeader data={data} loading={loading} errorMessage={errorMessage} />
 
       <FilterAssistPanel
         onSelectPaper={setSelectedPaperId}
@@ -159,6 +133,9 @@ export function App() {
         onInspectLens={handleInspectLensFromTree}
       />
 
+      <RelatedWorksPanel paperId={selectedPaperId} onSelectPaper={setSelectedPaperId} />
+      <RetractionImpactPanel paperId={selectedPaperId} onSelectPaper={setSelectedPaperId} />
+
       <ResearchNotebookPanel
         notes={notes}
         bookmarkedCount={bookmarkedCount}
@@ -169,6 +146,8 @@ export function App() {
         onClearUnbookmarked={clearUnbookmarked}
         onClearAll={clearAll}
       />
+
+      <AppFooter />
     </main>
   );
 }

@@ -1,4 +1,4 @@
-# CiteLens (`v2.1`) — 논문 의존성 트리 및 저자 관점 분석 플랫폼
+# CiteLens (`v2.2`) — 논문 의존성 트리 및 저자 관점 분석 플랫폼
 
 > **동료심사 검증된 학술 논문**의 선행·후속 연구 계보(Dependency Tree)와 저자의 핵심 관점(5축 Lens)을 **원문 문장 근거 검증 · `pgvector` `halfvec` RRF 하이브리드 검색 · 비동기 Outbox 격리**와 함께 탐색하는 학술 분석 백엔드 플랫폼입니다.
 
@@ -29,13 +29,13 @@
 
 ## 2. 아키텍처 & 품질 게이트
 
-- **7개 Bounded Context:** `shared`, `paper`, `filterassist`, `dependencytree`, `lens`, `ingestion`, `analysisjob` (**`189개`** 등록 컴포넌트, **`Backend 87/87`** [`ArchUnit 10/10`] + **`Frontend 8 files / 18 passed`** + `validate_code_rules.py --strict` 이중 게이트)
+- **7개 Bounded Context:** `shared`, `paper`, `filterassist`, `dependencytree`, `lens`, `ingestion`, `analysisjob` (**`229개`** 등록 컴포넌트, **`Backend 108/108`** [`ArchUnit 10/10`] + **`Frontend 13 files / 25 passed`** + `validate_code_rules.py --strict` 이중 게이트 + 주기적 `Assume-Broken` 적대적 감사 원장 `AUDIT_LEDGER.json`)
 - **외부 API 11종 ACL 통합:** Gemini(`gemini-3.5-flash-lite` 필터 추천 / `gemini-helium` 5축 Lens / `gemini-embedding-2` 임베딩), OpenAlex(일 \$0.95 하드캡), Semantic Scholar(`x-api-key` 배치), arXiv, DBLP(`CS_AI`, 비-JSON 방어), Europe PMC(`BIOMED_HEALTH` + JATS XML), GROBID(TEI XML, XXE 방어), Retraction Watch/DOAJ/ICORE 로컬 권위 사전
 - **관측성 · 운영 위생:** Spring Boot 3.3.6 `OTEL_TRACING_ENDPOINT=false` 기본 비활성(인프로세스 `traceId` 유지, Collector 연결 시 `http://localhost:4318/v1/traces`), `MANUAL_INGESTION_ENABLED` 토글(Cloud Run `"false"` → `403`)
 
 ```mermaid
 flowchart LR
-    Client["React 18 + React Flow UI (v2.0)"] --> API["Spring Boot 3.3 Core API (Java 21, VT)"]
+    Client["React 18 + React Flow UI (v2.2)"] --> API["Spring Boot 3.3 Core API (Java 21, VT)"]
     subgraph Storage["영속 및 인메모리 제어 계층"]
         PG[("PostgreSQL 16 + pgvector\n(pg_trgm / tsvector / Partial HNSW / CYCLE / Outbox)")]
         RD[("Redis 7\n(Cache / Lua Rate Limit / Short-Lock)")]
@@ -67,9 +67,10 @@ flowchart LR
 
 1. **자연어 필터 프리셋 추천 & Dry-Run (`FR-201`~`203`):** 연구 질문 1회 입력 → AI(장애 시 규칙 폴백)가 3종 전략(기초 계보·최신 급상승·실전 구현)과 예상 편수·제외 통계·연도 분포를 미리보기 → **`이 조건을 검색에 적용`** 클릭으로 `FR-101` 검색창에 즉시 반영
 2. **논문 신뢰성 & 하이브리드 RRF 검색 (`FR-101`):** 분야 프로파일(`CS_AI`/`BIOMED_HEALTH`), 동료심사 기본 ON(프리프린트·철회 차단), `FWCI`/인용 가속도 정렬, 연도/최소 인용/코드 공개, **의미 하이브리드 (RRF)** 토글, Keyset 커서 페이징
-3. **선행(`BACKWARD`) ↔ 후속(`FORWARD`) 의존성 트리 (`FR-301`·`302`):** 방향별 핵심 설명·신뢰 등급 범례·접이식 사용 가이드, 단일 클릭 **선택 노드 상세 인스펙터**(선행/후속 직접 연결·중심 전환·5축 관점·스크랩), **`◀ 이전 / ▶ 다음 / 처음으로`** 방문 히스토리 및 경로 브레드크럼, 추천 읽기 순서 단계 이동
-4. **5축 저자 관점 & 원문 근거 검증 (`FR-401`·`402`·`502`):** 미분석 논문은 `204 No Content`(`?allowEmpty=true`)로 콘솔 `404` 소음 없이 **즉시 분석 액션 카드** 표시 + 선택형 **`미분석 논문 자동 초록 분석`** 토글, 원문 매칭(`>= 0.90`) 치환 및 미검증 축 `OMITTED_UNVERIFIED` 격리
-5. **내 연구 노트 (`ResearchNotebook`):** 열람·스크랩 논문, 당시 필터/프리셋 맥락, 저장된 5축 관점·인용구, 읽기 순서, 한 줄 메모를 `localStorage`에 자동 보관하고 단건/일괄 **Markdown · BibTeX 복사** 및 **`.md` / `.csv`(UTF-8 BOM) / `.json` 다운로드** 지원
+3. **선행(`BACKWARD`) ↔ 후속(`FORWARD`) 의존성 트리 · 인용 문맥 · SPC 주경로 (`FR-301`·`302`·`303`):** 방향별 핵심 설명·접이식 가이드, **SPC 주경로(`1~5편`) 강조**, **절삭 사유 배지**(`HUB_PRUNED`/`DEPTH_LIMIT`/`MAX_NODES_CAP`/`CYCLE_REMOVED`/`COMPLETE`), 간선 클릭 시 **인용 입장(`SUPPORTING`/`CONTRASTING`/`MENTIONING`)·문맥 스니펫 카드**, 단일 클릭 노드 인스펙터, 브라우저형 이전/다음 히스토리
+4. **연관 논문 & 철회 폭발 반경 분석 (`FR-304`):** Co-citation(`Prior Works`)·Bibliographic Coupling(`Derivative Works`, 400ms 벽시계 예산 + Redis 30분 캐시), 기준 논문 하위 1~3홉 철회 영향 반경(`LIMIT 101` `truncated` 가드, `METHODOLOGY`/`RESULT` 핵심 의존 수 집계, `CONTRASTING` 반박 인용 비위험 처리)
+5. **5축 저자 관점 & Evidence Jump 원문 근거 검증 (`FR-401`·`402`·`502`·`NFR-07`):** 미분석 논문 `204 No Content`(`?allowEmpty=true`) 무소음 처리, 원문 매칭(`>= 0.90`) 치환, 근거 문장 클릭 시 **`EvidenceJumpDrawer`**(동일 섹션 전후 문맥 + `<mark>` 하이라이트 + 엄격 검증된 OA 외부 링크), 미검증 축 `OMITTED_UNVERIFIED` 격리
+6. **내 연구 노트 & 딥링크 (`ResearchNotebook`):** `?paperId=` URL 딥링크 동기화, 열람·스크랩 논문, 필터 맥락, 관점·읽기 순서, 메모를 `localStorage`에 보관하고 **Markdown · BibTeX 복사** 및 **`.md` / `.csv` / `.json` 다운로드** 지원
 
 ---
 
@@ -112,3 +113,11 @@ docker compose --profile app down -v
 - **벤치마크 매트릭스 & 리포트:** [docs/benchmarks/EXPERIMENTS_MATRIX.md](docs/benchmarks/EXPERIMENTS_MATRIX.md) · [라이브 E2E 리포트](docs/benchmarks/2026-12-24-02-live-ui-browser-and-perf-report.md) · [실데이터/백필 리포트](docs/benchmarks/2026-12-24-03-real-corpus-s2-and-hybrid-backfill.md) · [500K 스케일업 리포트](docs/benchmarks/2026-12-24-04-exp08-500k-scaleup-halfvec-mv.md)
 - **기계판독 코드 맵 인덱스:** [docs/code-map/INDEX.md](docs/code-map/INDEX.md) · [DEPENDENCY_GRAPH.md](docs/code-map/DEPENDENCY_GRAPH.md)
 - **개발 일지:** [docs/devlog/](docs/devlog/)
+- **적대적 감사 리포트 & 원장:** [docs/audits/](docs/audits/) · [AUDIT_LEDGER.json](docs/audits/AUDIT_LEDGER.json)
+
+---
+
+## 6. 데이터 출처 및 라이선스 고지 (Attribution)
+
+- 인용 문맥·입장 분류 및 영향력 인용 지표는 [Semantic Scholar](https://www.semanticscholar.org/?utm_source=api) API 데이터를 활용해 보강됩니다.
+- 그 외 서지·철회·오픈액세스 메타데이터는 OpenAlex(CC0), DBLP, Europe PMC, DOAJ, Retraction Watch, arXiv 공개 정책에 따라 연동합니다.

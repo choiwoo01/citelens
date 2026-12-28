@@ -3,14 +3,15 @@
  * @citelens-feature: lens
  * @citelens-layer: components
  * @citelens-pattern: PresentationalComponent
- * @citelens-role: 5축 저자 관점 카드·미분석 액션 카드·선택형 자동 분석·근거 검증/누락 배지 패널
- * @citelens-reqs: FR-401, FR-402, FR-502
+ * @citelens-role: 5축 저자 관점 카드·미분석 액션 카드·Evidence Jump 드로어 연동 패널
+ * @citelens-reqs: FR-401, FR-402, FR-502, NFR-07
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-CMP-001.md
- * @citelens-depends-on: CL-LNS-HOK-001, CL-LNS-MDL-001
+ * @citelens-depends-on: CL-LNS-CMP-002, CL-LNS-HOK-001, CL-LNS-MDL-001
  */
 import { useEffect, useRef, useState } from 'react';
+import { EvidenceJumpDrawer } from '@/features/lens/components/EvidenceJumpDrawer';
 import { usePaperLens } from '@/features/lens/hooks/usePaperLens';
-import type { LensAxisEntry, PaperLensResponse } from '@/features/lens/model/lensTypes';
+import type { EvidenceSnippet, LensAxisEntry, PaperLensResponse } from '@/features/lens/model/lensTypes';
 
 const AXIS_LABELS: Readonly<Record<string, string>> = {
   FRAMING: '1. 문제 재정의 (FRAMING)',
@@ -43,6 +44,7 @@ export function PaperLensPanel({
   onCopyMarkdown,
 }: PaperLensPanelProps) {
   const [autoAnalyze, setAutoAnalyze] = useState(false);
+  const [jumpTarget, setJumpTarget] = useState<{ readonly axisLabel: string; readonly evidence: EvidenceSnippet } | null>(null);
   const {
     lens,
     job,
@@ -56,6 +58,10 @@ export function PaperLensPanel({
   const lastNotifiedRef = useRef<PaperLensResponse | null>(null);
 
   useEffect(() => {
+    setJumpTarget(null);
+  }, [paperId]);
+
+  useEffect(() => {
     if (lens && onLensLoaded && lastNotifiedRef.current !== lens) {
       lastNotifiedRef.current = lens;
       onLensLoaded(lens);
@@ -65,7 +71,7 @@ export function PaperLensPanel({
   return (
     <section className="cl-card">
       <div className="cl-card-header">
-        <h2>저자 관점 5축 & 원문 근거 검증 (`FR-401` · `FR-402`)</h2>
+        <h2>저자 관점 5축 &amp; 원문 근거 검증 (`FR-401` · `FR-402`)</h2>
         <label className="cl-check cl-meta">
           <input type="checkbox" checked={autoAnalyze} onChange={(e) => setAutoAnalyze(e.target.checked)} />
           미분석 논문 자동 초록 분석
@@ -132,10 +138,11 @@ export function PaperLensPanel({
               )}
               {Object.entries(lens.axes).map(([axisKey, entry]) => {
                 const omitted = entry.status === 'OMITTED_UNVERIFIED';
+                const axisLabel = AXIS_LABELS[axisKey] ?? axisKey;
                 return (
                   <article key={axisKey} className={`cl-axis-card${omitted ? ' cl-axis-card-omitted' : ''}`}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-                      <h3 style={{ margin: 0, fontSize: 13.5 }}>{AXIS_LABELS[axisKey] ?? axisKey}</h3>
+                      <h3 style={{ margin: 0, fontSize: 13.5 }}>{axisLabel}</h3>
                       <span className={`cl-badge ${omitted ? 'cl-badge-danger' : 'cl-badge-verified'}`}>
                         {entry.status}
                       </span>
@@ -145,7 +152,13 @@ export function PaperLensPanel({
                       <ul className="cl-quote-list">
                         {entry.evidence.map((ev) => (
                           <li key={`${axisKey}-${ev.sentenceId}`}>
-                            [{ev.sentenceId}] {ev.sectionTitle} ({Math.round(ev.matchScore * 100)}%): &ldquo;{ev.verbatimQuote}&rdquo;
+                            <button
+                              type="button"
+                              className="cl-link-btn cl-quote-btn"
+                              onClick={() => setJumpTarget({ axisLabel, evidence: ev })}
+                            >
+                              [{ev.sentenceId}] {ev.sectionTitle} ({Math.round(ev.matchScore * 100)}%): &ldquo;{ev.verbatimQuote}&rdquo;
+                            </button>
                           </li>
                         ))}
                       </ul>
@@ -157,6 +170,12 @@ export function PaperLensPanel({
           )}
         </div>
       )}
+
+      <EvidenceJumpDrawer
+        axisLabel={jumpTarget?.axisLabel ?? ''}
+        evidence={jumpTarget?.evidence ?? null}
+        onClose={() => setJumpTarget(null)}
+      />
     </section>
   );
 }

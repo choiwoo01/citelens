@@ -42,6 +42,7 @@ pattern: Model
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-SHR-API-001`](CL-SHR-API-001.md) — RFC 7807 오류 파싱 포함 타입 안전 HTTP 클라이언트 및 시스템 메타 조회 (`shared/api`)
+- [`CL-SHR-CMP-003`](CL-SHR-CMP-003.md) — CiteLens v2.2 상단 브랜드 헤더 및 백엔드 런타임 메타 상태 카드 (`shared/components`)
 - [`CL-SHR-HOK-001`](CL-SHR-HOK-001.md) — 시스템 메타 정보 조회 상태(loading/data/error) 관리 React 훅 (`shared/hooks`)
 
 ### 크로스스택 / 공유 리소스 연관 문서

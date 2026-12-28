@@ -27,22 +27,24 @@ pattern: Model
 - `prompt_version` 및 `modelName` 필드를 유지해 화면·실험 비교가 가능하게 한다.
 
 ## 6. 변경 이력
+- `2026-12-28`: Stage 3 (`v2.2`) `EvidenceSnippet.{contextBefore,contextAfter,oaSourceUrl}` 추가 (`NFR-07`)
 - `2026-12-23`: `v1.0` 스캐폴딩 최초 작성
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-MDL-001`
-- **소스 파일:** [`frontend/src/features/lens/model/lensTypes.ts`](../../../../frontend/src/features/lens/model/lensTypes.ts) (`59줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/lens/model/lensTypes.ts`](../../../../frontend/src/features/lens/model/lensTypes.ts) (`62줄`, `ts`)
 - **Bounded Context / Layer:** `lens` / `model`
-- **요구사항:** `FR-401`, `FR-402`, `FR-502`
+- **요구사항:** `FR-401`, `FR-402`, `FR-502`, `NFR-07`
 
 ### 정방향 의존 문서 (`depends_on`)
 - 없음 (`none`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-LNS-API-001`](CL-LNS-API-001.md) — 5축 저자 관점 조회·비동기 본문 분석 등록·초록 동기 분석·작업 폴링 클라이언트 (`lens/api`)
-- [`CL-LNS-CMP-001`](CL-LNS-CMP-001.md) — 5축 저자 관점 카드·미분석 액션 카드·선택형 자동 분석·근거 검증/누락 배지 패널 (`lens/components`)
+- [`CL-LNS-CMP-001`](CL-LNS-CMP-001.md) — 5축 저자 관점 카드·미분석 액션 카드·Evidence Jump 드로어 연동 패널 (`lens/components`)
+- [`CL-LNS-CMP-002`](CL-LNS-CMP-002.md) — 원문 문장 전후 문맥 하이라이트 및 안전 OA 링크를 표시하는 Evidence Jump 드로어 (`lens/components`)
 - [`CL-LNS-HOK-001`](CL-LNS-HOK-001.md) — 저자 관점 5축 조회(204 무소음)·선택형 자동 초록 분석·본문 비동기 폴링 훅 (`lens/hooks`)
 - [`CL-SHR-HOK-002`](../shared/CL-SHR-HOK-002.md) — localStorage 기반 열람 기록·스크랩·메모·관점/트리 자동 병합 상태 관리 훅 (`shared/hooks`)
 - [`CL-SHR-MDL-002`](../shared/CL-SHR-MDL-002.md) — 연구 노트 기록(필터 맥락·5축 관점·읽기 순서·메모·스크랩) 순수 타입 및 불변 병합기 (`shared/model`)

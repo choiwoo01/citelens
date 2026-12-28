@@ -45,7 +45,7 @@ pattern: RestController
 - 없음 (진입점 또는 리프 컴포넌트)
 
 ### 크로스스택 / 공유 리소스 연관 문서
-- 없음
+- [`CL-TRE-API-001`](CL-TRE-API-001.md) — 공유 엔드포인트 `GET /api/v1/papers/{param}/related-works` (`dependencytree/api`)
 
 ### 연관 테스트 파일
 - 자동 매칭된 테스트 파일 없음

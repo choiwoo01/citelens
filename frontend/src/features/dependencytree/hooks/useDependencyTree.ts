@@ -3,8 +3,8 @@
  * @citelens-feature: dependencytree
  * @citelens-layer: hooks
  * @citelens-pattern: DataHook
- * @citelens-role: 선행/후속 의존성 트리 조회 및 Dagre 좌→우 레이아웃·포커스 강조 훅
- * @citelens-reqs: FR-301, FR-302, NFR-02
+ * @citelens-role: 의존성 트리 조회·Dagre 레이아웃·SPC 주경로 및 선택 간선 강조 훅
+ * @citelens-reqs: FR-301, FR-302, FR-303, NFR-02
  * @citelens-doc: docs/code-map/modules/dependencytree/CL-TRE-HOK-001.md
  * @citelens-depends-on: CL-TRE-API-001, CL-TRE-MDL-001, CL-PPR-MDL-001
  */
@@ -13,6 +13,7 @@ import { type Edge, MarkerType, type Node } from '@xyflow/react';
 import { useEffect, useMemo, useState } from 'react';
 import { fetchDependencyTree } from '@/features/dependencytree/api/treeApi';
 import type {
+  CitationStance,
   DependencyTreeResponse,
   TreeDirection,
   TreeNode,
@@ -31,10 +32,29 @@ const STATUS_STYLE: Readonly<Record<ReviewStatus, { readonly bg: string; readonl
   EXCLUDED_NOISE: { bg: '#eaeef2', border: '#8c959f' },
 };
 
+const STANCE_TAG: Readonly<Record<CitationStance, string>> = {
+  SUPPORTING: '지지',
+  CONTRASTING: '반박',
+  MENTIONING: '언급',
+  UNCLASSIFIED: '',
+};
+
+function buildMainPathEdgeSet(ids: readonly number[] | undefined): Set<string> {
+  const set = new Set<string>();
+  if (!ids || ids.length < 2) {
+    return set;
+  }
+  for (let i = 0; i + 1 < ids.length; i++) {
+    set.add(`${ids[i + 1]}-${ids[i]}`); // citing-cited key
+  }
+  return set;
+}
+
 function buildFlowElements(
   response: DependencyTreeResponse,
   direction: TreeDirection,
-  focusedPaperId: number | null
+  focusedPaperId: number | null,
+  selectedEdgeId: string | null
 ): { readonly flowNodes: Node[]; readonly flowEdges: Edge[] } {
   const graph = new dagre.graphlib.Graph();
   graph.setDefaultEdgeLabel(() => ({}));
@@ -50,11 +70,16 @@ function buildFlowElements(
   }
   dagre.layout(graph);
 
+  const mainPathNodeSet = new Set(response.meta.mainPathPaperIds ?? []);
+  const mainPathEdgeSet = buildMainPathEdgeSet(response.meta.mainPathPaperIds);
+
   const flowNodes: Node[] = response.nodes.map((node) => {
     const pos = graph.node(String(node.paperId)) as { x: number; y: number } | undefined;
     const style = STATUS_STYLE[node.reviewStatus];
     const shortTitle = node.title.length > 34 ? `${node.title.slice(0, 34)}…` : node.title;
     const isFocused = focusedPaperId === node.paperId;
+    const onMainPath = mainPathNodeSet.has(node.paperId);
+    const borderColor = onMainPath ? '#b57b00' : style.border;
     return {
       id: String(node.paperId),
       position: {
@@ -62,15 +87,15 @@ function buildFlowElements(
         y: (pos?.y ?? 0) - NODE_HEIGHT / 2,
       },
       data: {
-        label: `#${node.readingOrderRank} ${shortTitle} (${node.publishedYear})`,
+        label: `${onMainPath ? '★ ' : ''}#${node.readingOrderRank} ${shortTitle} (${node.publishedYear})`,
         paperId: node.paperId,
       },
       style: {
         width: NODE_WIDTH,
         minHeight: NODE_HEIGHT,
-        background: style.bg,
-        border: `${node.depth === 0 ? 3 : 1.5}px solid ${style.border}`,
-        boxShadow: isFocused ? '0 0 0 3px #0969da' : undefined,
+        background: onMainPath ? '#fffbeb' : style.bg,
+        border: `${node.depth === 0 || onMainPath ? 2.5 : 1.5}px solid ${borderColor}`,
+        boxShadow: isFocused ? '0 0 0 3px #0969da' : onMainPath ? '0 0 0 1.5px #f59e0b' : undefined,
         borderRadius: 8,
         fontSize: 12,
         padding: 6,
@@ -79,27 +104,39 @@ function buildFlowElements(
   });
 
   const flowEdges: Edge[] = response.edges.map((edge) => {
+    const edgeId = `${edge.citingPaperId}-${edge.citedPaperId}`;
     const src = direction === 'FORWARD' ? edge.citedPaperId : edge.citingPaperId;
     const dst = direction === 'FORWARD' ? edge.citingPaperId : edge.citedPaperId;
     const touchesFocus =
       focusedPaperId === null ||
       edge.citingPaperId === focusedPaperId ||
       edge.citedPaperId === focusedPaperId;
-    const strokeColor = edge.edgeRole === 'PRIMARY' ? '#0969da' : '#8c959f';
+    const onMainPath = mainPathEdgeSet.has(edgeId);
+    const isSelected = selectedEdgeId === edgeId;
+    const strokeColor = isSelected
+      ? '#cf222e'
+      : onMainPath
+        ? '#d97706'
+        : edge.citationStance === 'CONTRASTING'
+          ? '#cf222e'
+          : edge.edgeRole === 'PRIMARY'
+            ? '#0969da'
+            : '#8c959f';
+    const stanceSuffix = edge.citationStance ? STANCE_TAG[edge.citationStance] : '';
     return {
-      id: `${edge.citingPaperId}-${edge.citedPaperId}`,
+      id: edgeId,
       source: String(src),
       target: String(dst),
-      animated: edge.edgeRole === 'PRIMARY' && edge.isInfluential,
+      animated: onMainPath || (edge.edgeRole === 'PRIMARY' && edge.isInfluential),
       markerEnd: { type: MarkerType.ArrowClosed, color: strokeColor },
       style: {
         stroke: strokeColor,
-        strokeWidth: edge.edgeRole === 'PRIMARY' ? 2 : 1.2,
-        strokeDasharray: edge.edgeRole === 'CROSS_LINK' ? '4 4' : undefined,
-        opacity: touchesFocus ? 1 : 0.25,
+        strokeWidth: isSelected ? 3.2 : onMainPath ? 2.8 : edge.edgeRole === 'PRIMARY' ? 2 : 1.2,
+        strokeDasharray: !onMainPath && edge.edgeRole === 'CROSS_LINK' ? '4 4' : undefined,
+        opacity: isSelected || onMainPath || touchesFocus ? 1 : 0.25,
       },
-      label: edge.dependencyReason,
-      labelStyle: { fontSize: 10, fill: '#57606a' },
+      label: stanceSuffix ? `${edge.dependencyReason} · ${stanceSuffix}` : edge.dependencyReason,
+      labelStyle: { fontSize: 10, fill: onMainPath ? '#92400e' : '#57606a' },
     };
   });
 
@@ -110,7 +147,8 @@ export function useDependencyTree(
   paperId: number | null,
   hops: number,
   direction: TreeDirection = 'BACKWARD',
-  focusedPaperId: number | null = null
+  focusedPaperId: number | null = null,
+  selectedEdgeId: string | null = null
 ) {
   const [data, setData] = useState<DependencyTreeResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -147,9 +185,9 @@ export function useDependencyTree(
   const { flowNodes, flowEdges } = useMemo(
     () =>
       data
-        ? buildFlowElements(data, direction, focusedPaperId)
+        ? buildFlowElements(data, direction, focusedPaperId, selectedEdgeId)
         : { flowNodes: [] as Node[], flowEdges: [] as Edge[] },
-    [data, direction, focusedPaperId]
+    [data, direction, focusedPaperId, selectedEdgeId]
   );
 
   const readingOrder: readonly TreeNode[] = useMemo(

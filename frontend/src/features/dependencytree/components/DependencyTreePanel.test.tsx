@@ -6,15 +6,24 @@ vi.mock('@xyflow/react', () => ({
   MarkerType: { ArrowClosed: 'arrowclosed' },
   ReactFlow: ({
     nodes,
+    edges,
     onNodeClick,
+    onEdgeClick,
   }: {
     nodes: Array<{ id: string; data: { label: string } }>;
+    edges?: Array<{ id: string; label?: string }>;
     onNodeClick?: (_e: unknown, node: { id: string }) => void;
+    onEdgeClick?: (_e: unknown, edge: { id: string }) => void;
   }) => (
     <div data-testid="mock-react-flow">
       {nodes.map((n) => (
         <button key={n.id} type="button" onClick={() => onNodeClick?.({}, { id: n.id })}>
           {n.data.label}
+        </button>
+      ))}
+      {edges?.map((e) => (
+        <button key={e.id} type="button" data-testid={`edge-${e.id}`} onClick={() => onEdgeClick?.({}, { id: e.id })}>
+          {e.label ?? e.id}
         </button>
       ))}
     </div>
@@ -38,6 +47,8 @@ function buildTreeResponse(seedPaperId: number, direction: 'BACKWARD' | 'FORWARD
         partialGraph: false,
         cacheHit: true,
         direction,
+        truncationReasons: ['CYCLE_REMOVED'],
+        mainPathPaperIds: [2, 1],
       },
       nodes: [
         {
@@ -75,6 +86,8 @@ function buildTreeResponse(seedPaperId: number, direction: 'BACKWARD' | 'FORWARD
           weight: 0.9,
           dependencyReason: 'METHODOLOGY',
           isInfluential: true,
+          citationStance: 'CONTRASTING',
+          citationContexts: ['Unlike the prior method, this reduces latency.'],
         },
       ],
     }),
@@ -111,7 +124,13 @@ describe('DependencyTreePanel', () => {
       expect(screen.getByText(/근거 논문 중 우려 표명\(EoC\) 논문 1편 감지/)).toBeTruthy();
       expect(screen.getByText(/근거 경로에 미심사 프리프린트 1편 포함/)).toBeTruthy();
       expect(screen.getByText('Redis 캐시 HIT')).toBeTruthy();
+      expect(screen.getByText(/주경로\(SPC\) 2편/)).toBeTruthy();
+      expect(screen.getByText('CYCLE_REMOVED')).toBeTruthy();
     });
+
+    // Edge click opens TreeEdgeContextCard with stance and context snippet
+    fireEvent.click(screen.getByTestId('edge-1-2'));
+    expect(screen.getByLabelText('선택 인용 간선 문맥').textContent).toContain('Unlike the prior method, this reduces latency.');
 
     // Click reading order item -> focuses inspector WITHOUT calling onSelectPaper yet
     fireEvent.click(screen.getByRole('button', { name: 'Retracted Foundation' }));

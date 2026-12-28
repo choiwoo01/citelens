@@ -30,24 +30,29 @@ pattern: ApiClient
 
 ## 6. 변경 이력 (Change Log)
 - `2026-12-23`: 최초 작성 (`FR-301`, `FR-302`, `NFR-02`)
+- `2026-12-28`: Stage 3 (`v2.2`) `fetchRelatedWorks`·`fetchRetractionImpact` 클라이언트 추가 (`FR-304`)
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-API-001`
-- **소스 파일:** [`frontend/src/features/dependencytree/api/treeApi.ts`](../../../../frontend/src/features/dependencytree/api/treeApi.ts) (`31줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/dependencytree/api/treeApi.ts`](../../../../frontend/src/features/dependencytree/api/treeApi.ts) (`60줄`, `ts`)
 - **Bounded Context / Layer:** `dependencytree` / `api`
-- **요구사항:** `FR-301`, `FR-302`, `NFR-02`
+- **요구사항:** `FR-301`, `FR-302`, `FR-303`, `FR-304`, `NFR-02`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-SHR-API-001`](../shared/CL-SHR-API-001.md) — RFC 7807 오류 파싱 포함 타입 안전 HTTP 클라이언트 및 시스템 메타 조회 (`shared/api`, `code_import`)
-- [`CL-TRE-MDL-001`](CL-TRE-MDL-001.md) — 선행 의존성 트리 DAG 노드·간선·오염 경고 메타 타입 정의 (`dependencytree/model`, `code_import`)
+- [`CL-TRE-MDL-001`](CL-TRE-MDL-001.md) — 의존성 트리 DAG·인용 문맥/입장·주경로·연관 논문·철회 폭발 반경 타입 정의 (`dependencytree/model`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-TRE-HOK-001`](CL-TRE-HOK-001.md) — 선행/후속 의존성 트리 조회 및 Dagre 좌→우 레이아웃·포커스 강조 훅 (`dependencytree/hooks`)
+- [`CL-TRE-HOK-001`](CL-TRE-HOK-001.md) — 의존성 트리 조회·Dagre 레이아웃·SPC 주경로 및 선택 간선 강조 훅 (`dependencytree/hooks`)
+- [`CL-TRE-HOK-003`](CL-TRE-HOK-003.md) — Co-citation/Bibliographic Coupling 연관 논문 조회 및 AbortController 정리 훅 (`dependencytree/hooks`)
+- [`CL-TRE-HOK-004`](CL-TRE-HOK-004.md) — 철회·우려 논문 하위 1~3홉 폭발 반경 조회 및 AbortController 정리 훅 (`dependencytree/hooks`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - [`CL-TRE-AIN-002`](CL-TRE-AIN-002.md) — 공유 엔드포인트 `GET /api/v1/papers/{param}/dependency-tree` (`dependencytree/adapter-in`)
+- [`CL-TRE-AIN-004`](CL-TRE-AIN-004.md) — 공유 엔드포인트 `GET /api/v1/papers/{param}/related-works` (`dependencytree/adapter-in`)
+- [`CL-TRE-AIN-006`](CL-TRE-AIN-006.md) — 공유 엔드포인트 `GET /api/v1/papers/{param}/retraction-impact` (`dependencytree/adapter-in`)
 
 ### 연관 테스트 파일
 - 자동 매칭된 테스트 파일 없음

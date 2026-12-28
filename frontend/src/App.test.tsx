@@ -13,6 +13,7 @@ describe('App', () => {
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
+    window.history.replaceState(null, '', '/');
   });
 
   it('renders loading state and then resolved Gemini metadata', async () => {
@@ -180,6 +181,40 @@ describe('App', () => {
           )
         );
       }
+      if (url.includes('/api/v1/papers/4/related-works')) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              seedPaperId: 4,
+              cacheHit: false,
+              timedOutFallback: false,
+              priorWorks: [],
+              derivativeWorks: [],
+            }),
+            { status: 200, headers: { 'Content-Type': 'application/json' } }
+          )
+        );
+      }
+      if (url.includes('/api/v1/papers/4/retraction-impact')) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              seedPaperId: 4,
+              seedTitle: 'Chain-Of-Thought Prompting',
+              seedReviewStatus: 'VERIFIED_HIGH',
+              retractionReason: null,
+              retractionNoticeDoi: null,
+              maxHops: 3,
+              totalImpactedPapers: 0,
+              criticalMethodOrResultCount: 0,
+              truncated: false,
+              countsByHop: {},
+              impactedPapers: [],
+            }),
+            { status: 200, headers: { 'Content-Type': 'application/json' } }
+          )
+        );
+      }
       return Promise.resolve(new Response(null, { status: 404 }));
     });
 
@@ -197,5 +232,7 @@ describe('App', () => {
       args.some((arg) => String(arg).includes('Maximum update depth exceeded'))
     );
     expect(maxDepthCalls).toHaveLength(0);
+    const s2Link = screen.getByRole('link', { name: 'Semantic Scholar' }) as HTMLAnchorElement;
+    expect(s2Link.getAttribute('href')).toBe('https://www.semanticscholar.org/?utm_source=api');
   });
 });

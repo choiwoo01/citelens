@@ -3,8 +3,8 @@
  * @citelens-feature: lens
  * @citelens-layer: model
  * @citelens-pattern: Model
- * @citelens-role: 저자 관점 5축, 원문 문장 근거 검증, 비동기 작업 상태 타입 정의
- * @citelens-reqs: FR-401, FR-402, FR-502
+ * @citelens-role: 저자 관점 5축, 원문 문장 근거 검증(Evidence Jump 문맥·OA URL 포함), 작업 상태 타입
+ * @citelens-reqs: FR-401, FR-402, FR-502, NFR-07
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-MDL-001.md
  * @citelens-depends-on: none
  */
@@ -33,6 +33,9 @@ export interface EvidenceSnippet {
   readonly sentenceId: string;
   readonly verbatimQuote: string;
   readonly matchScore: number;
+  readonly contextBefore?: string | null;
+  readonly contextAfter?: string | null;
+  readonly oaSourceUrl?: string | null;
 }
 
 export interface LensAxisEntry {
