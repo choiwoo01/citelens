@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "last_audited_commit": "5abfcb3f7e3f63798e2c6086f297c57e27dc1d56",
-  "last_audited_at": "2026-12-28T22:58:15+09:00",
-  "last_audit_report": "docs/audits/2026-12-28-02-stage3-v2-2-zero-trust-gate2.md",
+  "last_audited_commit": "86abaf0f4fd56b6a5870c16034f9deb567d0c608",
+  "last_audited_at": "2026-12-28T23:31:24+09:00",
+  "last_audit_report": "docs/audits/2026-12-28-03-stage4-checkpoint1-backend.md",
   "thresholds": {
     "max_prod_commits": 3,
     "max_prod_files": 6,
@@ -36,6 +36,15 @@
       "findings_found": 8,
       "findings_fixed": 8,
       "summary": "Stage 3 (v2.2) Checkpoint 2 프론트엔드·README·9대 Zero-Trust Stage-Gate 전수 감사 — 8건 발견 및 전량 수정·재검증 완료"
+    },
+    {
+      "audited_at": "2026-12-28T23:31:24+09:00",
+      "base_commit": "5abfcb3f7e3f63798e2c6086f297c57e27dc1d56",
+      "commit": "86abaf0f4fd56b6a5870c16034f9deb567d0c608",
+      "report": "docs/audits/2026-12-28-03-stage4-checkpoint1-backend.md",
+      "findings_found": 23,
+      "findings_fixed": 23,
+      "summary": "Stage 4 (v2.3) CP1 backend audit (V10, Diff Lens, Author Trajectory, DOI/arXiv Import & SSRF): 23/23 resolved, SUITES=34 TESTS=173 PASS"
     }
   ]
 }
