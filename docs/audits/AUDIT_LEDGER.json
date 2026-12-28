@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "last_audited_commit": "d5b89d3f13d72d5f5cacc8b0e32270312386c779",
-  "last_audited_at": "2026-12-28T22:47:28+09:00",
-  "last_audit_report": "docs/audits/2026-12-28-01-stage3-checkpoint1-backend.md",
+  "last_audited_commit": "5abfcb3f7e3f63798e2c6086f297c57e27dc1d56",
+  "last_audited_at": "2026-12-28T22:58:15+09:00",
+  "last_audit_report": "docs/audits/2026-12-28-02-stage3-v2-2-zero-trust-gate2.md",
   "thresholds": {
     "max_prod_commits": 3,
     "max_prod_files": 6,
@@ -27,6 +27,15 @@
       "findings_found": 28,
       "findings_fixed": 28,
       "summary": "Stage 3 (v2.2) Checkpoint 1 백엔드 전수 감사(V9/S2 문맥·입장/SPC/연관논문/철회폭발반경/EvidenceJump/OpenAPI) — 28건 발견 및 전량 수정·재검증 완료"
+    },
+    {
+      "audited_at": "2026-12-28T22:58:15+09:00",
+      "base_commit": "d5b89d3f13d72d5f5cacc8b0e32270312386c779",
+      "commit": "5abfcb3f7e3f63798e2c6086f297c57e27dc1d56",
+      "report": "docs/audits/2026-12-28-02-stage3-v2-2-zero-trust-gate2.md",
+      "findings_found": 8,
+      "findings_fixed": 8,
+      "summary": "Stage 3 (v2.2) Checkpoint 2 프론트엔드·README·9대 Zero-Trust Stage-Gate 전수 감사 — 8건 발견 및 전량 수정·재검증 완료"
     }
   ]
 }

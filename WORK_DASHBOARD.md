@@ -7,7 +7,7 @@
 ## 1. 프로젝트 스냅샷
 
 - **프로젝트:** CiteLens — 논문 의존성 트리 및 저자 관점 분석 플랫폼
-- **현재 마일스톤:** **`CiteLens v2.1 (Stage 2)` 완료 · 런타임 안전성 4대 결함 감사 보강 완료 · `v2.2 → v2.6` 진행 중** (`192개` 컴포넌트, Backend **93/93** + `Vitest` **8 files / 18 tests**, **`EXP-08` 500K 실데이터 완료**, Track C 클라우드 배포 보류)
+- **현재 마일스톤:** **`CiteLens v2.2 (Stage 3)` 완료 · 적대적 차분 감사 CP1(`28/28`) & Gate #2(`8/8`) 통과** (`229개` 컴포넌트, Backend **108/108** + `Vitest` **15 files / 32 tests**, **`EXP-08` 500K 실데이터 완료**, Track C 클라우드 배포 보류)
 - **핵심 엔지니어링 초점:** **대규모 복합·하이브리드 검색 · 인용 그래프 탐색 최적화 · LLM 비용/장애 제어 · 재현 가능한 쿼리/적재 튜닝**의 정량 검증
 - **목표 기술 스택:** `Java 21 + Spring Boot 3.3+`, `PostgreSQL 16` (`pg_trgm`/`tsvector`/`CYCLE`), `Redis 7`, `React 18 + TypeScript + React Flow`, `GROBID`, `Resilience4j`, `OpenTelemetry`, `Testcontainers`, `k6 + WireMock`
 - **아키텍처 원칙:** AI-Agent-First OOP — 7개 Bounded Context 수직 슬라이스 + 헥사고날 아키텍처 + 4중 강제 체계(규칙 · 스킬 · `SessionStart`/`PreToolUse`/`Stop` 훅 · Git `pre-commit`) + **주기적 전면 불신(`Assume-Broken`) 적대적 차분 감사**([`AUDIT_LEDGER.json`](docs/audits/AUDIT_LEDGER.json))
@@ -41,6 +41,8 @@
 | `FR-203` | 과소 결과(0건) 방지 조건 자동 완화 | `v1.1` | **구현 완료** (3단계 상태 머신, `RETRACTED` 제외 불변) | `CL-FLT-DOM-004`, `CL-FLT-DOM-008`, `CL-FLT-APP-001`, `CL-FLT-CMP-001` | [개발 일지 06](docs/devlog/2026-12-23-06-stage-b-v1-1-filterassist-tree-ratelimit.md) |
 | `FR-301` | 2단계 엣지 가중치 산정 및 가지치기 | `v1.1` | **구현·`EXP-03` 실측 완료** (`WITH RECURSIVE` + `LATERAL` + Redis + React Flow) | `CL-TRE-DOM-001~005`, `CL-TRE-AOU-001~002`, `CL-TRE-APP-001`, `CL-TRE-AIN-001~002`, `CL-TRE-HOK-001`, `CL-TRE-CMP-001` | [EXP-02/03 리포트](docs/benchmarks/2026-12-23-03-exp02-exp03-v1-1-stage-b.md) |
 | `FR-302` | 사이클 제거 및 읽기 순서 트리 투영 | `v1.1` | **구현 완료** (`CYCLE` 절 + 전순서 DAG + 철회/우려/프리프린트 경고 배너) | `CL-TRE-DOM-004~005`, `CL-TRE-AOU-001`, `CL-TRE-MDL-001`, `CL-TRE-HOK-001`, `CL-TRE-CMP-001` | [EXP-02/03 리포트](docs/benchmarks/2026-12-23-03-exp02-exp03-v1-1-stage-b.md) |
+| `FR-303` | S2 인용 문맥·입장 분류·SPC 주경로·절삭 사유 | `v2.2` | **구현·감사 완료** (`V9` 직렬화 `1,180자` 가드, 공유 S2 CB/Bulkhead, 연속 SPC `1~5편`, 간선 문맥 카드) | `CL-TRE-SQL-002`, `CL-TRE-DOM-007~010`, `CL-ING-DOM-004`, `CL-ING-AOU-013~014`, `CL-TRE-CMP-004` | [CP1 감사](docs/audits/2026-12-28-01-stage3-checkpoint1-backend.md) · [개발 일지](docs/devlog/2026-12-28-01-stage3-v2-2-graph-deepening-evidence-jump.md) |
+| `FR-304` | 연관 논문 추천 & 철회 폭발 반경 1~3홉 | `v2.2` | **구현·감사 완료** (`400ms` 벽시계 예산+Redis 30분 캐시, `1s`+`LIMIT 101` `truncated`, `SeedInfo` 보존) | `CL-TRE-DOM-011~012`, `CL-TRE-AOU-003~005`, `CL-TRE-HOK-003~004`, `CL-TRE-CMP-005~006` | [CP1 감사](docs/audits/2026-12-28-01-stage3-checkpoint1-backend.md) · [Gate #2 감사](docs/audits/2026-12-28-02-stage3-v2-2-zero-trust-gate2.md) |
 | `FR-401` | 단일 논문 완결형 5축 저자 관점 추출 | `v1.0/v1.2` | **완료** (초록 `EvidenceVerifier` + 본문 전략 파싱 + 무결성 가드) | `CL-LNS-DOM-001~009`, `CL-LNS-APP-001~003`, `CL-LNS-AOU-001~004`, `CL-LNS-CMP-001` | [개발 일지 07](docs/devlog/2026-12-23-07-stage-c-v1-2-outbox-evidence-biomed.md) |
 | `FR-402` | 문장 ID 기반 원문 근거 검증 및 신뢰도 배지 | `v1.2` | **구현·`EXP-05` 검증 완료** (GROBID/JATS + `>=0.90` 원본 치환 + 1회 재시도 + `OMITTED_UNVERIFIED`) | `CL-LNS-DOM-006~009`, `CL-LNS-AOU-003~004`, `CL-LNS-APP-003`, `CL-LNS-CMP-001` | [EXP-05 리포트](docs/benchmarks/2026-12-23-04-exp05-v1-2-async-evidence-fault.md) |
 | `FR-501` | 외부 소스 중앙 Rate Limit·배치 병합·예산 통제 | `v1.1`→`v1.2` | **구현 완료** (Redis Lua + DBLP CS/AI + Europe PMC BIOMED Spoke) | `CL-ING-POU-004`, `CL-ING-AOU-008~010`, `CL-ING-DOM-002` | [개발 일지 07](docs/devlog/2026-12-23-07-stage-c-v1-2-outbox-evidence-biomed.md) |
@@ -51,7 +53,7 @@
 | `NFR-04` | 정합성·환각 방어 (0건율 0%, 검증률 100%) | `v1.1~v1.2` | **검증 완료** (자동 완화 + `EvidenceVerifier >=0.90`, 환각 `0건`) | `CL-FLT-DOM-008`, `CL-LNS-DOM-008` | [EXP-05 리포트](docs/benchmarks/2026-12-23-04-exp05-v1-2-async-evidence-fault.md) |
 | `NFR-05` | 장애 격리·가용성 (20% 장애 시 99%+ 유지) | `v1.2` | **WireMock 검증 완료** (Toxiproxy 카오스는 `EXP-10` 예정) | `CL-FLT-AOU-001`, `CL-LNS-AOU-002~004` | [EXP-05 리포트](docs/benchmarks/2026-12-23-04-exp05-v1-2-async-evidence-fault.md) |
 | `NFR-06` | 관측성·진화 추적 (자동 기록 + 거버넌스 + 인덱싱) | `Phase 0~v2.0` | **스캐폴딩·CI 완료** (`Tempo`/Grafana 자동 프로비저닝 `EXP-10` 예정) | `CL-SHR-CFG-003`, `CL-SHR-AIN-002`, `CL-SHR-API-001` | [ci.yml](.github/workflows/ci.yml) · [회고 문서](docs/architecture/DECISION_RETROSPECTIVE.md) |
-| `NFR-07` | 저작권 컴플라이언스 (OA 전용·단문 스니펫) | `v1.0~v1.2` | **검증 완료** (`OaLicensePolicy` 화이트리스트·S2 표기는 `Stage 3` 추가) | `CL-LNS-DOM-007`, `CL-LNS-APP-003` | [개발 일지 07](docs/devlog/2026-12-23-07-stage-c-v1-2-outbox-evidence-biomed.md) |
+| `NFR-07` | 저작권 컴플라이언스 (OA 전용·단문 스니펫·S2 표기) | `v1.0~v2.2` | **검증 완료** (`Evidence Jump` 600/300/300/총1200·`URI` 검증·S2 `utm_source=api` 푸터/README) | `CL-LNS-DOM-004/006/008`, `CL-LNS-CMP-002`, `CL-SHR-CMP-004` | [Gate #2 감사](docs/audits/2026-12-28-02-stage3-v2-2-zero-trust-gate2.md) · [개발 일지](docs/devlog/2026-12-28-01-stage3-v2-2-graph-deepening-evidence-jump.md) |
 | `NFR-08` | 대규모 실데이터 확장성 (`100K~500K`) | `v2.1` | **`v2.1` 실측 완료** (`halfvec 915MB`/`2.76×`, `relaxed_order 10/10`, MV `0.131ms`, `FWD hit -96.5%`) | `CL-PPR-SQL-005`, `CL-PPR-AOU-003/005`, `CL-PPR-APP-003`, `CL-PPR-AIN-004` | [ADR-010](docs/adr/010-pgvector-halfvec-iterative-scan-and-mv-thresholds.md) · [EXP-08 리포트](docs/benchmarks/2026-12-24-04-exp08-500k-scaleup-halfvec-mv.md) |
 
 ---
@@ -103,6 +105,17 @@
 ---
 
 ## 6. 에이전트 작업 과정 타임라인 (최신순)
+
+### [29차] 2026-12-28 — `Stage 3 (v2.2)` 그래프 심화 · 인용 문맥/입장 · SPC 주경로 · Evidence Jump 및 2단계 적대적 감사 완료
+- **무엇을 왜 했는가 (`FR-303`, `FR-304`, `NFR-07`, `M-03`, `M-08`):** `V9` 인용 문맥·입장 저장 상한, S2 `/references`·`/citations` 보강, `MainPathAnalyzer` SPC 연속 주경로, Co-citation/Bibliographic Coupling 연관 논문, 1~3홉 철회 폭발 반경, `Evidence Jump` 전후 문맥 드로어, `App.tsx` 사전 분리 및 Semantic Scholar 필수 출처 고지를 구현하고 Checkpoint 1·2 양단 적대적 감사를 통과했다.
+- **적용한 OOP 패턴·설계 선택과 이유:** 모든 Java `<=250줄`·TS/TSX `<=220줄` 상한과 `domain/` 순수 Java 21 경계를 유지했다. `JdbcRelatedWorksAdapter`/`JdbcRetractionImpactAdapter`는 `TransactionTemplate(REQUIRES_NEW)`으로 `57014` 롤백 후 `25P02` 없는 폴백을 보장하고, `IngestionConfig` 공유 S2 `CircuitBreaker`/`Bulkhead` 외부에서 Redis Lua Rate Limit을 획득해 로컬 대기가 CB를 열지 않도록 분리했다. `GlobalProblemExceptionHandler`는 `ResponseEntityExceptionHandler` 확장으로 Spring MVC 4xx를 보존했다.
+- **변경 파일 및 코드 문서 링크:**
+  - Backend: `V9__enrich_citation_contexts_stance_and_cocitation.sql` ([`CL-TRE-SQL-002`](docs/code-map/modules/dependencytree/CL-TRE-SQL-002.md)), [`MainPathAnalyzer`](docs/code-map/modules/dependencytree/CL-TRE-DOM-010.md), [`CitationContextSnippet`](docs/code-map/modules/dependencytree/CL-TRE-DOM-008.md), [`CitationStanceClassifier`](docs/code-map/modules/ingestion/CL-ING-DOM-004.md), [`SemanticScholarCitationContextAdapter`](docs/code-map/modules/ingestion/CL-ING-AOU-013.md), [`JdbcCitationEdgeContextAdapter`](docs/code-map/modules/ingestion/CL-ING-AOU-014.md), [`JdbcRelatedWorksAdapter`](docs/code-map/modules/dependencytree/CL-TRE-AOU-003.md), [`JdbcRetractionImpactAdapter`](docs/code-map/modules/dependencytree/CL-TRE-AOU-005.md), [`GlobalProblemExceptionHandler`](docs/code-map/modules/shared/CL-SHR-AIN-001.md), [`openapi.yaml`](docs/api/openapi.yaml) (`0.8.0-v2.2`)
+  - Frontend & Docs: [`AppHeader`](docs/code-map/modules/shared/CL-SHR-CMP-003.md), [`AppFooter`](docs/code-map/modules/shared/CL-SHR-CMP-004.md), [`useUrlDeepLink`](docs/code-map/modules/shared/CL-SHR-HOK-003.md), [`TreeEdgeContextCard`](docs/code-map/modules/dependencytree/CL-TRE-CMP-004.md), [`RelatedWorksPanel`](docs/code-map/modules/dependencytree/CL-TRE-CMP-005.md), [`RetractionImpactPanel`](docs/code-map/modules/dependencytree/CL-TRE-CMP-006.md), [`EvidenceJumpDrawer`](docs/code-map/modules/lens/CL-LNS-CMP-002.md), [`README.md`](README.md)
+  - 감사·일지: [CP1 감사 리포트](docs/audits/2026-12-28-01-stage3-checkpoint1-backend.md) · [Gate #2 감사 리포트](docs/audits/2026-12-28-02-stage3-v2-2-zero-trust-gate2.md) · [개발 일지](docs/devlog/2026-12-28-01-stage3-v2-2-graph-deepening-evidence-jump.md)
+- **연관 모듈 영향 범위:** `dependencytree`·`ingestion`·`lens`·`shared` 수직 슬라이스 및 `docs/api/openapi.yaml` (총 `229개` 등록 컴포넌트). Redis 트리 캐시 키 `citelens:tree:v3:` 상향.
+- **실행한 검증·테스트 결과:** `validate_code_rules.py --strict` (`229/229`, 0건), Backend `clean bootJar test --no-daemon` (`SUITES=29 TESTS=108 FAIL=0 ERR=0`, `app.jar` 66M), Frontend `typecheck`·`lint`·`test` (`15 files / 32 passed`)·`build` (`671ms`), 시크릿/H2 스캔 실제 유출 `0건`, 적대적 감사 **`CP1 28/28` + `Gate #2 8/8` = `36/36` 해결(미해결 `0건`)**.
+- **사용자 확인 포인트 및 다음 작업:** `AppFooter`/`README.md`의 Semantic Scholar 귀속 링크(`utm_source=api`)와 `Evidence Jump` 전후 문맥 드로어, 주경로(SPC) 강조·인용 문맥 카드·연관 논문·철회 영향 반경 UI가 완성됐습니다. 다음은 `Stage 4 (v2.3)` 및 로컬 `citelens` DB `V9` 적용 후 라이브 보강 스모크 테스트입니다.
 
 ### [2026-12-27 (28차)] 주기적 전면 불신(`Assume-Broken`) 적대적 감사 정책 · 추적기 · 훅 · CI 구축 및 자체 감사(`18/18` 수정)
 - **무엇을 왜 했는가:** 변동된 모든 코드·SQL·설정·계약·문서를 "신뢰할 수 없고 결함이 숨어 있다"는 전제로 주기적으로 반증·실증하도록 상시 거버넌스 규칙·스킬·원장 추적기·훅·CI 게이트를 구축함 (`NFR-06`).
