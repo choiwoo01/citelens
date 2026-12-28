@@ -34,7 +34,7 @@ pattern: OutboundPort
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-ING-POU-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/application/port/out/AcademicBatchSourcePort.java`](../../../../backend/src/main/java/com/citelens/ingestion/application/port/out/AcademicBatchSourcePort.java) (`22줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/application/port/out/AcademicBatchSourcePort.java`](../../../../backend/src/main/java/com/citelens/ingestion/application/port/out/AcademicBatchSourcePort.java) (`35줄`, `java`)
 - **Bounded Context / Layer:** `ingestion` / `port-out`
 - **요구사항:** `FR-102`, `FR-501`
 
@@ -42,9 +42,9 @@ pattern: OutboundPort
 - [`CL-PPR-DOM-011`](../paper/CL-PPR-DOM-011.md) — 외부 학술 소스에서 정규화된 논문 적재 초안 record (신뢰성 메타데이터 포함) (`paper/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-ING-AOU-002`](CL-ING-AOU-002.md) — OpenAlex 파이프 배치 조회 및 중앙 Rate Limit·예산 가드 기반 정규화 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-002`](CL-ING-AOU-002.md) — OpenAlex 파이프 배치 조회 및 SSRF/크기 상한/중앙 Rate Limit·예산 가드 어댑터 (`ingestion/adapter-out`)
 - [`CL-ING-APP-001`](CL-ING-APP-001.md) — Snowball 역방향 확장(Batch Coalescing) 및 Hub-and-Spoke 보강 적재 핸들러 (`ingestion/application`)
-- [`CL-ING-APP-003`](CL-ING-APP-003.md) — SSRF 검증·멱등 조회·OpenAlex/arXiv 단건 수집·보강·임베딩 생성 핸들러 (`ingestion/application`)
+- [`CL-ING-APP-003`](CL-ING-APP-003.md) — SSRF 검증·멱등 조회·OpenAlex/arXiv 단건 수집·식별자 일치 검증·보강·임베딩 생성 핸들러 (`ingestion/application`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

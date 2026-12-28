@@ -36,11 +36,12 @@ pattern: UseCaseHandler
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-APP-006`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/application/service/GetAuthorTrajectoryHandler.java`](../../../../backend/src/main/java/com/citelens/lens/application/service/GetAuthorTrajectoryHandler.java) (`57줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/application/service/GetAuthorTrajectoryHandler.java`](../../../../backend/src/main/java/com/citelens/lens/application/service/GetAuthorTrajectoryHandler.java) (`65줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `application`
 - **요구사항:** `FR-404`
 
 ### 정방향 의존 문서 (`depends_on`)
+- [`CL-LNS-DOM-004`](CL-LNS-DOM-004.md) — 5축 저자 관점 분석 결과 불변 도메인 모델 (`lens/domain`, `code_import`)
 - [`CL-LNS-DOM-011`](CL-LNS-DOM-011.md) — 저자 관점 진화 궤적(AUTHOR_TRAJECTORY) 불변 도메인 모델 및 지문 계산기 (`lens/domain`, `code_import`)
 - [`CL-LNS-PIN-006`](CL-LNS-PIN-006.md) — 저장된 저자 관점 진화 궤적 조회 인바운드 포트 (`lens/port-in`, `code_import`)
 - [`CL-LNS-POU-007`](CL-LNS-POU-007.md) — 저자 프로필·대표 분석 논문(2~6편)·궤적 영속 아웃바운드 포트 (`lens/port-out`, `code_import`)

@@ -42,7 +42,7 @@ pattern: ResponseDto
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-LNS-DOM-004`](CL-LNS-DOM-004.md) — 5축 저자 관점 분석 결과 불변 도메인 모델 (`lens/domain`, `code_import`)
-- [`CL-LNS-DOM-010`](CL-LNS-DOM-010.md) — 다중 논문 5축 비교 매트릭스(Diff Lens) 불변 모델, 버전 포함 SHA-256 해시 및 ID 정제기 (`lens/domain`, `code_import`)
+- [`CL-LNS-DOM-010`](CL-LNS-DOM-010.md) — 다중 논문 5축 비교 매트릭스(Diff Lens) 불변 모델, 버전 포함 SHA-256 해시 및 ID/바이트 정제기 (`lens/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-LNS-AIN-005`](CL-LNS-AIN-005.md) — 다중 논문 5축 비교 매트릭스(Diff Lens) REST 컨트롤러 (`lens/adapter-in`)

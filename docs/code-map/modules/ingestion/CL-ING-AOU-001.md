@@ -34,13 +34,13 @@ pattern: JdbcBatchAdapter
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-ING-AOU-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/persistence/JdbcBulkPaperUpsertAdapter.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/persistence/JdbcBulkPaperUpsertAdapter.java) (`231줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/persistence/JdbcBulkPaperUpsertAdapter.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/persistence/JdbcBulkPaperUpsertAdapter.java) (`237줄`, `java`)
 - **Bounded Context / Layer:** `ingestion` / `adapter-out`
-- **요구사항:** `FR-102`, `NFR-03`
+- **요구사항:** `FR-102`, `FR-103`, `NFR-03`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-ING-AOU-005`](CL-ING-AOU-005.md) — 다중 행 INSERT ... RETURNING SQL 생성 및 V5 신뢰성 컬럼 PreparedStatement 바인더 (`ingestion/adapter-out`, `declared`)
-- [`CL-ING-AOU-016`](CL-ING-AOU-016.md) — authors 및 paper_authors 배치 Upsert 영속 헬퍼 (`ingestion/adapter-out`, `declared`)
+- [`CL-ING-AOU-016`](CL-ING-AOU-016.md) — authors·paper_authors 정렬 배치 Upsert(데드락 방지·ORCID 병합·구 링크 정리) 헬퍼 (`ingestion/adapter-out`, `declared`)
 - [`CL-ING-POU-002`](CL-ING-POU-002.md) — JDBC Batch 멱등 Upsert 영속화 포트 (`ingestion/port-out`, `code_import`)
 - [`CL-PPR-DOM-003`](../paper/CL-PPR-DOM-003.md) — 외부 학술 식별자 유형(DOI, ARXIV, OPENALEX, S2, DBLP, PMID, PMCID) 열거형 (`paper/domain`, `code_import`)
 - [`CL-PPR-DOM-011`](../paper/CL-PPR-DOM-011.md) — 외부 학술 소스에서 정규화된 논문 적재 초안 record (신뢰성 메타데이터 포함) (`paper/domain`, `code_import`)

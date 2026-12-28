@@ -49,8 +49,8 @@ pattern: ReadModelRecord
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-ING-AIN-004`](CL-ING-AIN-004.md) — 실시간 Paper Import REST 응답 불변 record DTO (`ingestion/adapter-in`)
 - [`CL-ING-AIN-005`](CL-ING-AIN-005.md) — 사용자 주도 실시간 DOI/arXiv/OpenAlex 논문 Import REST 컨트롤러(201/200) (`ingestion/adapter-in`)
-- [`CL-ING-AOU-019`](CL-ING-AOU-019.md) — 실시간 Paper Import 외부 식별자 대소문자 무관 조회 및 요약 매핑 어댑터 (`ingestion/adapter-out`)
-- [`CL-ING-APP-003`](CL-ING-APP-003.md) — SSRF 검증·멱등 조회·OpenAlex/arXiv 단건 수집·보강·임베딩 생성 핸들러 (`ingestion/application`)
+- [`CL-ING-AOU-019`](CL-ING-AOU-019.md) — 실시간 Paper Import 외부 식별자 대소문자 무관 조회·병합 리다이렉트 해석 및 요약 매핑 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-APP-003`](CL-ING-APP-003.md) — SSRF 검증·멱등 조회·OpenAlex/arXiv 단건 수집·식별자 일치 검증·보강·임베딩 생성 핸들러 (`ingestion/application`)
 - [`CL-ING-PIN-003`](CL-ING-PIN-003.md) — 사용자 주도 실시간 DOI/arXiv/OpenAlex 논문 Import 유스케이스 인바운드 포트 (`ingestion/port-in`)
 - [`CL-ING-POU-008`](CL-ING-POU-008.md) — 실시간 Import 멱등 조회 및 결과 요약 영속 포트 (`ingestion/port-out`)
 

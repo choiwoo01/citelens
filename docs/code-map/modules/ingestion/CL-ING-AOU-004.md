@@ -32,12 +32,13 @@ pattern: ExplicitMapper
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-ING-AOU-004`
-- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/external/OpenAlexWorkMapper.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/external/OpenAlexWorkMapper.java) (`244줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/external/OpenAlexWorkMapper.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/external/OpenAlexWorkMapper.java) (`230줄`, `java`)
 - **Bounded Context / Layer:** `ingestion` / `adapter-out`
-- **요구사항:** `FR-102`, `NFR-04`, `NFR-07`
+- **요구사항:** `FR-102`, `FR-103`, `NFR-04`, `NFR-07`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-ING-AOU-015`](CL-ING-AOU-015.md) — OpenAlex authorships JSON에서 정규화 저자 목록(최대 20명) 추출기 (`ingestion/adapter-out`, `declared`)
+- [`CL-ING-AOU-020`](CL-ING-AOU-020.md) — OpenAlex abstract_inverted_index 역색인 초록 복원 헬퍼 (`ingestion/adapter-out`, `declared`)
 - [`CL-PPR-DOM-001`](../paper/CL-PPR-DOM-001.md) — DOI 정규화 및 10.48550/arxiv.* 프리프린트 강등 식별 값 객체 (`paper/domain`, `code_import`)
 - [`CL-PPR-DOM-002`](../paper/CL-PPR-DOM-002.md) — arXiv ID 정규화 및 버전 접미사(vN) 분리 값 객체 (`paper/domain`, `code_import`)
 - [`CL-PPR-DOM-003`](../paper/CL-PPR-DOM-003.md) — 외부 학술 식별자 유형(DOI, ARXIV, OPENALEX, S2, DBLP, PMID, PMCID) 열거형 (`paper/domain`, `code_import`)
@@ -52,7 +53,7 @@ pattern: ExplicitMapper
 - [`CL-PPR-DOM-017`](../paper/CL-PPR-DOM-017.md) — 다중 신호(locations 전수·RetractionWatch·DOAJ·CWTS·DBLP) 기반 동료심사 및 문서유형 판정기 (`paper/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-ING-AOU-002`](CL-ING-AOU-002.md) — OpenAlex 파이프 배치 조회 및 중앙 Rate Limit·예산 가드 기반 정규화 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-002`](CL-ING-AOU-002.md) — OpenAlex 파이프 배치 조회 및 SSRF/크기 상한/중앙 Rate Limit·예산 가드 어댑터 (`ingestion/adapter-out`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

@@ -34,7 +34,7 @@ pattern: ValueObject
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-DOM-002`
-- **소스 파일:** [`backend/src/main/java/com/citelens/paper/domain/ArxivId.java`](../../../../backend/src/main/java/com/citelens/paper/domain/ArxivId.java) (`52줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/paper/domain/ArxivId.java`](../../../../backend/src/main/java/com/citelens/paper/domain/ArxivId.java) (`58줄`, `java`)
 - **Bounded Context / Layer:** `paper` / `domain`
 - **요구사항:** `FR-102`
 
@@ -42,9 +42,9 @@ pattern: ValueObject
 - 없음 (`none`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-ING-AOU-003`](../ingestion/CL-ING-AOU-003.md) — arXiv Atom XML 조회 어댑터(중앙 Lua Rate Limiter 3.1초 + Bulkhead 단일 동시성) (`ingestion/adapter-out`)
+- [`CL-ING-AOU-003`](../ingestion/CL-ING-AOU-003.md) — arXiv Atom XML 조회 어댑터(SSRF 안전 클라이언트·5MB 상한·중앙 Rate Limiter 3.1초·Bulkhead) (`ingestion/adapter-out`)
 - [`CL-ING-AOU-004`](../ingestion/CL-ING-AOU-004.md) — OpenAlex Work JSON 전체 locations 순회·FWCI·Topics·동료심사 신호 매퍼 (`ingestion/adapter-out`)
-- [`CL-ING-AOU-018`](../ingestion/CL-ING-AOU-018.md) — XXE 방어가 적용된 arXiv Atom XML -> NormalizedPaperDraft 파서 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-018`](../ingestion/CL-ING-AOU-018.md) — XXE 방어·크기 상한·오류 엔트리 거부·ID 일치 검증이 적용된 arXiv Atom XML 파서 (`ingestion/adapter-out`)
 - [`CL-ING-DOM-005`](../ingestion/CL-ING-DOM-005.md) — 실시간 Paper Import 입력 식별자(DOI·arXiv·OpenAlex·허용 HTTPS URL) 정규화 및 SSRF 선행 검증기 (`ingestion/domain`)
 
 ### 크로스스택 / 공유 리소스 연관 문서

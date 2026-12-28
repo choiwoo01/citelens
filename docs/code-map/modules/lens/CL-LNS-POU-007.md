@@ -46,11 +46,11 @@ pattern: OutboundPort
 - [`CL-SHR-DOM-001`](../shared/CL-SHR-DOM-001.md) — 정규화 논문 식별자(양수 long) 불변 값 객체 (`shared/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-LNS-AOU-007`](CL-LNS-AOU-007.md) — 저자 목록·동료심사 대표 분석 논문(2~6편)·author_trajectories JSONB 영속 어댑터 (`lens/adapter-out`)
-- [`CL-LNS-AOU-008`](CL-LNS-AOU-008.md) — Gemini 기반 저자 관점 진화 궤적 추출 어댑터(저장된 paper_lenses 전용, <5K 토큰 상한) (`lens/adapter-out`)
+- [`CL-LNS-AOU-007`](CL-LNS-AOU-007.md) — 저자 목록(EXISTS 최적화)·동료심사 대표 분석 논문(id DESC)·author_trajectories 영속 어댑터 (`lens/adapter-out`)
+- [`CL-LNS-AOU-008`](CL-LNS-AOU-008.md) — Gemini 저자 관점 진화 궤적 어댑터(월간 예산 가드·10K자 상한·응답 1MB 상한·CircuitBreaker) (`lens/adapter-out`)
 - [`CL-LNS-APP-005`](CL-LNS-APP-005.md) — 논문 소속 저자 목록 조회 핸들러 (`lens/application`)
 - [`CL-LNS-APP-006`](CL-LNS-APP-006.md) — 저장된 저자 관점 진화 궤적 조회 및 최신 지문 대비 stale 판정 핸들러 (`lens/application`)
-- [`CL-LNS-APP-007`](CL-LNS-APP-007.md) — 저자 대표 동료심사 분석 논문(2~6편) 기반 관점 진화 궤적 생성·검증·영속 핸들러 (`lens/application`)
+- [`CL-LNS-APP-007`](CL-LNS-APP-007.md) — 저자 대표 분석 논문(2~6편) 기반 관점 진화 궤적 Single-Flight 생성·지문 캐시·검증 핸들러 (`lens/application`)
 - [`CL-LNS-POU-008`](CL-LNS-POU-008.md) — 외부 LLM(Gemini) 저자 관점 진화 궤적 추출 아웃바운드 포트 (`lens/port-out`)
 
 ### 크로스스택 / 공유 리소스 연관 문서

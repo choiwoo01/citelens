@@ -28,13 +28,18 @@ public record PaperAuthorDraft(
             throw new IllegalArgumentException("author position must be >= 1");
         }
         openAlexAuthorId = openAlexAuthorId.trim();
-        displayName = displayName.trim();
-        if (displayName.length() > 300) {
-            displayName = displayName.substring(0, 300).trim();
+        displayName = safeSubstring(displayName.trim(), 300).trim();
+        orcid = (orcid == null || orcid.isBlank()) ? null : safeSubstring(orcid.trim(), 64);
+    }
+
+    private static String safeSubstring(String text, int maxChars) {
+        if (text.length() <= maxChars) {
+            return text;
         }
-        orcid = (orcid == null || orcid.isBlank()) ? null : orcid.trim();
-        if (orcid != null && orcid.length() > 64) {
-            orcid = orcid.substring(0, 64);
+        int end = maxChars;
+        if (Character.isHighSurrogate(text.charAt(end - 1))) {
+            end--;
         }
+        return end <= 0 ? "" : text.substring(0, end);
     }
 }

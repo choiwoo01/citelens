@@ -45,6 +45,9 @@ public class AuthorTrajectoryController {
 
     @GetMapping("/api/v1/papers/{paperId}/authors")
     public AuthorTrajectoryResponseDto.PaperAuthorsResponse getPaperAuthors(@PathVariable long paperId) {
+        if (paperId <= 0) {
+            throw new DomainException(ErrorCode.INVALID_REQUEST, "paperId must be a positive integer");
+        }
         return AuthorTrajectoryResponseDto.fromAuthors(
                 paperId, getPaperAuthorsUseCase.execute(new PaperId(paperId))
         );

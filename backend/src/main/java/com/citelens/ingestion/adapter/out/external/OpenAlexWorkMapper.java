@@ -4,9 +4,9 @@
  * @citelens-layer: adapter-out
  * @citelens-pattern: ExplicitMapper
  * @citelens-role: OpenAlex Work JSON 전체 locations 순회·FWCI·Topics·동료심사 신호 매퍼
- * @citelens-reqs: FR-102, NFR-04, NFR-07
+ * @citelens-reqs: FR-102, FR-103, NFR-04, NFR-07
  * @citelens-doc: docs/code-map/modules/ingestion/CL-ING-AOU-004.md
- * @citelens-depends-on: CL-ING-AOU-015, CL-PPR-DOM-001, CL-PPR-DOM-002, CL-PPR-DOM-003, CL-PPR-DOM-004, CL-PPR-DOM-005, CL-PPR-DOM-006, CL-PPR-DOM-011, CL-PPR-DOM-012, CL-PPR-DOM-014, CL-PPR-DOM-015, CL-PPR-DOM-016, CL-PPR-DOM-017
+ * @citelens-depends-on: CL-ING-AOU-015, CL-ING-AOU-020, CL-PPR-DOM-001, CL-PPR-DOM-002, CL-PPR-DOM-003, CL-PPR-DOM-004, CL-PPR-DOM-005, CL-PPR-DOM-006, CL-PPR-DOM-011, CL-PPR-DOM-012, CL-PPR-DOM-014, CL-PPR-DOM-015, CL-PPR-DOM-016, CL-PPR-DOM-017
  */
 package com.citelens.ingestion.adapter.out.external;
 
@@ -25,7 +25,12 @@ import com.citelens.paper.domain.VenueTier;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.springframework.stereotype.Component;
@@ -38,20 +43,27 @@ public class OpenAlexWorkMapper {
     private final CitationAccelerationCalculator accelerationCalculator;
     private final PeerReviewStatusClassifier statusClassifier;
     private final OpenAlexAuthorExtractor authorExtractor;
+    private final OpenAlexAbstractReconstructor abstractReconstructor;
 
     public OpenAlexWorkMapper(
             VenueClassifier vc,
             CitationAccelerationCalculator ac,
             PeerReviewStatusClassifier sc,
-            OpenAlexAuthorExtractor authorExtractor
+            OpenAlexAuthorExtractor authorExtractor,
+            OpenAlexAbstractReconstructor abstractReconstructor
     ) {
         this.venueClassifier = vc;
         this.accelerationCalculator = ac;
         this.statusClassifier = sc;
         this.authorExtractor = authorExtractor;
+        this.abstractReconstructor = abstractReconstructor;
     }
 
     public NormalizedPaperDraft mapWork(JsonNode work) {
+        return mapWork(work, false);
+    }
+
+    public NormalizedPaperDraft mapWork(JsonNode work, boolean includeNoise) {
         String title = work.path("title").asText("").trim();
         Map<ExternalIdType, String> extIds = new EnumMap<>(ExternalIdType.class);
         Integer arxivVersion = extractIds(work, extIds);
@@ -67,10 +79,10 @@ public class OpenAlexWorkMapper {
                 work.path("is_retracted").asBoolean(false) || work.path("is_pulled").asBoolean(false), null
         );
         PeerReviewStatusClassifier.Classification cls = statusClassifier.classify(venueTier, signals);
-        if (cls.reviewStatus() == ReviewStatus.EXCLUDED_NOISE) {
+        if (!includeNoise && cls.reviewStatus() == ReviewStatus.EXCLUDED_NOISE) {
             return null;
         }
-        String abstractText = reconstructAbstract(work.path("abstract_inverted_index"));
+        String abstractText = abstractReconstructor.reconstruct(work.path("abstract_inverted_index"));
         String repoUrl = findRepoUrl(abstractText);
         boolean isOa = work.path("open_access").path("is_oa").asBoolean(false);
         return new NormalizedPaperDraft(
@@ -140,21 +152,27 @@ public class OpenAlexWorkMapper {
     }
 
     private Integer extractIds(JsonNode work, Map<ExternalIdType, String> extIds) {
-        String oaRaw = work.path("id").asText("");
-        if (!oaRaw.isBlank()) {
-            extIds.put(ExternalIdType.OPENALEX, oaRaw.substring(oaRaw.lastIndexOf('/') + 1));
+        String oaRaw = work.path("id").asText("").trim();
+        int slash = oaRaw.lastIndexOf('/');
+        String oaId = slash >= 0 ? oaRaw.substring(slash + 1).trim() : oaRaw;
+        if (!oaId.isBlank()) {
+            extIds.put(ExternalIdType.OPENALEX, oaId);
         }
-        String doiRaw = work.path("doi").asText("");
+        String doiRaw = work.path("doi").asText("").trim();
         if (doiRaw.isBlank()) {
             return null;
         }
-        Doi doi = new Doi(doiRaw);
-        if (doi.isArxivDoi()) {
-            ArxivId ax = ArxivId.parse(doi.extractArxivId().orElseThrow());
-            extIds.put(ExternalIdType.ARXIV, ax.baseId());
-            return ax.version();
+        try {
+            Doi doi = new Doi(doiRaw);
+            if (doi.isArxivDoi()) {
+                ArxivId ax = ArxivId.parse(doi.extractArxivId().orElseThrow());
+                extIds.put(ExternalIdType.ARXIV, ax.baseId());
+                return ax.version();
+            }
+            extIds.put(ExternalIdType.DOI, doi.value());
+        } catch (IllegalArgumentException ignored) {
+            return null;
         }
-        extIds.put(ExternalIdType.DOI, doi.value());
         return null;
     }
 
@@ -173,46 +191,14 @@ public class OpenAlexWorkMapper {
         }
         List<String> out = new ArrayList<>();
         for (JsonNode ref : refsNode) {
-            String raw = ref.asText("");
-            if (!raw.isBlank()) {
-                out.add(raw.substring(raw.lastIndexOf('/') + 1));
+            String raw = ref.asText("").trim();
+            int slash = raw.lastIndexOf('/');
+            String id = slash >= 0 ? raw.substring(slash + 1).trim() : raw;
+            if (!id.isBlank()) {
+                out.add(id);
             }
         }
         return out;
-    }
-
-    private String reconstructAbstract(JsonNode inverted) {
-        if (!inverted.isObject() || inverted.isEmpty()) {
-            return null;
-        }
-        int maxIdx = -1;
-        var fields = inverted.fields();
-        while (fields.hasNext()) {
-            for (JsonNode pos : fields.next().getValue()) {
-                maxIdx = Math.max(maxIdx, pos.asInt(-1));
-            }
-        }
-        if (maxIdx < 0 || maxIdx > 2000) {
-            return null;
-        }
-        String[] words = new String[maxIdx + 1];
-        var it = inverted.fields();
-        while (it.hasNext()) {
-            var e = it.next();
-            for (JsonNode pos : e.getValue()) {
-                int idx = pos.asInt(-1);
-                if (idx >= 0 && idx < words.length) {
-                    words[idx] = e.getKey();
-                }
-            }
-        }
-        StringBuilder sb = new StringBuilder();
-        for (String w : words) {
-            if (w != null) {
-                sb.append(sb.isEmpty() ? "" : " ").append(w);
-            }
-        }
-        return sb.toString();
     }
 
     private void addIfPresent(Set<String> target, String value) {

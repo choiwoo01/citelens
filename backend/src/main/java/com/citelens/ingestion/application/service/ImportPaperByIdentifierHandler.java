@@ -3,7 +3,7 @@
  * @citelens-feature: ingestion
  * @citelens-layer: application
  * @citelens-pattern: UseCaseHandler
- * @citelens-role: SSRF 검증·멱등 조회·OpenAlex/arXiv 단건 수집·보강·임베딩 생성 핸들러
+ * @citelens-role: SSRF 검증·멱등 조회·OpenAlex/arXiv 단건 수집·식별자 일치 검증·보강·임베딩 생성 핸들러
  * @citelens-reqs: FR-103, NFR-01, NFR-09
  * @citelens-doc: docs/code-map/modules/ingestion/CL-ING-APP-003.md
  * @citelens-depends-on: CL-ING-DOM-005, CL-ING-DOM-006, CL-ING-PIN-003, CL-ING-POU-001, CL-ING-POU-002, CL-ING-POU-003, CL-ING-POU-008, CL-ING-POU-009, CL-PPR-DOM-003, CL-PPR-DOM-011, CL-PPR-DOM-014, CL-PPR-PIN-004, CL-SHR-DOM-001, CL-SHR-DOM-002, CL-SHR-DOM-003, CL-SHR-DOM-004
@@ -82,6 +82,7 @@ public class ImportPaperByIdentifierHandler implements ImportPaperByIdentifierUs
 
         // Intentionally outside @Transactional so external academic HTTP calls never hold a DB connection.
         NormalizedPaperDraft draft = fetchSingleDraft(parsed)
+                .filter(d -> matchesIdentifier(d, idType, parsed.normalizedId()))
                 .orElseThrow(() -> new DomainException(
                         ErrorCode.PAPER_NOT_FOUND,
                         "Paper could not be found in external academic sources for " + parsed.normalizedId()
@@ -93,7 +94,8 @@ public class ImportPaperByIdentifierHandler implements ImportPaperByIdentifierUs
                     "Document classified as EXCLUDED_NOISE and cannot be imported"
             );
         }
-        upsertPort.upsertBatch(List.of(enriched));
+        BulkPaperUpsertPort.UpsertResult upsertResult = upsertPort.upsertBatch(List.of(enriched));
+        boolean created = upsertResult.insertedCount() > 0;
         long paperId = lookupPort.findPaperIdByExternalIds(enriched.externalIds())
                 .orElseThrow(() -> new DomainException(
                         ErrorCode.INTERNAL_ERROR, "Imported paper could not be resolved after upsert"
@@ -102,20 +104,20 @@ public class ImportPaperByIdentifierHandler implements ImportPaperByIdentifierUs
         if (command.generateEmbedding()) {
             embedded = embedSinglePaperUseCase.embedIfMissing(new PaperId(paperId));
         }
-        return lookupPort.findSummaryByPaperId(paperId)
-                .orElseThrow(() -> new DomainException(ErrorCode.INTERNAL_ERROR, "Imported paper summary missing"))
-                .withIdentifier(parsed.kind().name(), parsed.normalizedId())
-                .withCreatedAndEmbedding(true, embedded);
+        ImportedPaperSummary summary = lookupPort.findSummaryByPaperId(paperId)
+                .orElseThrow(() -> new DomainException(ErrorCode.INTERNAL_ERROR, "Imported paper summary missing"));
+        return summary.withIdentifier(parsed.kind().name(), parsed.normalizedId())
+                .withCreatedAndEmbedding(created, command.generateEmbedding() ? (embedded || summary.embeddingGenerated()) : summary.embeddingGenerated());
     }
 
     private Optional<NormalizedPaperDraft> fetchSingleDraft(PaperImportIdentifier parsed) {
-        List<NormalizedPaperDraft> results = switch (parsed.kind()) {
-            case DOI -> sourcePort.fetchByDois(List.of(parsed.normalizedId()));
-            case OPENALEX -> sourcePort.fetchByOpenAlexIds(List.of(parsed.normalizedId()));
-            case ARXIV -> sourcePort.fetchByArxivIds(List.of(parsed.normalizedId()));
+        Optional<NormalizedPaperDraft> primary = switch (parsed.kind()) {
+            case DOI -> sourcePort.fetchSingleByDoiIncludingNoise(parsed.normalizedId());
+            case OPENALEX -> sourcePort.fetchSingleByOpenAlexIncludingNoise(parsed.normalizedId());
+            case ARXIV -> sourcePort.fetchSingleByArxivIncludingNoise(parsed.normalizedId());
         };
-        if (!results.isEmpty()) {
-            return Optional.of(results.get(0));
+        if (primary.isPresent()) {
+            return primary;
         }
         if (parsed.kind() != PaperImportIdentifier.Kind.ARXIV) {
             return Optional.empty();
@@ -126,6 +128,11 @@ public class ImportPaperByIdentifierHandler implements ImportPaperByIdentifierUs
             log.warn("arXiv Atom fallback failed for {}: {}", parsed.normalizedId(), ex.getClass().getSimpleName());
             return Optional.empty();
         }
+    }
+
+    private boolean matchesIdentifier(NormalizedPaperDraft draft, ExternalIdType type, String normalizedId) {
+        String actual = draft.externalIds().get(type);
+        return actual != null && actual.equalsIgnoreCase(normalizedId);
     }
 
     private NormalizedPaperDraft applyEnrichers(NormalizedPaperDraft draft) {

@@ -16,5 +16,9 @@ import java.util.List;
 public interface BulkPaperUpsertPort {
     UpsertResult upsertBatch(List<NormalizedPaperDraft> drafts);
 
-    record UpsertResult(int papersUpserted, int edgesUpserted) {}
+    record UpsertResult(int papersUpserted, int edgesUpserted, int insertedCount) {
+        public UpsertResult(int papersUpserted, int edgesUpserted) {
+            this(papersUpserted, edgesUpserted, 0);
+        }
+    }
 }

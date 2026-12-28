@@ -36,16 +36,17 @@ pattern: VerificationPolicy
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-DOM-012`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/domain/AuthorTrajectoryVerifier.java`](../../../../backend/src/main/java/com/citelens/lens/domain/AuthorTrajectoryVerifier.java) (`119줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/domain/AuthorTrajectoryVerifier.java`](../../../../backend/src/main/java/com/citelens/lens/domain/AuthorTrajectoryVerifier.java) (`189줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `domain`
 - **요구사항:** `FR-404`, `NFR-04`, `NFR-07`
 
 ### 정방향 의존 문서 (`depends_on`)
+- [`CL-LNS-DOM-001`](CL-LNS-DOM-001.md) — 단일 논문 저자 관점 5축 코드 열거형 (`lens/domain`, `declared`)
 - [`CL-LNS-DOM-004`](CL-LNS-DOM-004.md) — 5축 저자 관점 분석 결과 불변 도메인 모델 (`lens/domain`, `declared`)
 - [`CL-LNS-DOM-011`](CL-LNS-DOM-011.md) — 저자 관점 진화 궤적(AUTHOR_TRAJECTORY) 불변 도메인 모델 및 지문 계산기 (`lens/domain`, `declared`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-LNS-APP-007`](CL-LNS-APP-007.md) — 저자 대표 동료심사 분석 논문(2~6편) 기반 관점 진화 궤적 생성·검증·영속 핸들러 (`lens/application`)
+- [`CL-LNS-APP-007`](CL-LNS-APP-007.md) — 저자 대표 분석 논문(2~6편) 기반 관점 진화 궤적 Single-Flight 생성·지문 캐시·검증 핸들러 (`lens/application`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

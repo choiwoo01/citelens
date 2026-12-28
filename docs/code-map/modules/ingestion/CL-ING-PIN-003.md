@@ -45,7 +45,7 @@ pattern: InboundPort
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-ING-AIN-005`](CL-ING-AIN-005.md) — 사용자 주도 실시간 DOI/arXiv/OpenAlex 논문 Import REST 컨트롤러(201/200) (`ingestion/adapter-in`)
-- [`CL-ING-APP-003`](CL-ING-APP-003.md) — SSRF 검증·멱등 조회·OpenAlex/arXiv 단건 수집·보강·임베딩 생성 핸들러 (`ingestion/application`)
+- [`CL-ING-APP-003`](CL-ING-APP-003.md) — SSRF 검증·멱등 조회·OpenAlex/arXiv 단건 수집·식별자 일치 검증·보강·임베딩 생성 핸들러 (`ingestion/application`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

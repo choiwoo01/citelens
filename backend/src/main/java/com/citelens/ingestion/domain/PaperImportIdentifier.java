@@ -23,7 +23,8 @@ import java.util.regex.Pattern;
 public record PaperImportIdentifier(Kind kind, String normalizedId, String rawSourceUrlOrNull) {
     private static final int MAX_INPUT_LEN = 512;
     private static final Pattern SCHEME_PREFIX = Pattern.compile("^[a-zA-Z][a-zA-Z0-9+.-]*:");
-    private static final Pattern DOI_PATTERN = Pattern.compile("^10\\.\\d{4,9}/\\S+$", Pattern.CASE_INSENSITIVE);
+    private static final Pattern FORBIDDEN_PCT = Pattern.compile("%(?:0[adAD]|20|2[cC]|3[bB]|5[cC]|7[cC])");
+    private static final Pattern DOI_PATTERN = Pattern.compile("^10\\.\\d{4,9}/[A-Za-z0-9._();/:+-]+$");
     private static final Pattern ARXIV_MODERN = Pattern.compile("^\\d{4}\\.\\d{4,5}(?:v\\d+)?$", Pattern.CASE_INSENSITIVE);
     private static final Pattern ARXIV_LEGACY = Pattern.compile("^[a-z-]+(?:\\.[a-z]{2})?/\\d{7}(?:v\\d+)?$", Pattern.CASE_INSENSITIVE);
     private static final Pattern OPENALEX_ID = Pattern.compile("^W[0-9]{1,32}$");
@@ -39,8 +40,8 @@ public record PaperImportIdentifier(Kind kind, String normalizedId, String rawSo
         if (trimmed.length() > MAX_INPUT_LEN) {
             throw new DomainException(ErrorCode.INVALID_REQUEST, "identifier exceeds max length (512)");
         }
-        if (hasControlChars(trimmed)) {
-            throw new DomainException(ErrorCode.SSRF_BLOCKED, "identifier contains forbidden control characters");
+        if (hasForbiddenRawChars(trimmed) || FORBIDDEN_PCT.matcher(trimmed).find()) {
+            throw new DomainException(ErrorCode.SSRF_BLOCKED, "identifier contains forbidden characters or encodings");
         }
         String lower = trimmed.toLowerCase(Locale.ROOT);
         if (lower.startsWith("doi:")) {
@@ -69,8 +70,14 @@ public record PaperImportIdentifier(Kind kind, String normalizedId, String rawSo
     }
 
     private static PaperImportIdentifier fromAllowlistedUri(URI uri, String rawUrl) {
+        if (uri.getRawQuery() != null || uri.getRawFragment() != null) {
+            throw new DomainException(ErrorCode.INVALID_REQUEST, "Import URL must not contain query or fragment");
+        }
         String host = uri.getHost().toLowerCase(Locale.ROOT);
         String path = uri.getPath() == null ? "" : uri.getPath();
+        if (hasForbiddenDecodedChars(path)) {
+            throw new DomainException(ErrorCode.SSRF_BLOCKED, "Decoded URL path contains forbidden characters");
+        }
         if ("doi.org".equals(host) || "dx.doi.org".equals(host)) {
             String candidate = path.startsWith("/") ? path.substring(1) : path;
             if (!DOI_PATTERN.matcher(candidate).matches()) {
@@ -79,8 +86,7 @@ public record PaperImportIdentifier(Kind kind, String normalizedId, String rawSo
             return fromDoi(candidate, rawUrl);
         }
         if ("arxiv.org".equals(host) || "export.arxiv.org".equals(host)) {
-            String id = extractArxivFromPath(path);
-            return fromArxiv(id, rawUrl);
+            return fromArxiv(extractArxivFromPath(path), rawUrl);
         }
         if ("api.openalex.org".equals(host)) {
             Matcher m = OPENALEX_PATH.matcher(path);
@@ -89,10 +95,7 @@ public record PaperImportIdentifier(Kind kind, String normalizedId, String rawSo
             }
             return new PaperImportIdentifier(Kind.OPENALEX, m.group(1), rawUrl);
         }
-        throw new DomainException(
-                ErrorCode.INVALID_REQUEST,
-                "Allowlisted host is not supported for direct identifier import: " + host
-        );
+        throw new DomainException(ErrorCode.INVALID_REQUEST, "Allowlisted host is not supported for identifier import");
     }
 
     private static String extractArxivFromPath(String path) {
@@ -114,9 +117,13 @@ public record PaperImportIdentifier(Kind kind, String normalizedId, String rawSo
     }
 
     private static PaperImportIdentifier fromDoi(String rawDoi, String rawUrl) {
+        String body = rawDoi.regionMatches(true, 0, "doi:", 0, 4) ? rawDoi.substring(4).trim() : rawDoi.trim();
+        if (!DOI_PATTERN.matcher(body).matches()) {
+            throw new DomainException(ErrorCode.INVALID_REQUEST, "Invalid DOI format");
+        }
         Doi doi;
         try {
-            doi = new Doi(rawDoi);
+            doi = new Doi(body);
         } catch (IllegalArgumentException ex) {
             throw new DomainException(ErrorCode.INVALID_REQUEST, "Invalid DOI format");
         }
@@ -129,6 +136,9 @@ public record PaperImportIdentifier(Kind kind, String normalizedId, String rawSo
     }
 
     private static PaperImportIdentifier fromArxiv(String rawId, String rawUrl) {
+        if (rawId == null || rawId.regionMatches(true, 0, "arxiv:", 0, 6)) {
+            throw new DomainException(ErrorCode.INVALID_REQUEST, "Invalid arXiv ID format");
+        }
         try {
             ArxivId parsed = ArxivId.parse(rawId);
             if (!ARXIV_MODERN.matcher(parsed.baseId()).matches()
@@ -141,10 +151,20 @@ public record PaperImportIdentifier(Kind kind, String normalizedId, String rawSo
         }
     }
 
-    private static boolean hasControlChars(String text) {
+    private static boolean hasForbiddenRawChars(String text) {
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
-            if (c <= 0x1F || c == 0x7F || c == '\\') {
+            if (c <= 0x20 || c == 0x7F || c == '\\') {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean hasForbiddenDecodedChars(String text) {
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c <= 0x20 || c == 0x7F || c == '\\' || c == '|' || c == ',' || c == ';') {
                 return true;
             }
         }

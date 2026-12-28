@@ -3,14 +3,15 @@
  * @citelens-feature: lens
  * @citelens-layer: adapter-out
  * @citelens-pattern: ExternalLlmAdapter
- * @citelens-role: Gemini 기반 다중 논문 Diff Lens 합의·상충·연구 공백 종합 어댑터
+ * @citelens-role: Gemini 기반 Diff Lens 종합 어댑터(월간 예산 가드·응답 1MB 상한·CircuitBreaker)
  * @citelens-reqs: FR-403, NFR-03, NFR-05
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-AOU-006.md
- * @citelens-depends-on: CL-LNS-DOM-001, CL-LNS-DOM-004, CL-LNS-DOM-010, CL-LNS-POU-006, CL-SHR-CFG-003, CL-SHR-DOM-002, CL-SHR-DOM-003
+ * @citelens-depends-on: CL-LNS-DOM-001, CL-LNS-DOM-004, CL-LNS-DOM-010, CL-LNS-POU-006, CL-LNS-POU-010, CL-SHR-CFG-003, CL-SHR-DOM-002, CL-SHR-DOM-003
  */
 package com.citelens.lens.adapter.out.external;
 
 import com.citelens.lens.application.port.out.DiffSynthesisLlmPort;
+import com.citelens.lens.application.port.out.GeminiMonthlyBudgetGuardPort;
 import com.citelens.lens.domain.DiffLensComparison;
 import com.citelens.lens.domain.LensAxisType;
 import com.citelens.lens.domain.PaperLens;
@@ -19,6 +20,7 @@ import com.citelens.shared.domain.DomainException;
 import com.citelens.shared.domain.ErrorCode;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerConfig;
 import java.io.IOException;
@@ -35,17 +37,19 @@ import org.springframework.http.MediaType;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
-import org.springframework.web.client.RestClientException;
-import org.springframework.web.client.RestClientResponseException;
 
 @Component
 public class GeminiDiffSynthesisAdapter implements DiffSynthesisLlmPort {
     private static final Logger log = LoggerFactory.getLogger(GeminiDiffSynthesisAdapter.class);
-    private static final int MAX_PROMPT_CHARS = 16_000;
+    private static final int MAX_PROMPT_CHARS = 10_000;
+    private static final int MAX_AXIS_CHARS = 260;
+    private static final int MAX_RESPONSE_BYTES = 1024 * 1024;
+    private static final long EST_CALL_COST_MICRO_USD = 5_000L;
 
     private final RestClient restClient;
     private final ObjectMapper objectMapper;
     private final CiteLensRuntimeProperties properties;
+    private final GeminiMonthlyBudgetGuardPort budgetGuard;
     private final Clock clock;
     private final CircuitBreaker circuitBreaker;
     private final String promptVersion;
@@ -54,10 +58,8 @@ public class GeminiDiffSynthesisAdapter implements DiffSynthesisLlmPort {
     private final JsonNode responseSchema;
 
     public GeminiDiffSynthesisAdapter(
-            RestClient.Builder restClientBuilder,
-            ObjectMapper objectMapper,
-            CiteLensRuntimeProperties properties,
-            Clock clock
+            RestClient.Builder restClientBuilder, ObjectMapper objectMapper,
+            CiteLensRuntimeProperties properties, GeminiMonthlyBudgetGuardPort budgetGuard, Clock clock
     ) throws IOException {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(5_000);
@@ -65,6 +67,7 @@ public class GeminiDiffSynthesisAdapter implements DiffSynthesisLlmPort {
         this.restClient = restClientBuilder.requestFactory(factory).build();
         this.objectMapper = objectMapper;
         this.properties = properties;
+        this.budgetGuard = budgetGuard;
         this.clock = clock;
         this.circuitBreaker = CircuitBreaker.of("geminiDiffSynthesis", CircuitBreakerConfig.custom()
                 .slidingWindowSize(8).failureRateThreshold(50f).waitDurationInOpenState(Duration.ofSeconds(30)).build());
@@ -78,39 +81,35 @@ public class GeminiDiffSynthesisAdapter implements DiffSynthesisLlmPort {
     }
 
     @Override
-    public String promptVersion() {
-        return promptVersion;
-    }
+    public String promptVersion() { return promptVersion; }
 
     @Override
-    public int schemaVersion() {
-        return schemaVersion;
-    }
+    public int schemaVersion() { return schemaVersion; }
 
     @Override
     public DiffLensComparison.DiffSynthesis synthesize(
-            String comparisonHash,
-            List<DiffLensComparison.PaperDescriptor> papers,
-            Map<Long, PaperLens> lensesByPaper
+            String comparisonHash, List<DiffLensComparison.PaperDescriptor> papers, Map<Long, PaperLens> lensesByPaper
     ) {
         var gemini = properties.llm().gemini();
         if (gemini == null || gemini.apiKey() == null || gemini.apiKey().isBlank()) {
             throw new DomainException(ErrorCode.EXTERNAL_LLM_ERROR, "GEMINI_API_KEY is not configured");
         }
-        String userText = buildPrompt(papers, lensesByPaper);
+        budgetGuard.reserveMicroUsd(EST_CALL_COST_MICRO_USD);
         Map<String, Object> payload = Map.of(
                 "systemInstruction", Map.of("parts", List.of(Map.of("text", systemPrompt))),
-                "contents", List.of(Map.of("role", "user", "parts", List.of(Map.of("text", userText)))),
+                "contents", List.of(Map.of("role", "user", "parts", List.of(Map.of("text", buildPrompt(papers, lensesByPaper))))),
                 "generationConfig", Map.of(
                         "responseMimeType", "application/json",
                         "responseJsonSchema", responseSchema,
-                        "thinkingConfig", Map.of("thinkingLevel",
-                                gemini.lensThinkingLevel() != null ? gemini.lensThinkingLevel() : "low")
+                        "thinkingConfig", Map.of("thinkingLevel", gemini.lensThinkingLevel() != null ? gemini.lensThinkingLevel() : "low")
                 )
         );
         try {
             JsonNode response = circuitBreaker.executeSupplier(() -> invokeGemini(gemini, payload));
             return parseResponse(comparisonHash, gemini.lensModel(), response);
+        } catch (CallNotPermittedException ex) {
+            log.warn("Gemini Diff Lens circuit breaker is OPEN");
+            throw new DomainException(ErrorCode.EXTERNAL_LLM_ERROR, "Gemini Diff Lens circuit breaker is open; retry later");
         } catch (DomainException ex) {
             throw ex;
         } catch (RuntimeException ex) {
@@ -120,19 +119,21 @@ public class GeminiDiffSynthesisAdapter implements DiffSynthesisLlmPort {
 
     private JsonNode invokeGemini(CiteLensRuntimeProperties.Gemini gemini, Map<String, Object> payload) {
         String endpoint = gemini.baseUrl() + "/models/" + gemini.lensModel() + ":generateContent";
-        try {
-            return restClient.post().uri(endpoint)
-                    .header("x-goog-api-key", gemini.apiKey())
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .body(payload).retrieve().body(JsonNode.class);
-        } catch (RestClientResponseException ex) {
-            log.warn("Gemini Diff Lens HTTP failure: model={}, status={}", gemini.lensModel(), ex.getStatusCode().value());
-            throw new DomainException(ErrorCode.EXTERNAL_LLM_ERROR,
-                    "Gemini Diff Lens API failed (HTTP " + ex.getStatusCode().value() + ")");
-        } catch (RestClientException ex) {
-            log.warn("Gemini Diff Lens transport failure: {}", ex.getClass().getSimpleName());
-            throw new DomainException(ErrorCode.EXTERNAL_LLM_ERROR, "Gemini Diff Lens API invocation failed");
-        }
+        return restClient.post().uri(endpoint)
+                .header("x-goog-api-key", gemini.apiKey())
+                .contentType(MediaType.APPLICATION_JSON).body(payload)
+                .exchange((req, resp) -> {
+                    int status = resp.getStatusCode().value();
+                    if (status < 200 || status >= 300) {
+                        log.warn("Gemini Diff Lens HTTP failure: status={}", status);
+                        throw new DomainException(ErrorCode.EXTERNAL_LLM_ERROR, "Gemini Diff Lens API failed (HTTP " + status + ")");
+                    }
+                    byte[] body = resp.getBody().readNBytes(MAX_RESPONSE_BYTES + 1);
+                    if (body.length > MAX_RESPONSE_BYTES) {
+                        throw new DomainException(ErrorCode.EXTERNAL_LLM_ERROR, "Gemini Diff Lens response exceeded size limit");
+                    }
+                    return objectMapper.readTree(body);
+                });
     }
 
     private DiffLensComparison.DiffSynthesis parseResponse(String hash, String modelName, JsonNode response) {
@@ -152,12 +153,10 @@ public class GeminiDiffSynthesisAdapter implements DiffSynthesisLlmPort {
             JsonNode usage = response.path("usageMetadata");
             return new DiffLensComparison.DiffSynthesis(
                     hash, promptVersion, schemaVersion, modelName, summary,
-                    parseItems(parsed.path("consensus")),
-                    parseItems(parsed.path("conflicts")),
-                    parseItems(parsed.path("researchGaps")),
-                    false,
-                    usage.path("promptTokenCount").asInt(0),
-                    usage.path("candidatesTokenCount").asInt(0),
+                    parseItems(parsed.path("consensus")), parseItems(parsed.path("conflicts")),
+                    parseItems(parsed.path("researchGaps")), false,
+                    Math.max(0, usage.path("promptTokenCount").asInt(0)),
+                    Math.max(0, usage.path("candidatesTokenCount").asInt(0)),
                     clock.instant()
             );
         } catch (DomainException ex) {
@@ -195,24 +194,33 @@ public class GeminiDiffSynthesisAdapter implements DiffSynthesisLlmPort {
             if (lens == null) {
                 continue;
             }
-            sb.append("### paperId=").append(p.paperId().value())
+            StringBuilder block = new StringBuilder();
+            block.append("### paperId=").append(p.paperId().value())
                     .append(" | year=").append(p.publishedYear())
-                    .append(" | title=").append(p.title()).append('\n');
+                    .append(" | title=").append(cap(p.title(), 180)).append('\n');
             for (LensAxisType axis : LensAxisType.values()) {
                 PaperLens.AxisContent c = lens.axes().get(axis);
                 if (c == null || "OMITTED_UNVERIFIED".equals(c.status())) {
                     continue;
                 }
-                sb.append("- ").append(axis.name()).append(": ")
-                        .append(firstNonBlank(c.headline(), c.differentiation(), c.gain(), c.boundary(), c.detail()))
-                        .append(" | ").append(firstNonBlank(c.detail(), c.priorApproach(), c.costOrConstraint(), c.unsolvedPoint(), ""))
+                block.append("- ").append(axis.name()).append(": ")
+                        .append(cap(firstNonBlank(c.headline(), c.differentiation(), c.gain(), c.boundary(), c.detail()), MAX_AXIS_CHARS))
                         .append('\n');
             }
-            if (sb.length() >= MAX_PROMPT_CHARS) {
+            if (sb.length() + block.length() > MAX_PROMPT_CHARS && sb.length() > 0) {
                 break;
             }
+            sb.append(block);
         }
-        return sb.length() > MAX_PROMPT_CHARS ? sb.substring(0, MAX_PROMPT_CHARS) : sb.toString();
+        return sb.toString();
+    }
+
+    private String cap(String raw, int max) {
+        if (raw == null || raw.length() <= max) {
+            return raw == null ? "" : raw;
+        }
+        int end = Character.isHighSurrogate(raw.charAt(max - 1)) ? max - 1 : max;
+        return raw.substring(0, Math.max(0, end));
     }
 
     private String firstNonBlank(String... values) {

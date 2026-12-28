@@ -36,7 +36,7 @@ pattern: ValueObject
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-DOM-021`
-- **소스 파일:** [`backend/src/main/java/com/citelens/paper/domain/PaperAuthorDraft.java`](../../../../backend/src/main/java/com/citelens/paper/domain/PaperAuthorDraft.java) (`40줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/paper/domain/PaperAuthorDraft.java`](../../../../backend/src/main/java/com/citelens/paper/domain/PaperAuthorDraft.java) (`45줄`, `java`)
 - **Bounded Context / Layer:** `paper` / `domain`
 - **요구사항:** `FR-103`, `FR-404`
 
@@ -45,7 +45,7 @@ pattern: ValueObject
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-ING-AOU-015`](../ingestion/CL-ING-AOU-015.md) — OpenAlex authorships JSON에서 정규화 저자 목록(최대 20명) 추출기 (`ingestion/adapter-out`)
-- [`CL-ING-AOU-016`](../ingestion/CL-ING-AOU-016.md) — authors 및 paper_authors 배치 Upsert 영속 헬퍼 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-016`](../ingestion/CL-ING-AOU-016.md) — authors·paper_authors 정렬 배치 Upsert(데드락 방지·ORCID 병합·구 링크 정리) 헬퍼 (`ingestion/adapter-out`)
 - [`CL-PPR-DOM-011`](CL-PPR-DOM-011.md) — 외부 학술 소스에서 정규화된 논문 적재 초안 record (신뢰성 메타데이터 포함) (`paper/domain`)
 
 ### 크로스스택 / 공유 리소스 연관 문서

@@ -161,16 +161,39 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
 
     @Test
     void enforcesV10DiffLensAndAuthorTrajectoryCheckConstraints() {
-        jdbcClient.sql("TRUNCATE TABLE lens_comparisons, author_trajectories RESTART IDENTITY CASCADE").update();
+        jdbcClient.sql("TRUNCATE TABLE lens_comparisons, author_trajectories, authors RESTART IDENTITY CASCADE").update();
+        jdbcClient.sql("INSERT INTO authors (openalex_author_id, display_name) VALUES ('A1', 'Constraint Author')").update();
         String goodHash = "a".repeat(64);
         assertThatThrownBy(() -> jdbcClient.sql(
                 "INSERT INTO lens_comparisons (comparison_hash, paper_ids, prompt_version, synthesis_json, model_name) VALUES ('NOT_HEX', ARRAY[1,2]::bigint[], 'diff-lens-v1.0', '{}'::jsonb, 'm')")
                 .update()).isInstanceOf(DataIntegrityViolationException.class);
         assertThatThrownBy(() -> jdbcClient.sql(
+                "INSERT INTO lens_comparisons (comparison_hash, paper_ids, prompt_version, synthesis_json, model_name) VALUES (?, ARRAY[1,2]::bigint[], 'diff-lens-v1.0', '{}'::jsonb, 'm')")
+                .param("A".repeat(64)).update()).isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> jdbcClient.sql(
                 "INSERT INTO lens_comparisons (comparison_hash, paper_ids, prompt_version, synthesis_json, model_name) VALUES (?, ARRAY[1]::bigint[], 'diff-lens-v1.0', '{}'::jsonb, 'm')")
                 .param(goodHash).update()).isInstanceOf(DataIntegrityViolationException.class);
         assertThatThrownBy(() -> jdbcClient.sql(
+                "INSERT INTO lens_comparisons (comparison_hash, paper_ids, prompt_version, synthesis_json, model_name) VALUES (?, ARRAY[1,2,3,4,5,6]::bigint[], 'diff-lens-v1.0', '{}'::jsonb, 'm')")
+                .param(goodHash).update()).isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> jdbcClient.sql(
+                "INSERT INTO lens_comparisons (comparison_hash, paper_ids, prompt_version, synthesis_json, model_name) VALUES (?, ARRAY[1,NULL]::bigint[], 'diff-lens-v1.0', '{}'::jsonb, 'm')")
+                .param(goodHash).update()).isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> jdbcClient.sql(
                 "INSERT INTO lens_comparisons (comparison_hash, paper_ids, prompt_version, synthesis_json, model_name) VALUES (?, ARRAY[1,2]::bigint[], 'diff-lens-v1.0', '[]'::jsonb, 'm')")
+                .param(goodHash).update()).isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> jdbcClient.sql(
+                "INSERT INTO lens_comparisons (comparison_hash, paper_ids, prompt_version, synthesis_json, model_name, prompt_tokens) VALUES (?, ARRAY[1,2]::bigint[], 'diff-lens-v1.0', '{}'::jsonb, 'm', -1)")
+                .param(goodHash).update()).isInstanceOf(DataIntegrityViolationException.class);
+        String over64k = "{\"k\":\"" + "x".repeat(66000) + "\"}";
+        assertThatThrownBy(() -> jdbcClient.sql(
+                "INSERT INTO lens_comparisons (comparison_hash, paper_ids, prompt_version, synthesis_json, model_name) VALUES (?, ARRAY[1,2]::bigint[], 'diff-lens-v1.0', CAST(? AS jsonb), 'm')")
+                .params(goodHash, over64k).update()).isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> jdbcClient.sql(
+                "INSERT INTO author_trajectories (openalex_author_id, prompt_version, source_fingerprint, paper_ids, trajectory_json, model_name) VALUES ('A999', 'author-trajectory-v1.0', ?, ARRAY[1,2]::bigint[], '{}'::jsonb, 'm')")
+                .param(goodHash).update()).isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> jdbcClient.sql(
+                "INSERT INTO author_trajectories (openalex_author_id, prompt_version, source_fingerprint, paper_ids, trajectory_json, model_name) VALUES ('A1', '  ', ?, ARRAY[1,2]::bigint[], '{}'::jsonb, 'm')")
                 .param(goodHash).update()).isInstanceOf(DataIntegrityViolationException.class);
         assertThatThrownBy(() -> jdbcClient.sql(
                 "INSERT INTO author_trajectories (openalex_author_id, prompt_version, source_fingerprint, paper_ids, trajectory_json, model_name) VALUES ('A1', 'author-trajectory-v1.0', ?, ARRAY[1]::bigint[], '{}'::jsonb, 'm')")
@@ -178,10 +201,10 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
         assertThatThrownBy(() -> jdbcClient.sql(
                 "INSERT INTO author_trajectories (openalex_author_id, prompt_version, source_fingerprint, paper_ids, trajectory_json, model_name) VALUES ('A1', 'author-trajectory-v1.0', ?, ARRAY[1,2,3,4,5,6,7]::bigint[], '{}'::jsonb, 'm')")
                 .param(goodHash).update()).isInstanceOf(DataIntegrityViolationException.class);
-        String over32k = "{\"k\":\"" + "x".repeat(33000) + "\"}";
+        String over96k = "{\"k\":\"" + "x".repeat(99000) + "\"}";
         assertThatThrownBy(() -> jdbcClient.sql(
                 "INSERT INTO author_trajectories (openalex_author_id, prompt_version, source_fingerprint, paper_ids, trajectory_json, model_name) VALUES ('A1', 'author-trajectory-v1.0', ?, ARRAY[1,2]::bigint[], CAST(? AS jsonb), 'm')")
-                .params(goodHash, over32k).update()).isInstanceOf(DataIntegrityViolationException.class);
+                .params(goodHash, over96k).update()).isInstanceOf(DataIntegrityViolationException.class);
     }
 
     @Test

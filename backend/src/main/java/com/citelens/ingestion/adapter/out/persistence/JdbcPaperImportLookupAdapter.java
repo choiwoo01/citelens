@@ -3,7 +3,7 @@
  * @citelens-feature: ingestion
  * @citelens-layer: adapter-out
  * @citelens-pattern: JdbcQueryAdapter
- * @citelens-role: 실시간 Paper Import 외부 식별자 대소문자 무관 조회 및 요약 매핑 어댑터
+ * @citelens-role: 실시간 Paper Import 외부 식별자 대소문자 무관 조회·병합 리다이렉트 해석 및 요약 매핑 어댑터
  * @citelens-reqs: FR-103
  * @citelens-doc: docs/code-map/modules/ingestion/CL-ING-AOU-019.md
  * @citelens-depends-on: CL-ING-DOM-006, CL-ING-POU-008, CL-PPR-DOM-003, CL-PPR-DOM-004, CL-PPR-DOM-012, CL-PPR-DOM-013, CL-PPR-DOM-014
@@ -45,13 +45,13 @@ public class JdbcPaperImportLookupAdapter implements PaperImportLookupPort {
     public Optional<ImportedPaperSummary> findExistingByExternalId(ExternalIdType idType, String externalId) {
         String sql = idType == ExternalIdType.DOI
                 ? SUMMARY_SELECT
-                        + " JOIN paper_external_ids e ON e.paper_id = p.id"
-                        + " WHERE e.id_type = 'DOI' AND lower(e.external_id) = lower(:extId)"
-                        + " AND p.merged_into_id IS NULL LIMIT 1"
+                        + " JOIN paper_external_ids e ON COALESCE("
+                        + "(SELECT m.merged_into_id FROM papers m WHERE m.id = e.paper_id), e.paper_id) = p.id"
+                        + " WHERE e.id_type = 'DOI' AND lower(e.external_id) = lower(:extId) LIMIT 1"
                 : SUMMARY_SELECT
-                        + " JOIN paper_external_ids e ON e.paper_id = p.id"
-                        + " WHERE e.id_type = :idType AND e.external_id = :extId"
-                        + " AND p.merged_into_id IS NULL LIMIT 1";
+                        + " JOIN paper_external_ids e ON COALESCE("
+                        + "(SELECT m.merged_into_id FROM papers m WHERE m.id = e.paper_id), e.paper_id) = p.id"
+                        + " WHERE e.id_type = :idType AND e.external_id = :extId LIMIT 1";
         JdbcClient.StatementSpec spec = jdbcClient.sql(sql).param("extId", externalId);
         if (idType != ExternalIdType.DOI) {
             spec = spec.param("idType", idType.name());
@@ -66,12 +66,12 @@ public class JdbcPaperImportLookupAdapter implements PaperImportLookupPort {
         }
         for (Map.Entry<ExternalIdType, String> e : externalIds.entrySet()) {
             String sql = e.getKey() == ExternalIdType.DOI
-                    ? "SELECT e.paper_id FROM paper_external_ids e JOIN papers p ON p.id = e.paper_id "
-                            + "WHERE e.id_type = 'DOI' AND lower(e.external_id) = lower(:extId) "
-                            + "AND p.merged_into_id IS NULL LIMIT 1"
-                    : "SELECT e.paper_id FROM paper_external_ids e JOIN papers p ON p.id = e.paper_id "
-                            + "WHERE e.id_type = :idType AND e.external_id = :extId "
-                            + "AND p.merged_into_id IS NULL LIMIT 1";
+                    ? "SELECT COALESCE(p.merged_into_id, p.id) FROM paper_external_ids e "
+                            + "JOIN papers p ON p.id = e.paper_id "
+                            + "WHERE e.id_type = 'DOI' AND lower(e.external_id) = lower(:extId) LIMIT 1"
+                    : "SELECT COALESCE(p.merged_into_id, p.id) FROM paper_external_ids e "
+                            + "JOIN papers p ON p.id = e.paper_id "
+                            + "WHERE e.id_type = :idType AND e.external_id = :extId LIMIT 1";
             JdbcClient.StatementSpec spec = jdbcClient.sql(sql).param("extId", e.getValue());
             if (e.getKey() != ExternalIdType.DOI) {
                 spec = spec.param("idType", e.getKey().name());
@@ -86,7 +86,7 @@ public class JdbcPaperImportLookupAdapter implements PaperImportLookupPort {
 
     @Override
     public Optional<ImportedPaperSummary> findSummaryByPaperId(long paperId) {
-        return jdbcClient.sql(SUMMARY_SELECT + " WHERE p.id = :paperId AND p.merged_into_id IS NULL LIMIT 1")
+        return jdbcClient.sql(SUMMARY_SELECT + " WHERE p.id = :paperId LIMIT 1")
                 .param("paperId", paperId)
                 .query((rs, rn) -> mapSummary(rs, "", ""))
                 .optional();

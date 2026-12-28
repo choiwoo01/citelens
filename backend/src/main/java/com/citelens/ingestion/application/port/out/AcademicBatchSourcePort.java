@@ -12,6 +12,7 @@ package com.citelens.ingestion.application.port.out;
 
 import com.citelens.paper.domain.NormalizedPaperDraft;
 import java.util.List;
+import java.util.Optional;
 
 public interface AcademicBatchSourcePort {
     List<NormalizedPaperDraft> fetchByArxivIds(List<String> arxivIds);
@@ -19,4 +20,16 @@ public interface AcademicBatchSourcePort {
     List<NormalizedPaperDraft> fetchByOpenAlexIds(List<String> openAlexIds);
 
     List<NormalizedPaperDraft> fetchByDois(List<String> dois);
+
+    default Optional<NormalizedPaperDraft> fetchSingleByDoiIncludingNoise(String doi) {
+        return fetchByDois(List.of(doi)).stream().findFirst();
+    }
+
+    default Optional<NormalizedPaperDraft> fetchSingleByArxivIncludingNoise(String arxivId) {
+        return fetchByArxivIds(List.of(arxivId)).stream().findFirst();
+    }
+
+    default Optional<NormalizedPaperDraft> fetchSingleByOpenAlexIncludingNoise(String openAlexId) {
+        return fetchByOpenAlexIds(List.of(openAlexId)).stream().findFirst();
+    }
 }

@@ -36,7 +36,7 @@ pattern: JdbcBatchHelper
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-ING-AOU-016`
-- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/persistence/PaperAuthorBatchUpsertHelper.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/persistence/PaperAuthorBatchUpsertHelper.java) (`108줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/persistence/PaperAuthorBatchUpsertHelper.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/persistence/PaperAuthorBatchUpsertHelper.java) (`136줄`, `java`)
 - **Bounded Context / Layer:** `ingestion` / `adapter-out`
 - **요구사항:** `FR-103`, `FR-404`
 
@@ -45,7 +45,7 @@ pattern: JdbcBatchHelper
 - [`CL-PPR-DOM-021`](../paper/CL-PPR-DOM-021.md) — OpenAlex 저자 메타데이터 및 논문 내 저자 순번 정규화 불변 값 객체 (`paper/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-ING-AOU-001`](CL-ING-AOU-001.md) — 다중 행 INSERT ... RETURNING 및 ON CONFLICT 기반 멱등 대량 Upsert 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-001`](CL-ING-AOU-001.md) — 다중 행 INSERT ... RETURNING, 단건 Advisory Lock 직렬화, 대소문자 무관 병합 멱등 Upsert 어댑터 (`ingestion/adapter-out`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - [`CL-ING-AOU-019`](CL-ING-AOU-019.md) — 공유 DB 테이블 `paper_authors` (`ingestion/adapter-out`)

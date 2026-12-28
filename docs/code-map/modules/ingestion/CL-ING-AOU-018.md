@@ -36,7 +36,7 @@ pattern: XmlAclParser
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-ING-AOU-018`
-- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/external/ArxivAtomDraftParser.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/external/ArxivAtomDraftParser.java) (`118줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/external/ArxivAtomDraftParser.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/external/ArxivAtomDraftParser.java) (`158줄`, `java`)
 - **Bounded Context / Layer:** `ingestion` / `adapter-out`
 - **요구사항:** `FR-103`, `NFR-09`
 
@@ -51,7 +51,7 @@ pattern: XmlAclParser
 - [`CL-PPR-DOM-016`](../paper/CL-PPR-DOM-016.md) — 분야 프로파일·Topics·문서유형·동료심사 상태·FWCI 통합 메타데이터 record (`paper/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-ING-AOU-003`](CL-ING-AOU-003.md) — arXiv Atom XML 조회 어댑터(중앙 Lua Rate Limiter 3.1초 + Bulkhead 단일 동시성) (`ingestion/adapter-out`)
+- [`CL-ING-AOU-003`](CL-ING-AOU-003.md) — arXiv Atom XML 조회 어댑터(SSRF 안전 클라이언트·5MB 상한·중앙 Rate Limiter 3.1초·Bulkhead) (`ingestion/adapter-out`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

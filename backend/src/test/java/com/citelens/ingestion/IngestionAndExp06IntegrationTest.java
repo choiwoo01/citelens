@@ -13,6 +13,7 @@ import com.citelens.ingestion.adapter.out.external.DoajCatalogAdapter;
 import com.citelens.ingestion.adapter.out.external.OpenAlexBatchAdapter;
 import com.citelens.ingestion.adapter.out.external.OpenAlexWorkMapper;
 import com.citelens.ingestion.adapter.out.external.RetractionWatchCatalogAdapter;
+import com.citelens.ingestion.adapter.out.external.SsrfSafeHttpClient;
 import com.citelens.ingestion.application.port.out.BulkPaperUpsertPort;
 import com.citelens.ingestion.application.port.out.ExternalBudgetGuardPort;
 import com.citelens.ingestion.application.port.out.ExternalRateLimiterPort;
@@ -22,9 +23,11 @@ import com.citelens.shared.config.CiteLensRuntimeProperties;
 import com.citelens.shared.domain.DomainException;
 import com.citelens.shared.domain.ErrorCode;
 import com.citelens.support.AbstractIntegrationTest;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.tomakehurst.wiremock.WireMockServer;
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration;
 import java.math.BigDecimal;
+import java.net.InetAddress;
 import java.sql.Date;
 import java.time.Clock;
 import java.time.LocalDate;
@@ -40,7 +43,6 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
-import org.springframework.web.client.RestClient;
 
 class IngestionAndExp06IntegrationTest extends AbstractIntegrationTest {
 
@@ -301,7 +303,9 @@ class IngestionAndExp06IntegrationTest extends AbstractIntegrationTest {
             }
         };
         OpenAlexBatchAdapter anonymousAdapter = new OpenAlexBatchAdapter(
-                RestClient.create(),
+                new SsrfSafeHttpClient(),
+                InetAddress::getAllByName,
+                new ObjectMapper(),
                 blankProps,
                 localBudgetGuard,
                 rateLimiter,

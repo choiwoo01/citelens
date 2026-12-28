@@ -36,21 +36,23 @@ pattern: SecurityHttpClient
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-ING-AOU-017`
-- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/external/SsrfSafeHttpClient.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/external/SsrfSafeHttpClient.java) (`145줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/external/SsrfSafeHttpClient.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/external/SsrfSafeHttpClient.java) (`249줄`, `java`)
 - **Bounded Context / Layer:** `ingestion` / `adapter-out`
 - **요구사항:** `FR-103`, `NFR-09`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-SHR-DOM-002`](../shared/CL-SHR-DOM-002.md) — 도메인 공통 오류 코드 및 HTTP 상태 정수 매핑 열거형 (`shared/domain`, `code_import`)
 - [`CL-SHR-DOM-003`](../shared/CL-SHR-DOM-003.md) — ErrorCode를 보유하는 도메인 공통 런타임 예외 (`shared/domain`, `code_import`)
-- [`CL-SHR-DOM-004`](../shared/CL-SHR-DOM-004.md) — OWASP API7 SSRF 방어(화이트리스트·HTTPS·DNS 해석 후 사설/메타 IP 차단) 및 안전 URL 정제기 (`shared/domain`, `code_import`)
+- [`CL-SHR-DOM-004`](../shared/CL-SHR-DOM-004.md) — OWASP API7 SSRF 방어(화이트리스트·HTTPS·DNS 해석 후 사설/메타 IPv4·IPv6 차단) 및 안전 URL 정제기 (`shared/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- 없음 (진입점 또는 리프 컴포넌트)
+- [`CL-ING-AOU-002`](CL-ING-AOU-002.md) — OpenAlex 파이프 배치 조회 및 SSRF/크기 상한/중앙 Rate Limit·예산 가드 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-003`](CL-ING-AOU-003.md) — arXiv Atom XML 조회 어댑터(SSRF 안전 클라이언트·5MB 상한·중앙 Rate Limiter 3.1초·Bulkhead) (`ingestion/adapter-out`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음
 
 ### 연관 테스트 파일
+- [`backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java`](../../../../backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java)
 - [`backend/src/test/java/com/citelens/ingestion/PaperImportAndSsrfIntegrationTest.java`](../../../../backend/src/test/java/com/citelens/ingestion/PaperImportAndSsrfIntegrationTest.java)
 <!-- AUTO-INDEX:END -->

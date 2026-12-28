@@ -36,17 +36,18 @@ pattern: UseCaseHandler
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-APP-007`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/application/service/GenerateAuthorTrajectoryHandler.java`](../../../../backend/src/main/java/com/citelens/lens/application/service/GenerateAuthorTrajectoryHandler.java) (`80줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/application/service/GenerateAuthorTrajectoryHandler.java`](../../../../backend/src/main/java/com/citelens/lens/application/service/GenerateAuthorTrajectoryHandler.java) (`106줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `application`
 - **요구사항:** `FR-404`, `NFR-04`, `NFR-05`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-LNS-DOM-004`](CL-LNS-DOM-004.md) — 5축 저자 관점 분석 결과 불변 도메인 모델 (`lens/domain`, `code_import`)
 - [`CL-LNS-DOM-011`](CL-LNS-DOM-011.md) — 저자 관점 진화 궤적(AUTHOR_TRAJECTORY) 불변 도메인 모델 및 지문 계산기 (`lens/domain`, `code_import`)
-- [`CL-LNS-DOM-012`](CL-LNS-DOM-012.md) — 저자 관점 진화 궤적의 논문 ID·원문 문장 ID((paperId, sentenceId)) 결정론적 검증기 (`lens/domain`, `code_import`)
+- [`CL-LNS-DOM-012`](CL-LNS-DOM-012.md) — 저자 관점 진화 궤적의 논문 쌍·연대순·축·문장 ID((paperId, sentenceId)) 및 UTF-8 바이트 상한 검증기 (`lens/domain`, `code_import`)
 - [`CL-LNS-PIN-007`](CL-LNS-PIN-007.md) — 저자 관점 진화 궤적 생성·검증·영속 유스케이스 인바운드 포트 (`lens/port-in`, `code_import`)
 - [`CL-LNS-POU-007`](CL-LNS-POU-007.md) — 저자 프로필·대표 분석 논문(2~6편)·궤적 영속 아웃바운드 포트 (`lens/port-out`, `code_import`)
 - [`CL-LNS-POU-008`](CL-LNS-POU-008.md) — 외부 LLM(Gemini) 저자 관점 진화 궤적 추출 아웃바운드 포트 (`lens/port-out`, `code_import`)
+- [`CL-LNS-POU-009`](CL-LNS-POU-009.md) — Diff Lens·저자 궤적 캐시 스탬피드 방지용 UUID 토큰 기반 분산 Single-Flight 락 포트 (`lens/port-out`, `code_import`)
 - [`CL-SHR-DOM-002`](../shared/CL-SHR-DOM-002.md) — 도메인 공통 오류 코드 및 HTTP 상태 정수 매핑 열거형 (`shared/domain`, `code_import`)
 - [`CL-SHR-DOM-003`](../shared/CL-SHR-DOM-003.md) — ErrorCode를 보유하는 도메인 공통 런타임 예외 (`shared/domain`, `code_import`)
 

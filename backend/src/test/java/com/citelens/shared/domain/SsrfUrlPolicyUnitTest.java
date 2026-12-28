@@ -77,7 +77,16 @@ class SsrfUrlPolicyUnitTest {
             "fe80::1",
             "::ffff:127.0.0.1",
             "::ffff:169.254.169.254",
-            "::ffff:10.0.0.5"
+            "::ffff:10.0.0.5",
+            "::169.254.169.254",
+            "::127.0.0.1",
+            "64:ff9b::169.254.169.254",
+            "64:ff9b:1::1",
+            "2002:a9fe:a9fe::",
+            "2001:0000::1",
+            "2001:db8::1",
+            "100::1",
+            "::ffff:0:127.0.0.1"
     })
     void blocksPrivateLoopbackLinkLocalMetadataAndMappedIpv6DnsResolutionsWithoutLeakingIp(String ip) {
         SsrfUrlPolicy.DnsResolver rebindingDns = host -> new InetAddress[]{InetAddress.getByName(ip)};

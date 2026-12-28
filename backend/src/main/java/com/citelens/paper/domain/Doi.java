@@ -33,7 +33,9 @@ public record Doi(String value) {
             cleaned = cleaned.substring(4);
         }
         value = cleaned.trim().toLowerCase(Locale.ROOT);
-        if (value.isEmpty() || !value.startsWith("10.")) {
+        if (value.isEmpty() || !value.startsWith("10.")
+                || value.indexOf('|') >= 0 || value.indexOf(',') >= 0 || value.indexOf(';') >= 0
+                || value.chars().anyMatch(c -> c <= 0x20 || c == 0x7F || c == '\\')) {
             throw new IllegalArgumentException("Invalid DOI format: " + cleaned);
         }
     }

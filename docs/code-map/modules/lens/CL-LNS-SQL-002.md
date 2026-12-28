@@ -36,7 +36,7 @@ pattern: SqlMigration
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-SQL-002`
-- **소스 파일:** [`backend/src/main/resources/db/migration/V10__add_diff_lens_and_author_trajectory.sql`](../../../../backend/src/main/resources/db/migration/V10__add_diff_lens_and_author_trajectory.sql) (`57줄`, `sql`)
+- **소스 파일:** [`backend/src/main/resources/db/migration/V10__add_diff_lens_and_author_trajectory.sql`](../../../../backend/src/main/resources/db/migration/V10__add_diff_lens_and_author_trajectory.sql) (`59줄`, `sql`)
 - **Bounded Context / Layer:** `lens` / `migration`
 - **요구사항:** `FR-403`, `FR-404`, `NFR-04`, `NFR-07`
 

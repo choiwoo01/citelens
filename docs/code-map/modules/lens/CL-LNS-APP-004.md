@@ -36,7 +36,7 @@ pattern: UseCaseHandler
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-APP-004`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/application/service/ComparePaperLensesHandler.java`](../../../../backend/src/main/java/com/citelens/lens/application/service/ComparePaperLensesHandler.java) (`210줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/application/service/ComparePaperLensesHandler.java`](../../../../backend/src/main/java/com/citelens/lens/application/service/ComparePaperLensesHandler.java) (`227줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `application`
 - **요구사항:** `FR-403`, `FR-502`, `NFR-04`
 
@@ -45,10 +45,11 @@ pattern: UseCaseHandler
 - [`CL-JOB-PIN-001`](../analysisjob/CL-JOB-PIN-001.md) — 저자 관점 비동기 분석 작업 멱등 등록(Outbox) 인바운드 포트 (`analysisjob/port-in`, `code_import`)
 - [`CL-LNS-DOM-001`](CL-LNS-DOM-001.md) — 단일 논문 저자 관점 5축 코드 열거형 (`lens/domain`, `code_import`)
 - [`CL-LNS-DOM-004`](CL-LNS-DOM-004.md) — 5축 저자 관점 분석 결과 불변 도메인 모델 (`lens/domain`, `code_import`)
-- [`CL-LNS-DOM-010`](CL-LNS-DOM-010.md) — 다중 논문 5축 비교 매트릭스(Diff Lens) 불변 모델, 버전 포함 SHA-256 해시 및 ID 정제기 (`lens/domain`, `code_import`)
+- [`CL-LNS-DOM-010`](CL-LNS-DOM-010.md) — 다중 논문 5축 비교 매트릭스(Diff Lens) 불변 모델, 버전 포함 SHA-256 해시 및 ID/바이트 정제기 (`lens/domain`, `code_import`)
 - [`CL-LNS-PIN-004`](CL-LNS-PIN-004.md) — 다중 논문 5축 비교 매트릭스 및 종합(합의/상충/연구 공백) 유스케이스 인바운드 포트 (`lens/port-in`, `code_import`)
 - [`CL-LNS-POU-005`](CL-LNS-POU-005.md) — Diff Lens 배치 메타/관점 조회 및 SHA-256 종합 캐시 영속 포트 (`lens/port-out`, `code_import`)
 - [`CL-LNS-POU-006`](CL-LNS-POU-006.md) — 외부 LLM(Gemini) Diff Lens 합의·상충·연구 공백 종합 포트 (`lens/port-out`, `code_import`)
+- [`CL-LNS-POU-009`](CL-LNS-POU-009.md) — Diff Lens·저자 궤적 캐시 스탬피드 방지용 UUID 토큰 기반 분산 Single-Flight 락 포트 (`lens/port-out`, `code_import`)
 - [`CL-PPR-DOM-014`](../paper/CL-PPR-DOM-014.md) — 동료심사 및 사후 철회 신뢰성 등급 상태 열거형 (`paper/domain`, `code_import`)
 - [`CL-SHR-DOM-001`](../shared/CL-SHR-DOM-001.md) — 정규화 논문 식별자(양수 long) 불변 값 객체 (`shared/domain`, `code_import`)
 - [`CL-SHR-DOM-002`](../shared/CL-SHR-DOM-002.md) — 도메인 공통 오류 코드 및 HTTP 상태 정수 매핑 열거형 (`shared/domain`, `code_import`)

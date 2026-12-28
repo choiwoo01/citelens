@@ -45,8 +45,8 @@ pattern: OutboundPort
 - [`CL-LNS-POU-007`](CL-LNS-POU-007.md) — 저자 프로필·대표 분석 논문(2~6편)·궤적 영속 아웃바운드 포트 (`lens/port-out`, `declared`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-LNS-AOU-008`](CL-LNS-AOU-008.md) — Gemini 기반 저자 관점 진화 궤적 추출 어댑터(저장된 paper_lenses 전용, <5K 토큰 상한) (`lens/adapter-out`)
-- [`CL-LNS-APP-007`](CL-LNS-APP-007.md) — 저자 대표 동료심사 분석 논문(2~6편) 기반 관점 진화 궤적 생성·검증·영속 핸들러 (`lens/application`)
+- [`CL-LNS-AOU-008`](CL-LNS-AOU-008.md) — Gemini 저자 관점 진화 궤적 어댑터(월간 예산 가드·10K자 상한·응답 1MB 상한·CircuitBreaker) (`lens/adapter-out`)
+- [`CL-LNS-APP-007`](CL-LNS-APP-007.md) — 저자 대표 분석 논문(2~6편) 기반 관점 진화 궤적 Single-Flight 생성·지문 캐시·검증 핸들러 (`lens/application`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

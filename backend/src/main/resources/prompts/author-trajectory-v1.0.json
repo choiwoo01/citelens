@@ -8,10 +8,10 @@
     "additionalProperties": false,
     "required": ["overallEvolution", "shifts"],
     "properties": {
-      "overallEvolution": { "type": "string", "minLength": 10, "maxLength": 700 },
+      "overallEvolution": { "type": "string", "minLength": 10, "maxLength": 500 },
       "shifts": {
         "type": "array",
-        "maxItems": 8,
+        "maxItems": 6,
         "items": {
           "type": "object",
           "additionalProperties": false,
@@ -23,7 +23,7 @@
               "type": "string",
               "enum": ["FRAMING", "ASSUMPTIONS", "POSITIONING", "TRADEOFFS", "LIMITATIONS"]
             },
-            "shiftSummary": { "type": "string", "minLength": 5, "maxLength": 500 },
+            "shiftSummary": { "type": "string", "minLength": 5, "maxLength": 350 },
             "evidenceRefs": {
               "type": "array",
               "minItems": 1,

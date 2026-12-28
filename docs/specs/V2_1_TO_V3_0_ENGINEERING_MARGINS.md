@@ -143,7 +143,7 @@
 | `/api/v1/papers/{id}/related-works` | `GET` | 공개 | 일반 | `200`, `404` | Read-Only (캐시 30m) |
 | `/api/v1/papers/{id}/retraction-impact` | `GET` | 공개 | 일반 | `200`, `404` | Read-Only |
 | `/api/v1/lenses/compare` | `POST` | 공개 | 종합 시 `10/min` | `200`, `422` (`RETRACTED`), `429` | 버전 포함 SHA-256 |
-| `/api/v1/authors/{authorId}/trajectory` | `GET` / `POST .../jobs` | 공개 | 생성 `10/min` | `200`/`204`, `202`, `429` | Author+버전 Unique |
+| `/api/v1/authors/{authorId}/trajectory` | `GET` / `POST .../jobs` | 공개 | 생성 `10/min` | `200`/`204`, `200` (동기 검증 완료·지문 캐시), `422`, `429` | Author+버전 Unique |
 | `/api/v1/papers/import` | `POST` | 공개 | **`5/min`** | `200`/`201`, `400/422` (SSRF), `429` | 외부 ID Upsert |
 | `/api/v1/jobs/{jobId}/stream` | `GET` (SSE) | 공개 | 동시 50/20 | `200 text/event-stream`, `503` | `Last-Event-ID` |
 | `/api/v1/admin/jobs/dlq` | `GET` | `X-Admin-Api-Key` (`ADMIN`) | 관리 전용 | `200`, `401/403` | Read-Only |

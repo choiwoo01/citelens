@@ -31,6 +31,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
@@ -38,6 +40,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 public class JdbcDiffLensAdapter implements DiffLensRepositoryPort {
+    private static final Logger log = LoggerFactory.getLogger(JdbcDiffLensAdapter.class);
     private static final TypeReference<Map<String, PaperLens.AxisContent>> AXES_TYPE = new TypeReference<>() {};
     private final JdbcTemplate jdbcTemplate;
     private final JdbcClient jdbcClient;
@@ -70,7 +73,7 @@ public class JdbcDiffLensAdapter implements DiffLensRepositoryPort {
                     WHERE paper_id = ANY(?)
                     ORDER BY paper_id,
                              CASE WHEN source_mode = 'FULL_TEXT_VERIFIED' THEN 0 ELSE 1 END,
-                             created_at DESC
+                             created_at DESC, id DESC
                 ) l ON l.paper_id = p.id
                 WHERE p.id = ANY(?) AND p.merged_into_id IS NULL
                 """;
@@ -144,9 +147,16 @@ public class JdbcDiffLensAdapter implements DiffLensRepositoryPort {
         Map<LensAxisType, PaperLens.AxisContent> typed = new EnumMap<>(LensAxisType.class);
         List<String> omitted = new ArrayList<>();
         for (Map.Entry<String, PaperLens.AxisContent> e : raw.entrySet()) {
-            typed.put(LensAxisType.valueOf(e.getKey()), e.getValue());
-            if ("OMITTED_UNVERIFIED".equals(e.getValue().status())) {
-                omitted.add(e.getKey());
+            if (e.getKey() == null || e.getValue() == null) {
+                continue;
+            }
+            try {
+                typed.put(LensAxisType.valueOf(e.getKey()), e.getValue());
+                if ("OMITTED_UNVERIFIED".equals(e.getValue().status())) {
+                    omitted.add(e.getKey());
+                }
+            } catch (IllegalArgumentException ignored) {
+                log.warn("Skipping unknown lens axis key '{}' for paperId={}", e.getKey(), paperId);
             }
         }
         return new PaperLens(

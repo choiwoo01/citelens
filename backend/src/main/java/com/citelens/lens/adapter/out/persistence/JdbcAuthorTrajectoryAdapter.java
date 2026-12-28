@@ -3,7 +3,7 @@
  * @citelens-feature: lens
  * @citelens-layer: adapter-out
  * @citelens-pattern: JdbcRepositoryAdapter
- * @citelens-role: 저자 목록·동료심사 대표 분석 논문(2~6편)·author_trajectories JSONB 영속 어댑터
+ * @citelens-role: 저자 목록(EXISTS 최적화)·동료심사 대표 분석 논문(id DESC)·author_trajectories 영속 어댑터
  * @citelens-reqs: FR-404
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-AOU-007.md
  * @citelens-depends-on: CL-LNS-DOM-001, CL-LNS-DOM-003, CL-LNS-DOM-004, CL-LNS-DOM-011, CL-LNS-POU-007, CL-SHR-DOM-001
@@ -28,6 +28,8 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
@@ -35,6 +37,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 public class JdbcAuthorTrajectoryAdapter implements AuthorTrajectoryRepositoryPort {
+    private static final Logger log = LoggerFactory.getLogger(JdbcAuthorTrajectoryAdapter.class);
     private static final TypeReference<Map<String, PaperLens.AxisContent>> AXES_TYPE = new TypeReference<>() {};
     private static final TypeReference<StoredPayload> PAYLOAD_TYPE = new TypeReference<>() {};
     private static final String PEER_FILTER = "p.merged_into_id IS NULL AND p.review_status IN ('VERIFIED_HIGH','PEER_REVIEWED','CONCERN_FLAGGED')";
@@ -60,13 +63,13 @@ public class JdbcAuthorTrajectoryAdapter implements AuthorTrajectoryRepositoryPo
     @Transactional(readOnly = true)
     public List<AuthorTrajectory.PaperAuthorItem> findAuthorsForPaper(PaperId paperId) {
         String sql = "SELECT a.openalex_author_id, a.display_name, a.orcid, pa.author_position, pa.is_corresponding, "
-                + "COUNT(DISTINCT CASE WHEN p.merged_into_id IS NULL AND p.review_status IN ('VERIFIED_HIGH','PEER_REVIEWED','CONCERN_FLAGGED') THEN p.id END) AS peer_count, "
-                + "COUNT(DISTINCT CASE WHEN p.merged_into_id IS NULL AND p.review_status IN ('VERIFIED_HIGH','PEER_REVIEWED','CONCERN_FLAGGED') AND l.paper_id IS NOT NULL THEN p.id END) AS analyzed_count "
-                + "FROM paper_authors pa JOIN authors a ON a.id = pa.author_id "
+                + "COUNT(DISTINCT CASE WHEN " + PEER_FILTER + " THEN p.id END) AS peer_count, "
+                + "COUNT(DISTINCT CASE WHEN " + PEER_FILTER + " AND EXISTS (SELECT 1 FROM paper_lenses l WHERE l.paper_id = p.id) THEN p.id END) AS analyzed_count "
+                + "FROM papers p_root JOIN paper_authors pa ON pa.paper_id = p_root.id "
+                + "JOIN authors a ON a.id = pa.author_id "
                 + "LEFT JOIN paper_authors pa2 ON pa2.author_id = a.id "
                 + "LEFT JOIN papers p ON p.id = pa2.paper_id "
-                + "LEFT JOIN (SELECT DISTINCT paper_id FROM paper_lenses) l ON l.paper_id = p.id "
-                + "WHERE pa.paper_id = :paperId "
+                + "WHERE p_root.id = :paperId AND p_root.merged_into_id IS NULL "
                 + "GROUP BY a.id, a.openalex_author_id, a.display_name, a.orcid, pa.author_position, pa.is_corresponding "
                 + "ORDER BY pa.author_position ASC";
         return jdbcClient.sql(sql).param("paperId", paperId.value())
@@ -82,10 +85,9 @@ public class JdbcAuthorTrajectoryAdapter implements AuthorTrajectoryRepositoryPo
     public Optional<AuthorTrajectory.AuthorProfile> findAuthorProfile(String openAlexAuthorId) {
         String sql = "SELECT a.openalex_author_id, a.display_name, a.orcid, "
                 + "COUNT(DISTINCT CASE WHEN " + PEER_FILTER + " THEN p.id END) AS peer_count, "
-                + "COUNT(DISTINCT CASE WHEN " + PEER_FILTER + " AND l.paper_id IS NOT NULL THEN p.id END) AS analyzed_count "
+                + "COUNT(DISTINCT CASE WHEN " + PEER_FILTER + " AND EXISTS (SELECT 1 FROM paper_lenses l WHERE l.paper_id = p.id) THEN p.id END) AS analyzed_count "
                 + "FROM authors a LEFT JOIN paper_authors pa ON pa.author_id = a.id "
                 + "LEFT JOIN papers p ON p.id = pa.paper_id "
-                + "LEFT JOIN (SELECT DISTINCT paper_id FROM paper_lenses) l ON l.paper_id = p.id "
                 + "WHERE a.openalex_author_id = :authorId "
                 + "GROUP BY a.id, a.openalex_author_id, a.display_name, a.orcid";
         return jdbcClient.sql(sql).param("authorId", openAlexAuthorId)
@@ -104,7 +106,7 @@ public class JdbcAuthorTrajectoryAdapter implements AuthorTrajectoryRepositoryPo
                 + "FROM authors a JOIN paper_authors pa ON pa.author_id = a.id JOIN papers p ON p.id = pa.paper_id "
                 + "JOIN LATERAL (SELECT source_mode, schema_version, prompt_version, model_name, axes_payload, "
                 + "prompt_tokens, completion_tokens, created_at FROM paper_lenses WHERE paper_id = p.id "
-                + "ORDER BY CASE WHEN source_mode = 'FULL_TEXT_VERIFIED' THEN 0 ELSE 1 END, created_at DESC LIMIT 1) l ON TRUE "
+                + "ORDER BY CASE WHEN source_mode = 'FULL_TEXT_VERIFIED' THEN 0 ELSE 1 END, created_at DESC, id DESC LIMIT 1) l ON TRUE "
                 + "WHERE a.openalex_author_id = :authorId AND " + PEER_FILTER
                 + " ORDER BY p.published_year ASC NULLS LAST, p.citation_count DESC, p.id ASC LIMIT :limit";
         return jdbcClient.sql(sql).param("authorId", openAlexAuthorId).param("limit", limit)
@@ -118,7 +120,7 @@ public class JdbcAuthorTrajectoryAdapter implements AuthorTrajectoryRepositoryPo
         String sql = "SELECT openalex_author_id, prompt_version, schema_version, source_fingerprint, "
                 + "model_name, trajectory_json::text AS payload, prompt_tokens, completion_tokens, created_at "
                 + "FROM author_trajectories WHERE openalex_author_id = :authorId"
-                + (hasPv ? " AND prompt_version = :pv" : "") + " ORDER BY created_at DESC LIMIT 1";
+                + (hasPv ? " AND prompt_version = :pv" : "") + " ORDER BY created_at DESC, id DESC LIMIT 1";
         JdbcClient.StatementSpec spec = jdbcClient.sql(sql).param("authorId", openAlexAuthorId);
         if (hasPv) {
             spec = spec.param("pv", promptVersionOrNull.trim());
@@ -140,12 +142,9 @@ public class JdbcAuthorTrajectoryAdapter implements AuthorTrajectoryRepositoryPo
                         paper_ids, trajectory_json, model_name, prompt_tokens, completion_tokens, created_at
                     ) VALUES (?, ?, ?, ?, ?, CAST(? AS jsonb), ?, ?, ?, ?)
                     ON CONFLICT (openalex_author_id, schema_version, prompt_version)
-                    DO UPDATE SET source_fingerprint = EXCLUDED.source_fingerprint,
-                                  paper_ids = EXCLUDED.paper_ids,
-                                  trajectory_json = EXCLUDED.trajectory_json,
-                                  model_name = EXCLUDED.model_name,
-                                  prompt_tokens = EXCLUDED.prompt_tokens,
-                                  completion_tokens = EXCLUDED.completion_tokens,
+                    DO UPDATE SET source_fingerprint = EXCLUDED.source_fingerprint, paper_ids = EXCLUDED.paper_ids,
+                                  trajectory_json = EXCLUDED.trajectory_json, model_name = EXCLUDED.model_name,
+                                  prompt_tokens = EXCLUDED.prompt_tokens, completion_tokens = EXCLUDED.completion_tokens,
                                   created_at = EXCLUDED.created_at
                     """);
             ps.setString(1, view.author().openAlexAuthorId());
@@ -155,8 +154,8 @@ public class JdbcAuthorTrajectoryAdapter implements AuthorTrajectoryRepositoryPo
             ps.setArray(5, con.createArrayOf("bigint", paperIds));
             ps.setString(6, payload);
             ps.setString(7, view.modelName());
-            ps.setInt(8, view.promptTokens());
-            ps.setInt(9, view.completionTokens());
+            ps.setInt(8, Math.max(0, view.promptTokens()));
+            ps.setInt(9, Math.max(0, view.completionTokens()));
             ps.setTimestamp(10, Timestamp.from(view.createdAt()));
             return ps;
         });
@@ -171,9 +170,16 @@ public class JdbcAuthorTrajectoryAdapter implements AuthorTrajectoryRepositoryPo
         Map<LensAxisType, PaperLens.AxisContent> typed = new EnumMap<>(LensAxisType.class);
         List<String> omitted = new ArrayList<>();
         for (Map.Entry<String, PaperLens.AxisContent> e : raw.entrySet()) {
-            typed.put(LensAxisType.valueOf(e.getKey()), e.getValue());
-            if ("OMITTED_UNVERIFIED".equals(e.getValue().status())) {
-                omitted.add(e.getKey());
+            if (e.getKey() == null || e.getValue() == null) {
+                continue;
+            }
+            try {
+                typed.put(LensAxisType.valueOf(e.getKey()), e.getValue());
+                if ("OMITTED_UNVERIFIED".equals(e.getValue().status())) {
+                    omitted.add(e.getKey());
+                }
+            } catch (IllegalArgumentException ignored) {
+                log.warn("Skipping unknown lens axis key '{}' for paperId={}", e.getKey(), paperId);
             }
         }
         var rep = new AuthorTrajectory.RepresentativePaper(

@@ -36,15 +36,16 @@ pattern: ExternalLlmAdapter
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-AOU-006`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/adapter/out/external/GeminiDiffSynthesisAdapter.java`](../../../../backend/src/main/java/com/citelens/lens/adapter/out/external/GeminiDiffSynthesisAdapter.java) (`226줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/adapter/out/external/GeminiDiffSynthesisAdapter.java`](../../../../backend/src/main/java/com/citelens/lens/adapter/out/external/GeminiDiffSynthesisAdapter.java) (`234줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `adapter-out`
 - **요구사항:** `FR-403`, `NFR-03`, `NFR-05`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-LNS-DOM-001`](CL-LNS-DOM-001.md) — 단일 논문 저자 관점 5축 코드 열거형 (`lens/domain`, `code_import`)
 - [`CL-LNS-DOM-004`](CL-LNS-DOM-004.md) — 5축 저자 관점 분석 결과 불변 도메인 모델 (`lens/domain`, `code_import`)
-- [`CL-LNS-DOM-010`](CL-LNS-DOM-010.md) — 다중 논문 5축 비교 매트릭스(Diff Lens) 불변 모델, 버전 포함 SHA-256 해시 및 ID 정제기 (`lens/domain`, `code_import`)
+- [`CL-LNS-DOM-010`](CL-LNS-DOM-010.md) — 다중 논문 5축 비교 매트릭스(Diff Lens) 불변 모델, 버전 포함 SHA-256 해시 및 ID/바이트 정제기 (`lens/domain`, `code_import`)
 - [`CL-LNS-POU-006`](CL-LNS-POU-006.md) — 외부 LLM(Gemini) Diff Lens 합의·상충·연구 공백 종합 포트 (`lens/port-out`, `code_import`)
+- [`CL-LNS-POU-010`](CL-LNS-POU-010.md) — Gemini 월간 LLM 비용 예산(마이크로달러) 분산 원자 차감·하드캡 차단 포트 (`lens/port-out`, `code_import`)
 - [`CL-SHR-CFG-003`](../shared/CL-SHR-CFG-003.md) — Gemini, 프롬프트 버전, Dry-Run, 학술 API, GROBID, 비동기 작업 설정 불변 record (`shared/config`, `code_import`)
 - [`CL-SHR-DOM-002`](../shared/CL-SHR-DOM-002.md) — 도메인 공통 오류 코드 및 HTTP 상태 정수 매핑 열거형 (`shared/domain`, `code_import`)
 - [`CL-SHR-DOM-003`](../shared/CL-SHR-DOM-003.md) — ErrorCode를 보유하는 도메인 공통 런타임 예외 (`shared/domain`, `code_import`)

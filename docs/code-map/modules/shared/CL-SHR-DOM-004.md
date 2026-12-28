@@ -36,7 +36,7 @@ pattern: SecurityPolicy
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-SHR-DOM-004`
-- **소스 파일:** [`backend/src/main/java/com/citelens/shared/domain/SsrfUrlPolicy.java`](../../../../backend/src/main/java/com/citelens/shared/domain/SsrfUrlPolicy.java) (`234줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/shared/domain/SsrfUrlPolicy.java`](../../../../backend/src/main/java/com/citelens/shared/domain/SsrfUrlPolicy.java) (`206줄`, `java`)
 - **Bounded Context / Layer:** `shared` / `domain`
 - **요구사항:** `FR-103`, `NFR-09`
 
@@ -45,8 +45,10 @@ pattern: SecurityPolicy
 - [`CL-SHR-DOM-003`](CL-SHR-DOM-003.md) — ErrorCode를 보유하는 도메인 공통 런타임 예외 (`shared/domain`, `declared`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-ING-AOU-017`](../ingestion/CL-ING-AOU-017.md) — Redirect.NEVER·수동 최대 2홉 검증·DNS 사설/메타 IP 차단·5MB/25MB 응답 상한 HTTP 클라이언트 (`ingestion/adapter-out`)
-- [`CL-ING-APP-003`](../ingestion/CL-ING-APP-003.md) — SSRF 검증·멱등 조회·OpenAlex/arXiv 단건 수집·보강·임베딩 생성 핸들러 (`ingestion/application`)
+- [`CL-ING-AOU-002`](../ingestion/CL-ING-AOU-002.md) — OpenAlex 파이프 배치 조회 및 SSRF/크기 상한/중앙 Rate Limit·예산 가드 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-003`](../ingestion/CL-ING-AOU-003.md) — arXiv Atom XML 조회 어댑터(SSRF 안전 클라이언트·5MB 상한·중앙 Rate Limiter 3.1초·Bulkhead) (`ingestion/adapter-out`)
+- [`CL-ING-AOU-017`](../ingestion/CL-ING-AOU-017.md) — Redirect.NEVER·수동 2홉 검증·포트 화이트리스트·Content-Length/BodySubscriber 상한 HTTP 클라이언트 (`ingestion/adapter-out`)
+- [`CL-ING-APP-003`](../ingestion/CL-ING-APP-003.md) — SSRF 검증·멱등 조회·OpenAlex/arXiv 단건 수집·식별자 일치 검증·보강·임베딩 생성 핸들러 (`ingestion/application`)
 - [`CL-ING-CFG-001`](../ingestion/CL-ING-CFG-001.md) — 학술 API RestClient, 공유 S2 CircuitBreaker/Bulkhead, 일일 예산 추적기 및 seed-60-papers.json 빈 등록 (`ingestion/config`)
 - [`CL-ING-DOM-005`](../ingestion/CL-ING-DOM-005.md) — 실시간 Paper Import 입력 식별자(DOI·arXiv·OpenAlex·허용 HTTPS URL) 정규화 및 SSRF 선행 검증기 (`ingestion/domain`)
 - [`CL-LNS-APP-003`](../lens/CL-LNS-APP-003.md) — OA 정책 판정·본문 파싱(JATS/GROBID)·원문 검증(>=0.90)·단일 축 1회 재시도 핸들러 (`lens/application`)

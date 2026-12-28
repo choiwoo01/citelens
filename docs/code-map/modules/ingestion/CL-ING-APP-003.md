@@ -36,7 +36,7 @@ pattern: UseCaseHandler
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-ING-APP-003`
-- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/application/service/ImportPaperByIdentifierHandler.java`](../../../../backend/src/main/java/com/citelens/ingestion/application/service/ImportPaperByIdentifierHandler.java) (`152줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/application/service/ImportPaperByIdentifierHandler.java`](../../../../backend/src/main/java/com/citelens/ingestion/application/service/ImportPaperByIdentifierHandler.java) (`159줄`, `java`)
 - **Bounded Context / Layer:** `ingestion` / `application`
 - **요구사항:** `FR-103`, `NFR-01`, `NFR-09`
 
@@ -56,7 +56,7 @@ pattern: UseCaseHandler
 - [`CL-SHR-DOM-001`](../shared/CL-SHR-DOM-001.md) — 정규화 논문 식별자(양수 long) 불변 값 객체 (`shared/domain`, `code_import`)
 - [`CL-SHR-DOM-002`](../shared/CL-SHR-DOM-002.md) — 도메인 공통 오류 코드 및 HTTP 상태 정수 매핑 열거형 (`shared/domain`, `code_import`)
 - [`CL-SHR-DOM-003`](../shared/CL-SHR-DOM-003.md) — ErrorCode를 보유하는 도메인 공통 런타임 예외 (`shared/domain`, `code_import`)
-- [`CL-SHR-DOM-004`](../shared/CL-SHR-DOM-004.md) — OWASP API7 SSRF 방어(화이트리스트·HTTPS·DNS 해석 후 사설/메타 IP 차단) 및 안전 URL 정제기 (`shared/domain`, `code_import`)
+- [`CL-SHR-DOM-004`](../shared/CL-SHR-DOM-004.md) — OWASP API7 SSRF 방어(화이트리스트·HTTPS·DNS 해석 후 사설/메타 IPv4·IPv6 차단) 및 안전 URL 정제기 (`shared/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - 없음 (진입점 또는 리프 컴포넌트)

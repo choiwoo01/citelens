@@ -36,7 +36,7 @@ pattern: RestController
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-AIN-007`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/adapter/in/web/AuthorTrajectoryController.java`](../../../../backend/src/main/java/com/citelens/lens/adapter/in/web/AuthorTrajectoryController.java) (`84줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/adapter/in/web/AuthorTrajectoryController.java`](../../../../backend/src/main/java/com/citelens/lens/adapter/in/web/AuthorTrajectoryController.java) (`87줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `adapter-in`
 - **요구사항:** `FR-404`
 

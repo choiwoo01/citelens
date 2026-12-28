@@ -36,7 +36,7 @@ pattern: ExternalLlmAdapter
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-AOU-008`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/adapter/out/external/GeminiAuthorTrajectoryAdapter.java`](../../../../backend/src/main/java/com/citelens/lens/adapter/out/external/GeminiAuthorTrajectoryAdapter.java) (`235줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/adapter/out/external/GeminiAuthorTrajectoryAdapter.java`](../../../../backend/src/main/java/com/citelens/lens/adapter/out/external/GeminiAuthorTrajectoryAdapter.java) (`243줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `adapter-out`
 - **요구사항:** `FR-404`, `NFR-03`, `NFR-05`
 
@@ -46,6 +46,7 @@ pattern: ExternalLlmAdapter
 - [`CL-LNS-DOM-011`](CL-LNS-DOM-011.md) — 저자 관점 진화 궤적(AUTHOR_TRAJECTORY) 불변 도메인 모델 및 지문 계산기 (`lens/domain`, `code_import`)
 - [`CL-LNS-POU-007`](CL-LNS-POU-007.md) — 저자 프로필·대표 분석 논문(2~6편)·궤적 영속 아웃바운드 포트 (`lens/port-out`, `declared`)
 - [`CL-LNS-POU-008`](CL-LNS-POU-008.md) — 외부 LLM(Gemini) 저자 관점 진화 궤적 추출 아웃바운드 포트 (`lens/port-out`, `code_import`)
+- [`CL-LNS-POU-010`](CL-LNS-POU-010.md) — Gemini 월간 LLM 비용 예산(마이크로달러) 분산 원자 차감·하드캡 차단 포트 (`lens/port-out`, `code_import`)
 - [`CL-SHR-CFG-003`](../shared/CL-SHR-CFG-003.md) — Gemini, 프롬프트 버전, Dry-Run, 학술 API, GROBID, 비동기 작업 설정 불변 record (`shared/config`, `code_import`)
 - [`CL-SHR-DOM-002`](../shared/CL-SHR-DOM-002.md) — 도메인 공통 오류 코드 및 HTTP 상태 정수 매핑 열거형 (`shared/domain`, `code_import`)
 - [`CL-SHR-DOM-003`](../shared/CL-SHR-DOM-003.md) — ErrorCode를 보유하는 도메인 공통 런타임 예외 (`shared/domain`, `code_import`)

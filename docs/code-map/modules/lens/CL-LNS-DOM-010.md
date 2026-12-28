@@ -36,7 +36,7 @@ pattern: DomainAggregate
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-DOM-010`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/domain/DiffLensComparison.java`](../../../../backend/src/main/java/com/citelens/lens/domain/DiffLensComparison.java) (`170줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/domain/DiffLensComparison.java`](../../../../backend/src/main/java/com/citelens/lens/domain/DiffLensComparison.java) (`203줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `domain`
 - **요구사항:** `FR-403`, `NFR-04`
 
@@ -49,8 +49,8 @@ pattern: DomainAggregate
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-LNS-AIN-004`](CL-LNS-AIN-004.md) — Diff Lens 비교 매트릭스·종합 응답 OpenAPI 1:1 매핑 DTO 및 명시적 Mapper (`lens/adapter-in`)
 - [`CL-LNS-AOU-005`](CL-LNS-AOU-005.md) — Diff Lens 단일 배치 조회 및 lens_comparisons JSONB 캐시 영속 어댑터 (`lens/adapter-out`)
-- [`CL-LNS-AOU-006`](CL-LNS-AOU-006.md) — Gemini 기반 다중 논문 Diff Lens 합의·상충·연구 공백 종합 어댑터 (`lens/adapter-out`)
-- [`CL-LNS-APP-004`](CL-LNS-APP-004.md) — 0-LLM 5축 비교 매트릭스·미분석 Outbox 큐잉·버전 해시 캐시 종합 핸들러 (`lens/application`)
+- [`CL-LNS-AOU-006`](CL-LNS-AOU-006.md) — Gemini 기반 Diff Lens 종합 어댑터(월간 예산 가드·응답 1MB 상한·CircuitBreaker) (`lens/adapter-out`)
+- [`CL-LNS-APP-004`](CL-LNS-APP-004.md) — 0-LLM 5축 비교 매트릭스·422 사전 검증·Single-Flight 종합 캐시·Outbox 큐잉 핸들러 (`lens/application`)
 - [`CL-LNS-PIN-004`](CL-LNS-PIN-004.md) — 다중 논문 5축 비교 매트릭스 및 종합(합의/상충/연구 공백) 유스케이스 인바운드 포트 (`lens/port-in`)
 - [`CL-LNS-POU-005`](CL-LNS-POU-005.md) — Diff Lens 배치 메타/관점 조회 및 SHA-256 종합 캐시 영속 포트 (`lens/port-out`)
 - [`CL-LNS-POU-006`](CL-LNS-POU-006.md) — 외부 LLM(Gemini) Diff Lens 합의·상충·연구 공백 종합 포트 (`lens/port-out`)

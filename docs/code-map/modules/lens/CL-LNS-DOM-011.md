@@ -36,7 +36,7 @@ pattern: DomainAggregate
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-DOM-011`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/domain/AuthorTrajectory.java`](../../../../backend/src/main/java/com/citelens/lens/domain/AuthorTrajectory.java) (`137줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/domain/AuthorTrajectory.java`](../../../../backend/src/main/java/com/citelens/lens/domain/AuthorTrajectory.java) (`145줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `domain`
 - **요구사항:** `FR-404`, `NFR-04`
 
@@ -47,12 +47,12 @@ pattern: DomainAggregate
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-LNS-AIN-006`](CL-LNS-AIN-006.md) — 논문 저자 목록 및 저자 관점 진화 궤적 OpenAPI 1:1 매핑 응답 DTO (`lens/adapter-in`)
 - [`CL-LNS-AIN-007`](CL-LNS-AIN-007.md) — 논문 소속 저자 조회 및 저자 관점 진화 궤적 조회·생성 REST 컨트롤러 (`lens/adapter-in`)
-- [`CL-LNS-AOU-007`](CL-LNS-AOU-007.md) — 저자 목록·동료심사 대표 분석 논문(2~6편)·author_trajectories JSONB 영속 어댑터 (`lens/adapter-out`)
-- [`CL-LNS-AOU-008`](CL-LNS-AOU-008.md) — Gemini 기반 저자 관점 진화 궤적 추출 어댑터(저장된 paper_lenses 전용, <5K 토큰 상한) (`lens/adapter-out`)
+- [`CL-LNS-AOU-007`](CL-LNS-AOU-007.md) — 저자 목록(EXISTS 최적화)·동료심사 대표 분석 논문(id DESC)·author_trajectories 영속 어댑터 (`lens/adapter-out`)
+- [`CL-LNS-AOU-008`](CL-LNS-AOU-008.md) — Gemini 저자 관점 진화 궤적 어댑터(월간 예산 가드·10K자 상한·응답 1MB 상한·CircuitBreaker) (`lens/adapter-out`)
 - [`CL-LNS-APP-005`](CL-LNS-APP-005.md) — 논문 소속 저자 목록 조회 핸들러 (`lens/application`)
 - [`CL-LNS-APP-006`](CL-LNS-APP-006.md) — 저장된 저자 관점 진화 궤적 조회 및 최신 지문 대비 stale 판정 핸들러 (`lens/application`)
-- [`CL-LNS-APP-007`](CL-LNS-APP-007.md) — 저자 대표 동료심사 분석 논문(2~6편) 기반 관점 진화 궤적 생성·검증·영속 핸들러 (`lens/application`)
-- [`CL-LNS-DOM-012`](CL-LNS-DOM-012.md) — 저자 관점 진화 궤적의 논문 ID·원문 문장 ID((paperId, sentenceId)) 결정론적 검증기 (`lens/domain`)
+- [`CL-LNS-APP-007`](CL-LNS-APP-007.md) — 저자 대표 분석 논문(2~6편) 기반 관점 진화 궤적 Single-Flight 생성·지문 캐시·검증 핸들러 (`lens/application`)
+- [`CL-LNS-DOM-012`](CL-LNS-DOM-012.md) — 저자 관점 진화 궤적의 논문 쌍·연대순·축·문장 ID((paperId, sentenceId)) 및 UTF-8 바이트 상한 검증기 (`lens/domain`)
 - [`CL-LNS-PIN-005`](CL-LNS-PIN-005.md) — 단일 논문 소속 저자 목록 및 분석 완료 논문 수 조회 인바운드 포트 (`lens/port-in`)
 - [`CL-LNS-PIN-006`](CL-LNS-PIN-006.md) — 저장된 저자 관점 진화 궤적 조회 인바운드 포트 (`lens/port-in`)
 - [`CL-LNS-PIN-007`](CL-LNS-PIN-007.md) — 저자 관점 진화 궤적 생성·검증·영속 유스케이스 인바운드 포트 (`lens/port-in`)

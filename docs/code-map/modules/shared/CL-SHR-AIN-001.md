@@ -35,7 +35,7 @@ pattern: ProblemDetailAdvice
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-SHR-AIN-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/shared/adapter/in/web/GlobalProblemExceptionHandler.java`](../../../../backend/src/main/java/com/citelens/shared/adapter/in/web/GlobalProblemExceptionHandler.java) (`83줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/shared/adapter/in/web/GlobalProblemExceptionHandler.java`](../../../../backend/src/main/java/com/citelens/shared/adapter/in/web/GlobalProblemExceptionHandler.java) (`93줄`, `java`)
 - **Bounded Context / Layer:** `shared` / `adapter-in`
 - **요구사항:** `INFRA`, `NFR-05`
 

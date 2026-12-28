@@ -28,39 +28,47 @@ public final class AuthorTrajectory {
     private AuthorTrajectory() {}
 
     public static String normalizeAuthorId(String raw) {
-        if (raw == null || raw.isBlank()) {
+        if (raw == null) {
             throw new DomainException(ErrorCode.INVALID_REQUEST, "authorId must not be blank");
         }
-        String trimmed = raw.trim();
-        if (trimmed.regionMatches(true, 0, "https://openalex.org/", 0, 21)) {
-            trimmed = trimmed.substring(21);
-        } else if (trimmed.regionMatches(true, 0, "http://openalex.org/", 0, 20)) {
-            trimmed = trimmed.substring(20);
-        }
-        trimmed = trimmed.trim();
-        if (!AUTHOR_ID_PATTERN.matcher(trimmed).matches()) {
+        if (!AUTHOR_ID_PATTERN.matcher(raw).matches()) {
             throw new DomainException(
                     ErrorCode.INVALID_REQUEST,
                     "Invalid OpenAlex authorId format (expected A<digits>)"
             );
         }
-        return trimmed;
+        return raw;
     }
 
-    public static String computeSourceFingerprint(String promptVersion, List<RepresentativePaper> papers) {
-        StringBuilder sb = new StringBuilder(promptVersion == null ? "" : promptVersion.trim()).append(':');
+    public static String computeSourceFingerprint(
+            String promptVersion, int trajectorySchemaVersion,
+            List<RepresentativePaper> papers, java.util.Map<Long, PaperLens> lensesByPaper
+    ) {
+        StringBuilder sb = new StringBuilder(promptVersion == null ? "" : promptVersion.trim())
+                .append(":sv").append(trajectorySchemaVersion).append(':');
         for (int i = 0; i < papers.size(); i++) {
             RepresentativePaper p = papers.get(i);
+            PaperLens lens = lensesByPaper != null ? lensesByPaper.get(p.paperId()) : null;
             if (i > 0) {
                 sb.append('|');
             }
-            sb.append(p.paperId()).append(':')
-                    .append(p.sourceMode()).append(':')
-                    .append(p.lensCreatedAt().toEpochMilli());
+            sb.append(p.paperId()).append(':').append(p.sourceMode());
+            if (lens != null) {
+                sb.append(":ls").append(lens.schemaVersion()).append(':').append(lens.promptVersion().value());
+            }
+            sb.append(':').append(p.lensCreatedAt().toEpochMilli());
         }
+        return sha256Hex(sb.toString());
+    }
+
+    public static String computeSourceFingerprint(String promptVersion, List<RepresentativePaper> papers) {
+        return computeSourceFingerprint(promptVersion, 1, papers, java.util.Map.of());
+    }
+
+    private static String sha256Hex(String text) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
-            return HexFormat.of().formatHex(md.digest(sb.toString().getBytes(StandardCharsets.UTF_8)));
+            return HexFormat.of().formatHex(md.digest(text.getBytes(StandardCharsets.UTF_8)));
         } catch (NoSuchAlgorithmException ex) {
             throw new IllegalStateException("SHA-256 unavailable", ex);
         }

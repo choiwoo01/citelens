@@ -3,10 +3,10 @@
  * @citelens-feature: lens
  * @citelens-layer: application
  * @citelens-pattern: UseCaseHandler
- * @citelens-role: 0-LLM 5축 비교 매트릭스·미분석 Outbox 큐잉·버전 해시 캐시 종합 핸들러
+ * @citelens-role: 0-LLM 5축 비교 매트릭스·422 사전 검증·Single-Flight 종합 캐시·Outbox 큐잉 핸들러
  * @citelens-reqs: FR-403, FR-502, NFR-04
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-APP-004.md
- * @citelens-depends-on: CL-JOB-DOM-002, CL-JOB-PIN-001, CL-LNS-DOM-001, CL-LNS-DOM-004, CL-LNS-DOM-010, CL-LNS-PIN-004, CL-LNS-POU-005, CL-LNS-POU-006, CL-PPR-DOM-014, CL-SHR-DOM-001, CL-SHR-DOM-002, CL-SHR-DOM-003
+ * @citelens-depends-on: CL-JOB-DOM-002, CL-JOB-PIN-001, CL-LNS-DOM-001, CL-LNS-DOM-004, CL-LNS-DOM-010, CL-LNS-PIN-004, CL-LNS-POU-005, CL-LNS-POU-006, CL-LNS-POU-009, CL-PPR-DOM-014, CL-SHR-DOM-001, CL-SHR-DOM-002, CL-SHR-DOM-003
  */
 package com.citelens.lens.application.service;
 
@@ -15,6 +15,7 @@ import com.citelens.analysisjob.domain.TargetMode;
 import com.citelens.lens.application.port.in.ComparePaperLensesUseCase;
 import com.citelens.lens.application.port.out.DiffLensRepositoryPort;
 import com.citelens.lens.application.port.out.DiffSynthesisLlmPort;
+import com.citelens.lens.application.port.out.LensSingleFlightLockPort;
 import com.citelens.lens.domain.DiffLensComparison;
 import com.citelens.lens.domain.LensAxisType;
 import com.citelens.lens.domain.PaperLens;
@@ -22,6 +23,7 @@ import com.citelens.paper.domain.ReviewStatus;
 import com.citelens.shared.domain.DomainException;
 import com.citelens.shared.domain.ErrorCode;
 import com.citelens.shared.domain.PaperId;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -33,18 +35,22 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class ComparePaperLensesHandler implements ComparePaperLensesUseCase {
+    private static final Duration LOCK_TTL = Duration.ofSeconds(30);
     private final DiffLensRepositoryPort repositoryPort;
     private final DiffSynthesisLlmPort synthesisLlmPort;
     private final EnqueueLensAnalysisJobUseCase enqueueLensUseCase;
+    private final LensSingleFlightLockPort singleFlightLock;
 
     public ComparePaperLensesHandler(
             DiffLensRepositoryPort repositoryPort,
             DiffSynthesisLlmPort synthesisLlmPort,
-            EnqueueLensAnalysisJobUseCase enqueueLensUseCase
+            EnqueueLensAnalysisJobUseCase enqueueLensUseCase,
+            LensSingleFlightLockPort singleFlightLock
     ) {
         this.repositoryPort = repositoryPort;
         this.synthesisLlmPort = synthesisLlmPort;
         this.enqueueLensUseCase = enqueueLensUseCase;
+        this.singleFlightLock = singleFlightLock;
     }
 
     @Override
@@ -71,6 +77,13 @@ public class ComparePaperLensesHandler implements ComparePaperLensesUseCase {
                 missingLensIds.add(id);
             }
         }
+        // Validate synthesis eligibility BEFORE enqueueing Outbox jobs so 422 never leaves side effects.
+        if (command.includeSynthesis() && lensesByPaper.size() < DiffLensComparison.MIN_PAPERS) {
+            throw new DomainException(
+                    ErrorCode.UNPROCESSABLE_ENTITY,
+                    "Synthesis requires at least 2 analyzed papers with stored lenses"
+            );
+        }
 
         List<DiffLensComparison.MatrixRow> matrix = buildMatrix(paperIds, lensesByPaper);
         List<DiffLensComparison.EnqueuedJobRef> enqueued = new ArrayList<>();
@@ -80,12 +93,11 @@ public class ComparePaperLensesHandler implements ComparePaperLensesUseCase {
         }
 
         String comparisonHash = DiffLensComparison.computeComparisonHash(
-                paperIds, synthesisLlmPort.promptVersion(), lensesByPaper
+                paperIds, synthesisLlmPort.promptVersion(), synthesisLlmPort.schemaVersion(), lensesByPaper
         );
-        DiffLensComparison.DiffSynthesis synthesis = null;
-        if (command.includeSynthesis()) {
-            synthesis = resolveSynthesis(comparisonHash, paperIds, descriptors, lensesByPaper);
-        }
+        DiffLensComparison.DiffSynthesis synthesis = command.includeSynthesis()
+                ? resolveSynthesis(comparisonHash, paperIds, descriptors, lensesByPaper)
+                : null;
         return new DiffLensComparison.DiffLensResult(
                 comparisonHash, descriptors, matrix, missingLensIds, skipped, enqueued, synthesis
         );
@@ -103,10 +115,7 @@ public class ComparePaperLensesHandler implements ComparePaperLensesUseCase {
             unique.add(id);
         }
         if (unique.size() < DiffLensComparison.MIN_PAPERS || unique.size() > DiffLensComparison.MAX_PAPERS) {
-            throw new DomainException(
-                    ErrorCode.INVALID_REQUEST,
-                    "Diff Lens requires between 2 and 5 distinct papers"
-            );
+            throw new DomainException(ErrorCode.INVALID_REQUEST, "Diff Lens requires between 2 and 5 distinct papers");
         }
         return List.copyOf(unique);
     }
@@ -163,8 +172,7 @@ public class ComparePaperLensesHandler implements ComparePaperLensesUseCase {
             List<DiffLensComparison.EnqueuedJobRef> enqueued, List<Long> skipped
     ) {
         for (Long id : missingIds) {
-            ReviewStatus status = loaded.get(id).reviewStatus();
-            if (!status.isAllowedForLensExtraction()) {
+            if (!loaded.get(id).reviewStatus().isAllowedForLensExtraction()) {
                 skipped.add(id);
                 continue;
             }
@@ -181,22 +189,31 @@ public class ComparePaperLensesHandler implements ComparePaperLensesUseCase {
             String comparisonHash, List<Long> paperIds,
             List<DiffLensComparison.PaperDescriptor> descriptors, Map<Long, PaperLens> lensesByPaper
     ) {
-        if (lensesByPaper.size() < DiffLensComparison.MIN_PAPERS) {
-            throw new DomainException(
-                    ErrorCode.UNPROCESSABLE_ENTITY,
-                    "Synthesis requires at least 2 analyzed papers with stored lenses"
-            );
-        }
         Optional<DiffLensComparison.DiffSynthesis> cached = repositoryPort.findCachedSynthesis(comparisonHash);
         if (cached.isPresent()) {
             return cached.get();
         }
-        // Intentionally outside @Transactional so external Gemini synthesis never holds a DB connection.
-        DiffLensComparison.DiffSynthesis raw = synthesisLlmPort.synthesize(comparisonHash, descriptors, lensesByPaper);
-        DiffLensComparison.DiffSynthesis sanitized = DiffLensComparison.sanitizeSynthesis(raw, lensesByPaper.keySet());
-        List<Long> sortedIds = paperIds.stream().sorted().toList();
-        repositoryPort.saveSynthesis(comparisonHash, sortedIds, sanitized);
-        return sanitized;
+        String lockKey = "citelens:lock:diff:" + comparisonHash;
+        Optional<String> token = singleFlightLock.tryAcquire(lockKey, LOCK_TTL);
+        try {
+            cached = repositoryPort.findCachedSynthesis(comparisonHash);
+            if (cached.isPresent()) {
+                return cached.get();
+            }
+            // Intentionally outside @Transactional so external Gemini synthesis never holds a DB connection.
+            DiffLensComparison.DiffSynthesis raw = synthesisLlmPort.synthesize(comparisonHash, descriptors, lensesByPaper);
+            DiffLensComparison.DiffSynthesis sanitized = DiffLensComparison.sanitizeSynthesis(raw, lensesByPaper.keySet());
+            repositoryPort.saveSynthesis(comparisonHash, paperIds.stream().sorted().toList(), sanitized);
+            return repositoryPort.findCachedSynthesis(comparisonHash)
+                    .map(winner -> new DiffLensComparison.DiffSynthesis(
+                            winner.comparisonHash(), winner.promptVersion(), winner.schemaVersion(),
+                            winner.modelName(), winner.executiveSummary(), winner.consensus(),
+                            winner.conflicts(), winner.researchGaps(), false,
+                            winner.promptTokens(), winner.completionTokens(), winner.createdAt()
+                    )).orElse(sanitized);
+        } finally {
+            token.ifPresent(t -> singleFlightLock.release(lockKey, t));
+        }
     }
 
     private String firstNonBlank(String... values) {

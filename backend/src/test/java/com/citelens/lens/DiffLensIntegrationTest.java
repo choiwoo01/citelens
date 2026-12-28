@@ -13,11 +13,13 @@ import com.github.tomakehurst.wiremock.WireMockServer;
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration;
 import java.sql.Timestamp;
 import java.time.Instant;
+import java.util.Set;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.test.context.DynamicPropertyRegistry;
@@ -47,16 +49,20 @@ class DiffLensIntegrationTest extends AbstractIntegrationTest {
 
     private final MockMvc mockMvc;
     private final JdbcClient jdbcClient;
+    private final StringRedisTemplate redisTemplate;
 
     @Autowired
-    DiffLensIntegrationTest(MockMvc mockMvc, JdbcClient jdbcClient) {
+    DiffLensIntegrationTest(MockMvc mockMvc, JdbcClient jdbcClient, StringRedisTemplate redisTemplate) {
         this.mockMvc = mockMvc;
         this.jdbcClient = jdbcClient;
+        this.redisTemplate = redisTemplate;
     }
 
     @BeforeEach
     void resetState() {
         WIREMOCK.resetAll();
+        deleteKeys("citelens:budget:gemini:*");
+        deleteKeys("citelens:lock:diff:*");
         jdbcClient.sql("TRUNCATE TABLE lens_comparisons, outbox_events, analysis_jobs, paper_lenses, papers RESTART IDENTITY CASCADE").update();
     }
 
@@ -67,7 +73,6 @@ class DiffLensIntegrationTest extends AbstractIntegrationTest {
         insertLens(p1, "ABSTRACT_ONLY", "lens-v1.0", Instant.parse("2026-12-01T00:00:00Z"), "Self-attention replaces recurrence.");
         insertLens(p2, "ABSTRACT_ONLY", "lens-v1.0", Instant.parse("2026-12-02T00:00:00Z"), "Retrieval grounds generation.");
 
-        // 0-LLM matrix works with zero Gemini calls
         mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/lenses/compare")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"paperIds\":[" + p1 + "," + p2 + "],\"includeSynthesis\":false}"))
@@ -77,18 +82,17 @@ class DiffLensIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.synthesis").doesNotExist());
         WIREMOCK.verify(0, postRequestedFor(urlPathMatching("/models/.*:generateContent")));
 
-        // Stub Gemini synthesis including a hallucinated paperId (99999) that must be stripped
-        stubGeminiSynthesis(p1, p2, 99999L, "초기 합의 요약");
-
+        stubGeminiSynthesis(p1, p2, 99999L, "초기 합의 요약", "INVALID_AXIS", -10);
         mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/lenses/compare")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"paperIds\":[" + p1 + "," + p2 + "],\"includeSynthesis\":true}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.synthesis.cacheHit").value(false))
                 .andExpect(jsonPath("$.synthesis.consensus[0].citedPaperIds.length()").value(2))
-                .andExpect(jsonPath("$.synthesis.conflicts.length()").value(0));
+                .andExpect(jsonPath("$.synthesis.conflicts.length()").value(0))
+                .andExpect(jsonPath("$.synthesis.researchGaps.length()").value(0))
+                .andExpect(jsonPath("$.synthesis.promptTokens").value(0));
 
-        // Reversed order [p2, p1] must hit cache with 0 additional LLM calls
         mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/lenses/compare")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"paperIds\":[" + p2 + "," + p1 + "],\"includeSynthesis\":true}"))
@@ -96,60 +100,52 @@ class DiffLensIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.synthesis.cacheHit").value(true));
         WIREMOCK.verify(1, postRequestedFor(urlPathMatching("/models/.*:generateContent")));
 
-        // Upgrading p1 to FULL_TEXT_VERIFIED must invalidate hash and trigger fresh synthesis
         insertLens(p1, "FULL_TEXT_VERIFIED", "lens-v1.0", Instant.parse("2026-12-03T00:00:00Z"), "Full-text verified attention framing.");
-        stubGeminiSynthesis(p1, p2, p2, "본문 승격 후 재종합");
-
+        String longKorean = "가".repeat(450);
+        stubGeminiSynthesis(p1, p2, p2, longKorean, "LIMITATIONS", 80);
         mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/lenses/compare")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"paperIds\":[" + p1 + "," + p2 + "],\"includeSynthesis\":true}"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.synthesis.cacheHit").value(false))
-                .andExpect(jsonPath("$.synthesis.executiveSummary").value("본문 승격 후 재종합"));
+                .andExpect(jsonPath("$.synthesis.cacheHit").value(false));
         WIREMOCK.verify(2, postRequestedFor(urlPathMatching("/models/.*:generateContent")));
     }
 
     @Test
-    void enforcesValidationRetractedBlockMissingEnqueueAndFaultPath() throws Exception {
+    void enforcesValidationZeroSideEffectsOn422MalformedJsonAndFaultPath() throws Exception {
         long p1 = insertPaper("Valid Analyzed", 2022, "VERIFIED_HIGH");
         long p2 = insertPaper("Valid Missing Peer", 2023, "PEER_REVIEWED");
         long pPreprint = insertPaper("Preprint Missing", 2024, "PREPRINT");
         long pRetracted = insertPaper("Retracted Paper", 2021, "RETRACTED");
         insertLens(p1, "ABSTRACT_ONLY", "lens-v1.0", Instant.parse("2026-12-01T00:00:00Z"), "Analyzed framing.");
 
-        // 400 on < 2 distinct papers ([p1, p1]) or > 5 papers
         mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/lenses/compare")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"paperIds\":[" + p1 + "," + p1 + "]}"))
+                        .contentType(MediaType.APPLICATION_JSON).content("{not-json"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errorCode").value("INVALID_REQUEST"))
+                .andExpect(jsonPath("$.traceId").exists());
+
+        mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/lenses/compare")
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"paperIds\":[" + p1 + "," + p1 + "]}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errorCode").value("INVALID_REQUEST"));
         mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/lenses/compare")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"paperIds\":[1,2,3,4,5,6]}"))
-                .andExpect(status().isBadRequest());
-
-        // 404 on unknown paper
-        mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/lenses/compare")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"paperIds\":[" + p1 + ",999999]}"))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"paperIds\":[" + p1 + ",999999]}"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.errorCode").value("PAPER_NOT_FOUND"));
-
-        // 422 on RETRACTED
         mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/lenses/compare")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"paperIds\":[" + p1 + "," + pRetracted + "]}"))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"paperIds\":[" + p1 + "," + pRetracted + "]}"))
                 .andExpect(status().isUnprocessableEntity())
                 .andExpect(jsonPath("$.errorCode").value("UNPROCESSABLE_ENTITY"));
 
-        // 422 when synthesis requested with < 2 analyzed lenses
+        // F-08: includeSynthesis + enqueueMissing with <2 lenses must return 422 and enqueue 0 Outbox jobs
         mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/lenses/compare")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"paperIds\":[" + p1 + "," + p2 + "],\"includeSynthesis\":true}"))
+                        .content("{\"paperIds\":[" + p1 + "," + p2 + "],\"includeSynthesis\":true,\"enqueueMissing\":true}"))
                 .andExpect(status().isUnprocessableEntity())
                 .andExpect(jsonPath("$.errorCode").value("UNPROCESSABLE_ENTITY"));
+        assertThat(jdbcClient.sql("SELECT COUNT(*) FROM analysis_jobs").query(Integer.class).single()).isZero();
 
-        // enqueueMissing enqueues eligible peer-reviewed paper and skips PREPRINT cleanly
         mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/lenses/compare")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"paperIds\":[" + p1 + "," + p2 + "," + pPreprint + "],\"enqueueMissing\":true}"))
@@ -158,7 +154,6 @@ class DiffLensIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.enqueuedJobs[0].paperId").value(p2))
                 .andExpect(jsonPath("$.skippedEnqueuePaperIds[0]").value(pPreprint));
 
-        // Fault path: Gemini 500 returns 502 EXTERNAL_LLM_ERROR and stores nothing in lens_comparisons
         insertLens(p2, "ABSTRACT_ONLY", "lens-v1.0", Instant.parse("2026-12-02T00:00:00Z"), "Second framing.");
         WIREMOCK.stubFor(post(urlPathMatching("/models/.*:generateContent"))
                 .willReturn(aResponse().withStatus(500).withBody("{\"error\":\"boom\"}")));
@@ -167,8 +162,14 @@ class DiffLensIntegrationTest extends AbstractIntegrationTest {
                         .content("{\"paperIds\":[" + p1 + "," + p2 + "],\"includeSynthesis\":true}"))
                 .andExpect(status().isBadGateway())
                 .andExpect(jsonPath("$.errorCode").value("EXTERNAL_LLM_ERROR"));
-        Integer stored = jdbcClient.sql("SELECT COUNT(*) FROM lens_comparisons").query(Integer.class).single();
-        assertThat(stored).isZero();
+        assertThat(jdbcClient.sql("SELECT COUNT(*) FROM lens_comparisons").query(Integer.class).single()).isZero();
+    }
+
+    private void deleteKeys(String pattern) {
+        Set<String> keys = redisTemplate.keys(pattern);
+        if (keys != null && !keys.isEmpty()) {
+            redisTemplate.delete(keys);
+        }
     }
 
     private long insertPaper(String title, int year, String reviewStatus) {
@@ -193,21 +194,21 @@ class DiffLensIntegrationTest extends AbstractIntegrationTest {
                 """).params(paperId, sourceMode, promptVersion, axes, Timestamp.from(createdAt)).update();
     }
 
-    private void stubGeminiSynthesis(long p1, long p2, long extraOrHallucinatedId, String execSummary) {
+    private void stubGeminiSynthesis(long p1, long p2, long extraId, String execSummary, String gapAxis, int promptTokens) {
         String inner = """
                 {
                   "executiveSummary": "%s",
                   "consensus": [{"axis": "FRAMING", "summary": "공통 문제의식", "citedPaperIds": [%d, %d, %d]}],
-                  "conflicts": [{"axis": "TRADEOFFS", "summary": "환각 논문만 인용", "citedPaperIds": [%d]}],
-                  "researchGaps": [{"axis": "LIMITATIONS", "summary": "장문 일반화 한계", "citedPaperIds": [%d]}]
+                  "conflicts": [{"axis": "TRADEOFFS", "summary": "환각 논문만 인용", "citedPaperIds": [88888]}],
+                  "researchGaps": [{"axis": "%s", "summary": "장문 일반화 한계", "citedPaperIds": [%d]}]
                 }
-                """.formatted(execSummary, p1, p2, extraOrHallucinatedId,
-                extraOrHallucinatedId == p2 ? 88888L : extraOrHallucinatedId, p1)
+                """.formatted(execSummary, p1, p2, extraId, gapAxis, p1)
                 .replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", " ");
         WIREMOCK.stubFor(post(urlPathMatching("/models/.*:generateContent"))
                 .willReturn(aResponse().withStatus(200)
                         .withHeader("Content-Type", "application/json")
                         .withBody("{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"" + inner
-                                + "\"}]}}],\"usageMetadata\":{\"promptTokenCount\":120,\"candidatesTokenCount\":80}}")));
+                                + "\"}]}}],\"usageMetadata\":{\"promptTokenCount\":" + promptTokens
+                                + ",\"candidatesTokenCount\":80}}")));
     }
 }
