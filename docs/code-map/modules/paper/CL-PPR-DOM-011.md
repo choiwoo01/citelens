@@ -34,7 +34,7 @@ pattern: ValueObject
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-DOM-011`
-- **소스 파일:** [`backend/src/main/java/com/citelens/paper/domain/NormalizedPaperDraft.java`](../../../../backend/src/main/java/com/citelens/paper/domain/NormalizedPaperDraft.java) (`75줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/paper/domain/NormalizedPaperDraft.java`](../../../../backend/src/main/java/com/citelens/paper/domain/NormalizedPaperDraft.java) (`92줄`, `java`)
 - **Bounded Context / Layer:** `paper` / `domain`
 - **요구사항:** `FR-102`
 
@@ -42,10 +42,12 @@ pattern: ValueObject
 - [`CL-PPR-DOM-003`](CL-PPR-DOM-003.md) — 외부 학술 식별자 유형(DOI, ARXIV, OPENALEX, S2, DBLP, PMID, PMCID) 열거형 (`paper/domain`, `declared`)
 - [`CL-PPR-DOM-004`](CL-PPR-DOM-004.md) — 학회·저널 등급(TOP_CONF, TOP_JOURNAL, OTHER_VENUE, PREPRINT_ONLY) 열거형 (`paper/domain`, `declared`)
 - [`CL-PPR-DOM-016`](CL-PPR-DOM-016.md) — 분야 프로파일·Topics·문서유형·동료심사 상태·FWCI 통합 메타데이터 record (`paper/domain`, `declared`)
+- [`CL-PPR-DOM-021`](CL-PPR-DOM-021.md) — OpenAlex 저자 메타데이터 및 논문 내 저자 순번 정규화 불변 값 객체 (`paper/domain`, `declared`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-ING-AOU-001`](../ingestion/CL-ING-AOU-001.md) — 다중 행 INSERT ... RETURNING 및 ON CONFLICT 기반 멱등 대량 Upsert 어댑터 (`ingestion/adapter-out`)
 - [`CL-ING-AOU-002`](../ingestion/CL-ING-AOU-002.md) — OpenAlex 파이프 배치 조회 및 중앙 Rate Limit·예산 가드 기반 정규화 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-003`](../ingestion/CL-ING-AOU-003.md) — arXiv Atom XML 조회 어댑터(중앙 Lua Rate Limiter 3.1초 + Bulkhead 단일 동시성) (`ingestion/adapter-out`)
 - [`CL-ING-AOU-004`](../ingestion/CL-ING-AOU-004.md) — OpenAlex Work JSON 전체 locations 순회·FWCI·Topics·동료심사 신호 매퍼 (`ingestion/adapter-out`)
 - [`CL-ING-AOU-005`](../ingestion/CL-ING-AOU-005.md) — 다중 행 INSERT ... RETURNING SQL 생성 및 V5 신뢰성 컬럼 PreparedStatement 바인더 (`ingestion/adapter-out`)
 - [`CL-ING-AOU-006`](../ingestion/CL-ING-AOU-006.md) — Retraction Watch CSV 로컬 사전 기반 철회·우려 표명 구분 보강 어댑터 (`ingestion/adapter-out`)
@@ -53,10 +55,14 @@ pattern: ValueObject
 - [`CL-ING-AOU-009`](../ingestion/CL-ING-AOU-009.md) — DBLP CS/AI Spoke 보강 어댑터(DOI 조회·DBLP 별칭·워크숍 분리·CircuitBreaker/Bulkhead) (`ingestion/adapter-out`)
 - [`CL-ING-AOU-010`](../ingestion/CL-ING-AOU-010.md) — Europe PMC BIOMED_HEALTH Spoke 플러그인(PMID/PMCID·MeSH·출판유형·OA JATS 보강) (`ingestion/adapter-out`)
 - [`CL-ING-AOU-011`](../ingestion/CL-ING-AOU-011.md) — Semantic Scholar Batch API(x-api-key·1 RPS Lua·Bulkhead·CircuitBreaker) 영향력 인용·OA PDF 보강 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-016`](../ingestion/CL-ING-AOU-016.md) — authors 및 paper_authors 배치 Upsert 영속 헬퍼 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-018`](../ingestion/CL-ING-AOU-018.md) — XXE 방어가 적용된 arXiv Atom XML -> NormalizedPaperDraft 파서 (`ingestion/adapter-out`)
 - [`CL-ING-APP-001`](../ingestion/CL-ING-APP-001.md) — Snowball 역방향 확장(Batch Coalescing) 및 Hub-and-Spoke 보강 적재 핸들러 (`ingestion/application`)
+- [`CL-ING-APP-003`](../ingestion/CL-ING-APP-003.md) — SSRF 검증·멱등 조회·OpenAlex/arXiv 단건 수집·보강·임베딩 생성 핸들러 (`ingestion/application`)
 - [`CL-ING-POU-001`](../ingestion/CL-ING-POU-001.md) — 외부 학술 API 배치 조회 반부패 계층(ACL) 포트 (`ingestion/port-out`)
 - [`CL-ING-POU-002`](../ingestion/CL-ING-POU-002.md) — JDBC Batch 멱등 Upsert 영속화 포트 (`ingestion/port-out`)
 - [`CL-ING-POU-003`](../ingestion/CL-ING-POU-003.md) — Hub-and-Spoke 분야별·신뢰성 보강(Enrichment) 어댑터 전략 포트 (`ingestion/port-out`)
+- [`CL-ING-POU-009`](../ingestion/CL-ING-POU-009.md) — OpenAlex 미색인 arXiv 논문 폴백 조회 반부패(ACL) 포트 (`ingestion/port-out`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

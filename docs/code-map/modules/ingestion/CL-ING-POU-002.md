@@ -44,6 +44,7 @@ pattern: OutboundPort
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-ING-AOU-001`](CL-ING-AOU-001.md) — 다중 행 INSERT ... RETURNING 및 ON CONFLICT 기반 멱등 대량 Upsert 어댑터 (`ingestion/adapter-out`)
 - [`CL-ING-APP-001`](CL-ING-APP-001.md) — Snowball 역방향 확장(Batch Coalescing) 및 Hub-and-Spoke 보강 적재 핸들러 (`ingestion/application`)
+- [`CL-ING-APP-003`](CL-ING-APP-003.md) — SSRF 검증·멱등 조회·OpenAlex/arXiv 단건 수집·보강·임베딩 생성 핸들러 (`ingestion/application`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

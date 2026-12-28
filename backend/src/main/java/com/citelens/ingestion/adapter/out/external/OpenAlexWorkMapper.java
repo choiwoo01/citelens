@@ -6,7 +6,7 @@
  * @citelens-role: OpenAlex Work JSON 전체 locations 순회·FWCI·Topics·동료심사 신호 매퍼
  * @citelens-reqs: FR-102, NFR-04, NFR-07
  * @citelens-doc: docs/code-map/modules/ingestion/CL-ING-AOU-004.md
- * @citelens-depends-on: CL-PPR-DOM-001, CL-PPR-DOM-002, CL-PPR-DOM-003, CL-PPR-DOM-004, CL-PPR-DOM-005, CL-PPR-DOM-006, CL-PPR-DOM-011, CL-PPR-DOM-012, CL-PPR-DOM-014, CL-PPR-DOM-015, CL-PPR-DOM-016, CL-PPR-DOM-017
+ * @citelens-depends-on: CL-ING-AOU-015, CL-PPR-DOM-001, CL-PPR-DOM-002, CL-PPR-DOM-003, CL-PPR-DOM-004, CL-PPR-DOM-005, CL-PPR-DOM-006, CL-PPR-DOM-011, CL-PPR-DOM-012, CL-PPR-DOM-014, CL-PPR-DOM-015, CL-PPR-DOM-016, CL-PPR-DOM-017
  */
 package com.citelens.ingestion.adapter.out.external;
 
@@ -37,11 +37,18 @@ public class OpenAlexWorkMapper {
     private final VenueClassifier venueClassifier;
     private final CitationAccelerationCalculator accelerationCalculator;
     private final PeerReviewStatusClassifier statusClassifier;
+    private final OpenAlexAuthorExtractor authorExtractor;
 
-    public OpenAlexWorkMapper(VenueClassifier vc, CitationAccelerationCalculator ac, PeerReviewStatusClassifier sc) {
+    public OpenAlexWorkMapper(
+            VenueClassifier vc,
+            CitationAccelerationCalculator ac,
+            PeerReviewStatusClassifier sc,
+            OpenAlexAuthorExtractor authorExtractor
+    ) {
         this.venueClassifier = vc;
         this.accelerationCalculator = ac;
         this.statusClassifier = sc;
+        this.authorExtractor = authorExtractor;
     }
 
     public NormalizedPaperDraft mapWork(JsonNode work) {
@@ -73,7 +80,8 @@ public class OpenAlexWorkMapper {
                 isOa ? work.path("open_access").path("oa_url").asText(null) : null,
                 isOa ? work.path("primary_location").path("license").asText(null) : null,
                 work.path("cited_by_count").asInt(0), 0, computeAcceleration(work.path("counts_by_year")),
-                extIds, extractReferencedIds(work.path("referenced_works")), buildIntegrity(work, cls, signals)
+                extIds, extractReferencedIds(work.path("referenced_works")), buildIntegrity(work, cls, signals),
+                authorExtractor.extract(work.path("authorships"))
         );
     }
 

@@ -23,7 +23,7 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
-    void appliesAllMigrationsThroughV9AndUpgradesPgVector() {
+    void appliesAllMigrationsThroughV10AndUpgradesPgVector() {
         Integer pgTrgm = jdbcClient.sql("SELECT COUNT(*) FROM pg_extension WHERE extname = 'pg_trgm'")
                 .query(Integer.class)
                 .single();
@@ -53,7 +53,9 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
                 "authors",
                 "paper_authors",
                 "paper_id_redirects",
-                "ingestion_sync_watermarks"
+                "ingestion_sync_watermarks",
+                "lens_comparisons",
+                "author_trajectories"
         );
 
         List<String> columns = jdbcClient.sql(
@@ -105,7 +107,9 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
                 "idx_citation_edges_s2_pending",
                 "idx_paper_external_ids_doi_lower",
                 "idx_paper_authors_author_id",
-                "idx_paper_id_redirects_canonical"
+                "idx_paper_id_redirects_canonical",
+                "idx_lens_comparisons_created",
+                "idx_author_trajectories_author"
         );
 
         List<String> edgeCols = jdbcClient.sql(
@@ -153,6 +157,31 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
         assertThatThrownBy(() -> jdbcClient.sql(
                 "INSERT INTO citation_edges (citing_paper_id, cited_paper_id, citation_stance) VALUES (?, ?, 'INVALID_STANCE')")
                 .params(p1, p2).update()).isInstanceOf(DataIntegrityViolationException.class);
+    }
+
+    @Test
+    void enforcesV10DiffLensAndAuthorTrajectoryCheckConstraints() {
+        jdbcClient.sql("TRUNCATE TABLE lens_comparisons, author_trajectories RESTART IDENTITY CASCADE").update();
+        String goodHash = "a".repeat(64);
+        assertThatThrownBy(() -> jdbcClient.sql(
+                "INSERT INTO lens_comparisons (comparison_hash, paper_ids, prompt_version, synthesis_json, model_name) VALUES ('NOT_HEX', ARRAY[1,2]::bigint[], 'diff-lens-v1.0', '{}'::jsonb, 'm')")
+                .update()).isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> jdbcClient.sql(
+                "INSERT INTO lens_comparisons (comparison_hash, paper_ids, prompt_version, synthesis_json, model_name) VALUES (?, ARRAY[1]::bigint[], 'diff-lens-v1.0', '{}'::jsonb, 'm')")
+                .param(goodHash).update()).isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> jdbcClient.sql(
+                "INSERT INTO lens_comparisons (comparison_hash, paper_ids, prompt_version, synthesis_json, model_name) VALUES (?, ARRAY[1,2]::bigint[], 'diff-lens-v1.0', '[]'::jsonb, 'm')")
+                .param(goodHash).update()).isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> jdbcClient.sql(
+                "INSERT INTO author_trajectories (openalex_author_id, prompt_version, source_fingerprint, paper_ids, trajectory_json, model_name) VALUES ('A1', 'author-trajectory-v1.0', ?, ARRAY[1]::bigint[], '{}'::jsonb, 'm')")
+                .param(goodHash).update()).isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> jdbcClient.sql(
+                "INSERT INTO author_trajectories (openalex_author_id, prompt_version, source_fingerprint, paper_ids, trajectory_json, model_name) VALUES ('A1', 'author-trajectory-v1.0', ?, ARRAY[1,2,3,4,5,6,7]::bigint[], '{}'::jsonb, 'm')")
+                .param(goodHash).update()).isInstanceOf(DataIntegrityViolationException.class);
+        String over32k = "{\"k\":\"" + "x".repeat(33000) + "\"}";
+        assertThatThrownBy(() -> jdbcClient.sql(
+                "INSERT INTO author_trajectories (openalex_author_id, prompt_version, source_fingerprint, paper_ids, trajectory_json, model_name) VALUES ('A1', 'author-trajectory-v1.0', ?, ARRAY[1,2]::bigint[], CAST(? AS jsonb), 'm')")
+                .params(goodHash, over32k).update()).isInstanceOf(DataIntegrityViolationException.class);
     }
 
     @Test

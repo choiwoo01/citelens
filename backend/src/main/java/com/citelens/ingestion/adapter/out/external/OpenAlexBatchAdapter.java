@@ -71,6 +71,14 @@ public class OpenAlexBatchAdapter implements AcademicBatchSourcePort {
         return executeWorksFilter("openalex_id:" + String.join("|", openAlexIds));
     }
 
+    @Override
+    public List<NormalizedPaperDraft> fetchByDois(List<String> dois) {
+        if (dois == null || dois.isEmpty()) {
+            return List.of();
+        }
+        return executeWorksFilter("doi:" + String.join("|", dois));
+    }
+
     private List<NormalizedPaperDraft> executeWorksFilter(String filterExpr) {
         rateLimiter.acquireBlocking("openalex", 5, 200L, 5_000L);
         if (budgetGuard.consume(BUDGET_SOURCE_KEY, LIST_FILTER_COST_MICRO_USD)) {

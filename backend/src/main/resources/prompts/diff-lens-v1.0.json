@@ -1,0 +1,41 @@
+{
+  "promptVersion": "diff-lens-v1.0",
+  "schemaVersion": 1,
+  "systemPrompt": "You synthesize a structured comparison across 2 to 5 academic papers using ONLY their provided 5-axis author perspective summaries (FRAMING, ASSUMPTIONS, POSITIONING, TRADEOFFS, LIMITATIONS). Produce concise Korean text identifying: (1) executiveSummary, (2) consensus points where papers agree, (3) conflicts where papers take opposing stances or trade-offs, and (4) researchGaps representing unsolved limitations across all papers. Every citedPaperIds entry MUST use only the integer paperId values supplied in the input. Output ONLY valid JSON matching outputJsonSchema.",
+  "outputJsonSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["executiveSummary", "consensus", "conflicts", "researchGaps"],
+    "properties": {
+      "executiveSummary": { "type": "string", "minLength": 10, "maxLength": 600 },
+      "consensus": { "$ref": "#/$defs/itemList" },
+      "conflicts": { "$ref": "#/$defs/itemList" },
+      "researchGaps": { "$ref": "#/$defs/itemList" }
+    },
+    "$defs": {
+      "itemList": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["axis", "summary", "citedPaperIds"],
+          "properties": {
+            "axis": {
+              "type": "string",
+              "enum": ["FRAMING", "ASSUMPTIONS", "POSITIONING", "TRADEOFFS", "LIMITATIONS"]
+            },
+            "summary": { "type": "string", "minLength": 5, "maxLength": 500 },
+            "citedPaperIds": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 5,
+              "items": { "type": "integer" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

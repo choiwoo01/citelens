@@ -35,7 +35,7 @@ pattern: JdbcQueryAdapter
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-PPR-AOU-003`
-- **소스 파일:** [`backend/src/main/java/com/citelens/paper/adapter/out/persistence/JdbcPaperVectorSearchAdapter.java`](../../../../backend/src/main/java/com/citelens/paper/adapter/out/persistence/JdbcPaperVectorSearchAdapter.java) (`109줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/paper/adapter/out/persistence/JdbcPaperVectorSearchAdapter.java`](../../../../backend/src/main/java/com/citelens/paper/adapter/out/persistence/JdbcPaperVectorSearchAdapter.java) (`130줄`, `java`)
 - **Bounded Context / Layer:** `paper` / `adapter-out`
 - **요구사항:** `FR-101`, `NFR-01`
 
@@ -53,8 +53,11 @@ pattern: JdbcQueryAdapter
 ### 크로스스택 / 공유 리소스 연관 문서
 - [`CL-FLT-AOU-002`](../filterassist/CL-FLT-AOU-002.md) — 공유 DB 테이블 `papers` (`filterassist/adapter-out`)
 - [`CL-ING-AOU-001`](../ingestion/CL-ING-AOU-001.md) — 공유 DB 테이블 `papers` (`ingestion/adapter-out`)
+- [`CL-ING-AOU-019`](../ingestion/CL-ING-AOU-019.md) — 공유 DB 테이블 `papers` (`ingestion/adapter-out`)
 - [`CL-JOB-AOU-001`](../analysisjob/CL-JOB-AOU-001.md) — 공유 DB 테이블 `papers` (`analysisjob/adapter-out`)
 - [`CL-LNS-AOU-001`](../lens/CL-LNS-AOU-001.md) — 공유 DB 테이블 `papers` (`lens/adapter-out`)
+- [`CL-LNS-AOU-005`](../lens/CL-LNS-AOU-005.md) — 공유 DB 테이블 `papers` (`lens/adapter-out`)
+- [`CL-LNS-AOU-007`](../lens/CL-LNS-AOU-007.md) — 공유 DB 테이블 `papers` (`lens/adapter-out`)
 - [`CL-PPR-AOU-001`](CL-PPR-AOU-001.md) — 공유 DB 테이블 `papers` (`paper/adapter-out`)
 - [`CL-PPR-AOU-004`](CL-PPR-AOU-004.md) — 공유 DB 테이블 `papers` (`paper/adapter-out`)
 - [`CL-PPR-SQL-001`](CL-PPR-SQL-001.md) — 공유 DB 테이블 `papers` (`paper/migration`)

@@ -6,7 +6,7 @@
  * @citelens-role: 학술 API RestClient, 공유 S2 CircuitBreaker/Bulkhead, 일일 예산 추적기 및 seed-60-papers.json 빈 등록
  * @citelens-reqs: FR-102, FR-303, FR-501, NFR-03, NFR-05
  * @citelens-doc: docs/code-map/modules/ingestion/CL-ING-CFG-001.md
- * @citelens-depends-on: CL-ING-DOM-002, CL-ING-DOM-003, CL-ING-DOM-004, CL-SHR-CFG-003
+ * @citelens-depends-on: CL-ING-DOM-002, CL-ING-DOM-003, CL-ING-DOM-004, CL-SHR-CFG-003, CL-SHR-DOM-004
  */
 package com.citelens.ingestion.config;
 
@@ -14,6 +14,7 @@ import com.citelens.ingestion.domain.CitationStanceClassifier;
 import com.citelens.ingestion.domain.DailyBudgetTracker;
 import com.citelens.ingestion.domain.SeedCatalog;
 import com.citelens.shared.config.CiteLensRuntimeProperties;
+import com.citelens.shared.domain.SsrfUrlPolicy;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.resilience4j.bulkhead.Bulkhead;
@@ -22,6 +23,7 @@ import io.github.resilience4j.circuitbreaker.CircuitBreaker;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerConfig;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.InetAddress;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -72,6 +74,11 @@ public class IngestionConfig {
     @Bean
     public CitationStanceClassifier citationStanceClassifier() {
         return new CitationStanceClassifier();
+    }
+
+    @Bean
+    public SsrfUrlPolicy.DnsResolver externalDnsResolver() {
+        return InetAddress::getAllByName;
     }
 
     @Bean

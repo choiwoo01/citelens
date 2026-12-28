@@ -17,4 +17,6 @@ public interface AcademicBatchSourcePort {
     List<NormalizedPaperDraft> fetchByArxivIds(List<String> arxivIds);
 
     List<NormalizedPaperDraft> fetchByOpenAlexIds(List<String> openAlexIds);
+
+    List<NormalizedPaperDraft> fetchByDois(List<String> dois);
 }

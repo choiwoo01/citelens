@@ -6,15 +6,14 @@
  * @citelens-role: 5축 저자 관점 분석 결과 불변 도메인 모델
  * @citelens-reqs: FR-401, FR-402, NFR-04
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-DOM-004.md
- * @citelens-depends-on: CL-LNS-DOM-001, CL-LNS-DOM-003, CL-SHR-DOM-001
+ * @citelens-depends-on: CL-LNS-DOM-001, CL-LNS-DOM-003, CL-SHR-DOM-001, CL-SHR-DOM-004
  */
 package com.citelens.lens.domain;
 
 import com.citelens.shared.domain.PaperId;
-import java.net.URI;
+import com.citelens.shared.domain.SsrfUrlPolicy;
 import java.time.Instant;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
@@ -68,7 +67,7 @@ public record PaperLens(
             if (contextAfter != null && contextAfter.length() > remaining) {
                 contextAfter = capOptional(contextAfter, remaining);
             }
-            oaSourceUrl = sanitizeHttpUrl(oaSourceUrl);
+            oaSourceUrl = SsrfUrlPolicy.sanitizeDisplayHttpUrl(oaSourceUrl);
         }
 
         public Evidence(String sectionTitle, String sentenceId, String verbatimQuote, double matchScore) {
@@ -106,35 +105,6 @@ public record PaperLens(
                 end--;
             }
             return end <= 0 ? "" : text.substring(0, end);
-        }
-
-        private static String sanitizeHttpUrl(String raw) {
-            if (raw == null) {
-                return null;
-            }
-            String trimmed = raw.trim();
-            if (trimmed.isEmpty()) {
-                return null;
-            }
-            for (int i = 0; i < trimmed.length(); i++) {
-                char c = trimmed.charAt(i);
-                if (c <= 0x20 || c == 0x7F) {
-                    return null;
-                }
-            }
-            try {
-                URI uri = URI.create(trimmed);
-                String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
-                if (!"http".equals(scheme) && !"https".equals(scheme)) {
-                    return null;
-                }
-                if (uri.getHost() == null || uri.getHost().isBlank() || uri.getUserInfo() != null) {
-                    return null;
-                }
-                return trimmed;
-            } catch (IllegalArgumentException ex) {
-                return null;
-            }
         }
     }
 

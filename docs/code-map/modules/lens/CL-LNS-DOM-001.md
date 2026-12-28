@@ -45,10 +45,16 @@ pattern: ValueEnum
 - [`CL-LNS-AIN-001`](CL-LNS-AIN-001.md) — PaperLensResponse OpenAPI 1:1 매핑 응답 DTO (`lens/adapter-in`)
 - [`CL-LNS-AOU-001`](CL-LNS-AOU-001.md) — paper_lenses JSONB(검증·누락 축 복원), 본문 후보 조회 및 완료 작업 영속 어댑터 (`lens/adapter-out`)
 - [`CL-LNS-AOU-002`](CL-LNS-AOU-002.md) — Gemini generateContent(x-goog-api-key, responseJsonSchema, 단일 축 재시도) 어댑터 (`lens/adapter-out`)
+- [`CL-LNS-AOU-005`](CL-LNS-AOU-005.md) — Diff Lens 단일 배치 조회 및 lens_comparisons JSONB 캐시 영속 어댑터 (`lens/adapter-out`)
+- [`CL-LNS-AOU-006`](CL-LNS-AOU-006.md) — Gemini 기반 다중 논문 Diff Lens 합의·상충·연구 공백 종합 어댑터 (`lens/adapter-out`)
+- [`CL-LNS-AOU-007`](CL-LNS-AOU-007.md) — 저자 목록·동료심사 대표 분석 논문(2~6편)·author_trajectories JSONB 영속 어댑터 (`lens/adapter-out`)
+- [`CL-LNS-AOU-008`](CL-LNS-AOU-008.md) — Gemini 기반 저자 관점 진화 궤적 추출 어댑터(저장된 paper_lenses 전용, <5K 토큰 상한) (`lens/adapter-out`)
 - [`CL-LNS-APP-002`](CL-LNS-APP-002.md) — 멱등 확인·외부 LLM 호출·원문 검증(트랜잭션 분리) 기반 초록 관점 추출 핸들러 (`lens/application`)
 - [`CL-LNS-APP-003`](CL-LNS-APP-003.md) — OA 정책 판정·본문 파싱(JATS/GROBID)·원문 검증(>=0.90)·단일 축 1회 재시도 핸들러 (`lens/application`)
+- [`CL-LNS-APP-004`](CL-LNS-APP-004.md) — 0-LLM 5축 비교 매트릭스·미분석 Outbox 큐잉·버전 해시 캐시 종합 핸들러 (`lens/application`)
 - [`CL-LNS-DOM-004`](CL-LNS-DOM-004.md) — 5축 저자 관점 분석 결과 불변 도메인 모델 (`lens/domain`)
 - [`CL-LNS-DOM-008`](CL-LNS-DOM-008.md) — NFKC·합자·하이픈·인용괄호 정규화 기반 문장 ID 원문 근거 검증기(>=0.90 치환) (`lens/domain`)
+- [`CL-LNS-DOM-010`](CL-LNS-DOM-010.md) — 다중 논문 5축 비교 매트릭스(Diff Lens) 불변 모델, 버전 포함 SHA-256 해시 및 ID 정제기 (`lens/domain`)
 - [`CL-LNS-POU-003`](CL-LNS-POU-003.md) — 외부 LLM(Gemini) 5축 저자 관점 추출 및 단일 축 재시도 포트 (`lens/port-out`)
 
 ### 크로스스택 / 공유 리소스 연관 문서

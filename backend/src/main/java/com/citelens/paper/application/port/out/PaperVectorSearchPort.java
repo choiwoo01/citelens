@@ -15,6 +15,7 @@ import com.citelens.paper.domain.PaperFilterCriteria;
 import com.citelens.paper.domain.PaperSummaryView;
 import com.citelens.shared.domain.PaperId;
 import java.util.List;
+import java.util.Optional;
 
 public interface PaperVectorSearchPort {
     List<PaperSummaryView> searchByVector(PaperFilterCriteria criteria, EmbeddingVector queryVector, int topK);
@@ -22,6 +23,8 @@ public interface PaperVectorSearchPort {
     void saveEmbedding(PaperId paperId, EmbeddingVector vector, String modelName);
 
     List<PaperEmbeddingTarget> findPapersMissingEmbedding(int limit);
+
+    Optional<PaperEmbeddingTarget> findPaperMissingEmbedding(PaperId paperId);
 
     int countMissingEmbeddings();
 

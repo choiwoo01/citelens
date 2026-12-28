@@ -44,6 +44,8 @@ pattern: ValueObject
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-ING-AOU-003`](../ingestion/CL-ING-AOU-003.md) — arXiv Atom XML 조회 어댑터(중앙 Lua Rate Limiter 3.1초 + Bulkhead 단일 동시성) (`ingestion/adapter-out`)
 - [`CL-ING-AOU-004`](../ingestion/CL-ING-AOU-004.md) — OpenAlex Work JSON 전체 locations 순회·FWCI·Topics·동료심사 신호 매퍼 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-018`](../ingestion/CL-ING-AOU-018.md) — XXE 방어가 적용된 arXiv Atom XML -> NormalizedPaperDraft 파서 (`ingestion/adapter-out`)
+- [`CL-ING-DOM-005`](../ingestion/CL-ING-DOM-005.md) — 실시간 Paper Import 입력 식별자(DOI·arXiv·OpenAlex·허용 HTTPS URL) 정규화 및 SSRF 선행 검증기 (`ingestion/domain`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

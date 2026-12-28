@@ -41,6 +41,9 @@ pattern: ValueEnum
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-FLT-AOU-004`](../filterassist/CL-FLT-AOU-004.md) — Dry-Run 샘플 논문 ResultSet을 PaperSummaryView로 명시적 매핑하는 행 매퍼 (`filterassist/adapter-out`)
+- [`CL-ING-AOU-018`](../ingestion/CL-ING-AOU-018.md) — XXE 방어가 적용된 arXiv Atom XML -> NormalizedPaperDraft 파서 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-019`](../ingestion/CL-ING-AOU-019.md) — 실시간 Paper Import 외부 식별자 대소문자 무관 조회 및 요약 매핑 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-DOM-006`](../ingestion/CL-ING-DOM-006.md) — 실시간 Paper Import 결과 요약 불변 도메인 모델 (`ingestion/domain`)
 - [`CL-PPR-AIN-002`](CL-PPR-AIN-002.md) — 고급 필터·분야 프로파일·동료심사·Keyset 페이징 논문 검색 REST 컨트롤러 (`paper/adapter-in`)
 - [`CL-PPR-AOU-004`](CL-PPR-AOU-004.md) — 어휘·벡터 검색 어댑터 공용 SQL SELECT/WHERE 조건 빌더 및 ResultSet 매퍼 (`paper/adapter-out`)
 - [`CL-PPR-DOM-009`](CL-PPR-DOM-009.md) — 논문 고급 필터·분야 프로파일·동료심사 신뢰 조건 불변 record (`paper/domain`)

@@ -44,10 +44,12 @@ pattern: SQL Migration
 - [`CL-PPR-SQL-001`](../paper/CL-PPR-SQL-001.md) — pg_trgm 확장 및 papers, paper_external_ids 초기 스키마와 검색·필터 인덱스 생성 (`paper/migration`, `declared`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- 없음 (진입점 또는 리프 컴포넌트)
+- [`CL-LNS-SQL-002`](CL-LNS-SQL-002.md) — 다중 논문 Diff Lens(lens_comparisons) 및 저자 관점 진화 궤적(author_trajectories) 테이블 생성 (`lens/migration`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - [`CL-LNS-AOU-001`](CL-LNS-AOU-001.md) — 공유 DB 테이블 `paper_lenses` (`lens/adapter-out`)
+- [`CL-LNS-AOU-005`](CL-LNS-AOU-005.md) — 공유 DB 테이블 `paper_lenses` (`lens/adapter-out`)
+- [`CL-LNS-AOU-007`](CL-LNS-AOU-007.md) — 공유 DB 테이블 `paper_lenses` (`lens/adapter-out`)
 
 ### 연관 테스트 파일
 - 자동 매칭된 테스트 파일 없음

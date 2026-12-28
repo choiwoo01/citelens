@@ -44,6 +44,7 @@ pattern: InboundPort
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-JOB-APP-001`](CL-JOB-APP-001.md) — 동료심사 검증·Short-Lock·DB Unique·Transactional Outbox 원자 등록 핸들러 (`analysisjob/application`)
 - [`CL-LNS-AIN-003`](../lens/CL-LNS-AIN-003.md) — 저자 관점 5축 조회·본문 비동기 Outbox 등록(202)·초록 동기 분석(200) 컨트롤러 (`lens/adapter-in`)
+- [`CL-LNS-APP-004`](../lens/CL-LNS-APP-004.md) — 0-LLM 5축 비교 매트릭스·미분석 Outbox 큐잉·버전 해시 캐시 종합 핸들러 (`lens/application`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

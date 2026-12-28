@@ -1,0 +1,47 @@
+{
+  "promptVersion": "author-trajectory-v1.0",
+  "schemaVersion": 1,
+  "systemPrompt": "You analyze how a single researcher's perspective evolved chronologically across 2 to 6 peer-reviewed papers using ONLY their provided 5-axis stored lens summaries and verified sentence evidence (paperId, sentenceId, verbatimQuote). Produce concise Korean text describing overallEvolution and concrete perspective shifts between distinct papers (fromPaperId != toPaperId). Every evidenceRefs item MUST cite an exact (paperId, sentenceId) pair from the supplied input and copy its quote verbatim. Never invent paperIds, sentenceIds, or quotes. Output ONLY valid JSON matching outputJsonSchema.",
+  "outputJsonSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["overallEvolution", "shifts"],
+    "properties": {
+      "overallEvolution": { "type": "string", "minLength": 10, "maxLength": 700 },
+      "shifts": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fromPaperId", "toPaperId", "axis", "shiftSummary", "evidenceRefs"],
+          "properties": {
+            "fromPaperId": { "type": "integer" },
+            "toPaperId": { "type": "integer" },
+            "axis": {
+              "type": "string",
+              "enum": ["FRAMING", "ASSUMPTIONS", "POSITIONING", "TRADEOFFS", "LIMITATIONS"]
+            },
+            "shiftSummary": { "type": "string", "minLength": 5, "maxLength": 500 },
+            "evidenceRefs": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["paperId", "sentenceId", "quote"],
+                "properties": {
+                  "paperId": { "type": "integer" },
+                  "sentenceId": { "type": "string", "pattern": "^sec[0-9]+_s[0-9]+$" },
+                  "quote": { "type": "string", "minLength": 5, "maxLength": 600 }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -32,11 +32,12 @@ pattern: ExplicitMapper
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-ING-AOU-004`
-- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/external/OpenAlexWorkMapper.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/external/OpenAlexWorkMapper.java) (`236줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/external/OpenAlexWorkMapper.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/external/OpenAlexWorkMapper.java) (`244줄`, `java`)
 - **Bounded Context / Layer:** `ingestion` / `adapter-out`
 - **요구사항:** `FR-102`, `NFR-04`, `NFR-07`
 
 ### 정방향 의존 문서 (`depends_on`)
+- [`CL-ING-AOU-015`](CL-ING-AOU-015.md) — OpenAlex authorships JSON에서 정규화 저자 목록(최대 20명) 추출기 (`ingestion/adapter-out`, `declared`)
 - [`CL-PPR-DOM-001`](../paper/CL-PPR-DOM-001.md) — DOI 정규화 및 10.48550/arxiv.* 프리프린트 강등 식별 값 객체 (`paper/domain`, `code_import`)
 - [`CL-PPR-DOM-002`](../paper/CL-PPR-DOM-002.md) — arXiv ID 정규화 및 버전 접미사(vN) 분리 값 객체 (`paper/domain`, `code_import`)
 - [`CL-PPR-DOM-003`](../paper/CL-PPR-DOM-003.md) — 외부 학술 식별자 유형(DOI, ARXIV, OPENALEX, S2, DBLP, PMID, PMCID) 열거형 (`paper/domain`, `code_import`)

@@ -6,7 +6,7 @@
  * @citelens-role: OA 정책 판정·본문 파싱(JATS/GROBID)·원문 검증(>=0.90)·단일 축 1회 재시도 핸들러
  * @citelens-reqs: FR-401, FR-402, NFR-04, NFR-05, NFR-07
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-APP-003.md
- * @citelens-depends-on: CL-LNS-DOM-001, CL-LNS-DOM-002, CL-LNS-DOM-004, CL-LNS-DOM-006, CL-LNS-DOM-007, CL-LNS-DOM-008, CL-LNS-DOM-009, CL-LNS-PIN-003, CL-LNS-POU-001, CL-LNS-POU-002, CL-LNS-POU-003, CL-LNS-POU-004, CL-SHR-DOM-002, CL-SHR-DOM-003
+ * @citelens-depends-on: CL-LNS-DOM-001, CL-LNS-DOM-002, CL-LNS-DOM-004, CL-LNS-DOM-006, CL-LNS-DOM-007, CL-LNS-DOM-008, CL-LNS-DOM-009, CL-LNS-PIN-003, CL-LNS-POU-001, CL-LNS-POU-002, CL-LNS-POU-003, CL-LNS-POU-004, CL-SHR-DOM-002, CL-SHR-DOM-003, CL-SHR-DOM-004
  */
 package com.citelens.lens.application.service;
 
@@ -24,11 +24,10 @@ import com.citelens.lens.domain.PaperLens;
 import com.citelens.lens.domain.VerificationStatus;
 import com.citelens.shared.domain.DomainException;
 import com.citelens.shared.domain.ErrorCode;
-import java.net.URI;
+import com.citelens.shared.domain.SsrfUrlPolicy;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.regex.Pattern;
@@ -91,7 +90,7 @@ public class RunFullTextLensHandler implements RunFullTextLensUseCase {
         if (!candidate.isOpenAccess()) {
             return null;
         }
-        String safePdf = sanitizeHttpUrl(candidate.oaPdfUrl());
+        String safePdf = SsrfUrlPolicy.sanitizeDisplayHttpUrl(candidate.oaPdfUrl());
         if (safePdf != null) {
             return safePdf;
         }
@@ -102,35 +101,6 @@ public class RunFullTextLensHandler implements RunFullTextLensUseCase {
             }
         }
         return null;
-    }
-
-    private String sanitizeHttpUrl(String raw) {
-        if (raw == null) {
-            return null;
-        }
-        String trimmed = raw.trim();
-        if (trimmed.isEmpty()) {
-            return null;
-        }
-        for (int i = 0; i < trimmed.length(); i++) {
-            char c = trimmed.charAt(i);
-            if (c <= 0x20 || c == 0x7F) {
-                return null;
-            }
-        }
-        try {
-            URI uri = URI.create(trimmed);
-            String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
-            if (!"http".equals(scheme) && !"https".equals(scheme)) {
-                return null;
-            }
-            if (uri.getHost() == null || uri.getHost().isBlank() || uri.getUserInfo() != null) {
-                return null;
-            }
-            return trimmed;
-        } catch (IllegalArgumentException ex) {
-            return null;
-        }
     }
 
     private IndexedDocument resolveDocument(FullTextCandidate candidate) {

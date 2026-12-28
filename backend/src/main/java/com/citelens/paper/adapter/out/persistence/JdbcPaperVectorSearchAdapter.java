@@ -19,6 +19,7 @@ import com.citelens.shared.domain.PaperId;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -91,6 +92,26 @@ public class JdbcPaperVectorSearchAdapter implements PaperVectorSearchPort {
                         rs.getString("abstract_text")
                 ))
                 .list();
+    }
+
+    @Override
+    public Optional<PaperEmbeddingTarget> findPaperMissingEmbedding(PaperId paperId) {
+        return jdbcClient.sql("""
+                SELECT id, title, abstract_text
+                FROM papers
+                WHERE id = :paperId
+                  AND merged_into_id IS NULL
+                  AND embedding IS NULL
+                  AND review_status <> 'EXCLUDED_NOISE'
+                LIMIT 1
+                """)
+                .param("paperId", paperId.value())
+                .query((rs, rn) -> new PaperEmbeddingTarget(
+                        new PaperId(rs.getLong("id")),
+                        rs.getString("title"),
+                        rs.getString("abstract_text")
+                ))
+                .optional();
     }
 
     @Override

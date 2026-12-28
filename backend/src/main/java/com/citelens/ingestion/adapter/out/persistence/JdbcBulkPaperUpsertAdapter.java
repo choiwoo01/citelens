@@ -6,7 +6,7 @@
  * @citelens-role: 다중 행 INSERT ... RETURNING 및 ON CONFLICT 기반 멱등 대량 Upsert 어댑터
  * @citelens-reqs: FR-102, NFR-03
  * @citelens-doc: docs/code-map/modules/ingestion/CL-ING-AOU-001.md
- * @citelens-depends-on: CL-ING-AOU-005, CL-ING-POU-002, CL-PPR-DOM-003, CL-PPR-DOM-011
+ * @citelens-depends-on: CL-ING-AOU-005, CL-ING-AOU-016, CL-ING-POU-002, CL-PPR-DOM-003, CL-PPR-DOM-011
  * @citelens-db-tables: papers, paper_external_ids, citation_edges
  */
 package com.citelens.ingestion.adapter.out.persistence;
@@ -68,10 +68,16 @@ public class JdbcBulkPaperUpsertAdapter implements BulkPaperUpsertPort {
 
     private final JdbcTemplate jdbcTemplate;
     private final PaperSqlBatchBinder batchBinder;
+    private final PaperAuthorBatchUpsertHelper authorUpsertHelper;
 
-    public JdbcBulkPaperUpsertAdapter(JdbcTemplate jdbcTemplate, PaperSqlBatchBinder batchBinder) {
+    public JdbcBulkPaperUpsertAdapter(
+            JdbcTemplate jdbcTemplate,
+            PaperSqlBatchBinder batchBinder,
+            PaperAuthorBatchUpsertHelper authorUpsertHelper
+    ) {
         this.jdbcTemplate = jdbcTemplate;
         this.batchBinder = batchBinder;
+        this.authorUpsertHelper = authorUpsertHelper;
     }
 
     @Override
@@ -84,6 +90,7 @@ public class JdbcBulkPaperUpsertAdapter implements BulkPaperUpsertPort {
         List<NormalizedPaperDraft> toInsert = new ArrayList<>();
         List<UpdateRow> toUpdate = new ArrayList<>();
         List<AliasRow> aliasRows = new ArrayList<>();
+        List<PaperAuthorBatchUpsertHelper.PaperDraftLink> authorLinks = new ArrayList<>();
         Map<String, Long> openAlexMap = new HashMap<>();
 
         for (NormalizedPaperDraft draft : drafts) {
@@ -92,11 +99,12 @@ public class JdbcBulkPaperUpsertAdapter implements BulkPaperUpsertPort {
                 toInsert.add(draft);
             } else {
                 toUpdate.add(new UpdateRow(existingId, draft));
+                authorLinks.add(new PaperAuthorBatchUpsertHelper.PaperDraftLink(existingId, draft));
                 registerAliases(existingId, draft, aliasMap, aliasRows, openAlexMap);
             }
         }
 
-        bulkInsertNewPapers(toInsert, aliasMap, aliasRows, openAlexMap);
+        bulkInsertNewPapers(toInsert, aliasMap, aliasRows, authorLinks, openAlexMap);
         if (!toUpdate.isEmpty()) {
             jdbcTemplate.batchUpdate(UPDATE_PAPER_SQL, toUpdate, INSERT_CHUNK_SIZE,
                     (ps, row) -> batchBinder.bindUpdateRow(ps, row.paperId(), row.draft()));
@@ -108,6 +116,7 @@ public class JdbcBulkPaperUpsertAdapter implements BulkPaperUpsertPort {
                 ps.setString(3, r.externalId());
             });
         }
+        authorUpsertHelper.upsertAuthors(authorLinks);
         hydrateOpenAlexLookup(drafts, openAlexMap);
         int edges = batchUpsertEdges(drafts, openAlexMap);
         return new UpsertResult(drafts.size(), edges);
@@ -115,7 +124,8 @@ public class JdbcBulkPaperUpsertAdapter implements BulkPaperUpsertPort {
 
     private void bulkInsertNewPapers(
             List<NormalizedPaperDraft> toInsert, Map<String, Long> aliasMap,
-            List<AliasRow> aliasRows, Map<String, Long> openAlexMap
+            List<AliasRow> aliasRows, List<PaperAuthorBatchUpsertHelper.PaperDraftLink> authorLinks,
+            Map<String, Long> openAlexMap
     ) {
         for (List<NormalizedPaperDraft> chunk : batchBinder.partition(toInsert, INSERT_CHUNK_SIZE)) {
             String sql = batchBinder.buildMultiRowInsertSql(chunk.size());
@@ -129,6 +139,7 @@ public class JdbcBulkPaperUpsertAdapter implements BulkPaperUpsertPort {
             }, (rs, rn) -> rs.getLong(1));
             for (int i = 0; i < chunk.size(); i++) {
                 registerAliases(ids.get(i), chunk.get(i), aliasMap, aliasRows, openAlexMap);
+                authorLinks.add(new PaperAuthorBatchUpsertHelper.PaperDraftLink(ids.get(i), chunk.get(i)));
             }
         }
     }
