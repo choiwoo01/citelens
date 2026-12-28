@@ -3,7 +3,7 @@
  * @citelens-feature: shared
  * @citelens-layer: adapter-in
  * @citelens-pattern: ProblemDetailAdvice
- * @citelens-role: RFC 7807 ProblemDetail 전역 예외 응답 변환기
+ * @citelens-role: RFC 7807 ProblemDetail 전역 예외 응답 변환기(Spring MVC 4xx 보존)
  * @citelens-reqs: INFRA, NFR-05
  * @citelens-doc: docs/code-map/modules/shared/CL-SHR-AIN-001.md
  * @citelens-depends-on: CL-SHR-DOM-002, CL-SHR-DOM-003
@@ -15,18 +15,19 @@ import com.citelens.shared.domain.ErrorCode;
 import io.micrometer.tracing.Span;
 import io.micrometer.tracing.Tracer;
 import java.net.URI;
+import org.springframework.beans.TypeMismatchException;
 import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.core.Ordered;
-import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
-@Order(Ordered.HIGHEST_PRECEDENCE)
 @RestControllerAdvice
-public class GlobalProblemExceptionHandler {
+public class GlobalProblemExceptionHandler extends ResponseEntityExceptionHandler {
     private static final String PROBLEM_BASE_URI = "https://citelens.dev/errors/";
     private final ObjectProvider<Tracer> tracerProvider;
 
@@ -44,9 +45,14 @@ public class GlobalProblemExceptionHandler {
         return buildProblem(ErrorCode.INVALID_FILTER_AST, ex.getMessage());
     }
 
-    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
-    public ProblemDetail handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
-        return buildProblem(ErrorCode.INVALID_REQUEST, "Invalid parameter: " + ex.getName());
+    @Override
+    protected ResponseEntity<Object> handleTypeMismatch(
+            TypeMismatchException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request
+    ) {
+        String name = ex.getPropertyName() != null ? ex.getPropertyName() : "parameter";
+        return ResponseEntity.status(status)
+                .headers(headers)
+                .body(buildProblem(ErrorCode.INVALID_REQUEST, "Invalid parameter: " + name));
     }
 
     @ExceptionHandler(Exception.class)

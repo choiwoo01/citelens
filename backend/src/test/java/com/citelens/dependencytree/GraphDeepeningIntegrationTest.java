@@ -2,6 +2,7 @@ package com.citelens.dependencytree;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -195,6 +196,65 @@ class GraphDeepeningIntegrationTest extends AbstractIntegrationTest {
         mockMvc.perform(get("/api/v1/papers/999999/retraction-impact"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.errorCode").value("PAPER_NOT_FOUND"));
+    }
+
+    @Test
+    void retractionImpactTruncatesAt100HandlesTimeoutAndPreservesMvc4xx() throws Exception {
+        // MVC 4xx errors must NOT be swallowed into 500 INTERNAL_ERROR (F-24)
+        mockMvc.perform(get("/api/v1/unknown-route-check"))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(post("/api/v1/papers/" + seedId + "/related-works"))
+                .andExpect(status().isMethodNotAllowed());
+        mockMvc.perform(post("/api/v1/filter-assist/preview")
+                        .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                        .content("{malformed"))
+                .andExpect(status().isBadRequest());
+
+        // 101 total hop-1/2 papers -> truncated=true capped at 100 (F-25)
+        long hubRetracted = insertPaper("Hub Retracted Paper", 2018, "TOP_JOURNAL", "RETRACTED", 5000, "Duplicate data");
+        for (int i = 0; i < 25; i++) {
+            long h1 = insertPaper("Hub H1 " + i, 2019, "TOP_CONF", "VERIFIED_HIGH", 100 + i, null);
+            insertEdge(h1, hubRetracted, true, "METHODOLOGY", 0.9f, "SUPPORTING");
+            for (int j = 0; j < 4; j++) {
+                long h2 = insertPaper("Hub H2 " + i + "-" + j, 2021, "OTHER_VENUE", "PEER_REVIEWED", 20, null);
+                insertEdge(h2, h1, false, "BACKGROUND", 0.7f, "MENTIONING");
+            }
+        }
+        mockMvc.perform(get("/api/v1/papers/" + hubRetracted + "/retraction-impact").param("hops", "2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.truncated").value(true))
+                .andExpect(jsonPath("$.totalImpactedPapers").value(100))
+                .andExpect(jsonPath("$.impactedPapers.length()").value(100));
+
+        // 57014 timeout fallback returns truncated=true and preserves seeded metadata (F-25, F-26)
+        CountDownLatch locked = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        Future<?> holder = executor.submit(() -> {
+            try (Connection conn = dataSource.getConnection()) {
+                conn.setAutoCommit(false);
+                try (Statement st = conn.createStatement()) {
+                    st.execute("LOCK TABLE citation_edges IN ACCESS EXCLUSIVE MODE");
+                }
+                locked.countDown();
+                release.await(5, TimeUnit.SECONDS);
+                conn.rollback();
+            }
+            return null;
+        });
+        try {
+            assertThat(locked.await(5, TimeUnit.SECONDS)).isTrue();
+            mockMvc.perform(get("/api/v1/papers/" + retractedId + "/retraction-impact").param("hops", "3"))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.truncated").value(true))
+                    .andExpect(jsonPath("$.totalImpactedPapers").value(0))
+                    .andExpect(jsonPath("$.seedTitle").value("Retracted Baseline"))
+                    .andExpect(jsonPath("$.seedReviewStatus").value("RETRACTED"));
+        } finally {
+            release.countDown();
+            holder.get(5, TimeUnit.SECONDS);
+            executor.shutdownNow();
+        }
     }
 
     private long insertPaper(String title, int year, String tier, String status, int cit, String reason) {

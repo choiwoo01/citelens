@@ -24,6 +24,7 @@ import com.citelens.lens.domain.PaperLens;
 import com.citelens.lens.domain.VerificationStatus;
 import com.citelens.shared.domain.DomainException;
 import com.citelens.shared.domain.ErrorCode;
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -90,12 +91,9 @@ public class RunFullTextLensHandler implements RunFullTextLensUseCase {
         if (!candidate.isOpenAccess()) {
             return null;
         }
-        if (candidate.oaPdfUrl() != null) {
-            String trimmedPdf = candidate.oaPdfUrl().trim();
-            String lower = trimmedPdf.toLowerCase(Locale.ROOT);
-            if (lower.startsWith("https://") || lower.startsWith("http://")) {
-                return trimmedPdf;
-            }
+        String safePdf = sanitizeHttpUrl(candidate.oaPdfUrl());
+        if (safePdf != null) {
+            return safePdf;
         }
         if (candidate.pmcid() != null) {
             String pmcid = candidate.pmcid().trim();
@@ -104,6 +102,35 @@ public class RunFullTextLensHandler implements RunFullTextLensUseCase {
             }
         }
         return null;
+    }
+
+    private String sanitizeHttpUrl(String raw) {
+        if (raw == null) {
+            return null;
+        }
+        String trimmed = raw.trim();
+        if (trimmed.isEmpty()) {
+            return null;
+        }
+        for (int i = 0; i < trimmed.length(); i++) {
+            char c = trimmed.charAt(i);
+            if (c <= 0x20 || c == 0x7F) {
+                return null;
+            }
+        }
+        try {
+            URI uri = URI.create(trimmed);
+            String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
+            if (!"http".equals(scheme) && !"https".equals(scheme)) {
+                return null;
+            }
+            if (uri.getHost() == null || uri.getHost().isBlank() || uri.getUserInfo() != null) {
+                return null;
+            }
+            return trimmed;
+        } catch (IllegalArgumentException ex) {
+            return null;
+        }
     }
 
     private IndexedDocument resolveDocument(FullTextCandidate candidate) {

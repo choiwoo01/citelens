@@ -48,7 +48,7 @@ class MainPathAnalyzerUnitTest {
 
     @Test
     void handlesSpcWinnerCycleSafetyIsolatedSeedAndOver250Nodes() {
-        // Diamond branch where 1->2->4 and 1->3->4 vs higher-fanout 1->2->5->4
+        // Diamond 1->2->4 and 1->3->4 plus isolated seed 99
         List<DependencyTreeGraph.TreeNode> nodes = List.of(node(1, 2018, 2, 1), node(2, 2019, 1, 2), node(3, 2020, 1, 3), node(4, 2024, 0, 4), node(99, 2024, 0, 5));
         List<DependencyTreeGraph.TreeEdge> edges = List.of(edge(2, 1), edge(3, 1), edge(4, 2), edge(4, 3));
         var meta = new DependencyTreeGraph.TreeMeta(3, 30, 5, 0, 0, 0, 0, false, false, TreeDirection.FORWARD);

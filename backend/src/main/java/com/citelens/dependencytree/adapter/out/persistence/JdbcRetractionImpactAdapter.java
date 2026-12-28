@@ -22,6 +22,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicReference;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
@@ -110,14 +111,20 @@ public class JdbcRetractionImpactAdapter implements RetractionImpactQueryPort {
     public Optional<RetractionImpactReport> findImpactReport(PaperId seedPaperId, int maxHops) {
         int safeHops = Math.max(1, Math.min(3, maxHops));
         long seedId = seedPaperId.value();
+        AtomicReference<SeedInfo> seedRef = new AtomicReference<>();
         try {
-            return readOnlyTxTemplate.execute(status -> runTimedQuery(seedId, safeHops));
+            return readOnlyTxTemplate.execute(status -> runTimedQuery(seedId, safeHops, seedRef));
         } catch (DataAccessException ex) {
             if (isTimeout(ex)) {
                 log.warn("Retraction impact query timed out after {}ms for seed={}; returning truncated fallback",
                         STATEMENT_TIMEOUT_MS, seedId);
+                SeedInfo seed = seedRef.get();
                 return Optional.of(new RetractionImpactReport(
-                        seedId, "", ReviewStatus.PEER_REVIEWED, null, null,
+                        seedId,
+                        seed != null ? seed.title() : "",
+                        seed != null ? seed.status() : ReviewStatus.PEER_REVIEWED,
+                        seed != null ? seed.retractionReason() : null,
+                        seed != null ? seed.retractionNoticeDoi() : null,
                         safeHops, 0, 0, true, Map.of(), List.of()
                 ));
             }
@@ -125,7 +132,7 @@ public class JdbcRetractionImpactAdapter implements RetractionImpactQueryPort {
         }
     }
 
-    private Optional<RetractionImpactReport> runTimedQuery(long seedId, int safeHops) {
+    private Optional<RetractionImpactReport> runTimedQuery(long seedId, int safeHops, AtomicReference<SeedInfo> seedRef) {
         jdbcClient.sql("SET LOCAL statement_timeout = " + STATEMENT_TIMEOUT_MS).update();
         Optional<SeedInfo> seedOpt = jdbcClient.sql(SEED_SQL)
                 .param("seedId", seedId)
@@ -141,6 +148,7 @@ public class JdbcRetractionImpactAdapter implements RetractionImpactQueryPort {
             return Optional.empty();
         }
         SeedInfo seed = seedOpt.get();
+        seedRef.set(seed);
         List<RetractionImpactReport.ImpactedPaper> fetched = jdbcClient.sql(IMPACT_CTE_SQL)
                 .param("seedId", seed.id())
                 .param("maxHops", safeHops)

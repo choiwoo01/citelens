@@ -98,8 +98,8 @@ public class JdbcCitationSubgraphAdapter implements CitationSubgraphQueryPort {
             FROM citation_edges WHERE cited_paper_id = ANY(?) AND citing_paper_id = ANY(?)
             GROUP BY cited_paper_id
             """;
-    private static final String HAS_MORE_BACKWARD_SQL = "SELECT EXISTS(SELECT 1 FROM citation_edges WHERE citing_paper_id = ANY(?) LIMIT 1)";
-    private static final String HAS_MORE_FORWARD_SQL = "SELECT EXISTS(SELECT 1 FROM citation_edges WHERE cited_paper_id = ANY(?) LIMIT 1)";
+    private static final String HAS_MORE_BACKWARD_SQL = "SELECT EXISTS(SELECT 1 FROM citation_edges WHERE citing_paper_id = ANY(?) AND cited_paper_id <> ALL(?) LIMIT 1)";
+    private static final String HAS_MORE_FORWARD_SQL = "SELECT EXISTS(SELECT 1 FROM citation_edges WHERE cited_paper_id = ANY(?) AND citing_paper_id <> ALL(?) LIMIT 1)";
 
     private final JdbcTemplate jdbcTemplate;
     private final ObjectMapper objectMapper;
@@ -142,17 +142,19 @@ public class JdbcCitationSubgraphAdapter implements CitationSubgraphQueryPort {
         Map<Long, CandidateNode> nodes = loadNodes(minDepth);
         CandidateNode seed = nodes.get(seedId);
         if (seed == null) return Optional.empty();
-        boolean depthLimitReached = !maxHopLeaves.isEmpty() && hasOutgoingEdges(maxHopLeaves, forward);
+        boolean depthLimitReached = !maxHopLeaves.isEmpty() && hasOutgoingEdges(maxHopLeaves, minDepth.keySet(), forward);
         Map<Long, Integer> coCitations = (forward || hop1Ids.isEmpty()) ? Map.of() : loadCoCitations(nodes.keySet(), hop1Ids);
         return Optional.of(new CandidateSubgraph(seed, nodes, edges, coCitations, hubPrunedFlag[0], depthLimitReached));
     }
 
-    private boolean hasOutgoingEdges(Set<Long> nodeIds, boolean forward) {
+    private boolean hasOutgoingEdges(Set<Long> nodeIds, Set<Long> visitedIds, boolean forward) {
         Long[] ids = nodeIds.toArray(Long[]::new);
+        Long[] visited = visitedIds.toArray(Long[]::new);
         String sql = forward ? HAS_MORE_FORWARD_SQL : HAS_MORE_BACKWARD_SQL;
         Boolean exists = jdbcTemplate.query(con -> {
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setArray(1, con.createArrayOf("bigint", ids));
+            ps.setArray(2, con.createArrayOf("bigint", visited));
             return ps;
         }, rs -> rs.next() && rs.getBoolean(1));
         return Boolean.TRUE.equals(exists);

@@ -6469,7 +6469,7 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-28T22:40:34+09:00",
+  "generated_at": "2026-12-28T22:43:07+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -9032,7 +9032,7 @@
         "NFR-07"
       ],
       "role": "Semantic Scholar intents 및 단어 경계·부정 회피 정규식 기반 지지·반박·언급 결정론적 분류기",
-      "sha256": "b0c90f542446d35fed0ae2cd7f887b00d886027b86b88ce40e6fa33fe3a87ba6",
+      "sha256": "9bb9990ca69fb19fe4acc5511d95462485af00b331b07d07feb2bf9c4de767c3",
       "symbols": [
         "CitationStanceClassifier",
         "com.citelens.ingestion.domain.CitationStanceClassifier"
@@ -11045,7 +11045,7 @@
       ],
       "language": "java",
       "layer": "application",
-      "line_count": 171,
+      "line_count": 198,
       "normalized_endpoints": [],
       "pattern": "UseCaseHandler",
       "reqs": [
@@ -11056,7 +11056,7 @@
         "NFR-07"
       ],
       "role": "OA 정책 판정·본문 파싱(JATS/GROBID)·원문 검증(>=0.90)·단일 축 1회 재시도 핸들러",
-      "sha256": "f88f049ebb193ec893f9aac72aa076f2390889caa376f6f24ca1ede8a8f0d858",
+      "sha256": "633c4154fe90b57b309056ae1629657d041d1f54ef968dd787746e3629d90f51",
       "symbols": [
         "RunFullTextLensHandler",
         "com.citelens.lens.application.service.RunFullTextLensHandler"
@@ -14940,15 +14940,15 @@
       ],
       "language": "java",
       "layer": "adapter-in",
-      "line_count": 77,
+      "line_count": 83,
       "normalized_endpoints": [],
       "pattern": "ProblemDetailAdvice",
       "reqs": [
         "INFRA",
         "NFR-05"
       ],
-      "role": "RFC 7807 ProblemDetail 전역 예외 응답 변환기",
-      "sha256": "17e48542352ba0c3a908262a96891f71be287261239fe632125872b52b8f012b",
+      "role": "RFC 7807 ProblemDetail 전역 예외 응답 변환기(Spring MVC 4xx 보존)",
+      "sha256": "3f3e13a8f86d291fa08bcd1eff9bb42647d0e18306a5e6f08c82a102158ec1de",
       "symbols": [
         "GlobalProblemExceptionHandler",
         "com.citelens.shared.adapter.in.web.GlobalProblemExceptionHandler"
@@ -16182,7 +16182,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 212,
+      "line_count": 214,
       "normalized_endpoints": [],
       "pattern": "JdbcRecursiveCteAdapter",
       "reqs": [
@@ -16191,7 +16191,7 @@
         "NFR-02"
       ],
       "role": "PostgreSQL 16 WITH RECURSIVE ... CYCLE + LATERAL + 정밀 절삭 감지 조회 어댑터",
-      "sha256": "ab3fe3a26d63e7b3a2b8c67d2fd9cffb84212090679cba9b3458edace416fcff",
+      "sha256": "fd6e14d4d939445edf06e4aa0528b0d8f02b5373619927addc62c9b2220d10d9",
       "symbols": [
         "JdbcCitationSubgraphAdapter",
         "com.citelens.dependencytree.adapter.out.persistence.JdbcCitationSubgraphAdapter"
@@ -16580,7 +16580,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 200,
+      "line_count": 208,
       "normalized_endpoints": [],
       "pattern": "JdbcRecursiveCteAdapter",
       "reqs": [
@@ -16589,7 +16589,7 @@
         "NFR-05"
       ],
       "role": "statement_timeout(1s)·truncated 가드 기반 FORWARD 1~3홉 철회 영향 반경(<=100편) 집계 어댑터",
-      "sha256": "5f5dc1ade719f66c0be7db7a5d734b991c241e51ee8e4a0b1d4951f5778ed753",
+      "sha256": "65e4f0c753e93f067f2863e7a70b77523d1b9889970091404b05cab68d0c3171",
       "symbols": [
         "JdbcRetractionImpactAdapter",
         "com.citelens.dependencytree.adapter.out.persistence.JdbcRetractionImpactAdapter"

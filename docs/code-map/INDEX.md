@@ -250,7 +250,7 @@
 
 | ID | Layer | 패턴 | 역할 | 소스 파일 | 코드 문서 | Fan-In |
 | --- | --- | --- | --- | --- | --- | --- |
-| `CL-SHR-AIN-001` | `adapter-in` | `ProblemDetailAdvice` | RFC 7807 ProblemDetail 전역 예외 응답 변환기 | [`GlobalProblemExceptionHandler.java`](../../backend/src/main/java/com/citelens/shared/adapter/in/web/GlobalProblemExceptionHandler.java) | [문서](modules/shared/CL-SHR-AIN-001.md) | `0` |
+| `CL-SHR-AIN-001` | `adapter-in` | `ProblemDetailAdvice` | RFC 7807 ProblemDetail 전역 예외 응답 변환기(Spring MVC 4xx 보존) | [`GlobalProblemExceptionHandler.java`](../../backend/src/main/java/com/citelens/shared/adapter/in/web/GlobalProblemExceptionHandler.java) | [문서](modules/shared/CL-SHR-AIN-001.md) | `0` |
 | `CL-SHR-AIN-002` | `adapter-in` | `RestController` | 런타임 LLM·프롬프트 버전 메타 정보 조회 REST 컨트롤러 | [`SystemMetaController.java`](../../backend/src/main/java/com/citelens/shared/adapter/in/web/SystemMetaController.java) | [문서](modules/shared/CL-SHR-AIN-002.md) | `0` |
 | `CL-SHR-AIN-003` | `adapter-in` | `ResponseDtoRecord` | 시스템 메타 정보 REST 응답 불변 record | [`SystemMetaResponse.java`](../../backend/src/main/java/com/citelens/shared/adapter/in/web/SystemMetaResponse.java) | [문서](modules/shared/CL-SHR-AIN-003.md) | `1` |
 | `CL-SHR-API-001` | `api` | `ApiClient` | RFC 7807 오류 파싱 포함 타입 안전 HTTP 클라이언트 및 시스템 메타 조회 | [`httpClient.ts`](../../frontend/src/shared/api/httpClient.ts) | [문서](modules/shared/CL-SHR-API-001.md) | `6` |

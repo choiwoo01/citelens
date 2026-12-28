@@ -23,7 +23,7 @@ public class CitationStanceClassifier {
             Pattern.compile("\\boutperform(?:s|ed|ing)?\\b"),
             Pattern.compile("\\bcontradict(?:s|ed|ing)?\\b"),
             Pattern.compile("\\bfails?\\s+to\\b"),
-            Pattern.compile("(?<!\\bno\\s)(?<!\\bwithout\\s)\\blimitations?\\b"),
+            Pattern.compile("(?<!\\bno\\s)(?<!\\bno\\smajor\\s)(?<!\\bwithout\\s)\\blimitations?\\b"),
             Pattern.compile("(?<!\\bno\\s)(?<!\\bwithout\\s)\\bdrawbacks?\\b"),
             Pattern.compile("\\bin\\s+contrast\\b"),
             Pattern.compile("\\bwhereas\\b"),
@@ -39,7 +39,7 @@ public class CitationStanceClassifier {
             Pattern.compile("\\bfollow(?:s|ed)?\\s+(?:the|their|this|prior|previous)\\b"),
             Pattern.compile("\\breproduc(?:e|es|ed|ing)\\b"),
             Pattern.compile("\\bvalidat(?:e|es|ed|ing)\\b"),
-            Pattern.compile("(?<!\\bun)\\bsupport(?:s|ed|ing)?\\b"),
+            Pattern.compile("(?<!\\bun)(?<!\\bnot\\s)\\bsupport(?:s|ed|ing)?\\b"),
             Pattern.compile("\\binspired\\s+by\\b")
     );
 
