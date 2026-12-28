@@ -32,6 +32,12 @@
    - **관측 지표:** `enqueuedJobs: []`이고 `skippedEnqueuePaperIds: [9]`만 반환될 때 상태 배너가 침묵하던 결함(`F-01`)과, `PaperImportBar.test.tsx`가 비유효 `'JOURNAL_ARTICLE'`을 쓰던 문제(`F-02`)가 독립 감사에서 포착되었다.
    - **수정 결과:** `lastAction`·`newlyQueuedCount`·`alreadyCompletedCount`·제외 ID 배너를 분리하고, 3개 신규 테스트 모두 `satisfies` 타입 검증을 적용했다.
 
+5. **[IDE Gradle Java 25 충돌 및 `WORK_DASHBOARD.md` 정합성 실사 질의]**
+   - **IDE Gradle Java 25 (`Unsupported class file major version 69`):** 미해결. `vscjava.vscode-gradle`/`redhat.java` 확장이 내장 Java 25를 선택하나 Gradle `8.11.1`은 Java 23(`67`)까지만 지원한다. `build.gradle.kts`에는 컴파일용 Java 21 Toolchain만 있고 `.vscode/settings.json`에 `java.import.gradle.java.home`이 빠져 있어 IDE 확장만 충돌한다(사용자 확인 후 `.vscode/settings.json`에 `/home/choiw/.sdkman/candidates/java/21-tem` 고정 예정).
+   - **로컬 `citelens` DB `V9`·`V10`:** `Testcontainers`에서는 검증 완료(`34 suites / 173 tests`)되었으나 로컬 상시 `citelens` DB 라이브 스모크는 미실행 상태.
+   - **`App.tsx` 줄 수:** `219/220`줄(현재 통과, 다음 수정 전 `useCompareBasket` 훅 분리 필요).
+   - **문서 불일치 실사:** ① 테스트 파일 `53` = `backend` `.java` `35`(`34` 스위트 + 공통 `AbstractIntegrationTest.java` `1`) + Frontend `18`(정상 집계 차이), ② 예산 가드는 OpenAlex 일 \$0.95(`RedisDailyBudgetGuardAdapter`, `citelens:budget:{source}:{yyyyMMdd}`)와 Gemini 월 \$9.50(`RedisGeminiBudgetGuardAdapter`, `citelens:budget:gemini:{yyyyMM}`) 2개가 병행 구현(정상, `NFR-03` 행 표기 병기 권장), ③ `WORK_DASHBOARD.md` 섹션 7의 `EXP-01~06`은 구버전 문구(`EXP-01~12`로 수정 필요).
+
 ## 3. 구현 및 변경 내역
 
 ### Checkpoint 1 — Backend / `V10` / OpenAPI (커밋 `6147cfb` → `577e539` → `86abaf0` → `154dc7d`)
@@ -68,7 +74,19 @@
   - `task-4548`: 확장된 `409 Conflict` 테스트에서 `AuthorTrajectoryPanel`의 재시도 버튼 소실 결함(`F-08`) 재현 → `!t.errorMessage` 조건 제거로 해결(`task-4554` `42/42` 통과).
   - 초기 `DiffLensPanel.test.tsx` / `RetractionImpactPanel.test.tsx` 단언 2건(`getAllByText`, 배지명 `'핵심 의존'`) 수정 후 전량 통과.
 
+- **세션 종료 리소스 및 포트 정리 확인 (`1141f07` 기준):**
+  - 실행 중인 백그라운드 태스크·Docker 컨테이너 `0개`, 데이터 볼륨 `citelens_pg_data` 보존 확인(333편 큐레이션 + 500K `citelens_scale` 유지).
+  - 대기 중이던 Gradle 8.11.1 데몬 2개(`PID 1947`, `PID 2235`, 포트 `34923`·`46521`)를 `./backend/gradlew -p backend --stop`으로 종료(`2 Daemons stopped`).
+  - `ss -ltnp` 재확인 결과 프로젝트 포트(`5173`, `8080`, `5432`, `6379`, `8070`, `9090`, `3000`, `16686`, `9222`) 및 데몬 포트 모두 해제되었고, 메모리(`free -h`)는 `5.3Gi used / 10Gi available` → `4.5Gi used / 11Gi available` (`Swap: 0B / 4.0Gi`)로 회수됨.
+  - 감사 원장(`audit_tracker.py check --validate-ledger --strict-due`): `[OK]` (`c7e833c` 기준 `0/3` 커밋, `0/6` 파일, `0/250` 줄, `0/1` 고위험).
+
 ## 5. 다음 작업 (Next Step)
-- [ ] `App.tsx`(`219/220`줄) 다음 수정 시 비교 바구니 상태를 `useCompareBasket` 훅으로 추출
-- [ ] 로컬 `citelens` DB에 `V10` 적용 후 `FR-103`/`FR-403`/`FR-404` 라이브 스모크 확인
-- [ ] `Stage 5 (v2.4)` LLMOps 회귀(`EXP-09`), Batch API, 3계층 캐시 및 SSE 스트리밍(`ADR-012`, `ADR-013`) 착수
+
+### Stage 5 사전 정리 (다음 작업 시작 시 일괄 선행)
+- [ ] `.vscode/settings.json`에 `"java.import.gradle.java.home": "/home/choiw/.sdkman/candidates/java/21-tem"` 추가 (IDE Gradle Java 25 `major version 69` 충돌 해소)
+- [ ] `WORK_DASHBOARD.md` 섹션 7(`EXP-01~06` → `EXP-01~12`) 및 섹션 3 `NFR-03`(OpenAlex 일 \$0.95 + Gemini 월 \$9.50 병기) 문구 정리
+- [ ] `App.tsx`(`219/220`줄) 비교 바구니 상태를 `useCompareBasket` 훅으로 사전 분리
+- [ ] 로컬 `citelens` DB(`citelens_pg_data`, 333편)에 `docker compose --profile app up -d`로 `V9`·`V10` 적용 및 `FR-103`/`FR-403`/`FR-404` 라이브 스모크 확인
+
+### Stage 5 (`v2.4`) 본 작업
+- [ ] `EXP-09` LLMOps 회귀(Promptfoo Golden-20), Gemini Batch API, 3계층 LLM 캐시 및 SSE(`SseEmitter`) 실시간 진행 스트리밍(`ADR-012`, `ADR-013`) 구현·검증
