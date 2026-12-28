@@ -6407,11 +6407,6 @@
       "type": "code_import"
     },
     {
-      "from": "CL-TRE-CMP-006",
-      "to": "CL-TRE-MDL-001",
-      "type": "declared"
-    },
-    {
       "from": "CL-TRE-DOM-002",
       "to": "CL-TRE-DOM-007",
       "type": "declared"
@@ -6677,7 +6672,7 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-28T22:50:19+09:00",
+  "generated_at": "2026-12-28T22:55:44+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -11379,7 +11374,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 118,
+      "line_count": 127,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -11387,13 +11382,14 @@
         "NFR-07"
       ],
       "role": "원문 문장 전후 문맥 하이라이트 및 안전 OA 링크를 표시하는 Evidence Jump 드로어",
-      "sha256": "4812f20bc80431b0d1517c44f2c581430d577e54ee0dd48a9eba67318c11a28b",
+      "sha256": "c0604f0737a58dac9ee8bf6ff4513cca01262bbf66f0dd34e5f8ac82a6cf3251",
       "symbols": [
         "EvidenceJumpDrawer",
         "EvidenceJumpDrawerProps"
       ],
       "tests": [
-        "frontend/src/features/lens/components/EvidenceJumpDrawer.test.tsx"
+        "frontend/src/features/lens/components/EvidenceJumpDrawer.test.tsx",
+        "frontend/src/features/lens/components/PaperLensPanel.test.tsx"
       ],
       "used_by": [
         "CL-LNS-CMP-001"
@@ -15495,7 +15491,8 @@
       ],
       "tests": [
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
-        "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
+        "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java",
+        "frontend/src/features/dependencytree/hooks/useDependencyTreeHooks.test.ts"
       ],
       "used_by": []
     },
@@ -15998,11 +15995,13 @@
         "NFR-06"
       ],
       "role": "URL 쿼리 파라미터(?paperId=) 기반 논문 딥링크 초기 파싱 및 동기화 훅",
-      "sha256": "b981f5f6cd572035693218eebd899f03fe5a7b4e6921fed529d573a71810f0fb",
+      "sha256": "c585e46982b6c8159ccf9a22b162357d721b88f779cdd84622617ed4341ca498",
       "symbols": [
         "useUrlDeepLink"
       ],
-      "tests": [],
+      "tests": [
+        "frontend/src/shared/hooks/useUrlDeepLink.test.ts"
+      ],
       "used_by": [
         "CL-SHR-CMP-001"
       ]
@@ -17288,7 +17287,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 194,
+      "line_count": 197,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -17297,7 +17296,7 @@
         "FR-303"
       ],
       "role": "React Flow DAG·주경로·절삭 사유·인용 간선 문맥·노드 인스펙터 패널",
-      "sha256": "685e698ea4f8a3ce8b09fce994d9a8eea07a5039dabcdd6d94ad8597a0ccde49",
+      "sha256": "9518d474bb5d63ae9f6e9088d0fa0ea2cbfaa08fbdbe18d70ec231938e366697",
       "symbols": [
         "DependencyTreePanel",
         "DependencyTreePanelProps"
@@ -17447,7 +17446,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 100,
+      "line_count": 106,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -17455,7 +17454,7 @@
         "NFR-02"
       ],
       "role": "Co-citation(Prior) 및 Bibliographic Coupling(Derivative) 연관 논문 추천 패널",
-      "sha256": "a53cff0a8798edb5ff5dc09864b8eccf7b7c858a1fbda373ab31c14450d78f3b",
+      "sha256": "4044aff8246e5cbc67c16a77b93ccbcacf1190c4fec013d18db3dc8b0d322ac9",
       "symbols": [
         "RelatedWorksPanel",
         "RelatedWorksPanelProps"
@@ -17471,12 +17470,10 @@
       "cross_stack_links": [],
       "db_tables": [],
       "declared_depends_on": [
-        "CL-TRE-HOK-004",
-        "CL-TRE-MDL-001"
+        "CL-TRE-HOK-004"
       ],
       "depends_on": [
-        "CL-TRE-HOK-004",
-        "CL-TRE-MDL-001"
+        "CL-TRE-HOK-004"
       ],
       "doc": "docs/code-map/modules/dependencytree/CL-TRE-CMP-006.md",
       "endpoints": [],
@@ -17488,14 +17485,14 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 97,
+      "line_count": 101,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
         "FR-304"
       ],
       "role": "기준 논문의 하위 1~3홉 인용 폭발 반경(Blast Radius) 분석 패널",
-      "sha256": "f56ad5e912983b829ba8141532c726c2372bd9fa3d392e7589381598cb0b9493",
+      "sha256": "f60171e59d6688fd31972f50720930d7859f91788fb23ad8ae14d29bfe1b6c47",
       "symbols": [
         "RetractionImpactPanel",
         "RetractionImpactPanelProps"
@@ -17807,7 +17804,8 @@
         "com.citelens.dependencytree.domain.CitationStance"
       ],
       "tests": [
-        "backend/src/test/java/com/citelens/ingestion/domain/CitationStanceClassifierUnitTest.java"
+        "backend/src/test/java/com/citelens/ingestion/domain/CitationStanceClassifierUnitTest.java",
+        "frontend/src/features/dependencytree/components/TreeEdgeContextCard.test.tsx"
       ],
       "used_by": [
         "CL-ING-DOM-004",
@@ -18039,7 +18037,7 @@
       ],
       "language": "ts",
       "layer": "hooks",
-      "line_count": 199,
+      "line_count": 203,
       "normalized_endpoints": [],
       "pattern": "DataHook",
       "reqs": [
@@ -18049,11 +18047,13 @@
         "NFR-02"
       ],
       "role": "의존성 트리 조회·Dagre 레이아웃·SPC 주경로 및 선택 간선 강조 훅",
-      "sha256": "1ddfeb7517aa9ab01636a8f113c9351c0e697e77acf2da28ee39ab8d02ea8a74",
+      "sha256": "c7861dd97eaeabc42d535de808f621e46f464e590f63d39ac57a2a89d3dc633b",
       "symbols": [
         "useDependencyTree"
       ],
-      "tests": [],
+      "tests": [
+        "frontend/src/features/dependencytree/hooks/useDependencyTreeHooks.test.ts"
+      ],
       "used_by": [
         "CL-TRE-CMP-001"
       ]
@@ -18118,7 +18118,7 @@
       ],
       "language": "ts",
       "layer": "hooks",
-      "line_count": 49,
+      "line_count": 52,
       "normalized_endpoints": [],
       "pattern": "DataHook",
       "reqs": [
@@ -18126,11 +18126,13 @@
         "NFR-02"
       ],
       "role": "Co-citation/Bibliographic Coupling 연관 논문 조회 및 AbortController 정리 훅",
-      "sha256": "29a5e89609b70a0d6105f229bc5fda47117057a5e379473fa74fd4e8f6b3bf11",
+      "sha256": "64160bc2516bca423916aa852795b2fc254bef43417b0a7f0891bff379b42956",
       "symbols": [
         "useRelatedWorks"
       ],
-      "tests": [],
+      "tests": [
+        "frontend/src/features/dependencytree/hooks/useDependencyTreeHooks.test.ts"
+      ],
       "used_by": [
         "CL-TRE-CMP-005"
       ]
@@ -18157,18 +18159,20 @@
       ],
       "language": "ts",
       "layer": "hooks",
-      "line_count": 49,
+      "line_count": 52,
       "normalized_endpoints": [],
       "pattern": "DataHook",
       "reqs": [
         "FR-304"
       ],
       "role": "철회·우려 논문 하위 1~3홉 폭발 반경 조회 및 AbortController 정리 훅",
-      "sha256": "b96090959cb897bdf2eddfc358838147401fb7ae67659c2a77d7dc85475fe1bb",
+      "sha256": "70f862e78e189e4f28f232da326866b3ef1897a72672f7d21b98ee434989a29e",
       "symbols": [
         "useRetractionImpact"
       ],
-      "tests": [],
+      "tests": [
+        "frontend/src/features/dependencytree/hooks/useDependencyTreeHooks.test.ts"
+      ],
       "used_by": [
         "CL-TRE-CMP-006"
       ]
@@ -18202,7 +18206,7 @@
         "FR-304"
       ],
       "role": "의존성 트리 DAG·인용 문맥/입장·주경로·연관 논문·철회 폭발 반경 타입 정의",
-      "sha256": "2267874ea17a5b40318c3667b4eb8295c6b373c5c529973947f308fd19484bb4",
+      "sha256": "f596fc7c05f1aad62f2b9dbcf78f095da2815c0e758b1977947a7c98d2905aa6",
       "symbols": [
         "CitationIntentType",
         "CitationStance",
@@ -18220,7 +18224,9 @@
         "TreeNode",
         "treeTypes"
       ],
-      "tests": [],
+      "tests": [
+        "frontend/src/features/dependencytree/components/TreeEdgeContextCard.test.tsx"
+      ],
       "used_by": [
         "CL-SHR-CMP-001",
         "CL-SHR-HOK-002",
@@ -18231,7 +18237,6 @@
         "CL-TRE-CMP-003",
         "CL-TRE-CMP-004",
         "CL-TRE-CMP-005",
-        "CL-TRE-CMP-006",
         "CL-TRE-HOK-001",
         "CL-TRE-HOK-002",
         "CL-TRE-HOK-003",
@@ -18777,9 +18782,9 @@
     },
     "component_count": 229,
     "db_table_count": 12,
-    "edge_count": 791,
+    "edge_count": 790,
     "endpoint_count": 12,
     "feature_count": 7,
-    "test_file_count": 43
+    "test_file_count": 45
   }
 }

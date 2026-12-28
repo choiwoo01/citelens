@@ -1012,7 +1012,6 @@ flowchart LR
     CL_TRE_CMP_005 --> CL_TRE_HOK_003
     CL_TRE_CMP_005 --> CL_TRE_MDL_001
     CL_TRE_CMP_006 --> CL_TRE_HOK_004
-    CL_TRE_CMP_006 --> CL_TRE_MDL_001
     CL_TRE_DOM_002 --> CL_TRE_DOM_007
     CL_TRE_DOM_003 --> CL_PPR_DOM_004
     CL_TRE_DOM_003 --> CL_PPR_DOM_013
@@ -1080,9 +1079,9 @@ flowchart LR
 | `CL-PPR-DOM-004` | `paper/domain` | `21` | `0` | `10` |
 | `CL-PPR-DOM-014` | `paper/domain` | `20` | `0` | `10` |
 | `CL-PPR-MDL-001` | `paper/model` | `14` | `0` | `1` |
-| `CL-TRE-MDL-001` | `dependencytree/model` | `14` | `0` | `0` |
 | `CL-PPR-DOM-010` | `paper/domain` | `13` | `0` | `1` |
 | `CL-PPR-DOM-011` | `paper/domain` | `13` | `0` | `4` |
+| `CL-TRE-MDL-001` | `dependencytree/model` | `13` | `0` | `1` |
 | `CL-FLT-DOM-003` | `filterassist/domain` | `12` | `0` | `2` |
 | `CL-LNS-DOM-004` | `lens/domain` | `12` | `0` | `2` |
 | `CL-PPR-DOM-013` | `paper/domain` | `10` | `0` | `8` |

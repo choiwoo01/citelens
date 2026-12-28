@@ -522,7 +522,7 @@ body {
 .cl-evidence-neighbor {
   margin: 0;
   font-size: 0.84rem;
-  color: #6e7781;
+  color: var(--cl-text-muted);
 }
 
 .cl-evidence-focus {

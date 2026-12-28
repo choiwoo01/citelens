@@ -93,6 +93,39 @@ describe('PaperLensPanel', () => {
     expect(screen.queryByRole('dialog', { name: '원문 근거 상세 보기' })).toBeNull();
   });
 
+  it('auto-closes EvidenceJumpDrawer when paperId changes', async () => {
+    vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            paperId: 10,
+            sourceMode: 'FULL_TEXT_VERIFIED',
+            schemaVersion: 1,
+            promptVersion: 'lens-v1.0',
+            modelName: 'gemini-helium',
+            axes: {
+              FRAMING: {
+                status: 'VERIFIED',
+                headline: 'First',
+                evidence: [{ sectionTitle: 'Method', sentenceId: 'sec2_s01', verbatimQuote: 'First quote.', matchScore: 0.95 }],
+              },
+            },
+            omittedAxes: [],
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        )
+      )
+      .mockResolvedValueOnce(new Response(null, { status: 204 }));
+
+    const { rerender } = render(<PaperLensPanel paperId={10} />);
+    await waitFor(() => expect(screen.getByRole('button', { name: /sec2_s01/ })).toBeTruthy());
+    fireEvent.click(screen.getByRole('button', { name: /sec2_s01/ }));
+    expect(screen.getByRole('dialog', { name: '원문 근거 상세 보기' })).toBeTruthy();
+
+    rerender(<PaperLensPanel paperId={11} />);
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: '원문 근거 상세 보기' })).toBeNull());
+  });
+
   it('shows neutral prompt on initial 404 and displays lastErrorDetail on failed job', async () => {
     vi.spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(

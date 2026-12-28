@@ -29,7 +29,7 @@
 
 ## 2. 아키텍처 & 품질 게이트
 
-- **7개 Bounded Context:** `shared`, `paper`, `filterassist`, `dependencytree`, `lens`, `ingestion`, `analysisjob` (**`229개`** 등록 컴포넌트, **`Backend 108/108`** [`ArchUnit 10/10`] + **`Frontend 13 files / 25 passed`** + `validate_code_rules.py --strict` 이중 게이트 + 주기적 `Assume-Broken` 적대적 감사 원장 `AUDIT_LEDGER.json`)
+- **7개 Bounded Context:** `shared`, `paper`, `filterassist`, `dependencytree`, `lens`, `ingestion`, `analysisjob` (**`229개`** 등록 컴포넌트, **`Backend 108/108`** [`ArchUnit 10/10`] + **`Frontend 15 files / 32 passed`** + `validate_code_rules.py --strict` 이중 게이트 + 주기적 `Assume-Broken` 적대적 감사 원장 `AUDIT_LEDGER.json`)
 - **외부 API 11종 ACL 통합:** Gemini(`gemini-3.5-flash-lite` 필터 추천 / `gemini-helium` 5축 Lens / `gemini-embedding-2` 임베딩), OpenAlex(일 \$0.95 하드캡), Semantic Scholar(`x-api-key` 배치), arXiv, DBLP(`CS_AI`, 비-JSON 방어), Europe PMC(`BIOMED_HEALTH` + JATS XML), GROBID(TEI XML, XXE 방어), Retraction Watch/DOAJ/ICORE 로컬 권위 사전
 - **관측성 · 운영 위생:** Spring Boot 3.3.6 `OTEL_TRACING_ENDPOINT=false` 기본 비활성(인프로세스 `traceId` 유지, Collector 연결 시 `http://localhost:4318/v1/traces`), `MANUAL_INGESTION_ENABLED` 토글(Cloud Run `"false"` → `403`)
 

@@ -53,7 +53,6 @@ pattern: Model
 - [`CL-TRE-CMP-003`](CL-TRE-CMP-003.md) — 선택 노드 상세 인스펙터(메타·선행/후속 연결 목록·중심 탐색·관점/스크랩 액션) (`dependencytree/components`)
 - [`CL-TRE-CMP-004`](CL-TRE-CMP-004.md) — 선택 간선의 지지·반박·언급 입장 및 Semantic Scholar 인용 문맥 카드 (`dependencytree/components`)
 - [`CL-TRE-CMP-005`](CL-TRE-CMP-005.md) — Co-citation(Prior) 및 Bibliographic Coupling(Derivative) 연관 논문 추천 패널 (`dependencytree/components`)
-- [`CL-TRE-CMP-006`](CL-TRE-CMP-006.md) — 기준 논문의 하위 1~3홉 인용 폭발 반경(Blast Radius) 분석 패널 (`dependencytree/components`)
 - [`CL-TRE-HOK-001`](CL-TRE-HOK-001.md) — 의존성 트리 조회·Dagre 레이아웃·SPC 주경로 및 선택 간선 강조 훅 (`dependencytree/hooks`)
 - [`CL-TRE-HOK-002`](CL-TRE-HOK-002.md) — 의존성 트리 브라우저형 이전/다음 탐색 스택 및 경로 브레드크럼 훅 (`dependencytree/hooks`)
 - [`CL-TRE-HOK-003`](CL-TRE-HOK-003.md) — Co-citation/Bibliographic Coupling 연관 논문 조회 및 AbortController 정리 훅 (`dependencytree/hooks`)
@@ -63,5 +62,5 @@ pattern: Model
 - 없음
 
 ### 연관 테스트 파일
-- 자동 매칭된 테스트 파일 없음
+- [`frontend/src/features/dependencytree/components/TreeEdgeContextCard.test.tsx`](../../../../frontend/src/features/dependencytree/components/TreeEdgeContextCard.test.tsx)
 <!-- AUTO-INDEX:END -->

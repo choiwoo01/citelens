@@ -20,11 +20,13 @@ function RelatedList({
   title,
   subtitle,
   items,
+  timedOut,
   onSelectPaper,
 }: {
   readonly title: string;
   readonly subtitle: string;
   readonly items: readonly RelatedWorkItem[];
+  readonly timedOut: boolean;
   readonly onSelectPaper: (paperId: number) => void;
 }) {
   return (
@@ -34,7 +36,9 @@ function RelatedList({
         <span className="cl-meta">{subtitle}</span>
       </div>
       {items.length === 0 ? (
-        <p className="cl-empty">연관 후보 논문이 없습니다.</p>
+        <p className="cl-empty">
+          {timedOut ? '타임아웃 강등으로 목록이 생략되었습니다.' : '연관 후보 논문이 없습니다.'}
+        </p>
       ) : (
         <ul className="cl-list">
           {items.map((item) => (
@@ -84,12 +88,14 @@ export function RelatedWorksPanel({ paperId, onSelectPaper }: RelatedWorksPanelP
               title="Prior Works (Co-citation)"
               subtitle="동일 후속 논문들이 함께 인용한 선행 핵심 연구"
               items={data.priorWorks}
+              timedOut={data.timedOutFallback}
               onSelectPaper={onSelectPaper}
             />
             <RelatedList
               title="Derivative Works (Bibliographic Coupling)"
               subtitle="유사한 참고문헌을 공유하는 병렬·파생 연구"
               items={data.derivativeWorks}
+              timedOut={data.timedOutFallback}
               onSelectPaper={onSelectPaper}
             />
           </div>

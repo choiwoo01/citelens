@@ -38,7 +38,7 @@ export function useUrlDeepLink() {
     const next = `${url.pathname}${url.search}${url.hash}`;
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (next !== current) {
-      window.history.replaceState(null, '', next);
+      window.history.replaceState(window.history.state, '', next);
     }
   }, [selectedPaperId]);
 

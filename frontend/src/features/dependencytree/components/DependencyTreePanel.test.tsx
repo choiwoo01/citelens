@@ -128,9 +128,13 @@ describe('DependencyTreePanel', () => {
       expect(screen.getByText('CYCLE_REMOVED')).toBeTruthy();
     });
 
-    // Edge click opens TreeEdgeContextCard with stance and context snippet
+    // Edge click opens TreeEdgeContextCard with stance and context snippet, closes cleanly, and re-opens
     fireEvent.click(screen.getByTestId('edge-1-2'));
     expect(screen.getByLabelText('선택 인용 간선 문맥').textContent).toContain('Unlike the prior method, this reduces latency.');
+    fireEvent.click(screen.getByRole('button', { name: '닫기' }));
+    expect(screen.queryByLabelText('선택 인용 간선 문맥')).toBeNull();
+    fireEvent.click(screen.getByTestId('edge-1-2'));
+    expect(screen.getByLabelText('선택 인용 간선 문맥')).toBeTruthy();
 
     // Click reading order item -> focuses inspector WITHOUT calling onSelectPaper yet
     fireEvent.click(screen.getByRole('button', { name: 'Retracted Foundation' }));
@@ -141,11 +145,12 @@ describe('DependencyTreePanel', () => {
     fireEvent.click(screen.getByRole('button', { name: '▶ 다음 단계' }));
     expect(screen.getByLabelText('선택 노드 상세 인스펙터').textContent).toContain('Seed Paper');
 
-    // Toggle FORWARD mode sends direction=FORWARD
+    // Toggle FORWARD mode sends direction=FORWARD and clears selected edge
     fireEvent.click(screen.getByRole('button', { name: '▶ 후속 인용 (이후 연구)' }));
     await waitFor(() => {
       expect(screen.getByText(/후속 인용 모드:/)).toBeTruthy();
     });
+    expect(screen.queryByLabelText('선택 인용 간선 문맥')).toBeNull();
     expect(String(fetchSpy.mock.calls[1]?.[0] ?? '')).toContain('direction=FORWARD');
 
     // Focus Retracted Foundation and click Pivot -> updates parent & history
@@ -160,5 +165,32 @@ describe('DependencyTreePanel', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: '◀ 이전' }));
     expect(onSelect).toHaveBeenLastCalledWith(1);
+  });
+
+  it('hides stale tree and renders error alert when subsequent fetch fails', async () => {
+    vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(buildTreeResponse(1, 'BACKWARD'))
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            type: 'https://citelens.dev/errors/internal_error',
+            title: 'Internal server error',
+            status: 500,
+            detail: 'Tree unavailable',
+            errorCode: 'INTERNAL_ERROR',
+            traceId: 't-tree',
+          }),
+          { status: 500, headers: { 'Content-Type': 'application/problem+json' } }
+        )
+      );
+
+    const { rerender } = render(<DependencyTreePanel paperId={1} onSelectPaper={vi.fn()} />);
+    await waitFor(() => expect(screen.getByText('Redis 캐시 HIT')).toBeTruthy());
+
+    rerender(<DependencyTreePanel paperId={99} onSelectPaper={vi.fn()} />);
+    await waitFor(() => {
+      expect(screen.getByRole('alert').textContent).toContain('Tree unavailable');
+      expect(screen.queryByText('Redis 캐시 HIT')).toBeNull();
+    });
   });
 });

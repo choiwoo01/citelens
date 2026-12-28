@@ -34,7 +34,7 @@ pattern: PresentationalComponent
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-CMP-002`
-- **소스 파일:** [`frontend/src/features/lens/components/EvidenceJumpDrawer.tsx`](../../../../frontend/src/features/lens/components/EvidenceJumpDrawer.tsx) (`118줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/lens/components/EvidenceJumpDrawer.tsx`](../../../../frontend/src/features/lens/components/EvidenceJumpDrawer.tsx) (`127줄`, `ts`)
 - **Bounded Context / Layer:** `lens` / `components`
 - **요구사항:** `FR-402`, `NFR-07`
 
@@ -49,4 +49,5 @@ pattern: PresentationalComponent
 
 ### 연관 테스트 파일
 - [`frontend/src/features/lens/components/EvidenceJumpDrawer.test.tsx`](../../../../frontend/src/features/lens/components/EvidenceJumpDrawer.test.tsx)
+- [`frontend/src/features/lens/components/PaperLensPanel.test.tsx`](../../../../frontend/src/features/lens/components/PaperLensPanel.test.tsx)
 <!-- AUTO-INDEX:END -->

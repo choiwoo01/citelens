@@ -38,9 +38,9 @@ export interface TreeMeta {
   readonly preprintAncestorCount: number;
   readonly partialGraph: boolean;
   readonly cacheHit: boolean;
-  readonly direction?: TreeDirection;
-  readonly truncationReasons?: readonly GraphTruncationReason[];
-  readonly mainPathPaperIds?: readonly number[];
+  readonly direction: TreeDirection;
+  readonly truncationReasons: readonly GraphTruncationReason[];
+  readonly mainPathPaperIds: readonly number[];
 }
 
 export interface TreeNode {
@@ -64,8 +64,8 @@ export interface TreeEdge {
   readonly weight: number;
   readonly dependencyReason: string;
   readonly isInfluential: boolean;
-  readonly citationStance?: CitationStance;
-  readonly citationContexts?: readonly string[];
+  readonly citationStance: CitationStance;
+  readonly citationContexts: readonly string[];
 }
 
 export interface DependencyTreeResponse {

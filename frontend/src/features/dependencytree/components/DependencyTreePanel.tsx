@@ -54,6 +54,9 @@ export function DependencyTreePanel({
       history.visit(paperId);
       setFocusedPaperId(paperId);
       setSelectedEdgeId(null);
+    } else {
+      setFocusedPaperId(null);
+      setSelectedEdgeId(null);
     }
   }, [paperId]);
 

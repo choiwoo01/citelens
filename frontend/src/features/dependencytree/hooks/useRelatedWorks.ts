@@ -31,6 +31,9 @@ export function useRelatedWorks(paperId: number | null, limit = 10) {
 
     fetchRelatedWorks(paperId, limit, controller.signal)
       .then((res) => {
+        if (controller.signal.aborted) {
+          return;
+        }
         setData(res);
         setLoading(false);
       })

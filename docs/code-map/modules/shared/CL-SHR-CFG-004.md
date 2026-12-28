@@ -48,4 +48,5 @@ pattern: BootstrapEntry
 ### 연관 테스트 파일
 - [`backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java`](../../../../backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java)
 - [`backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java`](../../../../backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java)
+- [`frontend/src/features/dependencytree/hooks/useDependencyTreeHooks.test.ts`](../../../../frontend/src/features/dependencytree/hooks/useDependencyTreeHooks.test.ts)
 <!-- AUTO-INDEX:END -->

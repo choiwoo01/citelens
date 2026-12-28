@@ -33,13 +33,12 @@ pattern: PresentationalComponent
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-CMP-006`
-- **소스 파일:** [`frontend/src/features/dependencytree/components/RetractionImpactPanel.tsx`](../../../../frontend/src/features/dependencytree/components/RetractionImpactPanel.tsx) (`97줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/dependencytree/components/RetractionImpactPanel.tsx`](../../../../frontend/src/features/dependencytree/components/RetractionImpactPanel.tsx) (`101줄`, `ts`)
 - **Bounded Context / Layer:** `dependencytree` / `components`
 - **요구사항:** `FR-304`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-TRE-HOK-004`](CL-TRE-HOK-004.md) — 철회·우려 논문 하위 1~3홉 폭발 반경 조회 및 AbortController 정리 훅 (`dependencytree/hooks`, `code_import`)
-- [`CL-TRE-MDL-001`](CL-TRE-MDL-001.md) — 의존성 트리 DAG·인용 문맥/입장·주경로·연관 논문·철회 폭발 반경 타입 정의 (`dependencytree/model`, `declared`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-SHR-CMP-001`](../shared/CL-SHR-CMP-001.md) — CiteLens v2.2 통합 워크벤치 셸(헤더 + 프리셋 + 검색/관점 + 트리/연관/철회반경 + 노트 + 푸터) (`shared/components`)

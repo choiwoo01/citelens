@@ -36,7 +36,7 @@ pattern: PresentationalComponent
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-CMP-001`
-- **소스 파일:** [`frontend/src/features/dependencytree/components/DependencyTreePanel.tsx`](../../../../frontend/src/features/dependencytree/components/DependencyTreePanel.tsx) (`194줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/dependencytree/components/DependencyTreePanel.tsx`](../../../../frontend/src/features/dependencytree/components/DependencyTreePanel.tsx) (`197줄`, `ts`)
 - **Bounded Context / Layer:** `dependencytree` / `components`
 - **요구사항:** `FR-301`, `FR-302`, `FR-303`
 

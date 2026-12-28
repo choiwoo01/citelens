@@ -163,11 +163,15 @@ export function useDependencyTree(
     }
 
     const controller = new AbortController();
+    setData(null);
     setLoading(true);
     setErrorMessage(null);
 
     fetchDependencyTree(paperId, hops, 30, direction, controller.signal)
       .then((res) => {
+        if (controller.signal.aborted) {
+          return;
+        }
         setData(res);
         setLoading(false);
       })

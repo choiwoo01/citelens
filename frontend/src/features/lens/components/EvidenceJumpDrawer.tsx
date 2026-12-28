@@ -8,7 +8,7 @@
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-CMP-002.md
  * @citelens-depends-on: CL-LNS-MDL-001
  */
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import type { EvidenceSnippet } from '@/features/lens/model/lensTypes';
 
 export interface EvidenceJumpDrawerProps {
@@ -21,15 +21,15 @@ function getSafeExternalUrl(raw?: string | null): string | null {
   if (!raw) {
     return null;
   }
-  const trimmed = raw.trim();
-  if (!trimmed) {
-    return null;
-  }
-  for (let i = 0; i < trimmed.length; i++) {
-    const code = trimmed.charCodeAt(i);
-    if (code <= 0x20 || code === 0x7f) {
+  for (let i = 0; i < raw.length; i++) {
+    const code = raw.charCodeAt(i);
+    if (code < 0x20 || code === 0x7f) {
       return null;
     }
+  }
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.includes(' ')) {
+    return null;
   }
   try {
     const parsed = new URL(trimmed);
@@ -46,17 +46,26 @@ function getSafeExternalUrl(raw?: string | null): string | null {
 }
 
 export function EvidenceJumpDrawer({ axisLabel, evidence, onClose }: EvidenceJumpDrawerProps) {
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     if (!evidence) {
       return;
     }
+    const previousFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    closeBtnRef.current?.focus();
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      if (previousFocused && document.contains(previousFocused)) {
+        previousFocused.focus();
+      }
+    };
   }, [evidence, onClose]);
 
   if (!evidence) {
@@ -81,7 +90,7 @@ export function EvidenceJumpDrawer({ axisLabel, evidence, onClose }: EvidenceJum
               {axisLabel} · [{evidence.sentenceId}] {evidence.sectionTitle} · 매칭 {Math.round(evidence.matchScore * 100)}%
             </span>
           </div>
-          <button type="button" className="cl-btn cl-btn-sm" onClick={onClose} aria-label="근거 드로어 닫기">
+          <button ref={closeBtnRef} type="button" className="cl-btn cl-btn-sm" onClick={onClose} aria-label="근거 드로어 닫기">
             닫기 ✕
           </button>
         </div>

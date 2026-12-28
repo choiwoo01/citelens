@@ -13,6 +13,7 @@ describe('App', () => {
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
+    window.localStorage?.clear?.();
     window.history.replaceState(null, '', '/');
   });
 
@@ -159,6 +160,8 @@ describe('App', () => {
                 partialGraph: false,
                 cacheHit: false,
                 direction: 'BACKWARD',
+                truncationReasons: ['COMPLETE'],
+                mainPathPaperIds: [4],
               },
               nodes: [
                 {
@@ -234,5 +237,6 @@ describe('App', () => {
     expect(maxDepthCalls).toHaveLength(0);
     const s2Link = screen.getByRole('link', { name: 'Semantic Scholar' }) as HTMLAnchorElement;
     expect(s2Link.getAttribute('href')).toBe('https://www.semanticscholar.org/?utm_source=api');
+    expect(window.location.search).toBe('?paperId=4');
   });
 });

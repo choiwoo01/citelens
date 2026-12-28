@@ -8,9 +8,9 @@
 | --- | --- |
 | 등록 컴포넌트 수 | `229` |
 | 활성 Feature (Bounded Context) 수 | `7` |
-| 정방향/크로스스택 의존 엣지 수 | `791` |
+| 정방향/크로스스택 의존 엣지 수 | `790` |
 | 공유 DB 테이블 / REST 엔드포인트 | `12` / `12` |
-| 감지된 테스트 파일 수 | `43` |
+| 감지된 테스트 파일 수 | `45` |
 
 ## 2. Feature / Layer별 컴포넌트 카탈로그
 
@@ -80,7 +80,7 @@
 | `CL-TRE-HOK-002` | `hooks` | `DataHook` | 의존성 트리 브라우저형 이전/다음 탐색 스택 및 경로 브레드크럼 훅 | [`useTreeNavigationHistory.ts`](../../frontend/src/features/dependencytree/hooks/useTreeNavigationHistory.ts) | [문서](modules/dependencytree/CL-TRE-HOK-002.md) | `1` |
 | `CL-TRE-HOK-003` | `hooks` | `DataHook` | Co-citation/Bibliographic Coupling 연관 논문 조회 및 AbortController 정리 훅 | [`useRelatedWorks.ts`](../../frontend/src/features/dependencytree/hooks/useRelatedWorks.ts) | [문서](modules/dependencytree/CL-TRE-HOK-003.md) | `1` |
 | `CL-TRE-HOK-004` | `hooks` | `DataHook` | 철회·우려 논문 하위 1~3홉 폭발 반경 조회 및 AbortController 정리 훅 | [`useRetractionImpact.ts`](../../frontend/src/features/dependencytree/hooks/useRetractionImpact.ts) | [문서](modules/dependencytree/CL-TRE-HOK-004.md) | `1` |
-| `CL-TRE-MDL-001` | `model` | `Model` | 의존성 트리 DAG·인용 문맥/입장·주경로·연관 논문·철회 폭발 반경 타입 정의 | [`treeTypes.ts`](../../frontend/src/features/dependencytree/model/treeTypes.ts) | [문서](modules/dependencytree/CL-TRE-MDL-001.md) | `14` |
+| `CL-TRE-MDL-001` | `model` | `Model` | 의존성 트리 DAG·인용 문맥/입장·주경로·연관 논문·철회 폭발 반경 타입 정의 | [`treeTypes.ts`](../../frontend/src/features/dependencytree/model/treeTypes.ts) | [문서](modules/dependencytree/CL-TRE-MDL-001.md) | `13` |
 | `CL-TRE-PIN-001` | `port-in` | `UseCasePort` | 선행 의존성 트리 DAG 조회 유스케이스 인바운드 포트 | [`GetDependencyTreeUseCase.java`](../../backend/src/main/java/com/citelens/dependencytree/application/port/in/GetDependencyTreeUseCase.java) | [문서](modules/dependencytree/CL-TRE-PIN-001.md) | `2` |
 | `CL-TRE-PIN-002` | `port-in` | `InboundPort` | Co-citation 및 Bibliographic Coupling 연관 논문 조회 유스케이스 포트 | [`GetRelatedWorksUseCase.java`](../../backend/src/main/java/com/citelens/dependencytree/application/port/in/GetRelatedWorksUseCase.java) | [문서](modules/dependencytree/CL-TRE-PIN-002.md) | `2` |
 | `CL-TRE-PIN-003` | `port-in` | `InboundPort` | 철회·우려 논문 하위 영향 반경 조회 유스케이스 포트 | [`GetRetractionImpactUseCase.java`](../../backend/src/main/java/com/citelens/dependencytree/application/port/in/GetRetractionImpactUseCase.java) | [문서](modules/dependencytree/CL-TRE-PIN-003.md) | `2` |

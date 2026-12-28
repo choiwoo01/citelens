@@ -31,6 +31,9 @@ export function useRetractionImpact(paperId: number | null, hops = 3) {
 
     fetchRetractionImpact(paperId, hops, controller.signal)
       .then((res) => {
+        if (controller.signal.aborted) {
+          return;
+        }
         setData(res);
         setLoading(false);
       })

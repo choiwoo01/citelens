@@ -6,7 +6,7 @@
  * @citelens-role: 기준 논문의 하위 1~3홉 인용 폭발 반경(Blast Radius) 분석 패널
  * @citelens-reqs: FR-304
  * @citelens-doc: docs/code-map/modules/dependencytree/CL-TRE-CMP-006.md
- * @citelens-depends-on: CL-TRE-HOK-004, CL-TRE-MDL-001
+ * @citelens-depends-on: CL-TRE-HOK-004
  */
 import { useState } from 'react';
 import { useRetractionImpact } from '@/features/dependencytree/hooks/useRetractionImpact';
@@ -68,7 +68,11 @@ export function RetractionImpactPanel({ paperId, onSelectPaper }: RetractionImpa
           )}
 
           {data.impactedPapers.length === 0 ? (
-            <p className="cl-empty">감지된 하위 인용 논문이 없습니다.</p>
+            <p className="cl-empty">
+              {data.truncated
+                ? '조회 상한/타임아웃으로 인해 하위 논문을 불러오지 못했습니다.'
+                : '감지된 하위 인용 논문이 없습니다.'}
+            </p>
           ) : (
             <ul className="cl-list" style={{ maxHeight: 240, overflowY: 'auto' }}>
               {data.impactedPapers.map((item) => (

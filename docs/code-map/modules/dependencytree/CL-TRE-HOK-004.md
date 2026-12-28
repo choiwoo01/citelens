@@ -33,7 +33,7 @@ pattern: DataHook
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-HOK-004`
-- **소스 파일:** [`frontend/src/features/dependencytree/hooks/useRetractionImpact.ts`](../../../../frontend/src/features/dependencytree/hooks/useRetractionImpact.ts) (`49줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/dependencytree/hooks/useRetractionImpact.ts`](../../../../frontend/src/features/dependencytree/hooks/useRetractionImpact.ts) (`52줄`, `ts`)
 - **Bounded Context / Layer:** `dependencytree` / `hooks`
 - **요구사항:** `FR-304`
 
@@ -48,5 +48,5 @@ pattern: DataHook
 - 없음
 
 ### 연관 테스트 파일
-- 자동 매칭된 테스트 파일 없음
+- [`frontend/src/features/dependencytree/hooks/useDependencyTreeHooks.test.ts`](../../../../frontend/src/features/dependencytree/hooks/useDependencyTreeHooks.test.ts)
 <!-- AUTO-INDEX:END -->
