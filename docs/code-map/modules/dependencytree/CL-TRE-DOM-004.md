@@ -49,8 +49,8 @@ pattern: DomainAggregate
 - [`CL-TRE-AIN-001`](CL-TRE-AIN-001.md) — DependencyTreeResponse OpenAPI 1:1 매핑 응답 DTO 및 명시적 Mapper (`dependencytree/adapter-in`)
 - [`CL-TRE-AOU-002`](CL-TRE-AOU-002.md) — 의존성 트리 서브그래프 Redis JSON 캐시 어댑터(장애 시 Bypass) (`dependencytree/adapter-out`)
 - [`CL-TRE-APP-001`](CL-TRE-APP-001.md) — 캐시 조회·재귀 CTE 추출·2단계 가지치기·DAG 투영 유스케이스 핸들러 (`dependencytree/application`)
-- [`CL-TRE-DOM-005`](CL-TRE-DOM-005.md) — 시드 맥락 재가중치·전순서 사이클 제거·PRIMARY/CROSS_LINK 투영·오염 집계기 (`dependencytree/domain`)
-- [`CL-TRE-DOM-010`](CL-TRE-DOM-010.md) — 가지치기 DAG 대상 Search Path Count(SPC) 위상 DP 주경로(3~5편) 추출기 (`dependencytree/domain`)
+- [`CL-TRE-DOM-005`](CL-TRE-DOM-005.md) — 시드 맥락 재가중치·전순서 사이클 제거·연결성 보장 가지치기·오염 집계기 (`dependencytree/domain`)
+- [`CL-TRE-DOM-010`](CL-TRE-DOM-010.md) — 가지치기 DAG 대상 Search Path Count(SPC) 위상 DP 연속 주경로(1~5편) 추출기 (`dependencytree/domain`)
 - [`CL-TRE-PIN-001`](CL-TRE-PIN-001.md) — 선행 의존성 트리 DAG 조회 유스케이스 인바운드 포트 (`dependencytree/port-in`)
 - [`CL-TRE-POU-002`](CL-TRE-POU-002.md) — 의존성 트리 서브그래프 Redis 캐시 아웃바운드 포트 (`dependencytree/port-out`)
 

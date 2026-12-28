@@ -32,7 +32,7 @@ pattern: DomainInvariant
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-DOM-008`
-- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/domain/CitationContextSnippet.java`](../../../../backend/src/main/java/com/citelens/dependencytree/domain/CitationContextSnippet.java) (`51줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/domain/CitationContextSnippet.java`](../../../../backend/src/main/java/com/citelens/dependencytree/domain/CitationContextSnippet.java) (`109줄`, `java`)
 - **Bounded Context / Layer:** `dependencytree` / `domain`
 - **요구사항:** `FR-303`, `NFR-07`
 
@@ -40,9 +40,9 @@ pattern: DomainInvariant
 - 없음 (`none`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-ING-AOU-014`](../ingestion/CL-ING-AOU-014.md) — paper_external_ids 기반 peer 논문 매칭 및 citation_edges 문맥·입장 배치 갱신 어댑터 (`ingestion/adapter-out`)
-- [`CL-ING-DOM-004`](../ingestion/CL-ING-DOM-004.md) — Semantic Scholar intents 및 인용 문맥 어휘 신호 기반 지지·반박·언급 결정론적 분류기 (`ingestion/domain`)
-- [`CL-TRE-AOU-001`](CL-TRE-AOU-001.md) — PostgreSQL 16 WITH RECURSIVE ... CYCLE + LATERAL + 역방향 커버링 인덱스 조회 어댑터 (`dependencytree/adapter-out`)
+- [`CL-ING-AOU-014`](../ingestion/CL-ING-AOU-014.md) — paper_external_ids 배치 매칭 및 citation_edges 문맥·입장 비파괴 갱신 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-DOM-004`](../ingestion/CL-ING-DOM-004.md) — Semantic Scholar intents 및 단어 경계·부정 회피 정규식 기반 지지·반박·언급 결정론적 분류기 (`ingestion/domain`)
+- [`CL-TRE-AOU-001`](CL-TRE-AOU-001.md) — PostgreSQL 16 WITH RECURSIVE ... CYCLE + LATERAL + 정밀 절삭 감지 조회 어댑터 (`dependencytree/adapter-out`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

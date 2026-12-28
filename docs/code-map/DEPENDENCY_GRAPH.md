@@ -611,6 +611,7 @@ flowchart LR
     CL_LNS_AOU_001 -.->|"table"| CL_TRE_AOU_001
     CL_LNS_AOU_001 -.->|"table"| CL_TRE_AOU_003
     CL_LNS_AOU_001 -.->|"table"| CL_TRE_AOU_005
+    CL_LNS_AOU_001 -.->|"table"| CL_TRE_SQL_002
     CL_LNS_AOU_002 --> CL_LNS_DOM_001
     CL_LNS_AOU_002 --> CL_LNS_DOM_003
     CL_LNS_AOU_002 --> CL_LNS_DOM_004
@@ -845,6 +846,7 @@ flowchart LR
     CL_PPR_SQL_001 -.->|"table"| CL_TRE_AOU_001
     CL_PPR_SQL_001 -.->|"table"| CL_TRE_AOU_003
     CL_PPR_SQL_001 -.->|"table"| CL_TRE_AOU_005
+    CL_PPR_SQL_001 -.->|"table"| CL_TRE_SQL_002
     CL_PPR_SQL_002 --> CL_PPR_SQL_001
     CL_PPR_SQL_002 -.->|"table"| CL_PPR_SQL_003
     CL_PPR_SQL_002 -.->|"table"| CL_PPR_SQL_004
@@ -852,6 +854,7 @@ flowchart LR
     CL_PPR_SQL_002 -.->|"table"| CL_TRE_AOU_001
     CL_PPR_SQL_002 -.->|"table"| CL_TRE_AOU_003
     CL_PPR_SQL_002 -.->|"table"| CL_TRE_AOU_005
+    CL_PPR_SQL_002 -.->|"table"| CL_TRE_SQL_002
     CL_PPR_SQL_003 --> CL_PPR_SQL_002
     CL_PPR_SQL_003 -.->|"table"| CL_PPR_SQL_004
     CL_PPR_SQL_003 -.->|"table"| CL_PPR_SQL_005
@@ -1040,13 +1043,13 @@ flowchart LR
 
 | Component ID | Feature / Layer | 직속 역참조 (`used_by`) | 크로스스택 링크 | 연관 테스트 |
 | --- | --- | --- | --- | --- |
-| `CL-SHR-DOM-001` | `shared/domain` | `41` | `0` | `8` |
-| `CL-PPR-DOM-012` | `paper/domain` | `23` | `0` | `8` |
+| `CL-SHR-DOM-001` | `shared/domain` | `41` | `0` | `7` |
+| `CL-PPR-DOM-012` | `paper/domain` | `23` | `0` | `9` |
 | `CL-SHR-CFG-003` | `shared/config` | `22` | `0` | `4` |
 | `CL-SHR-DOM-002` | `shared/domain` | `22` | `0` | `6` |
 | `CL-SHR-DOM-003` | `shared/domain` | `22` | `0` | `6` |
 | `CL-PPR-DOM-004` | `paper/domain` | `21` | `0` | `10` |
-| `CL-PPR-DOM-014` | `paper/domain` | `20` | `0` | `9` |
+| `CL-PPR-DOM-014` | `paper/domain` | `20` | `0` | `10` |
 | `CL-PPR-MDL-001` | `paper/model` | `14` | `0` | `1` |
 | `CL-PPR-DOM-010` | `paper/domain` | `13` | `0` | `1` |
 | `CL-PPR-DOM-011` | `paper/domain` | `13` | `0` | `4` |

@@ -14,8 +14,8 @@ pattern: FlywayMigration
 - **비책임 (Does NOT Own):** S2 API 호출 및 입장 분류 로직.
 
 ## 2. 공개 계약 및 불변식 (Public Contract & Invariants)
-- **주요 컬럼/제약:** `jsonb_array_length(citation_contexts) <= 2`, `length(citation_contexts::text) <= 1200`, `citation_stance IN ('SUPPORTING','CONTRASTING','MENTIONING','UNCLASSIFIED')`.
-- **부분 인덱스:** `idx_citation_edges_s2_pending (citing_paper_id) WHERE s2_enriched_at IS NULL`.
+- **주요 컬럼/제약:** `CASE WHEN jsonb_typeof(citation_contexts) = 'array' THEN jsonb_array_length(citation_contexts) <= 2 AND length(citation_contexts::text) <= 1200 AND octet_length(citation_contexts::text) <= 4096 ELSE false END`, `citation_stance IN ('SUPPORTING','CONTRASTING','MENTIONING','UNCLASSIFIED')`.
+- **부분 인덱스:** `idx_citation_edges_s2_pending (citing_paper_id) WHERE s2_enriched_at IS NULL`, `idx_paper_external_ids_doi_lower (lower(external_id)) WHERE id_type = 'DOI'`.
 
 ## 3. 적용 OOP 패턴 및 선택 근거 (Agent-First Design Rationale)
 - DB 레벨 체크 제약으로 저장 비대화(`M-03`, `NFR-07`)를 이중 방어한다.
@@ -28,12 +28,13 @@ pattern: FlywayMigration
 
 ## 6. 변경 이력 (Change Log)
 - `2026-12-28`: 최초 작성 (`Stage 3 / v2.2`, `FR-303`, `FR-304`, `NFR-07`)
+- `2026-12-28`: CP1 감사 수정 (`F-04`, `F-15`) — `CASE` 타입 가드·UTF-8 `octet_length <= 4096`·소문자 DOI 부분 인덱스 추가
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-SQL-002`
-- **소스 파일:** [`backend/src/main/resources/db/migration/V9__enrich_citation_contexts_stance_and_cocitation.sql`](../../../../backend/src/main/resources/db/migration/V9__enrich_citation_contexts_stance_and_cocitation.sql) (`29줄`, `sql`)
+- **소스 파일:** [`backend/src/main/resources/db/migration/V9__enrich_citation_contexts_stance_and_cocitation.sql`](../../../../backend/src/main/resources/db/migration/V9__enrich_citation_contexts_stance_and_cocitation.sql) (`35줄`, `sql`)
 - **Bounded Context / Layer:** `dependencytree` / `migration`
 - **요구사항:** `FR-303`, `FR-304`, `NFR-07`
 
@@ -45,7 +46,12 @@ pattern: FlywayMigration
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - [`CL-ING-AOU-001`](../ingestion/CL-ING-AOU-001.md) — 공유 DB 테이블 `citation_edges` (`ingestion/adapter-out`)
+- [`CL-ING-AOU-001`](../ingestion/CL-ING-AOU-001.md) — 공유 DB 테이블 `paper_external_ids` (`ingestion/adapter-out`)
 - [`CL-ING-AOU-014`](../ingestion/CL-ING-AOU-014.md) — 공유 DB 테이블 `citation_edges` (`ingestion/adapter-out`)
+- [`CL-ING-AOU-014`](../ingestion/CL-ING-AOU-014.md) — 공유 DB 테이블 `paper_external_ids` (`ingestion/adapter-out`)
+- [`CL-LNS-AOU-001`](../lens/CL-LNS-AOU-001.md) — 공유 DB 테이블 `paper_external_ids` (`lens/adapter-out`)
+- [`CL-PPR-SQL-001`](../paper/CL-PPR-SQL-001.md) — 공유 DB 테이블 `paper_external_ids` (`paper/migration`)
+- [`CL-PPR-SQL-002`](../paper/CL-PPR-SQL-002.md) — 공유 DB 테이블 `paper_external_ids` (`paper/migration`)
 - [`CL-PPR-SQL-005`](../paper/CL-PPR-SQL-005.md) — 공유 DB 테이블 `citation_edges` (`paper/migration`)
 - [`CL-TRE-AOU-001`](CL-TRE-AOU-001.md) — 공유 DB 테이블 `citation_edges` (`dependencytree/adapter-out`)
 - [`CL-TRE-AOU-003`](CL-TRE-AOU-003.md) — 공유 DB 테이블 `citation_edges` (`dependencytree/adapter-out`)

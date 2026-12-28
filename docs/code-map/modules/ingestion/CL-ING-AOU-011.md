@@ -35,12 +35,13 @@ pattern: StrategyEnricherAdapter
 
 ## 6. 변경 이력 (Change Log)
 - `2026-12-24`: API 전수 조사 결함(`API-02`: 미연동 `S2_API_KEY`) 해소를 위해 최초 작성 (`FR-102, FR-301, FR-501, NFR-03, NFR-05`)
+- `2026-12-28`: CP1 감사 수정 (`F-05`, `F-21`) — `IngestionConfig` 공유 S2 `CircuitBreaker`/`Bulkhead` 주입 및 Rate Limit 외부 분리, `baseUrl` 후행 슬래시 정규화
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-ING-AOU-011`
-- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/external/SemanticScholarEnrichmentAdapter.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/external/SemanticScholarEnrichmentAdapter.java) (`185줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/external/SemanticScholarEnrichmentAdapter.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/external/SemanticScholarEnrichmentAdapter.java) (`178줄`, `java`)
 - **Bounded Context / Layer:** `ingestion` / `adapter-out`
 - **요구사항:** `FR-102`, `FR-301`, `FR-501`, `NFR-03`, `NFR-05`
 

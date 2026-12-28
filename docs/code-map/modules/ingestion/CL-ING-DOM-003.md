@@ -43,7 +43,7 @@ pattern: ValueObject
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-ING-AIN-002`](CL-ING-AIN-002.md) — seed-60-papers.json 또는 사용자 지정 arXiv ID 수동 적재 트리거 REST 컨트롤러 (`ingestion/adapter-in`)
 - [`CL-ING-AIN-003`](CL-ING-AIN-003.md) — --citelens.cli.ingest-seed=true 단발 CLI 시드 적재 ApplicationRunner (`ingestion/adapter-in`)
-- [`CL-ING-CFG-001`](CL-ING-CFG-001.md) — 학술 API RestClient 타임아웃 설정, 일일 예산 추적기 및 seed-60-papers.json 카탈로그 빈 등록 (`ingestion/config`)
+- [`CL-ING-CFG-001`](CL-ING-CFG-001.md) — 학술 API RestClient, 공유 S2 CircuitBreaker/Bulkhead, 일일 예산 추적기 및 seed-60-papers.json 빈 등록 (`ingestion/config`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

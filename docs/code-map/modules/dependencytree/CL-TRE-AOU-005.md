@@ -14,7 +14,7 @@ pattern: JdbcRecursiveCteAdapter
 - **비책임 (Does NOT Own):** HTTP 직렬화 및 캐싱.
 
 ## 2. 공개 계약 및 불변식 (Public Contract & Invariants)
-- `@Transactional(readOnly = true)`로 실행하며 중복 하위 논문은 최소 홉·`METHODOLOGY`/`RESULT` 우선순위로 1건만 유지한다.
+- `TransactionTemplate(readOnly=true, REQUIRES_NEW)` + `SET LOCAL statement_timeout = 1000`으로 실행하며 `57014` 타임아웃 시 `truncated=true` 빈 리포트로 안전 강등한다. `LIMIT 101` 조회로 `truncated` 여부를 정확히 계산하고, 중복 하위 논문은 최소 홉·`METHODOLOGY`/`RESULT`·`cited_paper_id`·`citation_stance` 결정론적 우선순위로 1건만 유지한다. `CONTRASTING` 반박 인용은 `criticalDependency=false`로 판정한다.
 
 ## 3. 적용 OOP 패턴 및 선택 근거 (Agent-First Design Rationale)
 - `JdbcCitationSubgraphAdapter` 비대화를 막기 위해 폭발 반경 쿼리를 독립 어댑터로 분리했다(`M-08`).
@@ -27,14 +27,15 @@ pattern: JdbcRecursiveCteAdapter
 
 ## 6. 변경 이력 (Change Log)
 - `2026-12-28`: 최초 작성 (`FR-304`, `NFR-02`)
+- `2026-12-28`: CP1 감사 수정 (`F-08`, `F-17`, `F-20`) — 1s 타임아웃 격리, `truncated` 플래그, 결정론적 타이브레이킹, `CONTRASTING` 비위험 판정
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-AOU-005`
-- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/adapter/out/persistence/JdbcRetractionImpactAdapter.java`](../../../../backend/src/main/java/com/citelens/dependencytree/adapter/out/persistence/JdbcRetractionImpactAdapter.java) (`149줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/adapter/out/persistence/JdbcRetractionImpactAdapter.java`](../../../../backend/src/main/java/com/citelens/dependencytree/adapter/out/persistence/JdbcRetractionImpactAdapter.java) (`200줄`, `java`)
 - **Bounded Context / Layer:** `dependencytree` / `adapter-out`
-- **요구사항:** `FR-304`, `NFR-02`
+- **요구사항:** `FR-304`, `NFR-02`, `NFR-05`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-PPR-DOM-004`](../paper/CL-PPR-DOM-004.md) — 학회·저널 등급(TOP_CONF, TOP_JOURNAL, OTHER_VENUE, PREPRINT_ONLY) 열거형 (`paper/domain`, `code_import`)

@@ -1,11 +1,13 @@
 package com.citelens.migration;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.citelens.support.AbstractIntegrationTest;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.jdbc.core.simple.JdbcClient;
 
@@ -21,7 +23,7 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
-    void appliesAllMigrationsIncludingV7AndUpgradesPgVector() {
+    void appliesAllMigrationsThroughV9AndUpgradesPgVector() {
         Integer pgTrgm = jdbcClient.sql("SELECT COUNT(*) FROM pg_extension WHERE extname = 'pg_trgm'")
                 .query(Integer.class)
                 .single();
@@ -101,6 +103,7 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
                 "idx_analysis_jobs_processing_lease",
                 "idx_outbox_events_ready",
                 "idx_citation_edges_s2_pending",
+                "idx_paper_external_ids_doi_lower",
                 "idx_paper_authors_author_id",
                 "idx_paper_id_redirects_canonical"
         );
@@ -127,6 +130,29 @@ class FlywayMigrationIntegrationTest extends AbstractIntegrationTest {
                 .query(String.class)
                 .list();
         assertThat(matviews).contains("mv_paper_facet_stats", "mv_citation_hub_stats");
+    }
+
+    @Test
+    void enforcesV9CitationEdgeCheckConstraintsOnInvalidRows() {
+        jdbcClient.sql("TRUNCATE TABLE citation_edges, papers RESTART IDENTITY CASCADE").update();
+        long p1 = jdbcClient.sql("INSERT INTO papers (title, published_year, venue_tier, review_status) VALUES ('P1', 2024, 'TOP_CONF', 'VERIFIED_HIGH') RETURNING id")
+                .query(Long.class).single();
+        long p2 = jdbcClient.sql("INSERT INTO papers (title, published_year, venue_tier, review_status) VALUES ('P2', 2023, 'TOP_CONF', 'VERIFIED_HIGH') RETURNING id")
+                .query(Long.class).single();
+
+        assertThatThrownBy(() -> jdbcClient.sql(
+                "INSERT INTO citation_edges (citing_paper_id, cited_paper_id, citation_contexts) VALUES (?, ?, '{\"not\":\"array\"}'::jsonb)")
+                .params(p1, p2).update()).isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> jdbcClient.sql(
+                "INSERT INTO citation_edges (citing_paper_id, cited_paper_id, citation_contexts) VALUES (?, ?, '[\"a\",\"b\",\"c\"]'::jsonb)")
+                .params(p1, p2).update()).isInstanceOf(DataIntegrityViolationException.class);
+        String over1200 = "[\"" + "a".repeat(1205) + "\"]";
+        assertThatThrownBy(() -> jdbcClient.sql(
+                "INSERT INTO citation_edges (citing_paper_id, cited_paper_id, citation_contexts) VALUES (?, ?, CAST(? AS jsonb))")
+                .params(p1, p2, over1200).update()).isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> jdbcClient.sql(
+                "INSERT INTO citation_edges (citing_paper_id, cited_paper_id, citation_stance) VALUES (?, ?, 'INVALID_STANCE')")
+                .params(p1, p2).update()).isInstanceOf(DataIntegrityViolationException.class);
     }
 
     @Test

@@ -18,16 +18,14 @@ import com.citelens.paper.domain.NormalizedPaperDraft;
 import com.citelens.shared.config.CiteLensRuntimeProperties;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.github.resilience4j.bulkhead.Bulkhead;
-import io.github.resilience4j.bulkhead.BulkheadConfig;
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
-import io.github.resilience4j.circuitbreaker.CircuitBreakerConfig;
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -47,20 +45,15 @@ public class SemanticScholarEnrichmentAdapter implements PaperEnrichmentPort {
     public SemanticScholarEnrichmentAdapter(
             RestClient academicRestClient,
             CiteLensRuntimeProperties properties,
-            ExternalRateLimiterPort rateLimiter
+            ExternalRateLimiterPort rateLimiter,
+            @Qualifier("semanticScholarCircuitBreaker") CircuitBreaker circuitBreaker,
+            @Qualifier("semanticScholarBulkhead") Bulkhead bulkhead
     ) {
         this.restClient = academicRestClient;
         this.properties = properties;
         this.rateLimiter = rateLimiter;
-        this.circuitBreaker = CircuitBreaker.of("semanticScholar", CircuitBreakerConfig.custom()
-                .slidingWindowSize(10)
-                .failureRateThreshold(50.0f)
-                .waitDurationInOpenState(Duration.ofSeconds(30))
-                .build());
-        this.bulkhead = Bulkhead.of("semanticScholar", BulkheadConfig.custom()
-                .maxConcurrentCalls(1)
-                .maxWaitDuration(Duration.ofSeconds(3))
-                .build());
+        this.circuitBreaker = circuitBreaker;
+        this.bulkhead = bulkhead;
     }
 
     @Override
@@ -105,17 +98,17 @@ public class SemanticScholarEnrichmentAdapter implements PaperEnrichmentPort {
             CiteLensRuntimeProperties.SemanticScholar cfg
     ) {
         try {
-            JsonNode response = bulkhead.executeSupplier(() -> circuitBreaker.executeSupplier(() -> {
-                rateLimiter.acquireBlocking("s2", 1, Math.max(cfg.minIntervalMs(), 100L), 5_000L);
-                return restClient.post()
-                        .uri(cfg.baseUrl() + "/graph/v1/paper/batch?fields={fields}", BATCH_FIELDS)
-                        .header("x-api-key", cfg.apiKey().trim())
-                        .header("User-Agent", properties.academic().resolvePoliteUserAgent())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .body(Map.of("ids", chunkIds))
-                        .retrieve()
-                        .body(JsonNode.class);
-            }));
+            // Acquire distributed rate-limit token outside Bulkhead/CircuitBreaker so local wait timeouts do not trip CB.
+            rateLimiter.acquireBlocking("s2", 1, Math.max(cfg.minIntervalMs(), 100L), 5_000L);
+            String baseUrl = cfg.baseUrl().replaceAll("/+$", "");
+            JsonNode response = bulkhead.executeSupplier(() -> circuitBreaker.executeSupplier(() -> restClient.post()
+                    .uri(baseUrl + "/graph/v1/paper/batch?fields={fields}", BATCH_FIELDS)
+                    .header("x-api-key", cfg.apiKey().trim())
+                    .header("User-Agent", properties.academic().resolvePoliteUserAgent())
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(Map.of("ids", chunkIds))
+                    .retrieve()
+                    .body(JsonNode.class)));
             applyChunkResponse(result, indices, response);
         } catch (RuntimeException ex) {
             log.warn("Semantic Scholar batch enrichment skipped for chunkSize={} due to {}",

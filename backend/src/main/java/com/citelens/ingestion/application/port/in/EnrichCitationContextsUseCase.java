@@ -15,5 +15,5 @@ import com.citelens.shared.domain.PaperId;
 public interface EnrichCitationContextsUseCase {
     EnrichResult enrich(PaperId paperId);
 
-    record EnrichResult(long paperId, int fetchedCount, int edgesUpdated) {}
+    record EnrichResult(long paperId, int fetchedCount, int edgesUpdated, boolean partialFailure) {}
 }

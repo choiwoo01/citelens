@@ -27,12 +27,13 @@ pattern: ValueObject
 
 ## 6. 변경 이력 (Change Log)
 - `2026-12-28`: 최초 작성 (`FR-304`)
+- `2026-12-28`: CP1 감사 수정 (`F-08`) — 상한 절삭 여부 `truncated` 필드 추가
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-DOM-012`
-- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/domain/RetractionImpactReport.java`](../../../../backend/src/main/java/com/citelens/dependencytree/domain/RetractionImpactReport.java) (`51줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/domain/RetractionImpactReport.java`](../../../../backend/src/main/java/com/citelens/dependencytree/domain/RetractionImpactReport.java) (`52줄`, `java`)
 - **Bounded Context / Layer:** `dependencytree` / `domain`
 - **요구사항:** `FR-304`
 
@@ -43,7 +44,7 @@ pattern: ValueObject
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-TRE-AIN-005`](CL-TRE-AIN-005.md) — RetractionImpactResponse OpenAPI 1:1 매핑 응답 DTO (`dependencytree/adapter-in`)
-- [`CL-TRE-AOU-005`](CL-TRE-AOU-005.md) — 역방향 Top-M 인덱스 기반 FORWARD 1~3홉 철회 영향 반경(<=100편) 집계 어댑터 (`dependencytree/adapter-out`)
+- [`CL-TRE-AOU-005`](CL-TRE-AOU-005.md) — statement_timeout(1s)·truncated 가드 기반 FORWARD 1~3홉 철회 영향 반경(<=100편) 집계 어댑터 (`dependencytree/adapter-out`)
 - [`CL-TRE-APP-003`](CL-TRE-APP-003.md) — 철회·우려 논문 하위 1~3홉 폭발 반경 분석 핸들러 (`dependencytree/application`)
 - [`CL-TRE-PIN-003`](CL-TRE-PIN-003.md) — 철회·우려 논문 하위 영향 반경 조회 유스케이스 포트 (`dependencytree/port-in`)
 - [`CL-TRE-POU-005`](CL-TRE-POU-005.md) — 철회·우려 논문 하위 1~3홉 폭발 반경(FORWARD CTE) 조회 포트 (`dependencytree/port-out`)

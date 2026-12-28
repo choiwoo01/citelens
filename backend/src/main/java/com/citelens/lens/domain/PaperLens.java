@@ -11,8 +11,10 @@
 package com.citelens.lens.domain;
 
 import com.citelens.shared.domain.PaperId;
+import java.net.URI;
 import java.time.Instant;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
@@ -77,8 +79,7 @@ public record PaperLens(
             if (raw == null) {
                 return "";
             }
-            String trimmed = raw.trim();
-            return trimmed.length() <= maxChars ? trimmed : trimmed.substring(0, maxChars).trim();
+            return safeSubstring(raw.trim(), maxChars).trim();
         }
 
         private static String capOptional(String raw, int maxChars) {
@@ -89,7 +90,22 @@ public record PaperLens(
             if (trimmed.isEmpty()) {
                 return null;
             }
-            return trimmed.length() <= maxChars ? trimmed : trimmed.substring(0, maxChars).trim();
+            String capped = safeSubstring(trimmed, maxChars).trim();
+            return capped.isEmpty() ? null : capped;
+        }
+
+        private static String safeSubstring(String text, int maxChars) {
+            if (maxChars <= 0) {
+                return "";
+            }
+            if (text.length() <= maxChars) {
+                return text;
+            }
+            int end = maxChars;
+            if (Character.isHighSurrogate(text.charAt(end - 1))) {
+                end--;
+            }
+            return end <= 0 ? "" : text.substring(0, end);
         }
 
         private static String sanitizeHttpUrl(String raw) {
@@ -97,10 +113,28 @@ public record PaperLens(
                 return null;
             }
             String trimmed = raw.trim();
-            if (trimmed.startsWith("https://") || trimmed.startsWith("http://")) {
-                return trimmed;
+            if (trimmed.isEmpty()) {
+                return null;
             }
-            return null;
+            for (int i = 0; i < trimmed.length(); i++) {
+                char c = trimmed.charAt(i);
+                if (c <= 0x20 || c == 0x7F) {
+                    return null;
+                }
+            }
+            try {
+                URI uri = URI.create(trimmed);
+                String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
+                if (!"http".equals(scheme) && !"https".equals(scheme)) {
+                    return null;
+                }
+                if (uri.getHost() == null || uri.getHost().isBlank() || uri.getUserInfo() != null) {
+                    return null;
+                }
+                return trimmed;
+            } catch (IllegalArgumentException ex) {
+                return null;
+            }
         }
     }
 

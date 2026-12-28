@@ -32,18 +32,20 @@ public class GetRelatedWorksHandler implements GetRelatedWorksUseCase {
 
     @Override
     public RelatedWorksResult execute(PaperId seedPaperId, int limit) {
-        int safeLimit = Math.max(1, Math.min(15, limit));
-        Optional<RelatedWorksResult> cached = cachePort.get(seedPaperId.value(), safeLimit);
+        if (limit < 1 || limit > 15) {
+            throw new DomainException(ErrorCode.INVALID_REQUEST, "limit must be between 1 and 15");
+        }
+        Optional<RelatedWorksResult> cached = cachePort.get(seedPaperId.value(), limit);
         if (cached.isPresent()) {
             return cached.get().withCacheHit(true);
         }
-        RelatedWorksResult result = queryPort.findRelatedWorks(seedPaperId, safeLimit)
+        RelatedWorksResult result = queryPort.findRelatedWorks(seedPaperId, limit)
                 .orElseThrow(() -> new DomainException(
                         ErrorCode.PAPER_NOT_FOUND,
                         "Seed paper not found for paperId=" + seedPaperId.value()
                 ));
         if (!result.timedOutFallback()) {
-            cachePort.put(seedPaperId.value(), safeLimit, result);
+            cachePort.put(seedPaperId.value(), limit, result);
         }
         return result;
     }

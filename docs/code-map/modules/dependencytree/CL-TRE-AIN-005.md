@@ -27,12 +27,13 @@ pattern: ResponseDtoRecord
 
 ## 6. 변경 이력 (Change Log)
 - `2026-12-28`: 최초 작성 (`FR-304`)
+- `2026-12-28`: CP1 감사 수정 (`F-08`) — `truncated` 필드 매핑 추가
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-AIN-005`
-- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/adapter/in/web/RetractionImpactResponseDto.java`](../../../../backend/src/main/java/com/citelens/dependencytree/adapter/in/web/RetractionImpactResponseDto.java) (`64줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/adapter/in/web/RetractionImpactResponseDto.java`](../../../../backend/src/main/java/com/citelens/dependencytree/adapter/in/web/RetractionImpactResponseDto.java) (`66줄`, `java`)
 - **Bounded Context / Layer:** `dependencytree` / `adapter-in`
 - **요구사항:** `FR-304`
 

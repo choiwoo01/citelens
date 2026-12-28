@@ -43,16 +43,16 @@ public class EnrichCitationContextsHandler implements EnrichCitationContextsUseC
     public EnrichResult enrich(PaperId paperId) {
         Optional<CitationEdgeContextUpdatePort.PaperLookupRef> refOpt = edgeUpdatePort.findLookupRef(paperId);
         if (refOpt.isEmpty()) {
-            return new EnrichResult(paperId.value(), 0, 0);
+            return new EnrichResult(paperId.value(), 0, 0, false);
         }
         String lookupId = refOpt.get().resolveS2LookupId();
         // Intentionally outside @Transactional so DB connections are never held during external S2 HTTP calls.
-        List<CitationContextSourcePort.ExternalEdgeContext> fetched =
+        CitationContextSourcePort.FetchOutcome outcome =
                 sourcePort.fetchContextsForPaper(lookupId, true, true);
-        if (fetched.isEmpty()) {
-            return new EnrichResult(paperId.value(), 0, 0);
+        if (outcome.contexts().isEmpty()) {
+            return new EnrichResult(paperId.value(), 0, 0, outcome.partialFailure());
         }
-        List<CitationEdgeContextUpdatePort.EdgeContextUpdate> updates = fetched.stream()
+        List<CitationEdgeContextUpdatePort.EdgeContextUpdate> updates = outcome.contexts().stream()
                 .map(ctx -> {
                     var classified = classifier.classify(ctx.intents(), ctx.contexts());
                     return new CitationEdgeContextUpdatePort.EdgeContextUpdate(
@@ -63,6 +63,6 @@ public class EnrichCitationContextsHandler implements EnrichCitationContextsUseC
                 })
                 .toList();
         int updated = edgeUpdatePort.updateEdgeContexts(paperId, updates, clock.instant());
-        return new EnrichResult(paperId.value(), fetched.size(), updated);
+        return new EnrichResult(paperId.value(), outcome.contexts().size(), updated, outcome.partialFailure());
     }
 }

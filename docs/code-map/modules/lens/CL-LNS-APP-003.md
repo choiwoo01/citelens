@@ -33,7 +33,7 @@ pattern: UseCaseHandler
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-APP-003`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/application/service/RunFullTextLensHandler.java`](../../../../backend/src/main/java/com/citelens/lens/application/service/RunFullTextLensHandler.java) (`162줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/application/service/RunFullTextLensHandler.java`](../../../../backend/src/main/java/com/citelens/lens/application/service/RunFullTextLensHandler.java) (`171줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `application`
 - **요구사항:** `FR-401`, `FR-402`, `NFR-04`, `NFR-05`, `NFR-07`
 
@@ -60,5 +60,5 @@ pattern: UseCaseHandler
 - 없음
 
 ### 연관 테스트 파일
-- 자동 매칭된 테스트 파일 없음
+- [`backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java`](../../../../backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java)
 <!-- AUTO-INDEX:END -->

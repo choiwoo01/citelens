@@ -32,7 +32,7 @@ pattern: UseCaseHandler
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-APP-002`
-- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/application/service/GetRelatedWorksHandler.java`](../../../../backend/src/main/java/com/citelens/dependencytree/application/service/GetRelatedWorksHandler.java) (`50줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/application/service/GetRelatedWorksHandler.java`](../../../../backend/src/main/java/com/citelens/dependencytree/application/service/GetRelatedWorksHandler.java) (`52줄`, `java`)
 - **Bounded Context / Layer:** `dependencytree` / `application`
 - **요구사항:** `FR-304`, `NFR-02`
 

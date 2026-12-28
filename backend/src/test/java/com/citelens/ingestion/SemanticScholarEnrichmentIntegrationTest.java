@@ -146,7 +146,9 @@ class SemanticScholarEnrichmentIntegrationTest extends AbstractIntegrationTest {
                 null, null, null
         );
         SemanticScholarEnrichmentAdapter blankAdapter = new SemanticScholarEnrichmentAdapter(
-                RestClient.create(), blankKeyProps, rateLimiter
+                RestClient.create(), blankKeyProps, rateLimiter,
+                io.github.resilience4j.circuitbreaker.CircuitBreaker.ofDefaults("s2BlankTest"),
+                io.github.resilience4j.bulkhead.Bulkhead.ofDefaults("s2BlankTest")
         );
 
         NormalizedPaperDraft input = draft("Skipped Paper", Map.of(ExternalIdType.DOI, "10.1000/s2.skip"), 15, 2, null);

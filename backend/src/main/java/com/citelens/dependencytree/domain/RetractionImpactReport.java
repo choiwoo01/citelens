@@ -24,6 +24,7 @@ public record RetractionImpactReport(
         int maxHops,
         int totalImpactedPapers,
         int criticalMethodOrResultCount,
+        boolean truncated,
         Map<Integer, Integer> countsByHop,
         List<ImpactedPaper> impactedPapers
 ) {

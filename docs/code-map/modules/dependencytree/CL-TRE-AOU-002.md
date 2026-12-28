@@ -10,7 +10,7 @@ pattern: RedisCacheAdapter
 # CL-TRE-AOU-002 — `RedisDependencyTreeCacheAdapter`
 
 ## 1. 책임과 비책임 경계
-- **책임:** `DependencyTreeGraph` JSON을 Redis 키 `citelens:tree:{seed}:{hops}:{maxNodes}`(TTL 10분)로 캐시한다.
+- **책임:** `DependencyTreeGraph` JSON을 Redis 키 `citelens:tree:v3:{seed}:{dir}:{hops}:{maxNodes}`(TTL 10분)로 캐시한다.
 - **비책임:** Redis 장애 시 호출 실패 전파(Bypass 로그 후 정상 PostgreSQL 조회).
 
 ## 2. 공개 계약 및 불변식

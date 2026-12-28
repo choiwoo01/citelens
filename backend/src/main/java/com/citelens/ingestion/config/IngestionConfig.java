@@ -3,8 +3,8 @@
  * @citelens-feature: ingestion
  * @citelens-layer: config
  * @citelens-pattern: BeanConfig
- * @citelens-role: 학술 API RestClient 타임아웃 설정, 일일 예산 추적기 및 seed-60-papers.json 카탈로그 빈 등록
- * @citelens-reqs: FR-102, FR-501, NFR-03
+ * @citelens-role: 학술 API RestClient, 공유 S2 CircuitBreaker/Bulkhead, 일일 예산 추적기 및 seed-60-papers.json 빈 등록
+ * @citelens-reqs: FR-102, FR-303, FR-501, NFR-03, NFR-05
  * @citelens-doc: docs/code-map/modules/ingestion/CL-ING-CFG-001.md
  * @citelens-depends-on: CL-ING-DOM-002, CL-ING-DOM-003, CL-ING-DOM-004, CL-SHR-CFG-003
  */
@@ -16,9 +16,14 @@ import com.citelens.ingestion.domain.SeedCatalog;
 import com.citelens.shared.config.CiteLensRuntimeProperties;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.github.resilience4j.bulkhead.Bulkhead;
+import io.github.resilience4j.bulkhead.BulkheadConfig;
+import io.github.resilience4j.circuitbreaker.CircuitBreaker;
+import io.github.resilience4j.circuitbreaker.CircuitBreakerConfig;
 import java.io.IOException;
 import java.io.InputStream;
 import java.time.Clock;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -39,6 +44,23 @@ public class IngestionConfig {
         factory.setConnectTimeout(5_000);
         factory.setReadTimeout(15_000);
         return RestClient.builder().requestFactory(factory).build();
+    }
+
+    @Bean
+    public CircuitBreaker semanticScholarCircuitBreaker() {
+        return CircuitBreaker.of("semanticScholar", CircuitBreakerConfig.custom()
+                .slidingWindowSize(10)
+                .failureRateThreshold(50.0f)
+                .waitDurationInOpenState(Duration.ofSeconds(30))
+                .build());
+    }
+
+    @Bean
+    public Bulkhead semanticScholarBulkhead() {
+        return Bulkhead.of("semanticScholar", BulkheadConfig.custom()
+                .maxConcurrentCalls(1)
+                .maxWaitDuration(Duration.ofSeconds(3))
+                .build());
     }
 
     @Bean

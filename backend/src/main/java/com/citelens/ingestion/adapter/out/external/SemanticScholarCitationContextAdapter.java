@@ -3,7 +3,7 @@
  * @citelens-feature: ingestion
  * @citelens-layer: adapter-out
  * @citelens-pattern: AntiCorruptionAdapter
- * @citelens-role: Semantic Scholar /references·/citations 인용 문맥 조회 어댑터(1 RPS Lua·Bulkhead·CircuitBreaker)
+ * @citelens-role: Semantic Scholar /references·/citations 인용 문맥 조회 어댑터(공유 CB/Bulkhead·외부 RateLimit)
  * @citelens-reqs: FR-303, FR-501, NFR-03, NFR-05
  * @citelens-doc: docs/code-map/modules/ingestion/CL-ING-AOU-013.md
  * @citelens-depends-on: CL-ING-POU-004, CL-ING-POU-006, CL-SHR-CFG-003
@@ -15,14 +15,12 @@ import com.citelens.ingestion.application.port.out.ExternalRateLimiterPort;
 import com.citelens.shared.config.CiteLensRuntimeProperties;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.github.resilience4j.bulkhead.Bulkhead;
-import io.github.resilience4j.bulkhead.BulkheadConfig;
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
-import io.github.resilience4j.circuitbreaker.CircuitBreakerConfig;
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
@@ -42,24 +40,19 @@ public class SemanticScholarCitationContextAdapter implements CitationContextSou
     public SemanticScholarCitationContextAdapter(
             RestClient academicRestClient,
             CiteLensRuntimeProperties properties,
-            ExternalRateLimiterPort rateLimiter
+            ExternalRateLimiterPort rateLimiter,
+            @Qualifier("semanticScholarCircuitBreaker") CircuitBreaker circuitBreaker,
+            @Qualifier("semanticScholarBulkhead") Bulkhead bulkhead
     ) {
         this.restClient = academicRestClient;
         this.properties = properties;
         this.rateLimiter = rateLimiter;
-        this.circuitBreaker = CircuitBreaker.of("semanticScholarContexts", CircuitBreakerConfig.custom()
-                .slidingWindowSize(10)
-                .failureRateThreshold(50.0f)
-                .waitDurationInOpenState(Duration.ofSeconds(30))
-                .build());
-        this.bulkhead = Bulkhead.of("semanticScholarContexts", BulkheadConfig.custom()
-                .maxConcurrentCalls(1)
-                .maxWaitDuration(Duration.ofSeconds(3))
-                .build());
+        this.circuitBreaker = circuitBreaker;
+        this.bulkhead = bulkhead;
     }
 
     @Override
-    public List<ExternalEdgeContext> fetchContextsForPaper(
+    public FetchOutcome fetchContextsForPaper(
             String s2LookupId,
             boolean includeReferences,
             boolean includeCitations
@@ -67,19 +60,24 @@ public class SemanticScholarCitationContextAdapter implements CitationContextSou
         var cfg = properties.academic().s2();
         if (s2LookupId == null || s2LookupId.isBlank() || cfg == null || !cfg.enabled()
                 || cfg.apiKey() == null || cfg.apiKey().isBlank()) {
-            return List.of();
+            return new FetchOutcome(List.of(), false);
         }
         List<ExternalEdgeContext> collected = new ArrayList<>();
+        boolean partialFailure = false;
         if (includeReferences) {
-            collected.addAll(fetchEndpoint(cfg, s2LookupId.trim(), "references", REF_FIELDS, "citedPaper", true));
+            EndpointResult ref = fetchEndpoint(cfg, s2LookupId.trim(), "references", REF_FIELDS, "citedPaper", true);
+            collected.addAll(ref.items());
+            partialFailure |= ref.failed();
         }
         if (includeCitations) {
-            collected.addAll(fetchEndpoint(cfg, s2LookupId.trim(), "citations", CIT_FIELDS, "citingPaper", false));
+            EndpointResult cit = fetchEndpoint(cfg, s2LookupId.trim(), "citations", CIT_FIELDS, "citingPaper", false);
+            collected.addAll(cit.items());
+            partialFailure |= cit.failed();
         }
-        return List.copyOf(collected);
+        return new FetchOutcome(collected, partialFailure);
     }
 
-    private List<ExternalEdgeContext> fetchEndpoint(
+    private EndpointResult fetchEndpoint(
             CiteLensRuntimeProperties.SemanticScholar cfg,
             String lookupId,
             String relation,
@@ -88,21 +86,21 @@ public class SemanticScholarCitationContextAdapter implements CitationContextSou
             boolean citingIsTarget
     ) {
         try {
-            JsonNode root = bulkhead.executeSupplier(() -> circuitBreaker.executeSupplier(() -> {
-                rateLimiter.acquireBlocking("s2", 1, Math.max(cfg.minIntervalMs(), 100L), 5_000L);
-                return restClient.get()
-                        .uri(cfg.baseUrl() + "/graph/v1/paper/{id}/" + relation + "?fields={fields}&limit={limit}",
-                                lookupId, fields, DEFAULT_LIMIT)
-                        .header("x-api-key", cfg.apiKey().trim())
-                        .header("User-Agent", properties.academic().resolvePoliteUserAgent())
-                        .retrieve()
-                        .body(JsonNode.class);
-            }));
-            return parseItems(root, peerNodeKey, citingIsTarget);
+            // Acquire distributed rate-limit token outside Bulkhead/CircuitBreaker so local wait timeouts do not trip CB.
+            rateLimiter.acquireBlocking("s2", 1, Math.max(cfg.minIntervalMs(), 100L), 5_000L);
+            String baseUrl = cfg.baseUrl().replaceAll("/+$", "");
+            JsonNode root = bulkhead.executeSupplier(() -> circuitBreaker.executeSupplier(() -> restClient.get()
+                    .uri(baseUrl + "/graph/v1/paper/{id}/" + relation + "?fields={fields}&limit={limit}",
+                            lookupId, fields, DEFAULT_LIMIT)
+                    .header("x-api-key", cfg.apiKey().trim())
+                    .header("User-Agent", properties.academic().resolvePoliteUserAgent())
+                    .retrieve()
+                    .body(JsonNode.class)));
+            return new EndpointResult(parseItems(root, peerNodeKey, citingIsTarget), false);
         } catch (RuntimeException ex) {
             log.warn("S2 {} context fetch skipped for id={} due to {}",
                     relation, lookupId, ex.getClass().getSimpleName());
-            return List.of();
+            return new EndpointResult(List.of(), true);
         }
     }
 
@@ -157,4 +155,6 @@ public class SemanticScholarCitationContextAdapter implements CitationContextSou
         String trimmed = value.trim();
         return trimmed.isEmpty() ? null : trimmed;
     }
+
+    private record EndpointResult(List<ExternalEdgeContext> items, boolean failed) {}
 }

@@ -41,7 +41,7 @@ pattern: OutboundPort
 - [`CL-TRE-DOM-007`](../dependencytree/CL-TRE-DOM-007.md) — 인용 간선의 지지·반박·언급·미분류 입장(Stance) 열거형 (`dependencytree/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
-- [`CL-ING-AOU-014`](CL-ING-AOU-014.md) — paper_external_ids 기반 peer 논문 매칭 및 citation_edges 문맥·입장 배치 갱신 어댑터 (`ingestion/adapter-out`)
+- [`CL-ING-AOU-014`](CL-ING-AOU-014.md) — paper_external_ids 배치 매칭 및 citation_edges 문맥·입장 비파괴 갱신 어댑터 (`ingestion/adapter-out`)
 - [`CL-ING-APP-002`](CL-ING-APP-002.md) — 외부 S2 문맥 조회(트랜잭션 분리)·입장 분류·citation_edges 갱신 오케스트레이션 핸들러 (`ingestion/application`)
 
 ### 크로스스택 / 공유 리소스 연관 문서

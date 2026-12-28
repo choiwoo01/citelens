@@ -53,5 +53,5 @@ pattern: ValueObject
 - 없음
 
 ### 연관 테스트 파일
-- [`backend/src/test/java/com/citelens/dependencytree/GraphDeepeningIntegrationTest.java`](../../../../backend/src/test/java/com/citelens/dependencytree/GraphDeepeningIntegrationTest.java)
+- 자동 매칭된 테스트 파일 없음
 <!-- AUTO-INDEX:END -->

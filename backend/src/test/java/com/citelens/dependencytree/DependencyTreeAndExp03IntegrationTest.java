@@ -77,15 +77,29 @@ class DependencyTreeAndExp03IntegrationTest extends AbstractIntegrationTest {
 
     @Test
     void returnsForwardFollowUpCitationsFromRootCoreAndCachesInRedis() throws Exception {
-        mockMvc.perform(get("/api/v1/papers/" + rootCoreId + "/dependency-tree")
+        String body = mockMvc.perform(get("/api/v1/papers/" + rootCoreId + "/dependency-tree")
                         .param("hops", "3").param("maxNodes", "30").param("direction", "FORWARD"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.seedPaperId").value(rootCoreId))
                 .andExpect(jsonPath("$.meta.direction").value("FORWARD"))
                 .andExpect(jsonPath("$.meta.cacheHit").value(false))
+                .andExpect(jsonPath("$.meta.truncationReasons").isArray())
+                .andExpect(jsonPath("$.meta.mainPathPaperIds").isArray())
+                .andExpect(jsonPath("$.meta.mainPathPaperIds.length()").value(org.hamcrest.Matchers.lessThanOrEqualTo(5)))
                 .andExpect(jsonPath("$.nodes[0].paperId").value(rootCoreId))
                 .andExpect(jsonPath("$.nodes[0].readingOrderRank").value(1))
-                .andExpect(jsonPath("$.meta.totalNodes").value(org.hamcrest.Matchers.greaterThanOrEqualTo(4)));
+                .andExpect(jsonPath("$.meta.totalNodes").value(org.hamcrest.Matchers.greaterThanOrEqualTo(4)))
+                .andReturn().getResponse().getContentAsString();
+        assertMainPathContiguous(body);
+
+        mockMvc.perform(get("/api/v1/papers/" + rootCoreId + "/dependency-tree")
+                        .param("hops", "0").param("maxNodes", "30"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errorCode").value("INVALID_REQUEST"));
+        mockMvc.perform(get("/api/v1/papers/" + rootCoreId + "/dependency-tree")
+                        .param("hops", "3").param("maxNodes", "3"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errorCode").value("INVALID_REQUEST"));
 
         mockMvc.perform(get("/api/v1/papers/" + rootCoreId + "/dependency-tree")
                         .param("hops", "3").param("maxNodes", "30").param("direction", "FORWARD"))
@@ -156,7 +170,35 @@ class DependencyTreeAndExp03IntegrationTest extends AbstractIntegrationTest {
 
         int payloadBytes = missBody.getBytes(StandardCharsets.UTF_8).length;
         assertThat(payloadBytes).isLessThan(65_536);
+        assertMainPathContiguous(missBody);
         System.out.printf("[EXP-03 CACHE] redis_hit_ms=%.2f | payload_kb=%.2f%n", hitMs, payloadBytes / 1024.0);
+    }
+
+    @Test
+    void exactTwentyFiveReferencesDoesNotFlagHubPruned() throws Exception {
+        long exactHub = insertPaper("Exact 25 Ref Paper", 2025, "TOP_CONF", "VERIFIED_HIGH", 10);
+        for (int i = 0; i < 25; i++) {
+            long ref = insertPaper("Exact Ref " + i, 2022, "OTHER_VENUE", "PEER_REVIEWED", 5);
+            insertEdge(exactHub, ref, false, "BACKGROUND", 0.5f);
+        }
+        mockMvc.perform(get("/api/v1/papers/" + exactHub + "/dependency-tree")
+                        .param("hops", "1").param("maxNodes", "30"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.meta.truncationReasons", org.hamcrest.Matchers.not(org.hamcrest.Matchers.hasItem("HUB_PRUNED"))));
+    }
+
+    private void assertMainPathContiguous(String responseJson) throws Exception {
+        var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+        var root = mapper.readTree(responseJson);
+        var mp = root.path("meta").path("mainPathPaperIds");
+        Set<String> edgeKeys = new HashSet<>();
+        for (var e : root.path("edges")) {
+            edgeKeys.add(e.path("citedPaperId").asLong() + "->" + e.path("citingPaperId").asLong());
+        }
+        assertThat(mp.size()).isLessThanOrEqualTo(5);
+        for (int i = 0; i + 1 < mp.size(); i++) {
+            assertThat(edgeKeys).contains(mp.get(i).asLong() + "->" + mp.get(i + 1).asLong());
+        }
     }
 
     @Test

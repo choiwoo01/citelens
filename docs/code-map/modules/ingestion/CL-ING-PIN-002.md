@@ -14,7 +14,7 @@ pattern: InboundPort
 - **비책임 (Does NOT Own):** 외부 API 및 SQL 구현.
 
 ## 2. 공개 계약 및 불변식 (Public Contract & Invariants)
-- `enrich(PaperId) -> EnrichResult(paperId, fetchedCount, edgesUpdated)`.
+- `enrich(PaperId) -> EnrichResult(paperId, fetchedCount, edgesUpdated, partialFailure)`.
 
 ## 3. 적용 OOP 패턴 및 선택 근거 (Agent-First Design Rationale)
 - 1 UseCase = 1 InboundPort.
@@ -27,6 +27,7 @@ pattern: InboundPort
 
 ## 6. 변경 이력 (Change Log)
 - `2026-12-28`: 최초 작성 (`FR-303`, `NFR-07`)
+- `2026-12-28`: CP1 감사 수정 (`F-05`) — `partialFailure` 결과 필드 추가
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.

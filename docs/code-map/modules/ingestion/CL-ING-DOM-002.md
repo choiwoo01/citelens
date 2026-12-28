@@ -45,7 +45,7 @@ pattern: DomainGuard
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-ING-AOU-012`](CL-ING-AOU-012.md) — Redis Lua 원자적 일일 예산 가드(citelens:budget:{source}:{yyyyMMdd}, 장애 시 로컬 DailyBudgetTracker 폴백) (`ingestion/adapter-out`)
-- [`CL-ING-CFG-001`](CL-ING-CFG-001.md) — 학술 API RestClient 타임아웃 설정, 일일 예산 추적기 및 seed-60-papers.json 카탈로그 빈 등록 (`ingestion/config`)
+- [`CL-ING-CFG-001`](CL-ING-CFG-001.md) — 학술 API RestClient, 공유 S2 CircuitBreaker/Bulkhead, 일일 예산 추적기 및 seed-60-papers.json 빈 등록 (`ingestion/config`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

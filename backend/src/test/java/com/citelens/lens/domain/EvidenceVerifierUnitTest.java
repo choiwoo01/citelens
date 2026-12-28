@@ -2,8 +2,13 @@ package com.citelens.lens.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.citelens.lens.application.service.RunFullTextLensHandler;
+import com.citelens.lens.domain.FullTextCandidate;
+import com.citelens.paper.domain.DomainProfile;
+import com.citelens.paper.domain.ReviewStatus;
 import com.citelens.shared.domain.PaperId;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.lang.reflect.Method;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -136,5 +141,41 @@ class EvidenceVerifierUnitTest {
         assertThat(parsed.contextBefore()).isNull();
         assertThat(parsed.contextAfter()).isNull();
         assertThat(parsed.oaSourceUrl()).isNull();
+    }
+
+    @Test
+    void blocksCrossSectionSameTitleNeighborsRejectsUnsafeUrlsAndValidatesOaSourceUrl() throws Exception {
+        IndexedDocument doc = IndexedDocument.of(
+                new PaperId(9L),
+                "Same Title Sections",
+                "FULL_TEXT_VERIFIED",
+                List.of(
+                        new IndexedDocument.Sentence("sec1_s01", "Body", "Section one text."),
+                        new IndexedDocument.Sentence("sec2_s01", "Body", "Section two text.")
+                )
+        );
+        IndexedDocument.SentenceNeighbors sec2 = doc.findNeighbors("sec2_s01");
+        assertThat(sec2.before()).isNull();
+        assertThat(sec2.after()).isNull();
+
+        PaperLens.Evidence upper = new PaperLens.Evidence("M", "sec2_s01", "q", 1.0, null, null, "HTTPS://arxiv.org/pdf/2401.1.pdf");
+        assertThat(upper.oaSourceUrl()).isEqualTo("HTTPS://arxiv.org/pdf/2401.1.pdf");
+        for (String bad : List.of("https://", "https://user:pass@evil.com/a", "https://evil.com\nheader", "https://a b")) {
+            PaperLens.Evidence rejected = new PaperLens.Evidence("M", "sec2_s01", "q", 1.0, null, null, bad);
+            assertThat(rejected.oaSourceUrl()).as("Expected null for %s", bad).isNull();
+        }
+        String highSurrogateEdge = "z".repeat(599) + "\uD83D\uDE00" + "w";
+        PaperLens.Evidence surrogateSafe = new PaperLens.Evidence("M", "sec2_s01", highSurrogateEdge, 1.0);
+        assertThat(Character.isHighSurrogate(surrogateSafe.verbatimQuote().charAt(surrogateSafe.verbatimQuote().length() - 1))).isFalse();
+
+        RunFullTextLensHandler handler = new RunFullTextLensHandler(null, null, null, List.of(), null, verifier);
+        Method resolve = RunFullTextLensHandler.class.getDeclaredMethod("resolveOaSourceUrl", FullTextCandidate.class);
+        resolve.setAccessible(true);
+        FullTextCandidate spacedPdf = new FullTextCandidate(new PaperId(1L), "T", "A", ReviewStatus.VERIFIED_HIGH, DomainProfile.CS_AI, true, "  https://arxiv.org/pdf/2401.2.pdf  ", "cc-by", null);
+        assertThat(resolve.invoke(handler, spacedPdf)).isEqualTo("https://arxiv.org/pdf/2401.2.pdf");
+        FullTextCandidate badPmcid = new FullTextCandidate(new PaperId(1L), "T", "A", ReviewStatus.VERIFIED_HIGH, DomainProfile.BIOMED_HEALTH, true, null, "cc-by", "PMC123/../../evil");
+        assertThat(resolve.invoke(handler, badPmcid)).isNull();
+        FullTextCandidate goodPmcid = new FullTextCandidate(new PaperId(1L), "T", "A", ReviewStatus.VERIFIED_HIGH, DomainProfile.BIOMED_HEALTH, true, null, "cc-by", "PMC123456");
+        assertThat(resolve.invoke(handler, goodPmcid)).isEqualTo("https://pmc.ncbi.nlm.nih.gov/articles/PMC123456/");
     }
 }

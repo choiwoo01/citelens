@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: CiteLens API
-  version: 0.7.0-v2.0
+  version: 0.8.0-v2.2
   description: >
     논문 의존성 트리 및 저자 관점 분석 플랫폼(CiteLens) v1.2 REST API 계약.
     비동기 Outbox/Short-Lock/Lease/DLQ 분석 작업, GROBID/JATS 원문 근거 검증,
@@ -166,6 +166,8 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/DependencyTreeResponse" }
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
 
@@ -185,6 +187,8 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/RelatedWorksResponse" }
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
 
@@ -192,7 +196,7 @@ paths:
     get:
       tags: [DependencyTree]
       operationId: getRetractionImpact
-      summary: 철회·우려 논문의 하위 1~3홉 인용 폭발 반경 분석
+      summary: 기준 논문(주로 철회·우려 논문)의 하위 1~3홉 인용 폭발 반경 분석
       parameters:
         - $ref: "#/components/parameters/PaperId"
         - name: hops
@@ -204,6 +208,8 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/RetractionImpactResponse" }
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
 
@@ -550,7 +556,7 @@ components:
 
     TreeMeta:
       type: object
-      required: [requestedHops, maxNodes, totalNodes, cycleRemovedCount, retractedAncestorCount, concernAncestorCount, preprintAncestorCount, partialGraph, cacheHit]
+      required: [requestedHops, maxNodes, totalNodes, cycleRemovedCount, retractedAncestorCount, concernAncestorCount, preprintAncestorCount, partialGraph, cacheHit, direction, truncationReasons, mainPathPaperIds]
       properties:
         requestedHops: { type: integer }
         maxNodes: { type: integer }
@@ -587,7 +593,7 @@ components:
 
     TreeEdge:
       type: object
-      required: [citingPaperId, citedPaperId, edgeRole, weight, dependencyReason, isInfluential]
+      required: [citingPaperId, citedPaperId, edgeRole, weight, dependencyReason, isInfluential, citationStance, citationContexts]
       properties:
         citingPaperId: { type: integer, format: int64 }
         citedPaperId: { type: integer, format: int64 }
@@ -751,9 +757,11 @@ components:
         timedOutFallback: { type: boolean }
         priorWorks:
           type: array
+          maxItems: 15
           items: { $ref: "#/components/schemas/RelatedWorkItem" }
         derivativeWorks:
           type: array
+          maxItems: 15
           items: { $ref: "#/components/schemas/RelatedWorkItem" }
 
     ImpactedPaper:
@@ -766,14 +774,14 @@ components:
         venueTier: { $ref: "#/components/schemas/VenueTier" }
         reviewStatus: { $ref: "#/components/schemas/ReviewStatus" }
         hop: { type: integer, minimum: 1, maximum: 3 }
-        intentType: { type: string }
+        intentType: { type: string, enum: [METHODOLOGY, RESULT, BACKGROUND, UNKNOWN] }
         citationStance: { type: string, enum: [SUPPORTING, CONTRASTING, MENTIONING, UNCLASSIFIED] }
         isInfluential: { type: boolean }
         criticalDependency: { type: boolean }
 
     RetractionImpactResponse:
       type: object
-      required: [seedPaperId, seedTitle, seedReviewStatus, maxHops, totalImpactedPapers, criticalMethodOrResultCount, countsByHop, impactedPapers]
+      required: [seedPaperId, seedTitle, seedReviewStatus, maxHops, totalImpactedPapers, criticalMethodOrResultCount, truncated, countsByHop, impactedPapers]
       properties:
         seedPaperId: { type: integer, format: int64 }
         seedTitle: { type: string }
@@ -783,6 +791,7 @@ components:
         maxHops: { type: integer, minimum: 1, maximum: 3 }
         totalImpactedPapers: { type: integer, minimum: 0 }
         criticalMethodOrResultCount: { type: integer, minimum: 0 }
+        truncated: { type: boolean }
         countsByHop:
           type: object
           additionalProperties: { type: integer }

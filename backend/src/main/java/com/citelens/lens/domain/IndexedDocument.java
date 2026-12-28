@@ -89,15 +89,26 @@ public record IndexedDocument(
             if (!cur.sentenceId().equals(key)) {
                 continue;
             }
-            String before = (i > 0 && sentences.get(i - 1).sectionTitle().equals(cur.sectionTitle()))
+            String curPrefix = sectionPrefix(cur.sentenceId());
+            String before = (i > 0 && sameSection(sentences.get(i - 1), cur, curPrefix))
                     ? sentences.get(i - 1).text()
                     : null;
-            String after = (i + 1 < sentences.size() && sentences.get(i + 1).sectionTitle().equals(cur.sectionTitle()))
+            String after = (i + 1 < sentences.size() && sameSection(sentences.get(i + 1), cur, curPrefix))
                     ? sentences.get(i + 1).text()
                     : null;
             return new SentenceNeighbors(before, after);
         }
         return SentenceNeighbors.EMPTY;
+    }
+
+    private static boolean sameSection(Sentence other, Sentence current, String currentPrefix) {
+        return other.sectionTitle().equals(current.sectionTitle())
+                && sectionPrefix(other.sentenceId()).equals(currentPrefix);
+    }
+
+    private static String sectionPrefix(String sentenceId) {
+        int idx = sentenceId.indexOf("_s");
+        return idx > 0 ? sentenceId.substring(0, idx) : sentenceId;
     }
 
     public record SentenceNeighbors(String before, String after) {

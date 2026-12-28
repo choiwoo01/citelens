@@ -114,6 +114,7 @@ public class JdbcRelatedWorksAdapter implements RelatedWorksQueryPort {
     }
 
     private Optional<RelatedWorksResult> runTimedQuery(long seedId, int limit) {
+        long deadlineNanos = System.nanoTime() + (STATEMENT_TIMEOUT_MS * 1_000_000L);
         jdbcClient.sql("SET LOCAL statement_timeout = " + STATEMENT_TIMEOUT_MS).update();
         boolean exists = jdbcClient.sql("SELECT EXISTS(SELECT 1 FROM papers WHERE id = :seedId AND merged_into_id IS NULL)")
                 .param("seedId", seedId)
@@ -122,11 +123,21 @@ public class JdbcRelatedWorksAdapter implements RelatedWorksQueryPort {
         if (!exists) {
             return Optional.empty();
         }
+        int remainingBeforePrior = remainingMs(deadlineNanos);
+        if (remainingBeforePrior <= 10) {
+            return Optional.of(RelatedWorksResult.timedOutFallback(seedId));
+        }
+        jdbcClient.sql("SET LOCAL statement_timeout = " + remainingBeforePrior).update();
         List<RelatedWorksResult.RelatedWorkItem> priors = jdbcClient.sql(PRIOR_WORKS_SQL)
                 .param("seedId", seedId)
                 .param("limit", limit)
                 .query(this::mapItem)
                 .list();
+        int remainingBeforeDeriv = remainingMs(deadlineNanos);
+        if (remainingBeforeDeriv <= 10) {
+            return Optional.of(RelatedWorksResult.timedOutFallback(seedId));
+        }
+        jdbcClient.sql("SET LOCAL statement_timeout = " + remainingBeforeDeriv).update();
         List<RelatedWorksResult.RelatedWorkItem> derivatives = jdbcClient.sql(DERIVATIVE_WORKS_SQL)
                 .param("seedId", seedId)
                 .param("limit", limit)
@@ -135,11 +146,16 @@ public class JdbcRelatedWorksAdapter implements RelatedWorksQueryPort {
         return Optional.of(new RelatedWorksResult(seedId, priors, derivatives, false, false));
     }
 
+    private int remainingMs(long deadlineNanos) {
+        return (int) Math.max(0L, (deadlineNanos - System.nanoTime()) / 1_000_000L);
+    }
+
     private RelatedWorksResult.RelatedWorkItem mapItem(ResultSet rs, int rowNum) throws SQLException {
+        Integer year = rs.getObject("published_year", Integer.class);
         return new RelatedWorksResult.RelatedWorkItem(
                 rs.getLong("id"),
                 rs.getString("title"),
-                rs.getInt("published_year"),
+                year != null ? year : 0,
                 VenueTier.valueOf(rs.getString("venue_tier")),
                 ReviewStatus.valueOf(rs.getString("review_status")),
                 rs.getInt("shared_cnt"),

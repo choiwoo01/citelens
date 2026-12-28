@@ -10,7 +10,7 @@ pattern: JdbcQueryAdapter
 # CL-TRE-AOU-003 — JdbcRelatedWorksAdapter
 
 ## 1. 책임과 비책임 경계 (Responsibilities & Non-Responsibilities)
-- **책임 (Owns):** `TransactionTemplate(readOnly=true, REQUIRES_NEW)` + `SET LOCAL statement_timeout = 400` 가드 아래 Co-citation(Prior Works) 및 Bibliographic Coupling(Derivative Works)을 집계하고 `57014` 타임아웃 시 롤백 완료 후 강등 응답을 반환한다.
+- **책임 (Owns):** `TransactionTemplate(readOnly=true, REQUIRES_NEW)` + 단일 400ms 벽시계 예산(`SET LOCAL statement_timeout` 남은 시간 재설정) 가드 아래 Co-citation(Prior Works) 및 Bibliographic Coupling(Derivative Works)을 집계하고 `57014` 타임아웃 또는 예산 소진 시 롤백 완료 후 강등 응답을 반환한다.
 - **비책임 (Does NOT Own):** Redis 캐싱 및 HTTP 변환.
 
 ## 2. 공개 계약 및 불변식 (Public Contract & Invariants)
@@ -28,12 +28,13 @@ pattern: JdbcQueryAdapter
 
 ## 6. 변경 이력 (Change Log)
 - `2026-12-28`: 최초 작성 (`FR-304`, `NFR-02`, `NFR-05`)
+- `2026-12-28`: CP1 감사 수정 (`F-09`, `F-17`) — 전체 400ms 벽시계 예산 및 nullable `published_year` 안전 처리
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-TRE-AOU-003`
-- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/adapter/out/persistence/JdbcRelatedWorksAdapter.java`](../../../../backend/src/main/java/com/citelens/dependencytree/adapter/out/persistence/JdbcRelatedWorksAdapter.java) (`161줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/dependencytree/adapter/out/persistence/JdbcRelatedWorksAdapter.java`](../../../../backend/src/main/java/com/citelens/dependencytree/adapter/out/persistence/JdbcRelatedWorksAdapter.java) (`177줄`, `java`)
 - **Bounded Context / Layer:** `dependencytree` / `adapter-out`
 - **요구사항:** `FR-304`, `NFR-02`, `NFR-05`
 

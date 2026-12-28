@@ -32,17 +32,17 @@ pattern: DomainPolicy
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-ING-DOM-004`
-- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/domain/CitationStanceClassifier.java`](../../../../backend/src/main/java/com/citelens/ingestion/domain/CitationStanceClassifier.java) (`90줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/domain/CitationStanceClassifier.java`](../../../../backend/src/main/java/com/citelens/ingestion/domain/CitationStanceClassifier.java) (`116줄`, `java`)
 - **Bounded Context / Layer:** `ingestion` / `domain`
 - **요구사항:** `FR-303`, `NFR-07`
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-TRE-DOM-007`](../dependencytree/CL-TRE-DOM-007.md) — 인용 간선의 지지·반박·언급·미분류 입장(Stance) 열거형 (`dependencytree/domain`, `code_import`)
-- [`CL-TRE-DOM-008`](../dependencytree/CL-TRE-DOM-008.md) — S2 인용 문맥 스니펫 저장 상한(간선당 최대 2개, 각 500자, 합계 1,000자) 불변식 절삭기 (`dependencytree/domain`, `code_import`)
+- [`CL-TRE-DOM-008`](../dependencytree/CL-TRE-DOM-008.md) — S2 인용 문맥 스니펫 저장 상한(간선당 2개, 각 500자, 합계 1,000자, JSONB 직렬화 1,180자) 불변식 절삭기 (`dependencytree/domain`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)
 - [`CL-ING-APP-002`](CL-ING-APP-002.md) — 외부 S2 문맥 조회(트랜잭션 분리)·입장 분류·citation_edges 갱신 오케스트레이션 핸들러 (`ingestion/application`)
-- [`CL-ING-CFG-001`](CL-ING-CFG-001.md) — 학술 API RestClient 타임아웃 설정, 일일 예산 추적기 및 seed-60-papers.json 카탈로그 빈 등록 (`ingestion/config`)
+- [`CL-ING-CFG-001`](CL-ING-CFG-001.md) — 학술 API RestClient, 공유 S2 CircuitBreaker/Bulkhead, 일일 예산 추적기 및 seed-60-papers.json 빈 등록 (`ingestion/config`)
 
 ### 크로스스택 / 공유 리소스 연관 문서
 - 없음

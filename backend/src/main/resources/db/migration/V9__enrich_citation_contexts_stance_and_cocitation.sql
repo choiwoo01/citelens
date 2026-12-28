@@ -5,7 +5,7 @@
 -- @citelens-reqs: FR-303, FR-304, NFR-07
 -- @citelens-doc: docs/code-map/modules/dependencytree/CL-TRE-SQL-002.md
 -- @citelens-depends-on: CL-TRE-SQL-001
--- @citelens-db-tables: citation_edges
+-- @citelens-db-tables: citation_edges, paper_external_ids
 
 ALTER TABLE citation_edges
     ADD COLUMN IF NOT EXISTS citation_contexts JSONB NOT NULL DEFAULT '[]'::jsonb,
@@ -15,9 +15,11 @@ ALTER TABLE citation_edges
 ALTER TABLE citation_edges
     DROP CONSTRAINT IF EXISTS chk_citation_edges_contexts_cap,
     ADD CONSTRAINT chk_citation_edges_contexts_cap
-        CHECK (jsonb_typeof(citation_contexts) = 'array'
-            AND jsonb_array_length(citation_contexts) <= 2
-            AND length(citation_contexts::text) <= 1200);
+        CHECK (CASE WHEN jsonb_typeof(citation_contexts) = 'array'
+               THEN jsonb_array_length(citation_contexts) <= 2
+                    AND length(citation_contexts::text) <= 1200
+                    AND octet_length(citation_contexts::text) <= 4096
+               ELSE false END);
 
 ALTER TABLE citation_edges
     DROP CONSTRAINT IF EXISTS chk_citation_edges_stance,
@@ -27,3 +29,7 @@ ALTER TABLE citation_edges
 CREATE INDEX IF NOT EXISTS idx_citation_edges_s2_pending
     ON citation_edges (citing_paper_id)
     WHERE s2_enriched_at IS NULL;
+
+CREATE INDEX IF NOT EXISTS idx_paper_external_ids_doi_lower
+    ON paper_external_ids (lower(external_id))
+    WHERE id_type = 'DOI';

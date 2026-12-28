@@ -28,12 +28,13 @@ pattern: ProblemDetailAdvice
 
 ## 6. 변경 이력
 - `2026-12-23`: `v1.0` 스캐폴딩 최초 작성
+- `2026-12-28`: CP1 감사 수정 (`F-10`) — `MethodArgumentTypeMismatchException`을 `400 INVALID_REQUEST`로 변환
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-SHR-AIN-001`
-- **소스 파일:** [`backend/src/main/java/com/citelens/shared/adapter/in/web/GlobalProblemExceptionHandler.java`](../../../../backend/src/main/java/com/citelens/shared/adapter/in/web/GlobalProblemExceptionHandler.java) (`68줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/shared/adapter/in/web/GlobalProblemExceptionHandler.java`](../../../../backend/src/main/java/com/citelens/shared/adapter/in/web/GlobalProblemExceptionHandler.java) (`77줄`, `java`)
 - **Bounded Context / Layer:** `shared` / `adapter-in`
 - **요구사항:** `INFRA`, `NFR-05`
 

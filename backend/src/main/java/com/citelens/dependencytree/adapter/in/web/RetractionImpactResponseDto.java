@@ -23,6 +23,7 @@ public record RetractionImpactResponseDto(
         int maxHops,
         int totalImpactedPapers,
         int criticalMethodOrResultCount,
+        boolean truncated,
         Map<Integer, Integer> countsByHop,
         List<ImpactedPaperDto> impactedPapers
 ) {
@@ -36,6 +37,7 @@ public record RetractionImpactResponseDto(
                 r.maxHops(),
                 r.totalImpactedPapers(),
                 r.criticalMethodOrResultCount(),
+                r.truncated(),
                 r.countsByHop(),
                 r.impactedPapers().stream().map(ImpactedPaperDto::from).toList()
         );

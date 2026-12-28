@@ -14,7 +14,7 @@ pattern: AntiCorruptionAdapter
 - **비책임 (Does NOT Own):** DB 갱신 및 입장 분류.
 
 ## 2. 공개 계약 및 불변식 (Public Contract & Invariants)
-- `S2_API_KEY` 미설정·비활성·429/5xx/파싱 오류 시 예외 전파 없이 빈 목록으로 강등한다.
+- `S2_API_KEY` 미설정·비활성 시 빈 목록(`partialFailure=false`)으로 스킵하며, `429`/`5xx`/파싱 오류 시 `FetchOutcome(items, partialFailure=true)`로 부분 실패를 명시 반환한다. `rateLimiter.acquireBlocking`은 공유 `Bulkhead`/`CircuitBreaker` 바깥에서 실행한다.
 
 ## 3. 적용 OOP 패턴 및 선택 근거 (Agent-First Design Rationale)
 - `SemanticScholarEnrichmentAdapter`(185줄) 비대화를 방지하기 위해 `M-08` 설계에 따라 별도 어댑터로 분리했다.
@@ -27,6 +27,7 @@ pattern: AntiCorruptionAdapter
 
 ## 6. 변경 이력 (Change Log)
 - `2026-12-28`: 최초 작성 (`FR-303`, `FR-501`, `NFR-03`, `NFR-05`)
+- `2026-12-28`: CP1 감사 수정 (`F-05`, `F-21`) — 공유 S2 CB/Bulkhead 주입, Rate Limit 외부 분리, `FetchOutcome.partialFailure` 반환
 
 <!-- AUTO-INDEX:START -->
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
@@ -38,7 +39,7 @@ pattern: AntiCorruptionAdapter
 
 ### 정방향 의존 문서 (`depends_on`)
 - [`CL-ING-POU-004`](CL-ING-POU-004.md) — 외부 학술 API 중앙 토큰 버킷 Rate Limiter 포트 (`ingestion/port-out`, `code_import`)
-- [`CL-ING-POU-006`](CL-ING-POU-006.md) — 외부 학술 API(Semantic Scholar) 인용·참조 문맥 조회 반부패 포트 (`ingestion/port-out`, `code_import`)
+- [`CL-ING-POU-006`](CL-ING-POU-006.md) — 외부 학술 API(Semantic Scholar) 인용·참조 문맥 조회 반부패 포트(부분 실패 신호 포함) (`ingestion/port-out`, `code_import`)
 - [`CL-SHR-CFG-003`](../shared/CL-SHR-CFG-003.md) — Gemini, 프롬프트 버전, Dry-Run, 학술 API, GROBID, 비동기 작업 설정 불변 record (`shared/config`, `code_import`)
 
 ### 역참조 호출 문서 (`used_by` — 수정 시 영향 대상)

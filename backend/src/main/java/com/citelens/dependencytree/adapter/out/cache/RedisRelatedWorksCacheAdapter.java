@@ -49,6 +49,9 @@ public class RedisRelatedWorksCacheAdapter implements RelatedWorksCachePort {
 
     @Override
     public void put(long seedPaperId, int limit, RelatedWorksResult result) {
+        if (result == null || result.timedOutFallback()) {
+            return;
+        }
         try {
             String json = objectMapper.writeValueAsString(result);
             redisTemplate.opsForValue().set(cacheKey(seedPaperId, limit), json, CACHE_TTL);

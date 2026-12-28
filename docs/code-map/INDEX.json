@@ -41,7 +41,8 @@
       "CL-ING-AOU-014",
       "CL-LNS-AOU-001",
       "CL-PPR-SQL-001",
-      "CL-PPR-SQL-002"
+      "CL-PPR-SQL-002",
+      "CL-TRE-SQL-002"
     ],
     "paper_id_redirects": [
       "CL-PPR-SQL-004"
@@ -811,6 +812,7 @@
       "CL-ING-AOU-013",
       "CL-ING-AOU-014",
       "CL-ING-APP-002",
+      "CL-ING-CFG-001",
       "CL-ING-DOM-004",
       "CL-ING-PIN-002",
       "CL-ING-POU-006",
@@ -1089,6 +1091,7 @@
       "CL-ING-AOU-012",
       "CL-ING-AOU-013",
       "CL-ING-APP-002",
+      "CL-ING-CFG-001",
       "CL-ING-POU-006",
       "CL-JOB-AIN-003",
       "CL-JOB-AOU-001",
@@ -1110,7 +1113,8 @@
       "CL-SHR-AIN-001",
       "CL-TRE-AOU-002",
       "CL-TRE-AOU-003",
-      "CL-TRE-AOU-004"
+      "CL-TRE-AOU-004",
+      "CL-TRE-AOU-005"
     ],
     "NFR-06": [
       "CL-LNS-DOM-003",
@@ -2537,7 +2541,8 @@
     ],
     "paper_external_ids": [
       "CL-PPR-SQL-001",
-      "CL-PPR-SQL-002"
+      "CL-PPR-SQL-002",
+      "CL-TRE-SQL-002"
     ],
     "paper_id_redirects": [
       "CL-PPR-SQL-004"
@@ -4334,6 +4339,11 @@
       "type": "shared_db_table"
     },
     {
+      "from": "CL-LNS-AOU-001",
+      "to": "CL-TRE-SQL-002",
+      "type": "shared_db_table"
+    },
+    {
       "from": "CL-LNS-AOU-002",
       "to": "CL-LNS-DOM-001",
       "type": "code_import"
@@ -5504,6 +5514,11 @@
       "type": "shared_db_table"
     },
     {
+      "from": "CL-PPR-SQL-001",
+      "to": "CL-TRE-SQL-002",
+      "type": "shared_db_table"
+    },
+    {
       "from": "CL-PPR-SQL-002",
       "to": "CL-PPR-SQL-001",
       "type": "declared"
@@ -5536,6 +5551,11 @@
     {
       "from": "CL-PPR-SQL-002",
       "to": "CL-TRE-AOU-005",
+      "type": "shared_db_table"
+    },
+    {
+      "from": "CL-PPR-SQL-002",
+      "to": "CL-TRE-SQL-002",
       "type": "shared_db_table"
     },
     {
@@ -6449,7 +6469,7 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-28T22:23:46+09:00",
+  "generated_at": "2026-12-28T22:40:34+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -7925,6 +7945,11 @@
           "detail": "citation_edges",
           "id": "CL-TRE-SQL-002",
           "reason": "shared_db_table"
+        },
+        {
+          "detail": "paper_external_ids",
+          "id": "CL-TRE-SQL-002",
+          "reason": "shared_db_table"
         }
       ],
       "db_tables": [
@@ -8496,7 +8521,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 185,
+      "line_count": 178,
       "normalized_endpoints": [],
       "pattern": "StrategyEnricherAdapter",
       "reqs": [
@@ -8507,7 +8532,7 @@
         "NFR-05"
       ],
       "role": "Semantic Scholar Batch API(x-api-key·1 RPS Lua·Bulkhead·CircuitBreaker) 영향력 인용·OA PDF 보강 어댑터",
-      "sha256": "6bda3e9018ff843ae8b79e355bb0ec2ea0156ab122cd5fc9a0b952db6b112b65",
+      "sha256": "67e9c8352806777a0db7e57fcbffaaa3b2f5a1d83b336d446437a2c2efba6725",
       "symbols": [
         "SemanticScholarEnrichmentAdapter",
         "com.citelens.ingestion.adapter.out.external.SemanticScholarEnrichmentAdapter"
@@ -8598,8 +8623,8 @@
         "NFR-03",
         "NFR-05"
       ],
-      "role": "Semantic Scholar /references·/citations 인용 문맥 조회 어댑터(1 RPS Lua·Bulkhead·CircuitBreaker)",
-      "sha256": "5113c7340c3c66be8d899d24331943da654cb094d71caa6611205c1396e47165",
+      "role": "Semantic Scholar /references·/citations 인용 문맥 조회 어댑터(공유 CB/Bulkhead·외부 RateLimit)",
+      "sha256": "425dc245ab33fa6a98d9f5e31ca8c9342c7d319857199b3b6154d4f7117af826",
       "symbols": [
         "SemanticScholarCitationContextAdapter",
         "com.citelens.ingestion.adapter.out.external.SemanticScholarCitationContextAdapter"
@@ -8663,6 +8688,11 @@
           "detail": "citation_edges",
           "id": "CL-TRE-SQL-002",
           "reason": "shared_db_table"
+        },
+        {
+          "detail": "paper_external_ids",
+          "id": "CL-TRE-SQL-002",
+          "reason": "shared_db_table"
         }
       ],
       "db_tables": [
@@ -8691,15 +8721,15 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 144,
+      "line_count": 206,
       "normalized_endpoints": [],
       "pattern": "JdbcRepositoryAdapter",
       "reqs": [
         "FR-303",
         "NFR-07"
       ],
-      "role": "paper_external_ids 기반 peer 논문 매칭 및 citation_edges 문맥·입장 배치 갱신 어댑터",
-      "sha256": "9357183c031549abd83c3d8d965a0b3de486995c9e60011609fde3490d926fb2",
+      "role": "paper_external_ids 배치 매칭 및 citation_edges 문맥·입장 비파괴 갱신 어댑터",
+      "sha256": "4b79b4b6ccb429c8753df0d9776489b63573e411b1ee009d14931975302dfe95",
       "symbols": [
         "JdbcCitationEdgeContextAdapter",
         "com.citelens.ingestion.adapter.out.persistence.JdbcCitationEdgeContextAdapter"
@@ -8800,7 +8830,7 @@
         "NFR-07"
       ],
       "role": "외부 S2 문맥 조회(트랜잭션 분리)·입장 분류·citation_edges 갱신 오케스트레이션 핸들러",
-      "sha256": "3f347ad5af5a62f285760bfd5dbb9fef4ed5309cf70bfbba75fe4a223d7beee5",
+      "sha256": "92a35105b4d32821395c4de89731cd493c1bc414b2516fbf7568fe78bf905ccb",
       "symbols": [
         "EnrichCitationContextsHandler",
         "com.citelens.ingestion.application.service.EnrichCitationContextsHandler"
@@ -8836,16 +8866,18 @@
       ],
       "language": "java",
       "layer": "config",
-      "line_count": 76,
+      "line_count": 98,
       "normalized_endpoints": [],
       "pattern": "BeanConfig",
       "reqs": [
         "FR-102",
+        "FR-303",
         "FR-501",
-        "NFR-03"
+        "NFR-03",
+        "NFR-05"
       ],
-      "role": "학술 API RestClient 타임아웃 설정, 일일 예산 추적기 및 seed-60-papers.json 카탈로그 빈 등록",
-      "sha256": "85ddba3e0646a6cd2377881f0083b6ce239888ce99cfd52134b587389a3de120",
+      "role": "학술 API RestClient, 공유 S2 CircuitBreaker/Bulkhead, 일일 예산 추적기 및 seed-60-papers.json 빈 등록",
+      "sha256": "d9c99cc97f44287bc793896c6979f555b201d4909974a415374a34d14215096a",
       "symbols": [
         "IngestionConfig",
         "com.citelens.ingestion.config.IngestionConfig"
@@ -8992,15 +9024,15 @@
       ],
       "language": "java",
       "layer": "domain",
-      "line_count": 90,
+      "line_count": 116,
       "normalized_endpoints": [],
       "pattern": "DomainPolicy",
       "reqs": [
         "FR-303",
         "NFR-07"
       ],
-      "role": "Semantic Scholar intents 및 인용 문맥 어휘 신호 기반 지지·반박·언급 결정론적 분류기",
-      "sha256": "9867abc5bf73e402d3c01987f938b34e61f52bc6d9dc67c7c67ed6730b41872a",
+      "role": "Semantic Scholar intents 및 단어 경계·부정 회피 정규식 기반 지지·반박·언급 결정론적 분류기",
+      "sha256": "b0c90f542446d35fed0ae2cd7f887b00d886027b86b88ce40e6fa33fe3a87ba6",
       "symbols": [
         "CitationStanceClassifier",
         "com.citelens.ingestion.domain.CitationStanceClassifier"
@@ -9081,7 +9113,7 @@
         "NFR-07"
       ],
       "role": "단일 논문 대상 Semantic Scholar 인용 문맥·입장 보강 유스케이스 포트",
-      "sha256": "b56527bf2f6f447c9be5d3de1fc37aa6e3e650facd9c6e4c57ab94e8d13b4803",
+      "sha256": "cc66080ca68fcd836811358120455ef35de75f115a1ea8c9a34d9f23186b0407",
       "symbols": [
         "EnrichCitationContextsUseCase",
         "com.citelens.ingestion.application.port.in.EnrichCitationContextsUseCase"
@@ -9304,15 +9336,15 @@
       "imported_depends_on": [],
       "language": "java",
       "layer": "port-out",
-      "line_count": 36,
+      "line_count": 42,
       "normalized_endpoints": [],
       "pattern": "OutboundPort",
       "reqs": [
         "FR-303",
         "NFR-05"
       ],
-      "role": "외부 학술 API(Semantic Scholar) 인용·참조 문맥 조회 반부패 포트",
-      "sha256": "d90a3469d1ca3ee437f50005420374d46e861605d3f500265d918f01121b64cf",
+      "role": "외부 학술 API(Semantic Scholar) 인용·참조 문맥 조회 반부패 포트(부분 실패 신호 포함)",
+      "sha256": "d90bdf1f67e76e50bff5108098e149b318861162996005df1150dcd3bb403124",
       "symbols": [
         "CitationContextSourcePort",
         "com.citelens.ingestion.application.port.out.CitationContextSourcePort"
@@ -10538,6 +10570,11 @@
           "detail": "papers",
           "id": "CL-TRE-AOU-005",
           "reason": "shared_db_table"
+        },
+        {
+          "detail": "paper_external_ids",
+          "id": "CL-TRE-SQL-002",
+          "reason": "shared_db_table"
         }
       ],
       "db_tables": [
@@ -11008,7 +11045,7 @@
       ],
       "language": "java",
       "layer": "application",
-      "line_count": 162,
+      "line_count": 171,
       "normalized_endpoints": [],
       "pattern": "UseCaseHandler",
       "reqs": [
@@ -11019,12 +11056,14 @@
         "NFR-07"
       ],
       "role": "OA 정책 판정·본문 파싱(JATS/GROBID)·원문 검증(>=0.90)·단일 축 1회 재시도 핸들러",
-      "sha256": "14f3443cbcc73cff9fa585156d9b8518d4a1c163d21bfec9ab28e4cba3f56e71",
+      "sha256": "f88f049ebb193ec893f9aac72aa076f2390889caa376f6f24ca1ede8a8f0d858",
       "symbols": [
         "RunFullTextLensHandler",
         "com.citelens.lens.application.service.RunFullTextLensHandler"
       ],
-      "tests": [],
+      "tests": [
+        "backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java"
+      ],
       "used_by": []
     },
     "CL-LNS-CFG-001": {
@@ -11244,7 +11283,7 @@
       ],
       "language": "java",
       "layer": "domain",
-      "line_count": 123,
+      "line_count": 157,
       "normalized_endpoints": [],
       "pattern": "DomainAggregate",
       "reqs": [
@@ -11253,7 +11292,7 @@
         "NFR-04"
       ],
       "role": "5축 저자 관점 분석 결과 불변 도메인 모델",
-      "sha256": "ef836c34d1993fc6f421fc4f6cebf7570b8f3038f21f6f017367e3559d03fdb8",
+      "sha256": "f83b009eef9162089a621f5c5de18b76b0927e41c0ca5d75dfb5bd42867e8530",
       "symbols": [
         "PaperLens",
         "com.citelens.lens.domain.PaperLens"
@@ -11342,7 +11381,7 @@
       ],
       "language": "java",
       "layer": "domain",
-      "line_count": 132,
+      "line_count": 143,
       "normalized_endpoints": [],
       "pattern": "ValueObject",
       "reqs": [
@@ -11350,7 +11389,7 @@
         "NFR-04"
       ],
       "role": "문장 ID(sec{N}_s{M}) 앵커링된 원문 문서 및 초록 분할 불변 모델",
-      "sha256": "b581c1e26e5346430a726d04c9fd6161c207c1b11dd33f8d8ab7d6b2f2c8666c",
+      "sha256": "a0dff9b7e609a7792ee7f8665d02addc99b5befe0aec845688dba293198e83ce",
       "symbols": [
         "IndexedDocument",
         "com.citelens.lens.domain.IndexedDocument"
@@ -11486,7 +11525,9 @@
         "FullTextCandidate",
         "com.citelens.lens.domain.FullTextCandidate"
       ],
-      "tests": [],
+      "tests": [
+        "backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java"
+      ],
       "used_by": [
         "CL-LNS-AOU-001",
         "CL-LNS-AOU-003",
@@ -13454,6 +13495,7 @@
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/SemanticScholarEnrichmentIntegrationTest.java",
+        "backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java",
         "backend/src/test/java/com/citelens/paper/domain/HybridSearchDomainUnitTest.java",
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
       ],
@@ -13568,6 +13610,7 @@
         "backend/src/test/java/com/citelens/ingestion/IngestionAndExp06IntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/RateLimiterAndDblpIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/SemanticScholarEnrichmentIntegrationTest.java",
+        "backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java",
         "backend/src/test/java/com/citelens/lens/domain/PaperLensUnitTest.java",
         "backend/src/test/java/com/citelens/paper/domain/HybridSearchDomainUnitTest.java",
         "backend/src/test/java/com/citelens/paper/domain/PaperDomainUnitTest.java"
@@ -14304,6 +14347,11 @@
           "detail": "papers",
           "id": "CL-TRE-AOU-005",
           "reason": "shared_db_table"
+        },
+        {
+          "detail": "paper_external_ids",
+          "id": "CL-TRE-SQL-002",
+          "reason": "shared_db_table"
         }
       ],
       "db_tables": [
@@ -14434,6 +14482,11 @@
         {
           "detail": "papers",
           "id": "CL-TRE-AOU-005",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "paper_external_ids",
+          "id": "CL-TRE-SQL-002",
           "reason": "shared_db_table"
         }
       ],
@@ -14887,7 +14940,7 @@
       ],
       "language": "java",
       "layer": "adapter-in",
-      "line_count": 68,
+      "line_count": 77,
       "normalized_endpoints": [],
       "pattern": "ProblemDetailAdvice",
       "reqs": [
@@ -14895,7 +14948,7 @@
         "NFR-05"
       ],
       "role": "RFC 7807 ProblemDetail 전역 예외 응답 변환기",
-      "sha256": "b8194aee9db922a4f224eac0073e974713896cdcf9baf46bbeb1411ac418061e",
+      "sha256": "17e48542352ba0c3a908262a96891f71be287261239fe632125872b52b8f012b",
       "symbols": [
         "GlobalProblemExceptionHandler",
         "com.citelens.shared.adapter.in.web.GlobalProblemExceptionHandler"
@@ -15331,7 +15384,6 @@
       "tests": [
         "backend/src/test/java/com/citelens/analysisjob/AsyncLensAndExp05IntegrationTest.java",
         "backend/src/test/java/com/citelens/analysisjob/domain/AnalysisJobDomainUnitTest.java",
-        "backend/src/test/java/com/citelens/dependencytree/GraphDeepeningIntegrationTest.java",
         "backend/src/test/java/com/citelens/ingestion/SemanticScholarCitationContextIntegrationTest.java",
         "backend/src/test/java/com/citelens/lens/domain/EvidenceVerifierUnitTest.java",
         "backend/src/test/java/com/citelens/lens/domain/PaperLensUnitTest.java",
@@ -15915,14 +15967,14 @@
       ],
       "language": "java",
       "layer": "adapter-in",
-      "line_count": 64,
+      "line_count": 66,
       "normalized_endpoints": [],
       "pattern": "ResponseDtoRecord",
       "reqs": [
         "FR-304"
       ],
       "role": "RetractionImpactResponse OpenAPI 1:1 매핑 응답 DTO",
-      "sha256": "2f41847109c929ed8252feecf044c5e7f10caef0a78b18e6c6fa31d332985ab2",
+      "sha256": "f77beaa28921bccf55fa2b7a3ed949d8d66b313b2f9db18f5478181a391927bc",
       "symbols": [
         "RetractionImpactResponseDto",
         "com.citelens.dependencytree.adapter.in.web.RetractionImpactResponseDto"
@@ -16130,7 +16182,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 205,
+      "line_count": 212,
       "normalized_endpoints": [],
       "pattern": "JdbcRecursiveCteAdapter",
       "reqs": [
@@ -16138,8 +16190,8 @@
         "FR-302",
         "NFR-02"
       ],
-      "role": "PostgreSQL 16 WITH RECURSIVE ... CYCLE + LATERAL + 역방향 커버링 인덱스 조회 어댑터",
-      "sha256": "784c1c36dd673c4270adaf1843d71f8bc240efd52f7b2056ec1e87353eba982a",
+      "role": "PostgreSQL 16 WITH RECURSIVE ... CYCLE + LATERAL + 정밀 절삭 감지 조회 어댑터",
+      "sha256": "ab3fe3a26d63e7b3a2b8c67d2fd9cffb84212090679cba9b3458edace416fcff",
       "symbols": [
         "JdbcCitationSubgraphAdapter",
         "com.citelens.dependencytree.adapter.out.persistence.JdbcCitationSubgraphAdapter"
@@ -16329,7 +16381,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 161,
+      "line_count": 177,
       "normalized_endpoints": [],
       "pattern": "JdbcQueryAdapter",
       "reqs": [
@@ -16338,7 +16390,7 @@
         "NFR-05"
       ],
       "role": "statement_timeout(400ms) 가드 기반 Co-citation·Bibliographic Coupling 연관 논문 어댑터",
-      "sha256": "ef30f1b4846b0584cb918f9f24141de1b2ec684b44a354e11c1ce6596366ffd8",
+      "sha256": "d582619ce7cbf8c1441519fd54600807a9e30ee6af514082c5e872cb4ac44b99",
       "symbols": [
         "JdbcRelatedWorksAdapter",
         "com.citelens.dependencytree.adapter.out.persistence.JdbcRelatedWorksAdapter"
@@ -16368,7 +16420,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 63,
+      "line_count": 66,
       "normalized_endpoints": [],
       "pattern": "RedisCacheAdapter",
       "reqs": [
@@ -16377,7 +16429,7 @@
         "NFR-05"
       ],
       "role": "연관 논문 추천 결과 Redis JSON 캐시 어댑터(TTL 30분, 장애 시 Bypass)",
-      "sha256": "922626cc75d7c6be9c2da0b542da957571bd5257eca9aa6d813ed619df1a7fe2",
+      "sha256": "1517e3b6a4e423da39cd069f68fa1bc607f39eac9e5abef2df45b91c8771fd08",
       "symbols": [
         "RedisRelatedWorksCacheAdapter",
         "com.citelens.dependencytree.adapter.out.cache.RedisRelatedWorksCacheAdapter"
@@ -16528,15 +16580,16 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 149,
+      "line_count": 200,
       "normalized_endpoints": [],
       "pattern": "JdbcRecursiveCteAdapter",
       "reqs": [
         "FR-304",
-        "NFR-02"
+        "NFR-02",
+        "NFR-05"
       ],
-      "role": "역방향 Top-M 인덱스 기반 FORWARD 1~3홉 철회 영향 반경(<=100편) 집계 어댑터",
-      "sha256": "ecc98590be9e1a53e5edb30119af0e50e00a444255da7249cff2963ce8e13c7c",
+      "role": "statement_timeout(1s)·truncated 가드 기반 FORWARD 1~3홉 철회 영향 반경(<=100편) 집계 어댑터",
+      "sha256": "5f5dc1ade719f66c0be7db7a5d734b991c241e51ee8e4a0b1d4951f5778ed753",
       "symbols": [
         "JdbcRetractionImpactAdapter",
         "com.citelens.dependencytree.adapter.out.persistence.JdbcRetractionImpactAdapter"
@@ -16641,7 +16694,7 @@
       ],
       "language": "java",
       "layer": "application",
-      "line_count": 73,
+      "line_count": 71,
       "normalized_endpoints": [],
       "pattern": "UseCaseHandler",
       "reqs": [
@@ -16650,7 +16703,7 @@
         "NFR-02"
       ],
       "role": "캐시 조회·재귀 CTE 추출·2단계 가지치기·DAG 투영 유스케이스 핸들러",
-      "sha256": "041df4a0b8bcb2a288caa3ef468f1625acaed92fdd038930805cf0cf936ab839",
+      "sha256": "3fbd5c59bc425df9460b8ba4e647c69fad52d14eafc9341d9d85d27743c88e41",
       "symbols": [
         "GetDependencyTreeHandler",
         "com.citelens.dependencytree.application.service.GetDependencyTreeHandler"
@@ -16695,7 +16748,7 @@
       ],
       "language": "java",
       "layer": "application",
-      "line_count": 50,
+      "line_count": 52,
       "normalized_endpoints": [],
       "pattern": "UseCaseHandler",
       "reqs": [
@@ -16703,7 +16756,7 @@
         "NFR-02"
       ],
       "role": "Redis 30분 캐시 및 타임아웃 가드 기반 연관 논문 추천 핸들러",
-      "sha256": "214c61581a967e5ce141b74f4a1201bf2d4fa952fd2246e9457bb4f70e41e1d2",
+      "sha256": "746b943fc0d548e1f31040b10602c06655442bb42c9036e85de1836cd9e986f1",
       "symbols": [
         "GetRelatedWorksHandler",
         "com.citelens.dependencytree.application.service.GetRelatedWorksHandler"
@@ -17139,7 +17192,7 @@
       ],
       "language": "java",
       "layer": "domain",
-      "line_count": 243,
+      "line_count": 246,
       "normalized_endpoints": [],
       "pattern": "DomainPolicy",
       "reqs": [
@@ -17148,8 +17201,8 @@
         "NFR-02",
         "NFR-04"
       ],
-      "role": "시드 맥락 재가중치·전순서 사이클 제거·PRIMARY/CROSS_LINK 투영·오염 집계기",
-      "sha256": "402435d62fdcb1d2d544221d549782b01be18b5898f3a31c1ad38242614290bd",
+      "role": "시드 맥락 재가중치·전순서 사이클 제거·연결성 보장 가지치기·오염 집계기",
+      "sha256": "14b21973cb16d72ff61dea89c8766730e780b41faa3ff228a2684c300e179a65",
       "symbols": [
         "DependencyTreePruner",
         "com.citelens.dependencytree.domain.DependencyTreePruner"
@@ -17254,15 +17307,15 @@
       "imported_depends_on": [],
       "language": "java",
       "layer": "domain",
-      "line_count": 51,
+      "line_count": 109,
       "normalized_endpoints": [],
       "pattern": "DomainInvariant",
       "reqs": [
         "FR-303",
         "NFR-07"
       ],
-      "role": "S2 인용 문맥 스니펫 저장 상한(간선당 최대 2개, 각 500자, 합계 1,000자) 불변식 절삭기",
-      "sha256": "e5c0d12d5e7f1056d9b9ea7b8b796d8b783e549a4f336a834b86003cd72a5981",
+      "role": "S2 인용 문맥 스니펫 저장 상한(간선당 2개, 각 500자, 합계 1,000자, JSONB 직렬화 1,180자) 불변식 절삭기",
+      "sha256": "077e66b400d78ff6f6d616377cd6844567a6c6c1b66c3a827b1683b4d8a4e5fc",
       "symbols": [
         "CitationContextSnippet",
         "com.citelens.dependencytree.domain.CitationContextSnippet"
@@ -17325,15 +17378,15 @@
       "imported_depends_on": [],
       "language": "java",
       "layer": "domain",
-      "line_count": 197,
+      "line_count": 220,
       "normalized_endpoints": [],
       "pattern": "DomainService",
       "reqs": [
         "FR-303",
         "NFR-02"
       ],
-      "role": "가지치기 DAG 대상 Search Path Count(SPC) 위상 DP 주경로(3~5편) 추출기",
-      "sha256": "ce91d19437b782e44faf3f3be75f8a66acbf85456f58783a3191ea55098deb28",
+      "role": "가지치기 DAG 대상 Search Path Count(SPC) 위상 DP 연속 주경로(1~5편) 추출기",
+      "sha256": "1021a08399fedb5deff638b8c60ab16b3cdf50b23104ffe031c07f7a0577d5cc",
       "symbols": [
         "MainPathAnalyzer",
         "com.citelens.dependencytree.domain.MainPathAnalyzer"
@@ -17380,9 +17433,7 @@
         "RelatedWorksResult",
         "com.citelens.dependencytree.domain.RelatedWorksResult"
       ],
-      "tests": [
-        "backend/src/test/java/com/citelens/dependencytree/GraphDeepeningIntegrationTest.java"
-      ],
+      "tests": [],
       "used_by": [
         "CL-TRE-AIN-003",
         "CL-TRE-AOU-003",
@@ -17417,14 +17468,14 @@
       ],
       "language": "java",
       "layer": "domain",
-      "line_count": 51,
+      "line_count": 52,
       "normalized_endpoints": [],
       "pattern": "ValueObject",
       "reqs": [
         "FR-304"
       ],
       "role": "철회·우려 논문의 하위 1~3홉 인용 영향 반경(Blast Radius) 분석 리포트 불변 record",
-      "sha256": "fcf85f5a959c9df076f1b76800387a01cd04169c928f88b2fdc13f488a5d7476",
+      "sha256": "7e28756bcd3f51b131c8f7d916d8ce62932cae80b4df09b44901cc169a96d840",
       "symbols": [
         "RetractionImpactReport",
         "com.citelens.dependencytree.domain.RetractionImpactReport"
@@ -17818,9 +17869,7 @@
         "RelatedWorksQueryPort",
         "com.citelens.dependencytree.application.port.out.RelatedWorksQueryPort"
       ],
-      "tests": [
-        "backend/src/test/java/com/citelens/dependencytree/GraphDeepeningIntegrationTest.java"
-      ],
+      "tests": [],
       "used_by": [
         "CL-TRE-AOU-003",
         "CL-TRE-APP-002"
@@ -17987,8 +18036,33 @@
           "reason": "shared_db_table"
         },
         {
+          "detail": "paper_external_ids",
+          "id": "CL-ING-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
           "detail": "citation_edges",
           "id": "CL-ING-AOU-014",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "paper_external_ids",
+          "id": "CL-ING-AOU-014",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "paper_external_ids",
+          "id": "CL-LNS-AOU-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "paper_external_ids",
+          "id": "CL-PPR-SQL-001",
+          "reason": "shared_db_table"
+        },
+        {
+          "detail": "paper_external_ids",
+          "id": "CL-PPR-SQL-002",
           "reason": "shared_db_table"
         },
         {
@@ -18018,7 +18092,8 @@
         }
       ],
       "db_tables": [
-        "citation_edges"
+        "citation_edges",
+        "paper_external_ids"
       ],
       "declared_depends_on": [
         "CL-TRE-SQL-001"
@@ -18034,7 +18109,7 @@
       "imported_depends_on": [],
       "language": "sql",
       "layer": "migration",
-      "line_count": 29,
+      "line_count": 35,
       "normalized_endpoints": [],
       "pattern": "SQL Migration",
       "reqs": [
@@ -18043,10 +18118,11 @@
         "NFR-07"
       ],
       "role": "citation_edges 인용 문맥 JSONB(상한 제약)·지지/반박 입장·S2 보강 시각 및 대기 부분 인덱스 추가",
-      "sha256": "f3f5ccec95f38678ae6bcdb83c7d7f171d300a7eb54cb7eea45ba9850e068f00",
+      "sha256": "706666872098fe222b99f10bfad1c282a628bf19fa5bdb543660886c7bdb0aa0",
       "symbols": [
         "V9__enrich_citation_contexts_stance_and_cocitation",
-        "citation_edges"
+        "citation_edges",
+        "paper_external_ids"
       ],
       "tests": [],
       "used_by": []
@@ -18084,7 +18160,7 @@
     },
     "component_count": 220,
     "db_table_count": 12,
-    "edge_count": 768,
+    "edge_count": 771,
     "endpoint_count": 12,
     "feature_count": 7,
     "test_file_count": 38

@@ -22,7 +22,6 @@ import com.citelens.shared.domain.ErrorCode;
 import com.citelens.shared.domain.PaperId;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class GetDependencyTreeHandler implements GetDependencyTreeUseCase {
@@ -44,7 +43,6 @@ public class GetDependencyTreeHandler implements GetDependencyTreeUseCase {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public DependencyTreeGraph execute(PaperId seedPaperId, int hops, int maxNodes, TreeDirection direction) {
         if (hops < 1 || hops > 3) {
             throw new DomainException(ErrorCode.INVALID_REQUEST, "hops must be between 1 and 3");

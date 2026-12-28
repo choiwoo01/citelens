@@ -27,8 +27,10 @@ import com.citelens.shared.domain.ErrorCode;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.regex.Pattern;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -36,6 +38,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class RunFullTextLensHandler implements RunFullTextLensUseCase {
     private static final Logger log = LoggerFactory.getLogger(RunFullTextLensHandler.class);
+    private static final Pattern PMCID_PATTERN = Pattern.compile("^PMC[0-9]+$");
 
     private final LensPaperSourcePort paperSourcePort;
     private final PaperLensRepositoryPort repositoryPort;
@@ -87,12 +90,18 @@ public class RunFullTextLensHandler implements RunFullTextLensUseCase {
         if (!candidate.isOpenAccess()) {
             return null;
         }
-        String pdf = candidate.oaPdfUrl();
-        if (pdf != null && (pdf.startsWith("https://") || pdf.startsWith("http://"))) {
-            return pdf.trim();
+        if (candidate.oaPdfUrl() != null) {
+            String trimmedPdf = candidate.oaPdfUrl().trim();
+            String lower = trimmedPdf.toLowerCase(Locale.ROOT);
+            if (lower.startsWith("https://") || lower.startsWith("http://")) {
+                return trimmedPdf;
+            }
         }
-        if (candidate.pmcid() != null && !candidate.pmcid().isBlank()) {
-            return "https://pmc.ncbi.nlm.nih.gov/articles/" + candidate.pmcid().trim() + "/";
+        if (candidate.pmcid() != null) {
+            String pmcid = candidate.pmcid().trim();
+            if (PMCID_PATTERN.matcher(pmcid).matches()) {
+                return "https://pmc.ncbi.nlm.nih.gov/articles/" + pmcid + "/";
+            }
         }
         return null;
     }

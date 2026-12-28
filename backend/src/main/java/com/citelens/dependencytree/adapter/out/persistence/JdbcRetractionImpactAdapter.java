@@ -3,8 +3,8 @@
  * @citelens-feature: dependencytree
  * @citelens-layer: adapter-out
  * @citelens-pattern: JdbcRecursiveCteAdapter
- * @citelens-role: 역방향 Top-M 인덱스 기반 FORWARD 1~3홉 철회 영향 반경(<=100편) 집계 어댑터
- * @citelens-reqs: FR-304, NFR-02
+ * @citelens-role: statement_timeout(1s)·truncated 가드 기반 FORWARD 1~3홉 철회 영향 반경(<=100편) 집계 어댑터
+ * @citelens-reqs: FR-304, NFR-02, NFR-05
  * @citelens-doc: docs/code-map/modules/dependencytree/CL-TRE-AOU-005.md
  * @citelens-depends-on: CL-PPR-DOM-004, CL-PPR-DOM-014, CL-SHR-DOM-001, CL-TRE-DOM-007, CL-TRE-DOM-012, CL-TRE-POU-005
  * @citelens-db-tables: papers, citation_edges
@@ -17,17 +17,25 @@ import com.citelens.dependencytree.domain.RetractionImpactReport;
 import com.citelens.paper.domain.ReviewStatus;
 import com.citelens.paper.domain.VenueTier;
 import com.citelens.shared.domain.PaperId;
+import java.sql.SQLException;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
+import org.springframework.transaction.support.TransactionTemplate;
 
 @Repository
 public class JdbcRetractionImpactAdapter implements RetractionImpactQueryPort {
+    private static final Logger log = LoggerFactory.getLogger(JdbcRetractionImpactAdapter.class);
     private static final int MAX_IMPACTED_PAPERS = 100;
+    private static final int STATEMENT_TIMEOUT_MS = 1_000;
 
     private static final String SEED_SQL = """
             SELECT id, title, review_status, retraction_reason, retraction_notice_doi
@@ -67,7 +75,9 @@ public class JdbcRetractionImpactAdapter implements RetractionImpactQueryPort {
                            PARTITION BY b.citing_paper_id
                            ORDER BY b.depth ASC,
                                     CASE WHEN b.intent_type IN ('METHODOLOGY', 'RESULT') THEN 0 ELSE 1 END ASC,
-                                    b.is_influential DESC
+                                    b.is_influential DESC,
+                                    b.cited_paper_id ASC,
+                                    b.citation_stance ASC
                        ) AS rn
                 FROM blast b
                 WHERE NOT b.is_cycle AND b.citing_paper_id <> :seedId
@@ -86,17 +96,39 @@ public class JdbcRetractionImpactAdapter implements RetractionImpactQueryPort {
             """;
 
     private final JdbcClient jdbcClient;
+    private final TransactionTemplate readOnlyTxTemplate;
 
-    public JdbcRetractionImpactAdapter(JdbcClient jdbcClient) {
+    public JdbcRetractionImpactAdapter(JdbcClient jdbcClient, PlatformTransactionManager transactionManager) {
         this.jdbcClient = jdbcClient;
+        TransactionTemplate template = new TransactionTemplate(transactionManager);
+        template.setReadOnly(true);
+        template.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
+        this.readOnlyTxTemplate = template;
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Optional<RetractionImpactReport> findImpactReport(PaperId seedPaperId, int maxHops) {
         int safeHops = Math.max(1, Math.min(3, maxHops));
+        long seedId = seedPaperId.value();
+        try {
+            return readOnlyTxTemplate.execute(status -> runTimedQuery(seedId, safeHops));
+        } catch (DataAccessException ex) {
+            if (isTimeout(ex)) {
+                log.warn("Retraction impact query timed out after {}ms for seed={}; returning truncated fallback",
+                        STATEMENT_TIMEOUT_MS, seedId);
+                return Optional.of(new RetractionImpactReport(
+                        seedId, "", ReviewStatus.PEER_REVIEWED, null, null,
+                        safeHops, 0, 0, true, Map.of(), List.of()
+                ));
+            }
+            throw ex;
+        }
+    }
+
+    private Optional<RetractionImpactReport> runTimedQuery(long seedId, int safeHops) {
+        jdbcClient.sql("SET LOCAL statement_timeout = " + STATEMENT_TIMEOUT_MS).update();
         Optional<SeedInfo> seedOpt = jdbcClient.sql(SEED_SQL)
-                .param("seedId", seedPaperId.value())
+                .param("seedId", seedId)
                 .query((rs, rn) -> new SeedInfo(
                         rs.getLong("id"),
                         rs.getString("title"),
@@ -109,27 +141,35 @@ public class JdbcRetractionImpactAdapter implements RetractionImpactQueryPort {
             return Optional.empty();
         }
         SeedInfo seed = seedOpt.get();
-        List<RetractionImpactReport.ImpactedPaper> papers = jdbcClient.sql(IMPACT_CTE_SQL)
+        List<RetractionImpactReport.ImpactedPaper> fetched = jdbcClient.sql(IMPACT_CTE_SQL)
                 .param("seedId", seed.id())
                 .param("maxHops", safeHops)
-                .param("limit", MAX_IMPACTED_PAPERS)
+                .param("limit", MAX_IMPACTED_PAPERS + 1)
                 .query((rs, rn) -> {
                     String intent = rs.getString("intent_type");
-                    boolean critical = "METHODOLOGY".equals(intent) || "RESULT".equals(intent);
+                    CitationStance stance = CitationStance.fromString(rs.getString("citation_stance"));
+                    boolean critical = ("METHODOLOGY".equals(intent) || "RESULT".equals(intent))
+                            && stance != CitationStance.CONTRASTING;
+                    Integer year = rs.getObject("published_year", Integer.class);
                     return new RetractionImpactReport.ImpactedPaper(
                             rs.getLong("id"),
                             rs.getString("title"),
-                            rs.getInt("published_year"),
+                            year != null ? year : 0,
                             VenueTier.valueOf(rs.getString("venue_tier")),
                             ReviewStatus.valueOf(rs.getString("review_status")),
                             rs.getInt("hop"),
                             intent,
-                            CitationStance.fromString(rs.getString("citation_stance")),
+                            stance,
                             rs.getBoolean("is_influential"),
                             critical
                     );
                 })
                 .list();
+
+        boolean truncated = fetched.size() > MAX_IMPACTED_PAPERS;
+        List<RetractionImpactReport.ImpactedPaper> papers = truncated
+                ? fetched.subList(0, MAX_IMPACTED_PAPERS)
+                : fetched;
 
         Map<Integer, Integer> countsByHop = new LinkedHashMap<>();
         int criticalCount = 0;
@@ -141,8 +181,19 @@ public class JdbcRetractionImpactAdapter implements RetractionImpactQueryPort {
         }
         return Optional.of(new RetractionImpactReport(
                 seed.id(), seed.title(), seed.status(), seed.retractionReason(), seed.retractionNoticeDoi(),
-                safeHops, papers.size(), criticalCount, countsByHop, papers
+                safeHops, papers.size(), criticalCount, truncated, countsByHop, papers
         ));
+    }
+
+    private boolean isTimeout(Throwable ex) {
+        Throwable cur = ex;
+        while (cur != null) {
+            if (cur instanceof SQLException sqlEx && "57014".equals(sqlEx.getSQLState())) {
+                return true;
+            }
+            cur = cur.getCause();
+        }
+        return false;
     }
 
     private record SeedInfo(long id, String title, ReviewStatus status, String retractionReason, String retractionNoticeDoi) {}

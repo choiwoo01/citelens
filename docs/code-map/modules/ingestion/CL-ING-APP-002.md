@@ -37,9 +37,9 @@ pattern: UseCaseHandler
 - **요구사항:** `FR-303`, `NFR-05`, `NFR-07`
 
 ### 정방향 의존 문서 (`depends_on`)
-- [`CL-ING-DOM-004`](CL-ING-DOM-004.md) — Semantic Scholar intents 및 인용 문맥 어휘 신호 기반 지지·반박·언급 결정론적 분류기 (`ingestion/domain`, `code_import`)
+- [`CL-ING-DOM-004`](CL-ING-DOM-004.md) — Semantic Scholar intents 및 단어 경계·부정 회피 정규식 기반 지지·반박·언급 결정론적 분류기 (`ingestion/domain`, `code_import`)
 - [`CL-ING-PIN-002`](CL-ING-PIN-002.md) — 단일 논문 대상 Semantic Scholar 인용 문맥·입장 보강 유스케이스 포트 (`ingestion/port-in`, `code_import`)
-- [`CL-ING-POU-006`](CL-ING-POU-006.md) — 외부 학술 API(Semantic Scholar) 인용·참조 문맥 조회 반부패 포트 (`ingestion/port-out`, `code_import`)
+- [`CL-ING-POU-006`](CL-ING-POU-006.md) — 외부 학술 API(Semantic Scholar) 인용·참조 문맥 조회 반부패 포트(부분 실패 신호 포함) (`ingestion/port-out`, `code_import`)
 - [`CL-ING-POU-007`](CL-ING-POU-007.md) — 논문 식별자 조회 및 citation_edges 문맥·입장 배치 갱신 영속 포트 (`ingestion/port-out`, `code_import`)
 - [`CL-SHR-DOM-001`](../shared/CL-SHR-DOM-001.md) — 정규화 논문 식별자(양수 long) 불변 값 객체 (`shared/domain`, `code_import`)
 
