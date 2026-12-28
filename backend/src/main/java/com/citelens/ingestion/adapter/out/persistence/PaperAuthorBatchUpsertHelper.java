@@ -72,7 +72,7 @@ public class PaperAuthorBatchUpsertHelper {
 
         Map<String, Long> authorIdMap = loadAuthorIds(new ArrayList<>(uniqueAuthors.keySet()));
         List<PaperAuthorRow> joinRows = new ArrayList<>();
-        Map<Long, List<Long>> activeAuthorsByPaper = new HashMap<>();
+        Map<Long, List<Long>> activeAuthorsByPaper = new TreeMap<>();
         for (PaperDraftLink link : links) {
             if (link.draft().authors().isEmpty()) {
                 continue;

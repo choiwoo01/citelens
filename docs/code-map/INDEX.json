@@ -8390,7 +8390,7 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-28T23:26:39+09:00",
+  "generated_at": "2026-12-28T23:29:25+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -10904,7 +10904,7 @@
         "FR-404"
       ],
       "role": "authors·paper_authors 정렬 배치 Upsert(데드락 방지·ORCID 병합·구 링크 정리) 헬퍼",
-      "sha256": "aa77d0fb6546726f47a61979334cffa258430922a679eaea571299e906898d27",
+      "sha256": "99311ed63a987b0f93fb5649e6bd2329842bc6887ac6ae344db271a8dbb5879b",
       "symbols": [
         "PaperAuthorBatchUpsertHelper",
         "com.citelens.ingestion.adapter.out.persistence.PaperAuthorBatchUpsertHelper"
@@ -10939,7 +10939,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 249,
+      "line_count": 243,
       "normalized_endpoints": [],
       "pattern": "SecurityHttpClient",
       "reqs": [
@@ -10947,7 +10947,7 @@
         "NFR-09"
       ],
       "role": "Redirect.NEVER·수동 2홉 검증·포트 화이트리스트·Content-Length/BodySubscriber 상한 HTTP 클라이언트",
-      "sha256": "c27d13f2cf47d479160e870973fda686de4086d806a99b6ed52d800bacf6c74e",
+      "sha256": "e63b225a586ce839fcdddbf512c057ed31881872ae59b23514f7a2883c2773b6",
       "symbols": [
         "SsrfSafeHttpClient",
         "com.citelens.ingestion.adapter.out.external.SsrfSafeHttpClient"
@@ -14026,7 +14026,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 234,
+      "line_count": 238,
       "normalized_endpoints": [],
       "pattern": "ExternalLlmAdapter",
       "reqs": [
@@ -14035,7 +14035,7 @@
         "NFR-05"
       ],
       "role": "Gemini 기반 Diff Lens 종합 어댑터(월간 예산 가드·응답 1MB 상한·CircuitBreaker)",
-      "sha256": "e6cb8d80ef1f48c63246d48792a547566ee7daad62e36c0eb5ef9ed90e81f00e",
+      "sha256": "78ad8af7d755bb6b7ef169984b3323aaab614ab0d75cf0e730c3e58200eaebde",
       "symbols": [
         "GeminiDiffSynthesisAdapter",
         "com.citelens.lens.adapter.out.external.GeminiDiffSynthesisAdapter"
@@ -14271,7 +14271,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 243,
+      "line_count": 247,
       "normalized_endpoints": [],
       "pattern": "ExternalLlmAdapter",
       "reqs": [
@@ -14280,7 +14280,7 @@
         "NFR-05"
       ],
       "role": "Gemini 저자 관점 진화 궤적 어댑터(월간 예산 가드·10K자 상한·응답 1MB 상한·CircuitBreaker)",
-      "sha256": "2f9c685d4ea75af942e704a1ab760c8cd0ac35ad51f675ebda6e7876542a8a67",
+      "sha256": "ea6ff119cbf402467f593fc46510698830f8a9f1678fba12a7a9af2f6671f03d",
       "symbols": [
         "GeminiAuthorTrajectoryAdapter",
         "com.citelens.lens.adapter.out.external.GeminiAuthorTrajectoryAdapter"
@@ -14307,7 +14307,7 @@
       ],
       "language": "java",
       "layer": "adapter-out",
-      "line_count": 60,
+      "line_count": 59,
       "normalized_endpoints": [],
       "pattern": "DistributedLockAdapter",
       "reqs": [
@@ -14316,7 +14316,7 @@
         "NFR-03"
       ],
       "role": "UUID 소유자 토큰 + Lua 원자 해제 기반 Redis Single-Flight 락 어댑터",
-      "sha256": "ad86540ac72a9e6708cc82660b669ed01f579eb4a3e27cc5badcfbbfa26562c2",
+      "sha256": "62f1b6fc4dde578b9fdcebe60596dacd5c2aaa19a2c00791264de9be5c054914",
       "symbols": [
         "RedisLensSingleFlightLockAdapter",
         "com.citelens.lens.adapter.out.cache.RedisLensSingleFlightLockAdapter"
@@ -14700,7 +14700,7 @@
       ],
       "language": "java",
       "layer": "application",
-      "line_count": 227,
+      "line_count": 248,
       "normalized_endpoints": [],
       "pattern": "UseCaseHandler",
       "reqs": [
@@ -14709,7 +14709,7 @@
         "NFR-04"
       ],
       "role": "0-LLM 5축 비교 매트릭스·422 사전 검증·Single-Flight 종합 캐시·Outbox 큐잉 핸들러",
-      "sha256": "230a5f296a00a3672ee600106ead06aa138c3f61672356d7d28d7ae8fca30272",
+      "sha256": "3fbf573024daaa7a8e10895f2f524b321a743cf25d307c28602cbcd34ec2ad67",
       "symbols": [
         "ComparePaperLensesHandler",
         "com.citelens.lens.application.service.ComparePaperLensesHandler"
@@ -14858,7 +14858,7 @@
       ],
       "language": "java",
       "layer": "application",
-      "line_count": 106,
+      "line_count": 130,
       "normalized_endpoints": [],
       "pattern": "UseCaseHandler",
       "reqs": [
@@ -14867,7 +14867,7 @@
         "NFR-05"
       ],
       "role": "저자 대표 분석 논문(2~6편) 기반 관점 진화 궤적 Single-Flight 생성·지문 캐시·검증 핸들러",
-      "sha256": "7caf5e74df979ea57cd14bdafa20ea54610f65455df81b4e8d06a39f5920628d",
+      "sha256": "5d81a5da4a7518782bc5a747a731217aa9951e28fa7627d8447863caadb05bac",
       "symbols": [
         "GenerateAuthorTrajectoryHandler",
         "com.citelens.lens.application.service.GenerateAuthorTrajectoryHandler"
@@ -15441,7 +15441,7 @@
       ],
       "language": "java",
       "layer": "domain",
-      "line_count": 203,
+      "line_count": 206,
       "normalized_endpoints": [],
       "pattern": "DomainAggregate",
       "reqs": [
@@ -15449,7 +15449,7 @@
         "NFR-04"
       ],
       "role": "다중 논문 5축 비교 매트릭스(Diff Lens) 불변 모델, 버전 포함 SHA-256 해시 및 ID/바이트 정제기",
-      "sha256": "143f95d4555c7568e792476f8d0f0f780a0da695a430cfc4b6904d82fedaa388",
+      "sha256": "7c411aa5d461a1298a2999d691ea6a209a4bcb5eb5f39f85a25f2bdc2b96de6f",
       "symbols": [
         "DiffLensComparison",
         "com.citelens.lens.domain.DiffLensComparison"
@@ -15538,7 +15538,7 @@
       "imported_depends_on": [],
       "language": "java",
       "layer": "domain",
-      "line_count": 189,
+      "line_count": 192,
       "normalized_endpoints": [],
       "pattern": "VerificationPolicy",
       "reqs": [
@@ -15547,7 +15547,7 @@
         "NFR-07"
       ],
       "role": "저자 관점 진화 궤적의 논문 쌍·연대순·축·문장 ID((paperId, sentenceId)) 및 UTF-8 바이트 상한 검증기",
-      "sha256": "027f39c2ba1b54e641210a85cb5f24559cd4caaa29b8c22535b854dcda237afc",
+      "sha256": "004055d38dc9ae02de0cad953e125a0b56d92dbded8f8c015c29080c0086a971",
       "symbols": [
         "AuthorTrajectoryVerifier",
         "com.citelens.lens.domain.AuthorTrajectoryVerifier"
@@ -16289,7 +16289,7 @@
       "imported_depends_on": [],
       "language": "java",
       "layer": "port-out",
-      "line_count": 20,
+      "line_count": 27,
       "normalized_endpoints": [],
       "pattern": "OutboundPort",
       "reqs": [
@@ -16298,12 +16298,14 @@
         "NFR-03"
       ],
       "role": "Diff Lens·저자 궤적 캐시 스탬피드 방지용 UUID 토큰 기반 분산 Single-Flight 락 포트",
-      "sha256": "c0eb763179bc3048d9072267e6132c817cb6c3a91db0b9f94db43c36a75a1a0e",
+      "sha256": "85f38eb5329aa732d33d67a95e49b88091ffa47985e1616bd2bf7cbd35125441",
       "symbols": [
         "LensSingleFlightLockPort",
         "com.citelens.lens.application.port.out.LensSingleFlightLockPort"
       ],
-      "tests": [],
+      "tests": [
+        "backend/src/test/java/com/citelens/lens/LensDistributedGuardsIntegrationTest.java"
+      ],
       "used_by": [
         "CL-LNS-AOU-009",
         "CL-LNS-APP-004",

@@ -194,7 +194,11 @@ public class ComparePaperLensesHandler implements ComparePaperLensesUseCase {
             return cached.get();
         }
         String lockKey = "citelens:lock:diff:" + comparisonHash;
-        Optional<String> token = singleFlightLock.tryAcquire(lockKey, LOCK_TTL);
+        var lockResult = singleFlightLock.tryAcquire(lockKey, LOCK_TTL);
+        if (lockResult instanceof LensSingleFlightLockPort.LockResult.Busy) {
+            return awaitWinnerSynthesis(comparisonHash);
+        }
+        String token = lockResult instanceof LensSingleFlightLockPort.LockResult.Acquired acq ? acq.token() : null;
         try {
             cached = repositoryPort.findCachedSynthesis(comparisonHash);
             if (cached.isPresent()) {
@@ -205,15 +209,32 @@ public class ComparePaperLensesHandler implements ComparePaperLensesUseCase {
             DiffLensComparison.DiffSynthesis sanitized = DiffLensComparison.sanitizeSynthesis(raw, lensesByPaper.keySet());
             repositoryPort.saveSynthesis(comparisonHash, paperIds.stream().sorted().toList(), sanitized);
             return repositoryPort.findCachedSynthesis(comparisonHash)
-                    .map(winner -> new DiffLensComparison.DiffSynthesis(
-                            winner.comparisonHash(), winner.promptVersion(), winner.schemaVersion(),
-                            winner.modelName(), winner.executiveSummary(), winner.consensus(),
-                            winner.conflicts(), winner.researchGaps(), false,
-                            winner.promptTokens(), winner.completionTokens(), winner.createdAt()
+                    .map(w -> new DiffLensComparison.DiffSynthesis(
+                            w.comparisonHash(), w.promptVersion(), w.schemaVersion(), w.modelName(),
+                            w.executiveSummary(), w.consensus(), w.conflicts(), w.researchGaps(),
+                            false, w.promptTokens(), w.completionTokens(), w.createdAt()
                     )).orElse(sanitized);
         } finally {
-            token.ifPresent(t -> singleFlightLock.release(lockKey, t));
+            if (token != null) {
+                singleFlightLock.release(lockKey, token);
+            }
         }
+    }
+
+    private DiffLensComparison.DiffSynthesis awaitWinnerSynthesis(String comparisonHash) {
+        for (int i = 0; i < 20; i++) {
+            try {
+                Thread.sleep(100L);
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+            Optional<DiffLensComparison.DiffSynthesis> found = repositoryPort.findCachedSynthesis(comparisonHash);
+            if (found.isPresent()) {
+                return found.get();
+            }
+        }
+        throw new DomainException(ErrorCode.CONFLICT, "Diff Lens synthesis already in progress; retry shortly");
     }
 
     private String firstNonBlank(String... values) {

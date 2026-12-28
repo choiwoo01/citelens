@@ -11,10 +11,17 @@
 package com.citelens.lens.application.port.out;
 
 import java.time.Duration;
-import java.util.Optional;
 
 public interface LensSingleFlightLockPort {
-    Optional<String> tryAcquire(String lockKey, Duration ttl);
+    sealed interface LockResult permits LockResult.Acquired, LockResult.Busy, LockResult.Unavailable {
+        record Acquired(String token) implements LockResult {}
+
+        record Busy() implements LockResult {}
+
+        record Unavailable() implements LockResult {}
+    }
+
+    LockResult tryAcquire(String lockKey, Duration ttl);
 
     void release(String lockKey, String ownerToken);
 }

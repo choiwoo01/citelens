@@ -13,7 +13,6 @@ package com.citelens.lens.adapter.out.cache;
 import com.citelens.lens.application.port.out.LensSingleFlightLockPort;
 import java.time.Duration;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -35,14 +34,14 @@ public class RedisLensSingleFlightLockAdapter implements LensSingleFlightLockPor
     }
 
     @Override
-    public Optional<String> tryAcquire(String lockKey, Duration ttl) {
+    public LockResult tryAcquire(String lockKey, Duration ttl) {
         String token = UUID.randomUUID().toString();
         try {
             Boolean acquired = redisTemplate.opsForValue().setIfAbsent(lockKey, token, ttl);
-            return Boolean.TRUE.equals(acquired) ? Optional.of(token) : Optional.empty();
+            return Boolean.TRUE.equals(acquired) ? new LockResult.Acquired(token) : new LockResult.Busy();
         } catch (RuntimeException ex) {
             log.warn("Redis single-flight lock unavailable for key={}: {}", lockKey, ex.getClass().getSimpleName());
-            return Optional.empty();
+            return new LockResult.Unavailable();
         }
     }
 

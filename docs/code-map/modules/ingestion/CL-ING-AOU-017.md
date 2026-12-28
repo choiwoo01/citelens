@@ -36,7 +36,7 @@ pattern: SecurityHttpClient
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-ING-AOU-017`
-- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/external/SsrfSafeHttpClient.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/external/SsrfSafeHttpClient.java) (`249줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/ingestion/adapter/out/external/SsrfSafeHttpClient.java`](../../../../backend/src/main/java/com/citelens/ingestion/adapter/out/external/SsrfSafeHttpClient.java) (`243줄`, `java`)
 - **Bounded Context / Layer:** `ingestion` / `adapter-out`
 - **요구사항:** `FR-103`, `NFR-09`
 

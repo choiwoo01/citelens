@@ -98,8 +98,11 @@ public final class DiffLensComparison {
         }
         List<SynthesisItem> out = new ArrayList<>();
         for (SynthesisItem item : items) {
-            if (out.size() >= MAX_ITEMS_PER_BUCKET || item == null || item.axis() == null) {
+            if (out.size() >= MAX_ITEMS_PER_BUCKET) {
                 break;
+            }
+            if (item == null || item.axis() == null) {
+                continue;
             }
             String axis = item.axis().trim().toUpperCase(java.util.Locale.ROOT);
             if (!VALID_AXES.contains(axis)) {

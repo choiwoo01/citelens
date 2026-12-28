@@ -36,7 +36,7 @@ pattern: VerificationPolicy
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-DOM-012`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/domain/AuthorTrajectoryVerifier.java`](../../../../backend/src/main/java/com/citelens/lens/domain/AuthorTrajectoryVerifier.java) (`189줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/domain/AuthorTrajectoryVerifier.java`](../../../../backend/src/main/java/com/citelens/lens/domain/AuthorTrajectoryVerifier.java) (`192줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `domain`
 - **요구사항:** `FR-404`, `NFR-04`, `NFR-07`
 

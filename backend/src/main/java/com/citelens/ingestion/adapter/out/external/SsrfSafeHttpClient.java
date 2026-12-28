@@ -88,7 +88,9 @@ public class SsrfSafeHttpClient {
             URI initialUri, int maxBytes, int maxRedirects,
             Set<String> allowedHosts, boolean allowHttp, SsrfUrlPolicy.DnsResolver dnsResolver
     ) {
-        Set<Integer> ports = allowHttp ? Set.of(80, 443, initialUri.getPort() == -1 ? 80 : initialUri.getPort()) : Set.of(443);
+        int port = initialUri.getPort();
+        Set<Integer> ports = !allowHttp ? Set.of(443)
+                : (port == -1 || port == 80 || port == 443) ? Set.of(80, 443) : Set.of(80, 443, port);
         return executeRedirects(
                 initialUri, maxBytes, maxRedirects, allowedHosts, allowHttp, ports, "CiteLens/0.1", dnsResolver, false
         );
@@ -197,16 +199,8 @@ public class SsrfSafeHttpClient {
             this.tooLarge = tooLarge;
         }
 
-        @Override
-        public CompletionStage<byte[]> getBody() {
-            return future;
-        }
-
-        @Override
-        public void onSubscribe(Flow.Subscription subscription) {
-            this.subscription = subscription;
-            subscription.request(Long.MAX_VALUE);
-        }
+        @Override public CompletionStage<byte[]> getBody() { return future; }
+        @Override public void onSubscribe(Flow.Subscription subscription) { this.subscription = subscription; subscription.request(Long.MAX_VALUE); }
 
         @Override
         public void onNext(List<ByteBuffer> items) {

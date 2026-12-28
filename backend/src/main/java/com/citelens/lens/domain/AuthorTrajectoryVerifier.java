@@ -52,8 +52,11 @@ public final class AuthorTrajectoryVerifier {
         List<AuthorTrajectory.TrajectoryShift> verifiedShifts = new ArrayList<>();
         int omittedCount = 0;
         for (AuthorTrajectory.TrajectoryShift shift : raw.shifts()) {
-            if (verifiedShifts.size() >= MAX_SHIFTS || shift == null) {
+            if (verifiedShifts.size() >= MAX_SHIFTS) {
                 break;
+            }
+            if (shift == null) {
+                continue;
             }
             String axis = shift.axis() == null ? "" : shift.axis().trim().toUpperCase(Locale.ROOT);
             if (!VALID_AXES.contains(axis)) {

@@ -74,7 +74,11 @@ public class GenerateAuthorTrajectoryHandler implements GenerateAuthorTrajectory
             }
         }
         String lockKey = "citelens:lock:traj:" + authorId;
-        Optional<String> token = singleFlightLock.tryAcquire(lockKey, LOCK_TTL);
+        var lockResult = singleFlightLock.tryAcquire(lockKey, LOCK_TTL);
+        if (lockResult instanceof LensSingleFlightLockPort.LockResult.Busy) {
+            return awaitWinnerTrajectory(authorId, profile, fingerprint);
+        }
+        String token = lockResult instanceof LensSingleFlightLockPort.LockResult.Acquired acq ? acq.token() : null;
         try {
             if (!forceRefresh) {
                 Optional<AuthorTrajectory.TrajectoryView> cached = findFreshCache(authorId, profile, fingerprint);
@@ -88,8 +92,28 @@ public class GenerateAuthorTrajectoryHandler implements GenerateAuthorTrajectory
             repositoryPort.saveTrajectory(verified);
             return verified;
         } finally {
-            token.ifPresent(t -> singleFlightLock.release(lockKey, t));
+            if (token != null) {
+                singleFlightLock.release(lockKey, token);
+            }
         }
+    }
+
+    private AuthorTrajectory.TrajectoryView awaitWinnerTrajectory(
+            String authorId, AuthorTrajectory.AuthorProfile profile, String fingerprint
+    ) {
+        for (int i = 0; i < 20; i++) {
+            try {
+                Thread.sleep(100L);
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+            Optional<AuthorTrajectory.TrajectoryView> found = findFreshCache(authorId, profile, fingerprint);
+            if (found.isPresent()) {
+                return found.get();
+            }
+        }
+        throw new DomainException(ErrorCode.CONFLICT, "Author trajectory generation already in progress; retry shortly");
     }
 
     private Optional<AuthorTrajectory.TrajectoryView> findFreshCache(

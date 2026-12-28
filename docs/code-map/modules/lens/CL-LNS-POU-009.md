@@ -34,7 +34,7 @@ pattern: OutboundPort
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-POU-009`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/application/port/out/LensSingleFlightLockPort.java`](../../../../backend/src/main/java/com/citelens/lens/application/port/out/LensSingleFlightLockPort.java) (`20줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/application/port/out/LensSingleFlightLockPort.java`](../../../../backend/src/main/java/com/citelens/lens/application/port/out/LensSingleFlightLockPort.java) (`27줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `port-out`
 - **요구사항:** `FR-403`, `FR-404`, `NFR-03`
 
@@ -50,5 +50,5 @@ pattern: OutboundPort
 - 없음
 
 ### 연관 테스트 파일
-- 자동 매칭된 테스트 파일 없음
+- [`backend/src/test/java/com/citelens/lens/LensDistributedGuardsIntegrationTest.java`](../../../../backend/src/test/java/com/citelens/lens/LensDistributedGuardsIntegrationTest.java)
 <!-- AUTO-INDEX:END -->

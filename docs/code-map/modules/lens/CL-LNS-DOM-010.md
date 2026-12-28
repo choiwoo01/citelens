@@ -36,7 +36,7 @@ pattern: DomainAggregate
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-DOM-010`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/domain/DiffLensComparison.java`](../../../../backend/src/main/java/com/citelens/lens/domain/DiffLensComparison.java) (`203줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/domain/DiffLensComparison.java`](../../../../backend/src/main/java/com/citelens/lens/domain/DiffLensComparison.java) (`206줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `domain`
 - **요구사항:** `FR-403`, `NFR-04`
 

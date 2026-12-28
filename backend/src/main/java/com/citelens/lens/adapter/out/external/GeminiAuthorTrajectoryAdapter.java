@@ -72,7 +72,9 @@ public class GeminiAuthorTrajectoryAdapter implements AuthorTrajectoryLlmPort {
         this.budgetGuard = budgetGuard;
         this.clock = clock;
         this.circuitBreaker = CircuitBreaker.of("geminiAuthorTrajectory", CircuitBreakerConfig.custom()
-                .slidingWindowSize(8).failureRateThreshold(50f).waitDurationInOpenState(Duration.ofSeconds(30)).build());
+                .slidingWindowSize(8).failureRateThreshold(50f).waitDurationInOpenState(Duration.ofSeconds(30))
+                .recordException(ex -> !(ex instanceof DomainException de) || de.errorCode() != ErrorCode.EXTERNAL_BUDGET_EXCEEDED)
+                .build());
         try (InputStream is = new ClassPathResource("prompts/author-trajectory-v1.0.json").getInputStream()) {
             JsonNode spec = objectMapper.readTree(is);
             this.promptVersion = spec.path("promptVersion").asText("author-trajectory-v1.0");
@@ -96,7 +98,6 @@ public class GeminiAuthorTrajectoryAdapter implements AuthorTrajectoryLlmPort {
         if (gemini == null || gemini.apiKey() == null || gemini.apiKey().isBlank()) {
             throw new DomainException(ErrorCode.EXTERNAL_LLM_ERROR, "GEMINI_API_KEY is not configured");
         }
-        budgetGuard.reserveMicroUsd(EST_CALL_COST_MICRO_USD);
         Map<String, Object> payload = Map.of(
                 "systemInstruction", Map.of("parts", List.of(Map.of("text", systemPrompt))),
                 "contents", List.of(Map.of("role", "user", "parts", List.of(Map.of("text", buildPrompt(author, papers))))),
@@ -107,7 +108,10 @@ public class GeminiAuthorTrajectoryAdapter implements AuthorTrajectoryLlmPort {
                 )
         );
         try {
-            JsonNode response = circuitBreaker.executeSupplier(() -> invokeGemini(gemini, payload));
+            JsonNode response = circuitBreaker.executeSupplier(() -> {
+                budgetGuard.reserveMicroUsd(EST_CALL_COST_MICRO_USD);
+                return invokeGemini(gemini, payload);
+            });
             return parseResponse(author, papers, sourceFingerprint, gemini.lensModel(), response);
         } catch (CallNotPermittedException ex) {
             log.warn("Gemini Author Trajectory circuit breaker is OPEN");

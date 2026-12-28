@@ -36,7 +36,7 @@ pattern: ExternalLlmAdapter
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-LNS-AOU-008`
-- **소스 파일:** [`backend/src/main/java/com/citelens/lens/adapter/out/external/GeminiAuthorTrajectoryAdapter.java`](../../../../backend/src/main/java/com/citelens/lens/adapter/out/external/GeminiAuthorTrajectoryAdapter.java) (`243줄`, `java`)
+- **소스 파일:** [`backend/src/main/java/com/citelens/lens/adapter/out/external/GeminiAuthorTrajectoryAdapter.java`](../../../../backend/src/main/java/com/citelens/lens/adapter/out/external/GeminiAuthorTrajectoryAdapter.java) (`247줄`, `java`)
 - **Bounded Context / Layer:** `lens` / `adapter-out`
 - **요구사항:** `FR-404`, `NFR-03`, `NFR-05`
 

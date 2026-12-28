@@ -165,6 +165,47 @@ class DiffLensIntegrationTest extends AbstractIntegrationTest {
         assertThat(jdbcClient.sql("SELECT COUNT(*) FROM lens_comparisons").query(Integer.class).single()).isZero();
     }
 
+    @Test
+    void concurrentUncachedSynthesisInvokesGeminiOnlyOnceViaSingleFlightLock() throws Exception {
+        long p1 = insertPaper("Conc A", 2022, "VERIFIED_HIGH");
+        long p2 = insertPaper("Conc B", 2023, "PEER_REVIEWED");
+        insertLens(p1, "ABSTRACT_ONLY", "lens-v1.0", Instant.parse("2026-12-01T00:00:00Z"), "Quote A.");
+        insertLens(p2, "ABSTRACT_ONLY", "lens-v1.0", Instant.parse("2026-12-02T00:00:00Z"), "Quote B.");
+
+        String inner = ("{\"executiveSummary\":\"동시 요청 단일 실행\",\"consensus\":[{\"axis\":\"FRAMING\",\"summary\":\"합의\",\"citedPaperIds\":["
+                + p1 + "," + p2 + "]}],\"conflicts\":[],\"researchGaps\":[]}")
+                .replace("\"", "\\\"");
+        WIREMOCK.stubFor(post(urlPathMatching("/models/.*:generateContent"))
+                .willReturn(aResponse().withFixedDelay(250).withStatus(200)
+                        .withHeader("Content-Type", "application/json")
+                        .withBody("{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"" + inner
+                                + "\"}]}}],\"usageMetadata\":{\"promptTokenCount\":50,\"candidatesTokenCount\":40}}")));
+
+        var latch = new java.util.concurrent.CountDownLatch(1);
+        var pool = java.util.concurrent.Executors.newFixedThreadPool(2);
+        try {
+            var f1 = pool.submit(() -> {
+                latch.await();
+                return mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/lenses/compare")
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content("{\"paperIds\":[" + p1 + "," + p2 + "],\"includeSynthesis\":true}"))
+                        .andReturn().getResponse().getStatus();
+            });
+            var f2 = pool.submit(() -> {
+                latch.await();
+                return mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/lenses/compare")
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content("{\"paperIds\":[" + p2 + "," + p1 + "],\"includeSynthesis\":true}"))
+                        .andReturn().getResponse().getStatus();
+            });
+            latch.countDown();
+            assertThat(java.util.List.of(f1.get(), f2.get())).containsExactly(200, 200);
+        } finally {
+            pool.shutdownNow();
+        }
+        WIREMOCK.verify(1, postRequestedFor(urlPathMatching("/models/.*:generateContent")));
+    }
+
     private void deleteKeys(String pattern) {
         Set<String> keys = redisTemplate.keys(pattern);
         if (keys != null && !keys.isEmpty()) {

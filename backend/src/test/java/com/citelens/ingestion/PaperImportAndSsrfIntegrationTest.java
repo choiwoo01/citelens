@@ -227,6 +227,13 @@ class PaperImportAndSsrfIntegrationTest extends AbstractIntegrationTest {
                 URI.create(base + "/big"), 1024, 2, Set.of("localhost"), true, h -> new InetAddress[]{fakePublic}))
                 .isInstanceOf(DomainException.class)
                 .satisfies(ex -> assertThat(((DomainException) ex).errorCode()).isEqualTo(ErrorCode.UNPROCESSABLE_ENTITY));
+
+        // F-20: default port (-1, 80, 443) with allowHttp=true must NOT throw IllegalArgumentException (duplicate port in Set.of)
+        InetAddress privateIp = InetAddress.getByName("127.0.0.1");
+        assertThatThrownBy(() -> client.fetchWithPolicy(
+                URI.create("http://doi.org/10.1000/a"), 1024, 2, Set.of("doi.org"), true, h -> new InetAddress[]{privateIp}))
+                .isInstanceOf(DomainException.class)
+                .satisfies(ex -> assertThat(((DomainException) ex).errorCode()).isEqualTo(ErrorCode.SSRF_BLOCKED));
     }
 
     private String openAlexDoiJson(String oaId, String doi, String type, String title) {
