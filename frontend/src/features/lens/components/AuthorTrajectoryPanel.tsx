@@ -18,13 +18,18 @@ export interface AuthorTrajectoryPanelProps {
 
 export function AuthorTrajectoryPanel({ paperId, onSelectPaper }: AuthorTrajectoryPanelProps) {
   const [manualAuthorId, setManualAuthorId] = useState('');
+  const [manualError, setManualError] = useState<string | null>(null);
   const t = useAuthorTrajectory(paperId);
 
   const handleManualLookup = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (manualAuthorId.trim()) {
-      t.selectAuthor(manualAuthorId.trim());
+    const trimmed = manualAuthorId.trim();
+    if (!trimmed) {
+      setManualError('OpenAlex Author ID를 입력하세요 (예: A123456).');
+      return;
     }
+    setManualError(null);
+    t.selectAuthor(trimmed);
   };
 
   return (
@@ -42,7 +47,10 @@ export function AuthorTrajectoryPanel({ paperId, onSelectPaper }: AuthorTrajecto
             style={{ width: 170 }}
             placeholder="OpenAlex ID (예: A123456)"
             value={manualAuthorId}
-            onChange={(e) => setManualAuthorId(e.target.value)}
+            onChange={(e) => {
+              setManualAuthorId(e.target.value);
+              if (manualError) setManualError(null);
+            }}
           />
           <button type="submit" className="cl-btn cl-btn-sm">
             저자 조회
@@ -77,9 +85,11 @@ export function AuthorTrajectoryPanel({ paperId, onSelectPaper }: AuthorTrajecto
       {(t.loadingAuthors || t.loadingTrajectory || t.generating) && (
         <div className="cl-loading-bar" aria-hidden="true" />
       )}
-      {t.errorMessage && <p role="alert" className="cl-alert cl-alert-danger">{t.errorMessage}</p>}
+      {(manualError || t.errorMessage) && (
+        <p role="alert" className="cl-alert cl-alert-danger">{manualError ?? t.errorMessage}</p>
+      )}
 
-      {t.selectedAuthorId && !t.loadingTrajectory && !t.trajectory && t.notYetGenerated && !t.errorMessage && (
+      {t.selectedAuthorId && !t.loadingTrajectory && !t.trajectory && t.notYetGenerated && (
         <div className="cl-subcard" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
           <span className="cl-meta">
             저자 <strong>{t.selectedAuthorId}</strong>의 관점 진화 궤적이 아직 생성되지 않았습니다(동료심사 분석 논문 2~6편 필요).

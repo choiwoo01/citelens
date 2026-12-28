@@ -87,6 +87,24 @@ export function App() {
 
   const handleClearCompare = useCallback(() => setCompareItems([]), []);
 
+  const handleResolveCompareTitles = useCallback(
+    (papers: readonly ComparePaperRef[]) => {
+      setCompareItems((prev) => {
+        let changed = false;
+        const next = prev.map((item) => {
+          const found = papers.find((p) => p.paperId === item.paperId);
+          if (found && item.title.startsWith('Paper #') && found.title !== item.title) {
+            changed = true;
+            return { ...item, title: found.title };
+          }
+          return item;
+        });
+        return changed ? next : prev;
+      });
+    },
+    []
+  );
+
   const handleApplyPreset = useCallback((preset: AppliedFilterPreset) => {
     setAppliedPreset(preset);
     const el = document.getElementById('paper-search-panel');
@@ -170,6 +188,7 @@ export function App() {
         onRemovePaper={handleRemoveComparePaper}
         onClear={handleClearCompare}
         onSelectPaper={setSelectedPaperId}
+        onResolveTitles={handleResolveCompareTitles}
       />
       <AuthorTrajectoryPanel paperId={selectedPaperId} onSelectPaper={setSelectedPaperId} />
 

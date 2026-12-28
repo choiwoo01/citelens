@@ -53,5 +53,6 @@ pattern: Model
 - 없음
 
 ### 연관 테스트 파일
-- 자동 매칭된 테스트 파일 없음
+- [`frontend/src/features/lens/components/AuthorTrajectoryPanel.test.tsx`](../../../../frontend/src/features/lens/components/AuthorTrajectoryPanel.test.tsx)
+- [`frontend/src/features/lens/components/DiffLensPanel.test.tsx`](../../../../frontend/src/features/lens/components/DiffLensPanel.test.tsx)
 <!-- AUTO-INDEX:END -->

@@ -35,7 +35,7 @@ pattern: CustomHook
 > 이 블록은 `index_codebase.py --sync`가 자동 생성·갱신합니다. 수동 편집하지 마세요.
 
 - **Component ID:** `CL-ING-HOK-001`
-- **소스 파일:** [`frontend/src/features/ingestion/hooks/usePaperImport.ts`](../../../../frontend/src/features/ingestion/hooks/usePaperImport.ts) (`84줄`, `ts`)
+- **소스 파일:** [`frontend/src/features/ingestion/hooks/usePaperImport.ts`](../../../../frontend/src/features/ingestion/hooks/usePaperImport.ts) (`85줄`, `ts`)
 - **Bounded Context / Layer:** `ingestion` / `hooks`
 - **요구사항:** `FR-103`, `NFR-09`
 

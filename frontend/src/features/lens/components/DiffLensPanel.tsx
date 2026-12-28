@@ -8,7 +8,7 @@
  * @citelens-doc: docs/code-map/modules/lens/CL-LNS-CMP-003.md
  * @citelens-depends-on: CL-LNS-HOK-002, CL-LNS-MDL-002
  */
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDiffLens } from '@/features/lens/hooks/useDiffLens';
 import type { DiffSynthesisItem } from '@/features/lens/model/diffAndTrajectoryTypes';
 
@@ -27,6 +27,7 @@ export interface DiffLensPanelProps {
   readonly onRemovePaper: (paperId: number) => void;
   readonly onClear: () => void;
   readonly onSelectPaper: (paperId: number) => void;
+  readonly onResolveTitles?: (papers: readonly { readonly paperId: number; readonly title: string }[]) => void;
 }
 
 function SynthesisList({ title, items }: { readonly title: string; readonly items: readonly DiffSynthesisItem[] }) {
@@ -56,13 +57,30 @@ export function DiffLensPanel({
   onRemovePaper,
   onClear,
   onSelectPaper,
+  onResolveTitles,
 }: DiffLensPanelProps) {
+  const [lastAction, setLastAction] = useState<'matrix' | 'synthesis' | 'enqueue' | null>(null);
   const paperIds = useMemo(() => compareItems.map((p) => p.paperId), [compareItems]);
   const diff = useDiffLens(paperIds);
   const canAddCurrent =
     selectedPaperId !== null &&
     !paperIds.includes(selectedPaperId) &&
     paperIds.length < 5;
+
+  useEffect(() => {
+    if (diff.data && onResolveTitles) {
+      onResolveTitles(diff.data.papers.map((p) => ({ paperId: p.paperId, title: p.title })));
+    }
+  }, [diff.data, onResolveTitles]);
+
+  const newlyQueuedCount = diff.data?.enqueuedJobs.filter((j) => !j.alreadyCompleted).length ?? 0;
+  const alreadyCompletedCount = diff.data ? diff.data.enqueuedJobs.length - newlyQueuedCount : 0;
+  const skippedIds = diff.data?.skippedEnqueuePaperIds ?? [];
+  const showEnqueueBanner =
+    diff.data !== null &&
+    (diff.data.enqueuedJobs.length > 0 ||
+      skippedIds.length > 0 ||
+      (lastAction === 'enqueue' && diff.data.missingLensPaperIds.length === 0));
 
   return (
     <section className="cl-card" aria-label="다중 논문 5축 비교 매트릭스">
@@ -100,13 +118,13 @@ export function DiffLensPanel({
       </div>
 
       <div className="cl-filter-row" style={{ marginBottom: 10 }}>
-        <button type="button" className="cl-btn cl-btn-primary cl-btn-sm" disabled={diff.loading || paperIds.length < 2} onClick={() => void diff.runMatrix()}>
+        <button type="button" className="cl-btn cl-btn-primary cl-btn-sm" disabled={diff.loading || paperIds.length < 2} onClick={() => { setLastAction('matrix'); void diff.runMatrix(); }}>
           5축 매트릭스 비교 (0-LLM)
         </button>
-        <button type="button" className="cl-btn cl-btn-sm" disabled={diff.loading || paperIds.length < 2} onClick={() => void diff.runSynthesis()}>
+        <button type="button" className="cl-btn cl-btn-sm" disabled={diff.loading || paperIds.length < 2} onClick={() => { setLastAction('synthesis'); void diff.runSynthesis(); }}>
           합의·상충·연구 공백 종합
         </button>
-        <button type="button" className="cl-btn cl-btn-sm" disabled={diff.loading || paperIds.length < 2} onClick={() => void diff.enqueueMissing()}>
+        <button type="button" className="cl-btn cl-btn-sm" disabled={diff.loading || paperIds.length < 2} onClick={() => { setLastAction('enqueue'); void diff.enqueueMissing(); }}>
           미분석 논문 일괄 큐잉
         </button>
       </div>
@@ -119,12 +137,12 @@ export function DiffLensPanel({
 
       {diff.data && (
         <div style={{ display: 'grid', gap: 12 }}>
-          {diff.data.enqueuedJobs.length > 0 && (
+          {showEnqueueBanner && (
             <p role="status" className="cl-alert cl-alert-info" style={{ margin: 0 }}>
-              미분석 논문 {diff.data.enqueuedJobs.length}건이 비동기 분석 큐에 등록되었습니다.
-              {diff.data.skippedEnqueuePaperIds.length > 0
-                ? ` (프리프린트 등 제외: ${diff.data.skippedEnqueuePaperIds.join(', ')})`
-                : ''}
+              {newlyQueuedCount > 0 && `미분석 논문 ${newlyQueuedCount}건이 비동기 분석 큐에 등록되었습니다. `}
+              {alreadyCompletedCount > 0 && `이미 분석 완료된 논문 ${alreadyCompletedCount}건이 포함되었습니다. `}
+              {skippedIds.length > 0 && `큐잉 제외 논문(프리프린트 등): ${skippedIds.join(', ')}.`}
+              {newlyQueuedCount === 0 && alreadyCompletedCount === 0 && skippedIds.length === 0 && '모든 선택 논문의 5축 관점이 이미 분석되어 큐잉할 항목이 없습니다.'}
             </p>
           )}
           <div className="cl-table-wrap">

@@ -27,6 +27,7 @@ export function usePaperImport() {
   const submitImport = useCallback(async () => {
     const trimmed = identifier.trim();
     if (!trimmed) {
+      setResult(null);
       setErrorCode('INVALID_REQUEST');
       setErrorMessage('DOI, arXiv ID, OpenAlex ID 또는 허용 HTTPS URL을 입력하세요.');
       return;

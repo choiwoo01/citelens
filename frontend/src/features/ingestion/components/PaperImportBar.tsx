@@ -28,7 +28,7 @@ export function PaperImportBar({ onSelectPaper }: PaperImportBarProps) {
     <section className="cl-card cl-import-bar" aria-label="실시간 논문 유입">
       <div className="cl-card-header">
         <h2>실시간 논문 유입 (`FR-103` · SSRF 방어)</h2>
-        <span className="cl-meta">DOI · arXiv ID · OpenAlex ID · 허용 HTTPS URL(doi.org / arxiv.org)</span>
+        <span className="cl-meta">DOI · arXiv · OpenAlex ID · HTTPS(doi.org / dx.doi.org / arxiv.org / export.arxiv.org / api.openalex.org)</span>
       </div>
 
       <form className="cl-filter-row" onSubmit={handleSubmit}>
@@ -40,6 +40,7 @@ export function PaperImportBar({ onSelectPaper }: PaperImportBarProps) {
           type="text"
           className="cl-input"
           style={{ flex: '1 1 280px' }}
+          maxLength={512}
           placeholder="예: 10.1038/s41586-021-03819-2 또는 2501.00001 또는 https://arxiv.org/abs/1706.03762"
           value={imp.identifier}
           onChange={(e) => imp.setIdentifier(e.target.value)}

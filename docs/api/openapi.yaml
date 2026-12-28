@@ -23,11 +23,11 @@ tags:
   - name: DependencyTree
     description: 1~3홉 선행 의존성 트리 · 읽기 순서 DAG (FR-301~302)
   - name: Lens
-    description: 5축 저자 관점 · 문장 ID 원문 근거 검증 (FR-401~402)
+    description: 5축 저자 관점 · 문장 ID 원문 근거 검증 · Diff Lens 비교 종합 · 저자 관점 진화 궤적 (FR-401~404)
   - name: Jobs
     description: 비동기 분석 작업 등록 및 상태 조회 (FR-502)
   - name: Ingestion
-    description: 로컬 수동 시드 적재 트리거 (FR-102, MANUAL_INGESTION_ENABLED)
+    description: 로컬 수동 시드 적재 트리거 및 실시간 DOI/arXiv/OpenAlex 유입·SSRF 방어 (FR-102~103, MANUAL_INGESTION_ENABLED)
 
 paths:
   /api/v1/system/meta:

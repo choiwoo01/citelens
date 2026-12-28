@@ -131,6 +131,7 @@ export function PaperSearchPanel({
                     <button
                       type="button"
                       className="cl-btn cl-btn-sm cl-btn-tab"
+                      aria-label={inCompare ? `${paper.title} 비교에서 제거` : `${paper.title} 비교에 추가`}
                       aria-pressed={inCompare}
                       disabled={compareFull}
                       title={compareFull ? '최대 5편까지 비교할 수 있습니다' : undefined}

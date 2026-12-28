@@ -8678,7 +8678,7 @@
       "type": "declared"
     }
   ],
-  "generated_at": "2026-12-28T23:36:07+09:00",
+  "generated_at": "2026-12-28T23:41:43+09:00",
   "nodes": {
     "CL-FLT-AIN-001": {
       "cross_stack_links": [],
@@ -11834,7 +11834,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 99,
+      "line_count": 100,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -11842,7 +11842,7 @@
         "NFR-09"
       ],
       "role": "실시간 DOI/arXiv/OpenAlex 논문 유입 입력 바 및 SSRF 차단·결과 배너 컴포넌트",
-      "sha256": "784fd12c3db8622bfe63b5017cc91473971039d99a7be37d6540077e8014a49a",
+      "sha256": "0841c7e219650bce68b5155beecc5b2b0192e11eb31232698b7a036607b0416d",
       "symbols": [
         "PaperImportBar",
         "PaperImportBarProps"
@@ -12138,7 +12138,7 @@
       ],
       "language": "ts",
       "layer": "hooks",
-      "line_count": 84,
+      "line_count": 85,
       "normalized_endpoints": [],
       "pattern": "CustomHook",
       "reqs": [
@@ -12146,7 +12146,7 @@
         "NFR-09"
       ],
       "role": "실시간 논문 Import 상태·AbortController·SSRF 오류 안내 관리 훅",
-      "sha256": "791792342623d6c7461b6eaa107c43d8d4886a3e5df024c38a49279752a790b1",
+      "sha256": "6dc92478c13101f6590160236f6765e29cdc6b3bcc861568a09b2aeeb332b34a",
       "symbols": [
         "usePaperImport"
       ],
@@ -12189,7 +12189,9 @@
         "PaperImportResponse",
         "ingestionTypes"
       ],
-      "tests": [],
+      "tests": [
+        "frontend/src/features/ingestion/components/PaperImportBar.test.tsx"
+      ],
       "used_by": [
         "CL-ING-API-001",
         "CL-ING-HOK-001"
@@ -15585,14 +15587,14 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 192,
+      "line_count": 210,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
         "FR-403"
       ],
       "role": "다중 논문(2~5편) 5축 비교 매트릭스·합의/상충/연구 공백 종합·Outbox 일괄 큐잉 패널",
-      "sha256": "7eb26dae6954412df986c370ee193753cc5a5cdf471541f79d1255d015ea6d86",
+      "sha256": "dd43294aa561a4be635b7bfe2fda93176aff15debd0c366acd958ad4fd8abeb3",
       "symbols": [
         "DiffLensPanel",
         "DiffLensPanelProps"
@@ -15623,14 +15625,14 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 150,
+      "line_count": 160,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
         "FR-404"
       ],
       "role": "저자 관점 진화 궤적(AUTHOR_TRAJECTORY) 저자 선택·연대기 타임라인·검증 근거 패널",
-      "sha256": "284acbb98d5fcff8ce58e19657c82824ffd8639b7b09692100108ff5b7e7cab6",
+      "sha256": "1040353f0004a28e2dabe1f0ac1739584692064e6d461675e05ff31721f9cfcc",
       "symbols": [
         "AuthorTrajectoryPanel",
         "AuthorTrajectoryPanelProps"
@@ -16419,7 +16421,10 @@
         "TrajectoryShift",
         "diffAndTrajectoryTypes"
       ],
-      "tests": [],
+      "tests": [
+        "frontend/src/features/lens/components/AuthorTrajectoryPanel.test.tsx",
+        "frontend/src/features/lens/components/DiffLensPanel.test.tsx"
+      ],
       "used_by": [
         "CL-LNS-API-002",
         "CL-LNS-CMP-003",
@@ -18283,7 +18288,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 172,
+      "line_count": 173,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -18291,7 +18296,7 @@
         "FR-201"
       ],
       "role": "분야 프로파일·동료심사 기본 ON 필터바·신뢰 등급 배지·스크랩 목록 UI 패널",
-      "sha256": "d4647111fd8b86a408c7d3765a3212aaccaaaa6c9eb1039e5e257a3935545e66",
+      "sha256": "1d61da5686534139a8d8b5132082a0c932b0ef07e0ac956d2e824afc52064823",
       "symbols": [
         "PaperSearchPanel",
         "PaperSearchPanelProps"
@@ -20906,7 +20911,7 @@
       ],
       "language": "ts",
       "layer": "components",
-      "line_count": 200,
+      "line_count": 219,
       "normalized_endpoints": [],
       "pattern": "PresentationalComponent",
       "reqs": [
@@ -20922,7 +20927,7 @@
         "NFR-06"
       ],
       "role": "CiteLens v2.3 통합 워크벤치 셸(헤더 + Import + 프리셋 + 검색/관점 + Diff/저자궤적 + 트리 + 노트 + 푸터)",
-      "sha256": "1d71be213325771105d9cb0eeba1aeb6cec588c94b9051b57635592d027798f4",
+      "sha256": "45028065016c2136c0377e639438167a8072a915101891f3a07dc2970d8f9236",
       "symbols": [
         "App"
       ],

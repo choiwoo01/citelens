@@ -244,6 +244,10 @@ describe('App', () => {
     );
     expect(maxDepthCalls).toHaveLength(0);
     expect(screen.queryByRole('alert')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Chain-Of-Thought Prompting 비교에 추가' }));
+    await waitFor(() => {
+      expect(screen.getByText('1 / 5편 선택')).toBeTruthy();
+    });
     const s2Link = screen.getByRole('link', { name: 'Semantic Scholar' }) as HTMLAnchorElement;
     expect(s2Link.getAttribute('href')).toBe('https://www.semanticscholar.org/?utm_source=api');
     expect(window.location.search).toBe('?paperId=4');

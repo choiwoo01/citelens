@@ -591,12 +591,6 @@ body {
   gap: 0.65rem;
 }
 
-.cl-alert-info {
-  color: #0550ae;
-  background: #ddf4ff;
-  border-color: #80ccff;
-}
-
 .cl-chip {
   display: inline-flex;
   align-items: center;
